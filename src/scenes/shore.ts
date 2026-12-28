@@ -11,6 +11,7 @@ import { Puppet, creatureAct } from '../render/puppet';
 import { Rng, hash } from '../sim/rng';
 import { SLOTS, zoneOpen, type Spot } from '../sim/plan';
 import * as Sim from '../sim/state';
+import { SHOWN } from './sights'; import { SIGHT } from '../sim/sights'; import { SIGHT_TEXT } from '../content/sights';
 import { FEEL } from '../feel';
 import type { Game, Mode } from '../game';
 
@@ -113,6 +114,7 @@ export class Shore implements Mode {
       if (q.verb === 'dig' && has('keyhole')) { for (let i = 0; i < 3; i++) { const a = new Actor(q.c === 'commonCockle' ? 'dimple' : 'keyhole', true); const x = at.x + Math.cos(i * 2.1 + q.seed) * .55 * i, z = at.z + Math.sin(i * 2.1 + q.seed) * .5 * i; a.position.set(x, height(x, z) + .01, z); a.scale.setScalar(1 + .25 * (2 - i)); this.daily.add(a); } }
       if (at.t === 'pool' && has('anemoneRed')) { const rr = new Rng(q.seed); for (let i = 0; i < 2; i++) { const a = new Actor(rr.pick(['anemoneRed', 'anemoneGreen', 'anemonePink']), true); const an = rr.range(0, 6.28); a.position.set(at.x + Math.cos(an) * 1.05, y - .3, at.z + Math.sin(an) * 1.0); a.scale.setScalar(.75); this.daily.add(a); } if (q.verb === 'lift') { const st = new Actor('stone' + rr.pick([...'ABCDEFGH']), true); st.position.set(at.x + .1, y - .38, at.z - .1); st.scale.setScalar(.62); st.rotation.y = rr.range(0, 6); this.daily.add(st); } }
       this.things.push({ id: q.id, x: at.x, z: at.z, r: at.t === 'pool' ? 2.7 : 1.9, y, label, icon: q.verb, mark: mk, hint: g.text.sign(q.c), act: () => g.touch(q) }); }
+    const q = plan.sight; if (q && !(s.tide === 'night' ? s.today.sightN : s.today.sight)) { const at = SLOTS.find((x) => x.id === q.slot)!, [m, size] = SHOWN[SIGHT[q.id].kind], y = at.t === 'pool' ? map.bandY[at.zone - 1] + (map.bandY[at.zone] - map.bandY[at.zone - 1]) * .5 : height(at.x, at.z); if (has(m)) { const a = new Actor(m, true), b = new T.Box3().setFromObject(a).getSize(new V()); a.scale.setScalar(size / Math.max(b.x, b.z, b.y * .8, .01)); a.position.set(at.x + (at.t === 'pool' ? .15 : 0), y - (at.t === 'pool' ? .12 : 0), at.z + (at.t === 'pool' ? .25 : 0)); a.rotation.y = .3; this.daily.add(a); } this.things.push({ id: 'sight:' + q.id, x: at.x, z: at.z, r: at.t === 'pool' ? 2.7 : 2, y: y + .3, label: 'Look closer', icon: 'eye', mark: 'new', hint: SIGHT_TEXT[q.id].sign, act: () => g.openSight(q) }); }
   }
   private trail(q: Spot, at: { x: number; z: number }) {
     const r = new Rng(q.seed), mark = new T.MeshBasicMaterial({ color: '#4a2f1c', transparent: true, opacity: .34, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3 }); const geo = new T.CircleGeometry(.1, 8).rotateX(-Math.PI / 2); const wide = ['seaMouse', 'seaHare', 'graySeaSlug', 'youngFlounder', 'thornbackRay'].includes(q.c);

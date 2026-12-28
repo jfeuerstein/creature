@@ -1029,7 +1029,6 @@ export const REACT: { clean: string[]; startled: string[]; gone: string[]; quiet
     'The biggest yet. It knows.',
     'You need a longer ruler.',
     'That one gets its own line in the log.',
-    'Larger than the last, by a whisker.',
     'Nobody at the café will believe you.',
     'You measure it twice, politely.',
     'So this is where they keep the big ones.',

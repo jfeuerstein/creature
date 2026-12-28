@@ -4,12 +4,12 @@ import { ALL_FINDS, FINDS, ING, ING_DAY } from '../content/goods';
 import map from '../content/map.json';
 import { season, weather, dateOf } from './cal';
 import { Rng, hash } from './rng';
-import { bandsOn, bits, built, OPENS, nextPart, sizeOf, type Loot, type Save } from './state'; import { midOf } from './long';
+import { bandsOn, bits, built, OPENS, nextPart, sizeOf, type Loot, type Save } from './state'; import { midOf } from './long'; import { placeSight, sightOn, type SightSpot } from './sights';
 
 export interface Spot { id: string; slot: string; zone: number; verb: Verb; c: string; mm: number; seed: number; mood: 'bold' | 'shy' | 'hungry' | 'sleepy' | 'cross'; side: string[]; special: boolean }
 export interface Bundle { id: string; x: number; z: number; loot: (Loot | null)[] }
 export interface Shadow { id: string; c: string; mm: number; junk?: Loot }
-export interface Plan { spots: Spot[]; bundles: Bundle[]; glass: { x: number; z: number; c: number }[]; shadows: Shadow[]; boat: Shadow[]; dive: Spot[]; favors: string[]; special: string; storm: boolean; market: { k: string; id: string; cost: number; n: number }[] }
+export interface Plan { spots: Spot[]; bundles: Bundle[]; glass: { x: number; z: number; c: number }[]; shadows: Shadow[]; boat: Shadow[]; dive: Spot[]; favors: string[]; special: string; storm: boolean; market: { k: string; id: string; cost: number; n: number }[]; sight?: SightSpot | null }
 export const SLOTS = map.slots as { id: string; zone: number; x: number; z: number; t: 'pool' | 'sand' | 'run' }[];
 const FITS: Record<string, Verb[]> = { pool: ['lift', 'coax', 'sweep'], sand: ['dig', 'follow'], run: ['sweep', 'follow'] };
 const MOODS = ['bold', 'shy', 'hungry', 'sleepy', 'cross'] as const;
@@ -51,7 +51,7 @@ export function makePlan(s: Save, tide: 'day' | 'night'): Plan {
   } else {
     if (tide === 'night') for (const c of r.shuffle(dark).slice(0, 2)) place(c);
     // no two mornings alike, and no morning the same thing five times: a touch or a temper already on today's shore counts against a third
-    const cap = tide === 'night' || s.days > 14 ? 99 : s.days <= 3 ? 3 : 2; let news = 0; // first meetings are rationed, so the second week has some too
+    const cap = tide === 'night' ? 1 : s.days > 24 ? 99 : s.days <= 3 ? 3 : 2; let news = 0; // first meetings are rationed, so the second week has some too
     const like = (c: Creature) => (used.has(c.id) ? 0 : want(s, c)) * (asked(s, c.id) ? 2 : 1) * (!s.cre[c.id] && news >= cap ? .02 : 1) * [1, .4, .03, .01][Math.min(3, verbs[c.verb] ?? 0)] * [1, .45, .06][Math.min(2, ways[kindOf(c.id)] ?? 0)] * (+c.zone >= bands - 1 ? 1.5 : 1);
     // Quill's animal every other day at least; and on a very low tide, two for the walk to the old street
     if (s.study && tide === 'day' && (s.cre[s.study.id]?.last ?? -9) < s.day - 1 && pool.some((c) => asked(s, c.id))) place(CREATURE[s.study.id]);
@@ -61,6 +61,7 @@ export function makePlan(s: Save, tide: 'day' | 'night'): Plan {
     guard = 0; while (spots.length < goal && guard++ < 160) { const c = r.weighted(pool, like); if (!c) break; if (place(c)) news += s.cre[c.id] ? 0 : 1; else used.add(c.id); }
   }
   const dive: Spot[] = built(s, 'divingBell') && tide === 'day' ? planDive(s, used) : [];
+  const sg = sightOn(s, s.day, s.days, bands, spots.filter((q) => !s.cre[q.c]).length, tide === 'night'); const sight = sg ? placeSight(s, sg, spots.map((q) => q.slot), bands) : null;
   const best = [...spots].sort((a, b) => score(s, b) - score(s, a))[0]; if (best) best.special = true;
   // strandline
   const bundles: Bundle[] = []; const n = tide === 'night' ? 1 : storm ? 5 : s.days === 1 ? 2 : r.int(3, 4); const part = nextPart(s); const lastPart = s.flags.partDay ?? -9; const fitted = Object.values(s.parts).reduce((q, x) => q + x, 0) + s.got.length; const hush = s.quiet >= 2; // two days with nothing new: the sea owes the player one
@@ -74,6 +75,9 @@ export function makePlan(s: Save, tide: 'day' | 'night'): Plan {
   const fish = CREATURES.filter((c) => c.zone === 'Q' && canAppear(s, c, tide)); const shadows: Shadow[] = []; const fn = 5 + (r.chance(.4) ? 1 : 0); for (let i = 0; i < fn; i++) { const c = i === 0 && s.study && fish.some((c) => asked(s, c.id)) ? CREATURE[s.study.id] : r.weighted(fish, (c) => want(s, c) * (shadows.filter((q) => q.c === c.id).length ? .3 : 1)); if (!c) break; const junk = i === fn - 1 && r.chance(.5) ? ({ k: r.chance(.4) ? 'find' : 'glass', id: r.pick(FINDS.street), n: r.int(5, 12) } as Loot) : undefined; if (junk?.k === 'glass') junk.id = 'glass'; shadows.push({ id: `${tide[0]}f${i}`, c: c.id, mm: measure(s, c.id, r, 0), junk }); }
   const far = CREATURES.filter((c) => c.zone === 'B' && canAppear(s, c, 'night')); const boat: Shadow[] = []; for (let i = 0; i < 2; i++) { const c = r.weighted(far, (c) => want(s, c) * (boat.some((q) => q.c === c.id) ? 0 : 1)); if (c) boat.push({ id: 'o' + i, c: c.id, mm: sizeOf(c.id, r) }); }
   const market: Plan['market'] = []; if (dateOf(s.day).w === 3) { for (const f of r.shuffle(newFinds.length > 4 ? newFinds : ALL_FINDS).slice(0, 2)) market.push({ k: 'find', id: f, cost: r.int(70, 140), n: 1 }); for (const g of r.shuffle(ING.filter((i) => s.days >= ING_DAY[i] - 14)).slice(0, 3)) market.push({ k: 'ing', id: g, cost: 8 + ING.indexOf(g) * 5, n: 2 }); if (part && s.days > 6 && r.chance(.4)) market.push({ k: 'part', id: part, cost: r.int(110, 190), n: 1 }); market.push({ k: 'bait', id: r.pick(['mussel', 'feather', 'bread']), cost: 6, n: 4 }); }
-  return { spots, bundles, glass, shadows, boat, dive, favors: [], special: best?.c ?? '', storm, market };
+  return { spots, bundles, glass, shadows, boat, dive, favors: [], special: best?.c ?? '', storm, market, sight };
 }
 function score(s: Save, x: Spot) { const c = CREATURE[x.c]; return (!s.cre[x.c] ? 4 : bits(s.cre[x.c].notes) < 3 ? 1 : 0) + { c: 0, u: 2, r: 5 }[c.rarity] + x.zone * .1; }
+
+/** the day after this one, as far as it can be known tonight */
+export function peek(s: Save): Plan { return makePlan({ ...s, day: s.day + 1, days: s.days + 1, tide: 'day' } as Save, 'day'); }

@@ -1,8 +1,8 @@
-// The 72 creatures. One row each: id|name|latin|zone|seasons|needs|rarity|touch|size in mm|nerves|bait
+// The 72 creatures in Dr. Quill's book, and the eight she left out. One row each: id|name|latin|zone|seasons|needs|rarity|touch|size in mm|nerves|bait
 // zones: 1 wall foot, 2 ribbed sand, 3 upper pools, 4 mussel beds, 5 weed flats, 6 kelp edge, 7 old street, Q quay, B open water
 // seasons: P spring S summer A autumn W winter. needs: dark, storm, rain. rarity: c common, u uncommon, r rare. nerves: 0 calm to 1 jumpy
 export type Verb = 'lift' | 'coax' | 'dig' | 'follow' | 'sweep' | 'line';
-export interface Creature { id: string; n: number; name: string; latin: string; zone: string; seasons: string; need: string; rarity: 'c' | 'u' | 'r'; verb: Verb; min: number; max: number; nerves: number; bait: string[] }
+export interface Creature { id: string; n: number; name: string; latin: string; zone: string; seasons: string; need: string; rarity: 'c' | 'u' | 'r'; verb: Verb; min: number; max: number; nerves: number; bait: string[]; left: boolean }
 const T = `
 seaSlater|Sea slater|Ligia oceanica|1|PSAW|dark|c|coax|20-30|.7|
 roughPeriwinkle|Rough periwinkle|Littorina saxatilis|1|PSAW||c|lift|4-16|.1|
@@ -77,10 +77,23 @@ combJelly|Comb jelly|Pleurobrachia pileus|B|PS||c|sweep|10-30|.2|
 seaSparkle|Sea sparkle|Noctiluca scintillans|B|SA|dark|u|sweep|1-2|.1|
 baskingShark|Basking shark|Cetorhinus maximus|B|S||r|follow|3000-9500|.3|
 `;
-export const CREATURES: Creature[] = T.trim().split('\n').map((l, n) => {
+/** too ordinary to draw, Dr. Quill says. Everybody knows a limpet. */
+const T2 = `
+hermitCrab|Hermit crab|Pagurus bernhardus|3|PSAW||c|coax|15-35|.6|
+beadletAnemone|Beadlet anemone|Actinia equina|1|PSAW||c|coax|20-50|.3|
+commonLimpet|Common limpet|Patella vulgata|1|PSAW||c|lift|20-60|.1|
+lugworm|Lugworm|Arenicola marina|2|PSAW||c|dig|100-200|.6|
+sandMason|Sand mason|Lanice conchilega|2|PSAW||c|follow|80-160|.5|
+fiveBeardedRockling|Five-bearded rockling|Ciliata mustela|3|PSAW||c|lift|80-200|.7|
+codling|Codling|Gadus morhua|Q|WA||c|line|180-450|.5|worm mussel
+dab|Dab|Limanda limanda|Q|PAW||c|line|120-300|.4|worm bread
+`; const BOOK_N = T.trim().split('\n').length;
+export const CREATURES: Creature[] = (T.trim() + '\n' + T2.trim()).split('\n').map((l, n) => {
   const [id, name, latin, zone, seasons, need, rarity, verb, mm, nerves, bait] = l.split('|'); const [min, max] = mm.split('-').map(Number);
-  return { id, n, name, latin, zone, seasons, need, rarity: rarity as Creature['rarity'], verb: verb as Verb, min, max, nerves: +nerves, bait: bait ? bait.split(' ') : [] };
+  return { id, n, name, latin, zone, seasons, need, rarity: rarity as Creature['rarity'], verb: verb as Verb, min, max, nerves: +nerves, bait: bait ? bait.split(' ') : [], left: n >= BOOK_N };
 });
+/** the ones with a plate in the book */
+export const BOOK = CREATURES.filter((c) => !c.left), LEFT = CREATURES.filter((c) => c.left);
 export const CREATURE: Record<string, Creature> = Object.fromEntries(CREATURES.map((c) => [c.id, c]));
 
 /** a name inside a sentence: small letters, except where it is somebody's name */
@@ -90,10 +103,10 @@ export const low = (n = '') => n.split(' ').map((w) => (/^(John|Dory|Hobb|Bram|I
 export type Kind = 'run' | 'open' | 'pull' | 'shy' | 'hide' | 'swim';
 const LIST: Record<Kind, string> = {
   run: 'seaSlater sandHopper bristletail shoreCrab velvetSwimmingCrab maskedCrab porcelainCrab squatLobster edibleCrab peaCrab butterfish',
-  open: 'acornBarnacle starSeaSquirt stalkedJellyfish lightBulbSeaSquirt cupCoral deadMansFingers queenScallop',
-  pull: 'razorClam commonCockle lumpsucker blueRayedLimpet chiton congerEel',
-  shy: 'roughPeriwinkle flatTopshell dogWhelk seaSpider cushionStar commonStarfish brittleStar scaleWorm seaHare seaLemon graySeaSlug cowrie spiderCrab commonSunstar cottonSpinner seaMouse',
-  hide: 'sandGoby rockGoby lesserWeever youngFlounder longSpinedSeaScorpion curledOctopus thornbackRay redGurnard anglerfish seaStickleback',
+  open: 'acornBarnacle starSeaSquirt stalkedJellyfish lightBulbSeaSquirt cupCoral deadMansFingers queenScallop beadletAnemone sandMason',
+  pull: 'razorClam commonCockle lumpsucker blueRayedLimpet chiton congerEel commonLimpet lugworm',
+  shy: 'roughPeriwinkle flatTopshell dogWhelk seaSpider cushionStar commonStarfish brittleStar scaleWorm seaHare seaLemon graySeaSlug cowrie spiderCrab commonSunstar cottonSpinner seaMouse hermitCrab',
+  hide: 'sandGoby rockGoby lesserWeever youngFlounder longSpinedSeaScorpion curledOctopus thornbackRay redGurnard anglerfish seaStickleback fiveBeardedRockling',
   swim: '',
 };
 const KIND: Record<string, Kind> = {}; for (const k of Object.keys(LIST) as Kind[]) for (const id of LIST[k].split(' ')) if (id) KIND[id] = k;

@@ -1,6 +1,6 @@
 // What keeps a year going once the first shore is known: Hobb's order book, Dr. Quill's question of the week, postcards that want pots,
 // ordinary days on the old street, and the twelve dates the village keeps. All of it waits for the player, and none of it runs out of time.
-import { CREATURE, CREATURES } from '../content/creatures'; import { ALL_FINDS, FINDS, GLAZES, ING, glazeKey, type Ing } from '../content/goods'; import { ORDERS } from '../content/more'; import { PADS, PAINTS, PAINT_GLASS, STAND_GLASS, WORK_GLASS } from '../content/works';
+import { BOOK, CREATURE, CREATURES } from '../content/creatures'; import { ALL_FINDS, FINDS, GLAZES, ING, glazeKey, type Ing } from '../content/goods'; import { ORDERS } from '../content/more'; import { PADS, PAINTS, PAINT_GLASS, STAND_GLASS, WORK_GLASS } from '../content/works';
 import { dateOf } from './cal'; import { Rng, hash } from './rng'; import { GIANT, bandsToday, doorToday, earn, here, homePots, person, potPrice, unshelf, type Loot, type Pot, type Save } from './state'; import { canAppear, inSeason, zoneOpen } from './plan';
 
 export interface Study { id: string; day: number; small: number; large: number; calm: number }
@@ -29,7 +29,7 @@ export function putUp(s: Save, id: string) { if (!s.works.includes(id)) s.works.
 export const STUDY_DAY = 10; export const midOf = (id: string) => CREATURE[id].min + (CREATURE[id].max - CREATURE[id].min) * .42;
 export const studied = (q: Study) => Number(q.small > 0) + Number(q.large > 0) + Number(q.calm > 0);
 function newStudy(s: Save) {
-  const r = new Rng(hash(s.seed, 'quill', week(s.day))); const l = CREATURES.filter((c) => s.cre[c.id] && !s.plates[c.id] && c.zone !== 'B' && !c.need && !GIANT.has(c.id) && zoneOpen(s, c.zone) && inSeason(c, s.day + 9) && canAppear(s, c, 'day'));
+  const r = new Rng(hash(s.seed, 'quill', week(s.day))); const l = BOOK.filter((c) => s.cre[c.id] && !s.plates[c.id] && c.zone !== 'B' && !c.need && !GIANT.has(c.id) && zoneOpen(s, c.zone) && inSeason(c, s.day + 9) && canAppear(s, c, 'day'));
   const c = r.weighted(l, (c) => (c.zone === '7' || c.zone === '6' ? .5 : 1) * (s.study?.id === c.id ? .1 : 1)); s.study = c ? { id: c.id, day: s.day, small: 0, large: 0, calm: 0 } : null;
 }
 /** called for every meeting: does it answer part of her question? */
@@ -71,7 +71,7 @@ export function keepDate(s: Save, o: Occ) { const again = !!s.occ[o.id]; s.occ[o
 
 // ------------------------------------------------------------ each morning
 /** old saves learn about new things */
-export function mend(s: Save) { s.works ??= []; s.pads ??= {}; s.paint ??= {}; s.stands ??= []; s.page ??= null; s.study ??= null; s.plates ??= {}; s.orders ??= []; s.sent ??= {}; s.reply ??= []; s.marks ??= {}; s.rooms ??= {}; s.occ ??= {}; s.jokes ??= []; if (!Object.keys(s.marks).length) for (const p of s.pots) s.marks[p.glaze + ':' + p.shape] = p.day; return s; }
+export function mend(s: Save) { s.works ??= []; s.pads ??= {}; s.paint ??= {}; s.stands ??= []; s.page ??= null; s.study ??= null; s.plates ??= {}; s.orders ??= []; s.sent ??= {}; s.reply ??= []; s.marks ??= {}; s.rooms ??= {}; s.sights ??= {}; s.occ ??= {}; s.jokes ??= []; if (!Object.keys(s.marks).length) for (const p of s.pots) s.marks[p.glaze + ':' + p.shape] = p.day; return s; }
 export interface News { page: boolean; study: boolean; order: number | null; reply: number[] }
 export function weekly(s: Save, gap: number): News {
   const n: News = { page: false, study: false, order: null, reply: s.reply.splice(0) }; const past = (w: number) => Array.from({ length: Math.min(gap, 7) }, (_, i) => s.day - i).some((d) => dateOf(d).w === w);

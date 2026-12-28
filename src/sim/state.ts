@@ -1,5 +1,5 @@
 // Everything the game remembers, and the only code that changes it.
-import { CREATURE, CREATURES } from '../content/creatures';
+import { BOOK, CREATURE, CREATURES } from '../content/creatures';
 import { ALL_FINDS, FINDS, GLAZE_LOOK, GLAZES, ING, MACHINES, PROJECTS, UPGRADES, glazeKey, type Ing, type Machine } from '../content/goods';
 import { bandsOpen, dayOf, season, weather, type Weather } from './cal';
 import { Rng, hash } from './rng';
@@ -11,14 +11,14 @@ export interface Person { met: number; heart: number; scene: number; sday: numbe
 export interface Page { day: number; pic: string; lines: string[]; stamps: string[]; best?: string; weather: string; bands: number }
 export interface Loot { k: 'glass' | 'ing' | 'find' | 'part' | 'joke' | 'bait'; id: string; n: number }
 export interface Today {
-  plan: Plan; plan2?: Plan; done: string[]; clean: number; news: string[]; bundles: string[]; picked: number[]; fished: string[]; boat: number; casts: number; threw: number; favors: Record<string, 'asked' | 'ready' | 'done'>; talked: string[]; scenes: string[]; stamps: string[]; signed: boolean; night: boolean; door?: boolean; market: string[]; sat?: boolean; creelDone?: boolean; gift?: boolean; met: string[]; glassN: number; dives?: number; lit?: number[]; been: string[]; best?: string; fedTank?: boolean; room?: boolean; turn?: number; spoke?: string[];
+  sight?: boolean; sightN?: boolean; plan: Plan; plan2?: Plan; done: string[]; clean: number; news: string[]; bundles: string[]; picked: number[]; fished: string[]; boat: number; casts: number; threw: number; favors: Record<string, 'asked' | 'ready' | 'done'>; talked: string[]; scenes: string[]; stamps: string[]; signed: boolean; night: boolean; door?: boolean; market: string[]; sat?: boolean; creelDone?: boolean; gift?: boolean; met: string[]; glassN: number; dives?: number; lit?: number[]; been: string[]; best?: string; fedTank?: boolean; room?: boolean; turn?: number; spoke?: string[];
 }
 export interface Save {
   v: number; seed: number; born: number; day: number; days: number; clock: number; tide: 'day' | 'night'; glass: number; earned: number;
   cre: Record<string, Cre>; finds: Record<string, number>; gave: Record<string, string>; ing: Record<string, number>; bait: Record<string, number>; glazes: Record<string, number>; pots: Pot[]; potN: number; shelf: (string | null)[];
   parts: Record<string, number>; got: string[]; kiln: Pot[]; opened: Pot[]; ups: string[]; pend: string[]; projects: string[]; tanks: ({ id: string; since: number; mm: number } | null)[]; creel: { bait: string; slot: string; day: number } | null; haul: { id: string; mm: number }[] | null;
   ppl: Record<string, Person>; mail: string[]; read: string[]; doors: number; doorDay: number; kept: Record<string, 'up' | 'sea'>; flags: Record<string, number>; log: Page[]; today: Today; away: number; quiet: number; visitors: { n: number; glass: number; fav: string } | null; bucket: { id: string; mm: number }[];
-  works: string[]; pads: Record<string, string>; paint: Record<string, number>; stands: (number | null)[]; page: { week: number; offer: string[] } | null; study: Study | null; plates: Record<string, number>; orders: Asked[]; sent: Record<string, number>; reply: number[]; marks: Record<string, number>; rooms: Record<number, number>; occ: Record<string, number>; jokes: number[]; set: { music: number; sfx: number; slow: boolean; text: number; left: boolean; look: number };
+  works: string[]; pads: Record<string, string>; paint: Record<string, number>; stands: (number | null)[]; page: { week: number; offer: string[] } | null; study: Study | null; plates: Record<string, number>; orders: Asked[]; sent: Record<string, number>; reply: number[]; marks: Record<string, number>; rooms: Record<number, number>; sights: Record<string, { day: number; last: number; n: number }>; occ: Record<string, number>; jokes: number[]; set: { music: number; sfx: number; slow: boolean; text: number; left: boolean; look: number };
 }
 
 export const NEIGHBORS = ['pell', 'wick', 'ines', 'sepple', 'bram', 'otto', 'june', 'hobb', 'quill', 'smalls'];
@@ -66,18 +66,19 @@ export const planNow = (s: Save) => (s.tide === 'night' && s.today.plan2 ? s.tod
 
 // ------------------------------------------------------------ meeting animals
 export function sizeOf(id: string, r: Rng, boost = 0) { const c = CREATURE[id]; const t = Math.min(1, Math.max(0, .42 + r.gauss() * .19 + boost)); const mm = c.min + (c.max - c.min) * t; return mm < 20 ? Math.round(mm * 10) / 10 : Math.round(mm); }
-export interface Met { part: 'small' | 'large' | 'calm' | null; first: boolean; note: 0 | 1 | 2 | 4; record: boolean; notes: number; stars: number; glass: number; prev: number }
+export interface Met { part: 'small' | 'large' | 'calm' | null; first: boolean; note: 0 | 1 | 2 | 4; record: boolean; notes: number; stars: number; glass: number; prev: number; near: number }
 /** Log a meeting. calm: 0 to 1, how undisturbed it was. stay: how far the player kept watching (1 to 3). */
 export function meet(s: Save, id: string, mm: number, calm: number, stay = 1): Met {
   const c = (s.cre[id] ??= { met: 0, clean: 0, best: 0, first: s.day, notes: 0, last: -1 }); const first = c.met === 0; const prev = c.best; const record = !first && mm > c.best;
   c.met++; if (calm > .999) { c.clean++; s.today.clean++; } c.best = Math.max(c.best, mm); const part = look(s, id, mm, calm); let note: Met['note'] = 0;
   if (!(c.notes & 1)) note = 1; else if (c.last < s.day || stay >= 3) { if (!(c.notes & 2) && stay >= 2) note = 2; else if (!(c.notes & 4) && c.notes & 2 && stay >= 3 && trust(c)) note = 4; }
+  const near = !note && !first && stay >= 3 && c.notes & 2 && !(c.notes & 4) ? Math.max(1, TRUST - c.met) : 0;
   if (note) { c.notes |= note; c.last = s.day; s.today.news.push(`${id}:${note}`); }
   const rare = { c: 0, u: 2, r: 5 }[CREATURE[id].rarity]; const glass = (first ? 6 : 2) + rare + (record ? 3 : 0) + (note === 4 ? 6 : 0); earn(s, glass); s.today.met.push(id);
-  return { part, first, note, record, notes: c.notes, stars: Math.min(3, Math.floor(c.clean / 2) + (c.notes === 7 ? 1 : 0)), glass, prev };
+  return { part, first, note, record, notes: c.notes, stars: Math.min(3, Math.floor(c.clean / 2) + (c.notes === 7 ? 1 : 0)), glass, prev, near };
 }
 /** An animal shows its secret only to somebody it has met often enough, and calmly at least once. */
-export const trust = (c: Cre) => c.met >= 4 && c.clean >= 1;
+export const TRUST = 4; export const trust = (c: Cre) => c.met >= TRUST && c.clean >= 1;
 export const isNew = (s: Save, id: string) => !s.cre[id];
 export const bits = (n: number) => (n & 1) + ((n >> 1) & 1) + ((n >> 2) & 1);
 export function earn(s: Save, n: number) { n = Math.round(n); s.glass = Math.round(s.glass) + n; s.earned += Math.max(0, n); }
@@ -152,8 +153,8 @@ export function doorToday(s: Save) { return s.doors < 24 && !s.today.door && s.t
 export function openDoor(s: Save) { s.doors++; s.doorDay = s.day; s.today.door = true; s.today.news.push('door:' + s.doors); return s.doors; }
 
 // ------------------------------------------------------------ the count of 365
-export function tally(s: Save) { const notes = CREATURES.reduce((a, c) => a + bits(s.cre[c.id]?.notes ?? 0), 0); const parts = MACHINES.reduce((a, m) => a + (s.parts[m] ?? 0), 0); const finds = ALL_FINDS.filter((f) => s.finds[f] || s.gave[f]).length; const gl = GLAZES.filter((g) => s.glazes[g]).length; return { notes, parts, finds, glazes: gl, doors: s.doors, page: s.flags.page ? 1 : 0, total: notes + parts + finds + gl + s.doors + (s.flags.page ? 1 : 0) }; }
-export const metCount = (s: Save) => CREATURES.filter((c) => s.cre[c.id]).length;
+export function tally(s: Save) { const notes = BOOK.reduce((a, c) => a + bits(s.cre[c.id]?.notes ?? 0), 0); const parts = MACHINES.reduce((a, m) => a + (s.parts[m] ?? 0), 0); const finds = ALL_FINDS.filter((f) => s.finds[f] || s.gave[f]).length; const gl = GLAZES.filter((g) => s.glazes[g]).length; return { notes, parts, finds, glazes: gl, doors: s.doors, page: s.flags.page ? 1 : 0, total: notes + parts + finds + gl + s.doors + (s.flags.page ? 1 : 0) }; }
+export const metCount = (s: Save) => BOOK.filter((c) => s.cre[c.id]).length;
 
 // ------------------------------------------------------------ time within a visit
 export const LOW_END = .5, HIGH = .66;

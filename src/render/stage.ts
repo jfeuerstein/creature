@@ -41,6 +41,8 @@ export class Stage {
     col(U.leaf.value, (g) => g.leaf); col(U.leaf2.value, (g) => g.leaf2); U.bloom.value = S((g) => g.bloom); this.cold = Math.min(1, S((g) => g.frost) + snow); const top = mix.indexOf(Math.max(...mix)), g = GROW[top]; U.speck.value.set(g.speck[0] * Math.min(1, mix[top] * 1.3), g.speck[1], g.speck[2], g.speck[3]); U.speckA.value.set(g.a); U.speckB.value.set(g.b);
   }
   cold = 0;
+  /** push the picture up when something covers the bottom of it: a share of the screen */
+  lift = 0; liftT = 0;
   r: T.WebGLRenderer; cam = new T.PerspectiveCamera(30, .46, .5, 220); sun = new T.DirectionalLight(); hemi = new T.HemisphereLight(); env: T.Texture; bg = C('#BFE0E0'); bg2 = C('#F2E3C6'); near = 62; far = 160; sat = 1;
   W = 1; H = 1; dpr = 1; focus = .5; blur = 1; vign = 1; fade = 1; fadeCol = C('#1B2A33'); wx = 'clear'; stormFlash = 0;
   private rt!: T.WebGLRenderTarget; private a!: T.WebGLRenderTarget; private b!: T.WebGLRenderTarget; private q: T.Mesh; private qs = new T.Scene(); private qc = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1);
@@ -73,6 +75,7 @@ gl_FragColor.rgb+=(h(v*913.+tm)-.5)*.018; gl_FragColor.rgb=mix(fc,gl_FragColor.r
   }
   addLights(s: T.Scene) { s.add(this.sun, this.sun.target, this.hemi); s.environment = this.env; }
   render(s: T.Scene, dt: number) {
+    this.lift += (this.liftT - this.lift) * (1 - Math.exp(-dt * 7)); if (this.lift > .002) this.cam.setViewOffset(this.W, this.H, 0, this.lift * this.H, this.W, this.H); else if (this.cam.view?.enabled) this.cam.clearViewOffset();
     const r = this.r; r.info.reset(); this.shadowT += dt; if (this.shadowT > .08 || this.frame < 5) { r.shadowMap.needsUpdate = true; this.shadowT = 0; } this.frame++;
     r.setRenderTarget(this.rt); r.setClearColor(this.bg, 1); r.clear(); r.render(s, this.cam); this.q.material = this.mBlur; const u = this.mBlur.uniforms; let src: T.Texture = this.rt.texture; const px = 1 / this.a.width, py = 1 / this.a.height;
     for (let i = 0; i < 2; i++) { u.t.value = src; u.d.value.set(px * (1 + i), 0); r.setRenderTarget(this.b); r.render(this.qs, this.qc); u.t.value = this.b.texture; u.d.value.set(0, py * (1 + i)); r.setRenderTarget(this.a); r.render(this.qs, this.qc); src = this.a.texture; }
