@@ -11,9 +11,12 @@ export const NAMES: Record<string, string> = { pell: 'Pell', wick: 'Wick', ines:
 const FALL: Record<string, string[]> = { clean: ['It never knew you were there.'], startled: ['It flinched.'], gone: ['Gone.'], quiet: ['The pool has gone quiet.'], record: ['The biggest yet.'], again: ['You have met before.'] };
 const r = new Rng(Date.now() & 0xffff); const recent: string[] = []; function pick(a: string[]) { const b = a.filter((x) => !recent.includes(x)); const x = r.pick(b.length ? b : a); recent.push(x); if (recent.length > 24) recent.shift(); return x; }
 const KEPT: Record<string, any> = Object.fromEntries(YEAR.map((o) => [o.keep, OCC_TEXT[o.id] ? { name: OCC_TEXT[o.id].keep[0], note: OCC_TEXT[o.id].keep[1], for: '', gift: '' } : undefined]));
-const hm = Object.values(import.meta.glob('./hometext.ts', { eager: true }))[0] as Partial<{ PIECE_TEXT: Record<string, [string, string]>; GIFT_LINE: Record<string, string>; REMARKS: Record<string, string[]>; VISIT: Record<string, string[]>; AIR_TEXT: Record<string, { name: string; line: string; who: string; say: string }>; SHOW_LINES: string[]; FRAME_LINES: string[]; TRUNK: { find: string[]; send: string[]; morning: string[] } }> ?? {};
+const hm = Object.values(import.meta.glob('./hometext.ts', { eager: true }))[0] as Partial<{ PIECE_TEXT: Record<string, [string, string]>; GIFT_LINE: Record<string, string>; REMARKS: Record<string, string[]>; VISIT: Record<string, string[]>; AIR_TEXT: Record<string, { name: string; line: string; who: string; say: string }>; SHOW_LINES: string[]; FRAME_LINES: string[]}> ?? {};
 /** what is said about the front room and the things in it */
-export const HOME = hm;
+const dp = Object.values(import.meta.glob('./deeptext.ts', { eager: true }))[0] as Partial<{ DOWN: string[]; UPS: string[]; PASSING: string[]; THINGS: Record<string, { do: string; say: string[] }>; LIT: string[]; SHUT: string[]; TRUNK: { find: string[]; send: string[]; morning: string[] }; CALLS: { t: string; who: string }[]; TRAILS: { sign: string; end: string }[] }> ?? {};
+/** what is said in the old street, under the water */
+export const DEEP = dp;
+export const HOME = { ...hm, TRUNK: dp.TRUNK };
 export const WORDS = {
   piece: (id: string): [string, string] => hm.PIECE_TEXT?.[id] ?? [id.replace(/^(wall|panel|rug|chair|lamp|corn|curt|hang|sill)/, '').replace(/([A-Z])/g, ' $1').trim(), ''],
   name: (w: string) => NAMES[w] ?? w, c: (id: string) => LEFT_OUT[id] ?? mod.CREATURE_TEXT?.[id] ?? { sign: CREATURE[id]?.name ?? id, meet: '', home: '', habit: '', secret: '', quill: '', hint: '' }, sign: (id: string) => (LEFT_OUT[id]?.sign ?? mod.CREATURE_TEXT?.[id]?.sign ?? CREATURE[id]?.name ?? '') as string,
