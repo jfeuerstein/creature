@@ -60,10 +60,12 @@ quill: I hear her looking for it. She has a very distinct sort of rummage.
 <
 quill [flat]: Eleven years I have been brushing past people. Not one knock at the door about a cork.
 quill [flat]: You may come about the lid on Tuesday. I'm in on Tuesdays.
+! look study
 note: The card on her door says IN. When you turn it over, the other side is blank.
 
 == quill.4 | A jar with a label on it
 ! act fen lift
+! prop jarGlass fen .6
 note: Fen has come up the hill with a jar. The jar already has a label. TIDEWIFE.
 fen [smile]: She walks out when the sea goes out, and walks back in when it comes back. That's all she does.
 fen: She's on plate forty-one. Dr. Quill's the only person who's ever seen one.
@@ -86,8 +88,9 @@ fen [smile]: I thought she'd be busy.
 note: The label has been gone over in fresh ink where the sea has worn it. More than once.
 
 == quill.5 | With the greatest respect
-note: A letter with a gold crest is stuck to Dr. Quill's front, where nobody could miss it.
+! prop letterSealed keeper .9
 ! act quill bow
+note: A letter with a gold crest has come off Dr. Quill's front, and landed where nobody could miss it.
 quill [smile]: Oh, that? It adhered. I'm to be a Fellow of the Royal Society of Shores.
 quill [flat]: They'd like to see a specimen first. Of plate forty-one. With the greatest respect.
 ! prop dogWhelk quill .6
@@ -126,6 +129,8 @@ quill [shut]: There's no footnote to that.
 
 == quill.7 | Plate twelve, bottom left
 @ needs creature:roughPeriwinkle
+! act keeper bow
+! prop roughPeriwinkle keeper .5
 note: You put down your page on the rough periwinkle. She picks up the correcting pencil, and holds it.
 ! act quill near
 quill [flat]: Where did you get this?
@@ -148,6 +153,7 @@ quill: I was leaning on it.
 
 == quill.8 | In for repairs
 @ door 15
+! prop ragBoat quill .8
 ! act quill bow
 note: Dr. Quill is sewing. Blue rag, a stick, a bit of string. She is not good at it.
 quill [flat]: You've seen the nursery shelf, so you know what was on it.
@@ -204,12 +210,15 @@ quill [flat]: The legs as well.
 note: She draws a line through it from corner to corner. Everyone can hear the nib.
 quill [shut]: Fen. I ought to have...
 fen [smile]: I know. I've been every low water there is. I'd have seen her.
+! act quill droop
 ? Nobody looks at anybody.
 > Then why did you keep going?
   fen: If you just stand there, people ask what's wrong. If you've got a jar, they don't.
+  pell [shut]: ...
 > Give Dr. Quill a hand down.
   ! act quill out
   quill [flat]: Thank you. It's higher than it looked from the ground.
+  ines [smile]: ...
 <
 ! act fen lift
 fen: I saw lots of things. When I was looking for her. I put them in here.
@@ -231,6 +240,7 @@ quill: One still answers one's letters.
   quill [flat]: They were in my book.
 <
 quill: Now, how does one end? "Yours faithfully" seems a bit rich.
+! prop letterSealed quill .8
 ! act quill nod
 quill [flat]: Just the name, I think. We'll leave the Doctor off.
 ! act quill shiver

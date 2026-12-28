@@ -4,6 +4,7 @@
 == june.1 | In front of Gerald
 @ high
 june: Don't move. No, do. You're standing in front of Gerald.
+! behind lampPost keeper .9
 ! act june point
 note: She reaches past you with a long pole. The lamp behind you coughs, and comes on.
 june [smile]: There. He smokes. The one by the steps is Mrs. Hale, and she leans. That's Thursday.
@@ -50,7 +51,8 @@ june: Then I go and do the lamps, and I think about it going up and down.
 
 == june.3 | Six lamps
 @ high
-note: June has a flat gray stone. She is holding it against her middle with all of her arms.
+! prop stoneA june .35
+note: June has a flat gray stone. She has put it down, and she is keeping all of her arms near it.
 june: I asked him what dry was like, and this came.
 june: It was wet when it got to me. Things are. But it was warm inside. In the middle.
 ! act june bow
@@ -73,7 +75,9 @@ june: I'm going to put it under Thursday. He feels the cold.
 
 == june.4 | Until it comes over
 @ high
+! prop lampPost june .9
 june: Hold the can. More. More than that. Until it comes over the top.
+! prop puddle keeper .6
 ! act keeper startle
 note: Oil runs down the lamp post, over your cuff and into your boot.
 june [smile]: That's one.
@@ -144,6 +148,7 @@ june [smile]: But when I came home the towel was folded. And I hadn't.
 
 == june.7 | The one without a name
 @ high
+! prop lampPost june .9
 ! act june shiver
 note: A gust comes up the street. June is holding on to the lamp post with every arm she has.
 june: I can't do the round in this. I tried it once, and I had to be got out of a tree.
@@ -179,6 +184,7 @@ june: Say "go on."
 <
 june: Pell said "Proceed." Wick said "Carry on, June." Hobb said, "Where to?"
 june [smile]: I asked Bram, and he didn't stop for forty minutes.
+! behind lampPost keeper .9
 ! act june stretch
 note: She does the lamp over your head. It takes her two matches.
 june: I was on a stair once, with a lamp, and there was somebody at the bottom. I couldn't see them.
@@ -207,6 +213,7 @@ june: Was she empty? I mean right down? Not even a drop in the corner?
 june: I only gave her half. I'd gone round early, and there was something in the schoolroom window.
 june: They were hanging it up. It had colors on. I stopped to look at it for much too long.
 june: So I thought, well, half will do. Nobody's going to be out tonight.
+! prop puddle june .5
 ! act june droop
 note: The can in her hands is dripping. She doesn't look down.
 june [flat]: If I'd filled her, she'd have gone till morning. It would've been light. I'd have seen who came up.
@@ -264,6 +271,7 @@ june: What if he's only being polite? Stone's polite. It lets anyone lean on it.
 > You'll think of something to say.
   june: I'll think of everything. I've put it all in order. By brightness.
 <
+! prop lampPost june .9
 ! act june stretch
 note: She fills the lamp at the top of the steps. It comes over the top and runs all the way down the post.
 june: It's only six minutes. That ought to do it, don't you think?
@@ -284,6 +292,7 @@ june [o]: You're not as tall as the hammering.
 otto: No.
 june: That wasn't what I was going to say. That was from much farther on.
 otto: Go on.
+! look steps
 note: It is very quiet. Up at the top of the steps the lamp is running down its post.
 june: There was a door, and I was on the stair. I didn't like to go up and leave you.
 otto: I didn't like to let go and leave you.

@@ -23,7 +23,8 @@ sepple [smile]: No charge for the first. Do up the top one. There. Nobody will a
 ! give coat
 
 == sepple.2 | A key to Mr. Sepple
-note: Pinned by the door is a chart in crayon: WOT CULLER IS HE. The spelling is corrected in fine black ink.
+! behind noticeBoard sepple 1.1
+note: Pinned up behind him is a chart in crayon: WOT CULLER IS HE. The spelling is corrected in fine black ink.
 ! act sepple point
 sepple [flat]: The Smalls made it. I have amended the spelling. The science I leave to them.
 note: Mustard, asked him a thing. Green, Bram was singing. Purple, soup.
@@ -92,6 +93,7 @@ note: He writes it on a slip of paper and ties it to his own button.
 
 == sepple.5 | Next box down
 @ door 4
+! prop letterChest keeper .7
 note: The lid of the box sticks, then comes all at once. Inside is a single sleeve, silk-lined, in tissue.
 ! act sepple startle
 sepple [o]: Buttons! I said the button box!
@@ -111,10 +113,11 @@ sepple: I press it every spring. A sleeve will crease, you know, if there's nobo
 sepple [shut]: I never discuss a client. Buttons are the next one down.
 
 == sepple.6 | A pinch
+! prop oldStove sepple .6
 ! act sepple stretch
 note: There's smoke coming under the shop door. Mr. Sepple stands in front of it, the color of the smoke.
 sepple [smile]: Quite well, thank you! A small fire. We were expecting it.
-? There's a pan behind him, with something in it.
+? There's a pan on the stove, with something in it.
 > Are you cooking?
   sepple [o]: Pressing. One presses with steam. And flour.
 > Is that a dumpling?
@@ -214,8 +217,9 @@ sepple [shut]: Not this Thursday.
 
 == sepple.11 | The client
 @ door 20
-note: There's a festive coat on the stand in the shop window. It has both its sleeves.
+! prop wickCoat keeper .9
 ! act sepple bow
+note: There's a festive coat standing out in the lane, with nobody in it. It has both its sleeves.
 sepple [flat]: You've seen the banner. So I may discuss the client.
 sepple: Twenty years at the lamp. Everybody was to bring something. I was to bring a coat.
 sepple: I had the one sleeve. I have cut the rest again to go with it.
@@ -234,6 +238,7 @@ sepple [shut]: I said the client hadn't been in yet.
 ! flag wickCoat
 
 == sepple.12 | Thursday
+! flag seppleApron
 note: The tailor's door is open. He is in a plain apron, and every color he has is going over him.
 ! act sepple shiver
 sepple [o]: I'm terrified. How are you?
@@ -253,7 +258,6 @@ sepple [flat]: There's a pan on the stove. I think they've risen. I should like 
 ! act sepple lift
 ! act sepple leave
 note: He carries it down the street himself with the lid off, rose to the ends of his arms.
-! flag seppleApron
 
 // ---------- barks
 

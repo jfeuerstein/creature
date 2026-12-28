@@ -12,6 +12,7 @@ wick: I am Wick. I have the light, up there.
 
 == intro.2 | Your book
 ! act wick near
+! act keeper lift
 note: He puts a book in your arms. There is an inky claw print on the cover.
 wick: Your log. One page a day. What you saw, and what time you saw it.
 ! act wick shake

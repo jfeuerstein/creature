@@ -24,6 +24,7 @@ note: It's a coin from a country that isn't there anymore. She says that's why i
 
 == marguerite.2 | News, half a glass
 marguerite [flat]: News is half a glass. Good news is two. Gossip I do by weight.
+! prop seaglassC keeper 1.6
 ! act keeper bow
 note: You put down half a glass.
 marguerite: At Little Hythe they've painted the sea wall pink. It was meant to be a boat.
@@ -61,7 +62,10 @@ note: She turns round to do the other side. For a while she faces the village wi
 
 == marguerite.4 | Not on the list
 @ door 1
+! look boat
 note: By her cabin door hangs a brass coat hook. Everything else aboard has a ticket on it.
+! look jetty
+! act marguerite peer
 ?
 > How much is the hook?
   marguerite [flat]: It isn't.
@@ -122,6 +126,7 @@ marguerite [flat]: Everything's something.
 ines [smile]: Wednesdays.
 marguerite [flat]: I'm not stopping. The scarf's stopping. It's an old scarf.
 ! act marguerite leave
+! prop hookRow ines .75
 note: When the red boat goes out on the tide it's still hanging there. It is her best one.
 ! flag eleventhHook
 

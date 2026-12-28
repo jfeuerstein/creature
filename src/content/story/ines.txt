@@ -23,14 +23,15 @@ ines: Bring the spoon back. I don't mind about bowls. I mind about spoons.
 ines [smile]: That's your spot now. If anyone says they had it first, they did.
 
 == ines.2 | Exactly where it was
+! prop groyne ines .4
 ! look cafe
-note: Yesterday the café was level with the barnacled post. Today the post is behind it.
+note: Yesterday the café was level with the barnacled posts. Today the posts are behind it.
 ! act ines wave
 ines [smile]: There you are. You found us all right, then.
-? The post is definitely behind it.
+? The posts are definitely behind it.
 > Has the café moved?
   ines [flat]: Moved. A café. Listen to yourself, and eat that.
-> Has the post moved?
+> Have the posts moved?
   ines [grin]: Posts do. It's the sand. Never turn your back on sand.
 > Say nothing.
   ines [smile]: Oh, you'll do well here.
@@ -43,6 +44,7 @@ ines [flat]: Scone.
 note: It is not a question. The jam slides past on its own, heading downhill.
 
 == ines.3 | For the draft
+! look cafe
 note: Your teaspoon rolls off the table, under the café, and stops against a log. There are five logs.
 ! act ines startle
 ines [o]: Leave it! Leave the spoon!
@@ -81,10 +83,13 @@ ines [o]: Up you get. Walk, don't run. If you drop something, it can stay droppe
 ines [smile]: At the top, you turn round and wave. I can't shut till I've had a wave.
 ! act keeper wave
 ! act ines wave
-note: You wave. The lamp under the awning goes out, and then there is only the sea.
+note: You wave.
+! look sea
+note: The lamp under the awning goes out, and then there is only the sea.
 
 == ines.5 | The good cups
-note: Ines has ten cups out, in a bit of net. No two match. There's no dust on them.
+! prop cup ines .7
+note: Ines has ten good cups out. She is counting them on and off the tray. No two match. There's no dust on them.
 ! act ines shake
 ines [flat]: Not those. You have the jam jar.
 ? They'd hold tea.
@@ -104,9 +109,11 @@ ines [smile]: Drink that. I wash them Sundays. No, nobody uses them. They still 
 == ines.6 | Sweeping
 @ machine 2
 @ high
+! look cafe
 note: It is late, and the café is a foot farther up the lane than it was. Ines is out of breath.
 ! act ines startle
 ines [o]: I'm sweeping.
+! prop handCart keeper .55
 ? You have brought the handcart.
 > You've missed a bit.
   ines [flat]: Where? ... Take that corner, then, if you're so particular.
@@ -146,7 +153,8 @@ ines: I was only talking. I was wiping a table.
 ines [smile]: Now, I don't know a thing about this. That book's lost, and it's his till he's finished.
 
 == ines.8 | Addressed a bit further up
-note: The weather had the café in the night. It is back down by the barnacled post.
+! prop groyne ines .4
+note: The weather had the café in the night. It is back down by the barnacled posts.
 ines [flat]: Kettle's wet. Don't say anything.
 ! prop ropeCoil bram
 ! act pell near
@@ -188,8 +196,9 @@ ines: So I do it properly now. Past, and in. And I do heads. It's ten cups, but 
 ! act ines near
 ines [smile]: Have you eaten? That's not me changing the subject. Have you?
 
-== ines.10 | A plate on it
-note: The soup is on. There's a dinner plate on top of the pan, and it doesn't fit.
+== ines.10 | A plate for a lid
+! prop soupPot ines .6
+note: The soup is on. The dinner plate that does for a lid doesn't fit, and has just fallen in again.
 ines [flat]: Don't look at it. It's doing its best.
 ines: You've seen my good pan. It's still on the stove, down there. I had a pie keeping warm for a friend.
 ! act ines startle
@@ -202,7 +211,7 @@ ines: The whole street gone. All of us up here in blankets. And I lay there thin
 <
 ines [flat]: What I can't make out is the lid. I never left a pan without a lid in my life.
 ! act ines turn
-note: CLANG. Over by the tide board, Wick is trying the lid. Clang. Clang.
+note: CLANG. Somewhere along the wall, Wick is trying the lid. Clang. Clang.
 ?
 > I might know where that lid is.
   ines [flat]: Don't you tell me. I've been cross with it for twelve years. It's most of my evenings.
@@ -214,6 +223,7 @@ ines: Listen to him. Every tide, whatever the weather.
 ines [flat]: I'd give a lot for a lid with a ring like that.
 
 == ines.11 | One chair wide
+! look cafe
 note: Between the café and the tailor's wall there's a gap you could just fit a chair in.
 ines [flat]: I haven't swept. Nine nights. You'll have noticed the floor.
 ines: Down there we shut when the water says so. So people hurry. They know my hours by heart.
@@ -246,12 +256,17 @@ note: It has taken the whole turn of the tide. Otto had a leg of it early on. Ju
 ines: Eight. Nine. Ten.
 ines: Eleven. And one's away, but she wrote Monday, so that's twelve.
 ines [smile]: And you. Thirteen. Now that's everybody.
+! look cafe
 ? The café is against the wall.
 > Right where it's always been.
   ! act ines laugh
   ines [grin]: Exactly where it's always been. I don't know why people make such a thing of it.
+  wick [flat]: ...
+  hobb [flat]: ...
 > There's a good view from up here.
   ines [flat]: It's the view we've always had.
+  pell [shut]: ...
+  june [smile]: ...
 <
 ines [o]: Net off! Good cups! That's Wick's, that's Hobb's, Quill, give Pell hers back.
 ! act keeper lift

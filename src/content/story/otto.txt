@@ -81,9 +81,9 @@ otto [smile]: She'll know it was dry, though. When it set off.
 
 == otto.4 | The awkward one
 @ low
+! prop stoneE otto .45
 note: There is one stone left over. Otto has tried it in the wall six ways. It won't sit.
 otto: Not its fault. Been in the wrong gap for years. It thinks it's the wrong shape.
-! prop stoneE keeper .5
 ! act keeper bow
 otto: You try.
 > I turn it on its side.
@@ -95,6 +95,7 @@ otto: You don't knock the corner off. You find out who it goes next to.
 ! act otto nod
 note: It goes in between a cracked one and one with a tuft of weed. None of the three moves again.
 otto: Bram walks past that every night. Shouts at it. I'll tell him it's in.
+! act otto point
 note: Farther up, there are new steps cut in the rock. They run from the café's front door to nothing at all.
 > What are those for?
   otto: She moves it. Ines. Nights. A foot or so. Doesn't like it mentioned.
@@ -131,6 +132,7 @@ otto: Fish pie.
 
 == otto.6 | Weather
 @ low
+! act otto peer
 note: There is a square hole in the side of Otto's house. He's sanding the edge of it with his sleeve.
 otto: Window.
 otto: She writes about light. What it was doing. Where it went. And she's in a stone box.
@@ -156,8 +158,10 @@ otto: Say it was weather.
 
 == otto.7 | How they walk
 @ low
+! prop stoneRing otto .45
+! prop cairn1 keeper .7
 ! act otto bow
-note: By the house there's a row of stones, each stood on its end. Otto has been dusting them.
+note: By the house there's a little ring of stones, each stood on its end. Otto has been dusting them.
 otto: That's Dr. Quill. She'd a case. It hit every step. Small ones on top, that's the Smalls. Got a ride up.
 otto: That big one's Wick. Heavy. Careful. Went up, came down, went up. That's Pell behind him. Rattling.
 > These are people?
@@ -214,6 +218,7 @@ otto: So I held the door.
 
 == otto.9 | At the bottom
 @ low
+! prop stoneA otto .35
 note: Otto has a slate, a nail and a great deal of dust on him. The slate says IT LOOKS LIKE RAIN.
 otto: Twelve years she's written to me. I've sent stones.
 otto: Thought I'd do her a letter. Took me a week. It's out of date.
@@ -265,8 +270,10 @@ otto [smile]: That's long enough for a hello, that is. If you were quick.
 @ low
 otto: Wick says it stops. Between. Doesn't come in, doesn't go out. Six minutes.
 otto: Third step, he says. I cut that one wide. Years back. Told people it was for buckets.
+! prop hagStone otto .6
+! prop stoneF keeper .3
 ! act otto bow
-note: There are four stones laid out on a clean cloth. He moves one a little to the left.
+note: There are two stones laid out, washed. He has a clean cloth ready. He moves one a little to the left.
 otto: Which would you take her?
 > The speckled one.
   otto: That's a doorstop. Handsome, but.
@@ -280,7 +287,7 @@ otto: What if I've nothing to say?
   ! act otto nod
   otto [smile]: I'm good at that.
 <
-note: He folds the cloth over all four stones. He folds it twice, badly, and then once more.
+note: He folds the cloth twice, badly, and then once more.
 ! act otto lift
 otto: No. I'll keep my hands free.
 otto: Last time I had a door in them.
@@ -289,6 +296,7 @@ otto: Last time I had a door in them.
 @ low
 @ door 14
 @ after june 11
+! look steps
 note: The water comes up to the edge of the third step, and stops. Nothing anywhere is moving.
 otto: That's it, then. That's slack.
 > I'll be up by the wall.

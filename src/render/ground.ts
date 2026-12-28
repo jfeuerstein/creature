@@ -16,7 +16,9 @@ export function groundMaterial() {
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
 varying vec3 vWP; uniform sampler2D uClay,uSand; uniform float uWaterY,uWet,uTime,uSnow, uRain; uniform vec3 uSun,uSunCol,uSpA,uSpB,uLeaf2; uniform vec4 uSpeck; uniform mat3 normalMatrix;
 ${LEAFY}
-float h21(vec2 p){ p=fract(p*vec2(123.34,345.45)); p+=dot(p,p+34.345); return fract(p.x*p.y); }`)
+float h21(vec2 p){ p=fract(p*vec2(123.34,345.45)); p+=dot(p,p+34.345); return fract(p.x*p.y); }
+float vn(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h21(i),h21(i+vec2(1.,0.)),f.x),mix(h21(i+vec2(0.,1.)),h21(i+vec2(1.,1.)),f.x),f.y); }
+float drift(vec2 p){ p+=.5*vec2(vn(p*.6+7.),vn(p*.6+19.)); return vn(p*.36)*.6+vn(p*.95+4.)*.3+vn(p*2.3+9.)*.1; }`)
       .replace('#include <roughnessmap_fragment>', `float beach=smoothstep(-.8,.4,vWP.z); float wet=beach*(1.-smoothstep(uWaterY+.05,uWaterY+1.25,vWP.y))*.85+beach*.12; wet=max(wet,uRain*mix(.45,.72,beach)); float roughnessFactor=mix(.92,.30,wet);`)
       .replace('#include <normal_fragment_maps>', `
 { vec3 on=normalize(vec3(vWP.x,0.,0.)); vec3 gn=inverseTransformDirection(normal,viewMatrix); float flatn=smoothstep(.86,.97,gn.y);
@@ -26,14 +28,17 @@ float h21(vec2 p){ p=fract(p*vec2(123.34,345.45)); p+=dot(p,p+34.345); return fr
   normal=normalize((viewMatrix*vec4(bn,0.)).xyz); float hh=mix(c1.z,s1.z,isSand); diffuseColor.rgb*=.84+.30*hh; diffuseColor.rgb*=mix(1.,.70,wet*.9);
   float land=smoothstep(-.7,-1.3,vWP.z); if(land>.01){ vec3 b0=diffuseColor.rgb; float gr=green(b0)*land; vec3 tn=turned(b0); tn*=mix(vec3(1.),uLeaf2/max(uLeaf,vec3(.02)),smoothstep(.40,.62,texture2D(uClay,vWP.xz*.019+.13).z*.7+texture2D(uClay,vWP.xz*.09+.4).z*.3)); diffuseColor.rgb=mix(b0,tn*(.86+.28*texture2D(uClay,vWP.xz*.047+.2).z*1.1),gr*.92);
    if(uSpeck.x>.001){ for(int k=0;k<2;k++){ float fk=float(k); vec2 g=vWP.xz*(1.35+fk*.55)+fk*3.7, id=floor(g); float h1=h21(id+fk*17.), patchy=smoothstep(.36,.66,texture2D(uClay,vWP.xz*.035+fk*.3).z); if(h1<uSpeck.x*(.35+1.1*patchy)){ vec2 o=fract(g)-.5-(vec2(h21(id+3.1),h21(id+7.7))-.5)*.5; float an=h1*77.; o=mat2(cos(an),-sin(an),sin(an),cos(an))*o; float d=length(o*vec2(1.,uSpeck.z)); float m=smoothstep(uSpeck.y,uSpeck.y*.72,d)*mix(gr,land,uSpeck.w); diffuseColor.rgb=mix(diffuseColor.rgb,mix(uSpA,uSpB,h21(id+1.3))*(.8+.4*smoothstep(uSpeck.y,0.,d)),m); } } }
-   if(uFrost>.01){ float n0=texture2D(uClay,vWP.xz*.028+.55).z*.65+texture2D(uClay,vWP.xz*.11).z*.35; float cover=smoothstep(.74-uFrost*.52,.80-uFrost*.44,n0+gr*.05); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.80,.86,.93),land*(cover*.95+.22*uFrost*(1.-cover))); wet*=1.-cover*land; } }
-  diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.86,.90,.95),uSnow*smoothstep(.55,.8,gn.y+c1.z*.2-.15)*(1.-wet)*step(uWaterY+1.2,vWP.y)); }`)
+   if(uFrost>.01){ // snow is one more slab of clay, pressed on: it keeps to the grass, the paths are trodden bare, and its edge is thick
+    vec2 q=vWP.xz; float f=drift(q), th=mix(1.02,.44,uFrost), s=f*.62+gr*.42, e=s-th; float cover=smoothstep(-.012,.012,e)*land, inn=smoothstep(.0,.085,e), lip=1.-smoothstep(.0,.05,abs(e-.022));
+    vec2 gd=vec2(drift(q+vec2(.1,0.))-f,drift(q+vec2(0.,.1))-f)*10.; vec3 sn=normalize(vec3(-gd.x*(lip*2.6+.35),1.,-gd.y*(lip*2.6+.35))); normal=normalize(mix(normal,(viewMatrix*vec4(sn,0.)).xyz,cover*.9));
+    vec3 white=mix(vec3(.62,.72,.86),vec3(.90,.93,.97),inn)*(.95+.07*vn(q*1.7)); diffuseColor.rgb*=1.-.34*land*(1.-cover)*smoothstep(-.06,0.,e); diffuseColor.rgb=mix(diffuseColor.rgb,white,cover); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.80,.86,.93),.12*uFrost*land*(1.-cover)); wet*=1.-cover; } }
+  if(uSnow>.01&&beach>.01){ float e=drift(vWP.xz*1.2)-.50; float c=smoothstep(-.015,.015,e)*smoothstep(.5,.8,gn.y)*beach*uSnow*smoothstep(uWaterY+1.1,uWaterY+1.5,vWP.y); diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.62,.72,.86),vec3(.90,.93,.97),smoothstep(0.,.08,e)),c*.95); } }`)
       .replace('#include <opaque_fragment>', `
 { vec3 sunV=normalize((viewMatrix*vec4(uSun,0.)).xyz); float nl=dot(normal,sunV); float wr=smoothstep(-.5,.15,nl)*(1.-smoothstep(.05,.6,nl)); outgoingLight+=pow(max(diffuseColor.rgb,vec3(1e-4)),vec3(.72))*vec3(1.,.5,.34)*uSunCol*wr*.09;
   float dp=clamp((uWaterY-vWP.y)*.9,0.,1.); if(dp>0.){ vec2 q=vWP.xz*.42; float t=uTime*.35; float c=abs(texture2D(uClay,q*.55+vec2(t*.05,t*.03)).z-texture2D(uClay,q*.5-vec2(t*.04,-t*.05)).z); float ca=smoothstep(.10,.0,c)*(1.-dp)*.5; outgoingLight=mix(outgoingLight,outgoingLight*vec3(.34,.90,1.12),dp*.85)+ca*uSunCol*.35*dp*4.*(1.-dp); } }
 #include <opaque_fragment>`);
   };
-  m.customProgramCacheKey = () => 'ground5'; return m;
+  m.customProgramCacheKey = () => 'ground6'; return m;
 }
 
 /** The sea: poured resin with a foam lip that moves in steps, like replacement pieces. */

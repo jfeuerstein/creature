@@ -27,8 +27,9 @@ wick [shut]: ...
 wick [flat]: That is a crack. Good day, keeper.
 
 == wick.2 | Very ordinary
+! prop bookPile wick .9
 ! act wick peer
-note: Wick has brought an old log down with him. There are forty, up at the light. He finds the page by feel.
+note: Wick has brought some of the old logs down with him. There are forty, up at the light. He finds the page by feel.
 wick: This day, nineteen years ago. "Wind west. Tide ordinary. Saw Bram. Could not be helped."
 wick: The day after. "Ordinary." The day after that. "Very ordinary."
 wick [smile]: That was a fine week.
@@ -49,12 +50,14 @@ wick [flat]: Every day.
 == wick.3 | Checking you
 ! act wick point
 wick: Read me the tide gauge, keeper. I am checking you.
-note: The gauge is as tall as a door. The numbers on it are as big as your hand.
+! act keeper turn
+note: The gauge is down on the harbor wall. It is as tall as a door, and the numbers are as big as your hand.
 > It says four foot two.
   wick: That is what I have.
 > What do you make it?
   wick: I make it... rather more than yesterday. What do you make it?
 <
+! prop rockC wick .55
 ! act wick bow
 note: The page in front of him is blank. He writes it down.
 wick: And the boat, by the wall. How many aboard?
@@ -71,6 +74,7 @@ wick: Miss Pell said that was rude. I left it in.
 wick: The same time tomorrow, keeper. I shall want to check you again.
 
 == wick.4 | No Wednesday
+! prop bookPile wick .9
 note: You are airing the old logs. In the twenty-eighth book, Tuesday is followed by Thursday.
 > There's no Wednesday here.
   wick [flat]: There was a Wednesday.
@@ -93,10 +97,10 @@ wick: You have just had your thumb on it.
 ! act wick strike
 note: Wick is tapping a dent out of the saucepan lid with a small hammer. He holds it out to you.
 wick: Hit it an inch from the knob. Not the middle. The middle is for people in a temper.
-! act keeper point
+! act keeper strike
 note: You hit it. It goes tunk.
 wick: That is a cupboard. Again.
-! act keeper point
+! act keeper strike
 note: CLANG. A long way up the hill, a door opens, and somebody starts to walk home.
 ! act wick nod
 wick [smile]: There. You have sent somebody in to supper.
@@ -165,8 +169,8 @@ wick: I have it down as "vessel unknown."
 == wick.8 | Fifty-two minutes
 @ door 6
 wick: Hold the watch, keeper. I do this now and then. Up here, where it is dry.
-! act wick point
-note: He raps on the tide board, once for every name, as if each time it were somebody's door.
+! act wick strike
+note: He raps on the lid, once for every name, as if each time it were somebody's door.
 wick: Four minutes past eleven, Dr. Quill. No answer. Six minutes past, Mr. Sepple. No answer.
 wick: Nine minutes past, the post room. Somebody said, "Coming." Nobody came.
 wick: Twelve minutes past. There they were. All in the one house, in the dark, in their good clothes.
@@ -189,8 +193,9 @@ wick: A noise. It was nothing. Eleven fifty-two, the clock.
 wick: You may stop the watch.
 
 == wick.9 | Four cups
+! prop kettleStand wick .8
 ! act wick bow
-note: Wick has a flask of tea. He pours it with his head turned to one side, listening for the top.
+note: Wick has made tea. He pours it with his head turned to one side, listening for the top.
 wick: How is Miss Pell? I hear her on the hill. She stops more than she did.
 > She says she's checking addresses.
   wick: Then that is what she is doing.
@@ -240,11 +245,12 @@ note: He turns the telescope the right way round, and looks again, and puts the 
 
 == wick.11 | Under half an ounce
 @ door 18
-note: A gust has had Wick's hat off. He went after it faster than you have ever seen him move.
 ! act wick startle
+note: A gust gets under Wick's hat. He goes after it faster than you have ever seen him move.
 wick [o]: The hat, keeper! Never mind me! The hat!
-note: You caught it on the harbor steps. There is something flat inside the band, folded small.
-> I hand it straight back.
+! act keeper lift
+note: You get a hand to it just in time. There is something flat inside the band, folded small.
+> I set it straight, and let go.
   ! act wick bow
   wick [shut]: Thank you.
   wick [flat]: You didn't shake it. The last keeper would have shaken it.
@@ -259,13 +265,14 @@ wick: One ought to tell a person a thing before he has to ask. I am slow on hill
   wick: No, keeper. It is light enough. I can carry it myself.
 <
 ! act wick lift
-note: He puts the hat on, and holds it there with one claw, though the wind has dropped.
+note: He pulls the hat down, and holds it there with one claw, though the wind has dropped.
 wick: Miss Pell weighed it for me once, on the parcel scale. She didn't ask. Under half an ounce.
 ! act wick droop
 wick: My neck aches all the same.
 
 == wick.12 | Pencil
 wick: I will not be checking you today, keeper. There is a pencil.
+! prop recipeBook wick .9
 note: The big log is open. Tuesday, Wednesday and Thursday are all on one page, on top of each other.
 wick [flat]: Miss Pell pointed it out. I had thought the ink was running heavy.
 wick: You say what it was like. I will say whether it goes in.

@@ -87,12 +87,14 @@ quill: Mine is rather a climb. I only mention it. People have their knees to thi
 bram: Who did the Tide House, last year? There wasn't a soul in it.
 fen: We did. We thought that it might like one.
 ! act keeper turn
+! look home
 note: You look back at your own house. There's a light in the window. It wasn't you.
 ! act bram nod
 bram: That's the lot, then. Not that I was counting.
 
 == occ2.candles | One over
 ! act tuck point
+! look study
 note: There are seven candles in Dr. Quill's window. From down here it looks like a fire.
 tuck: She said she always got left till last, so
 fen: we all went first.
@@ -226,6 +228,8 @@ ines: Is that all of us? Then come and eat, before somebody spoils it by going h
 
 // ---------------------------------------------------------------- May 3
 == occ.boats | The
+! prop rowBoat bram .8
+! prop paintPots tuck .8
 note: The Smalls are painting the bottom of the boat. Bram is painting the name.
 bram: I've got as far as "The."
 ! act tuck lift
@@ -252,6 +256,7 @@ fen: The what?
 bram: That's next year.
 
 == occ2.boats | The what
+! prop rowBoat bram .8
 bram: I've been stuck on it since last May. There's a great deal riding on the second word.
 tuck: You could put "Boat." Then it'd be right.
 > "The Magnificent."
@@ -318,6 +323,7 @@ quill: It went to the left. Footnote: Ines is on the right.
   ines: There it goes. It'll be back. It came back once.
 <
 wick: There is a little less of tomorrow than there was of today. I have decided not to mention it.
+! prop chair fen .9
 ! act fen sit
 fen: This chair's still warm. Otto's only just gone.
 note: The sea has got as far as the end of the table, and round the legs of an empty chair.
@@ -390,6 +396,7 @@ fen: The letter did.
 == occ.glow | Somebody left the sea on
 ! act june shake
 june: I didn't light it. I want everybody to know that.
+! look steps
 note: Where the water moves, it shines. Then it stops, and it's dark, and you think that you made it up.
 quill: It's one very small animal, several million times over. They do it when they're bumped into.
 bram [flat]: Now you can see how much of it there is.
@@ -441,6 +448,7 @@ note: So everybody comes down, and sits on the steps. Bram has the top one.
 
 // ---------------------------------------------------------------- September 22
 == occ.soup | I'm not asking
+! prop soupPot ines .8
 note: There's one big pot, in the middle of the street. Everybody has a hand behind their back.
 ! act ines turn
 ines: In it goes. Don't tell me. I don't want to know.
@@ -468,6 +476,7 @@ ines [flat]: It's better than mine.
 ines: What's in it? ... No. I'm not asking.
 
 == occ2.soup | Forty ways
+! prop soupPot ines .8
 ines: I've been trying to make it again ever since. I've done it forty ways.
 note: Everybody has brought the same thing as last time. You can tell from how they're standing.
 ! act tuck lift
@@ -494,6 +503,7 @@ ines: I'd only ever tried making it on my own, you see.
 
 // ---------------------------------------------------------------- October 31
 == occ.lanterns | Set it down
+! prop paperLantern june
 ! act june bow
 note: June is lighting the last of them. She tells each one what to expect.
 june: It's wet, but you're on top of it. And after a bit, there are a lot of you. That's all I know.
@@ -515,6 +525,7 @@ wick: They do this tonight in nine harbors. By midnight nobody could say whose a
 fen: Bram's still got hold of his string.
 bram [flat]: I'm letting it get its feet.
 ! act keeper turn
+! look steps
 note: You look at something else, to be polite.
 ! act bram droop
 note: When you look back, he's winding up the string. There's nothing on the end of it.
@@ -548,6 +559,7 @@ note: Mr. Sepple sets it down on the water himself. He has given it a button.
 
 // ---------------------------------------------------------------- November 14
 == occ.returned | No such person
+! prop postPile keeper .8
 pell: This is the post that never found anybody. By rights I burn it. I've never found the matches.
 ! act pell lift
 pell: "To the man who held the gate for me at Ludd Fair. I said thank you, but the wind was up."
@@ -573,6 +585,7 @@ pell: Then it's post.
 note: She looks up, to read the next one. Everybody has got one open, and is asking somebody for a pencil.
 
 == occ2.returned | There isn't a column
+! prop postPile keeper .8
 ! act pell lift
 pell: And one reply. There has never been a reply. There isn't a column.
 pell: "To whoever wrote. That wasn't you at the gate. The man I meant had a beard."
@@ -600,6 +613,7 @@ fen: That's just how it talks.
 
 // ---------------------------------------------------------------- December 21
 == occ.longNight | Done with
+! prop bonfire wick 1.1
 ! act ines lift
 ines: One thing that you've finished with. Mine's a tea towel. It knows what it did.
 bram: Clause six. Nobody ever read it.
@@ -625,6 +639,7 @@ june: I can't go near it. It's all right. I can see it on all of you.
 wick: There. That is as dark as it can do.
 
 == occ2.longNight | The other one
+! prop bonfire wick 1.3
 ines: It's the other tea towel. They were in it together.
 bram: Clause six again. I wrote a better one. Nobody read that, either.
 ! act wick bow
@@ -642,6 +657,7 @@ tuck: What is it?
 fen: I was keeping it in case. I'm done with it now.
 ! act keeper back
 ! act bram back
+! act wick back
 note: It's very small. It goes up so bright that everybody takes a step back.
 
 ~ hobb | occ-longNight | There's good ash in that fire. I can hear it. I've turned round, to do the back.

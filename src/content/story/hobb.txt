@@ -2,6 +2,8 @@
 // Shame: the stair door's top hinge was one screw short. It was on the list. "I thought, morning."
 
 == hobb.1 | Twenty-two steps
+! prop scarA hobb 1.3
+! act hobb into .02
 note: The carpenter is on a round mark, worn into the boards by the workshop. It's exactly their size.
 hobb [flat]: Stop there. That's nine.
 hobb: Nine steps from my mark. I'm Hobb. I do doors. Yours sticks.
@@ -37,7 +39,9 @@ hobb: You're standing in my light. Two steps left.
 
 == hobb.3 | Stools for Ines
 ! prop stool hobb 1.2
-note: Six stools stand outside the workshop. No stool has two legs the same.
+! prop stoolA keeper
+! behind stool hobb 1.1
+note: There are stools standing all about. Ines has ordered six. No stool has two legs the same.
 ! act keeper bow
 hobb [flat]: Hold that one steady. It won't be.
 ? It isn't.
@@ -55,7 +59,8 @@ hobb: Those haven't been ordered yet.
 
 == hobb.4 | Is there a pump
 hobb [flat]: You get about. What's round the corner past the post office?
-note: There's a map on the wall. Up to eighteen steps it is ink. After that it's pencil, and rubbed out a lot.
+! behind noticeBoard hobb 1.2
+note: There's a map pinned up behind them. Up to eighteen steps it is ink. After that it's pencil, and rubbed out a lot.
 hobb: I've got a pump at twenty-four. Is there a pump?
 ? They have the pencil ready.
 > There's a pump.
@@ -73,6 +78,8 @@ hobb [flat]: Here. You do it. Pump handle. Left or right?
 
 == hobb.5 | Between your hands
 @ door 7
+! prop scarA hobb 1.3
+! act hobb into .02
 hobb [flat]: That ring. In the old shop. How big is it?
 ? They have stopped sawing to ask.
 > It's worn very deep.
@@ -82,7 +89,7 @@ hobb [flat]: That ring. In the old shop. How big is it?
 <
 hobb: Show me. Hands.
 ! act keeper lift
-! act hobb near
+! act hobb stretch
 note: You hold your hands apart. Hobb unfolds a rule and measures the air between them.
 hobb: Don't breathe. Eleven and a quarter.
 ! act hobb bow
@@ -95,7 +102,8 @@ hobb: You can put your hands down.
 
 == hobb.6 | By dark
 @ low
-note: The list is nailed up by the door. Two lines are left on it.
+! behind noticeBoard hobb 1.2
+note: The list is nailed up behind Hobb. Two lines are left on it.
 hobb [flat]: You're holding. I'm hammering. Dr. Quill's shutter, then the oar.
 ? They keep looking at the sky.
 > Can't the oar wait?
@@ -119,6 +127,7 @@ note: The bottom sheet is stained with salt. You can see the edge of it, and one
 hobb: Don't you go crossing it off for me.
 
 == hobb.7 | The far end of the string
+! prop ropeCoil hobb
 note: One end of a chalk line is nailed to the mark. The other is still round Hobb. You have been for a walk.
 hobb [flat]: You had the reel. If it went tight, that was me done.
 hobb: Seventeen. Eighteen. That was the ink used up.
@@ -173,6 +182,8 @@ hobb [shut]: What number was that?
   hobb [shut]: Good. Stay lost.
 <
 hobb [o]: And there it was.
+! prop ringFloor keeper .8
+! act hobb into .05
 note: They had climbed down, shuffled over, turned round once, and sat on the ring. The shell rocked.
 ! act hobb shiver
 hobb [flat]: It doesn't fit.
@@ -203,6 +214,7 @@ note: The shelf is straight. There's a faint round mark on your floor.
 ! flag hobbRing
 
 == hobb.11 | With the grain
+! prop scarA hobb 1.3
 note: Hobb is standing next to their mark, holding a sanding block.
 hobb [flat]: It's my mark. I can sand it if I want.
 hobb: I've been about to since seven.
@@ -226,6 +238,8 @@ hobb [o]: Where do I go?
 == hobb.12 | Three hundred and ninety
 @ high
 note: The workshop is shut. The card on the door says OUT. BACK BY DARK, OR NOT.
+! prop scarA hobb 1.4
+! act hobb into .03
 note: Hobb is outside it, on a board with a neat round hollow cut in it.
 hobb [smile]: It folds.
 hobb [flat]: Brass hinges. Three to a hinge. I put it down where I like, and that's my mark.

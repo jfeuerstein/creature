@@ -2,6 +2,7 @@
 // Dot leaves in scene 9. After that the gaps are left open, on purpose, until scene 12.
 
 == smalls.1 | Customs
+! prop ropeCoil tuck .8
 note: Three small fish are holding a rope across the lane. You could easily step over it.
 ! act dot near
 dot [flat]: Halt! This is a very serious
@@ -50,6 +51,7 @@ dot: It was a brave boot. It always went first, and it was never
 tuck: the right one. It was the left one.
 dot [flat]: Does anybody want to say anything?
 fen [smile]: It might be having a nice time.
+! prop puddle tuck .5
 note: The bottom of the hole goes dark, and then shiny.
 ! act tuck startle
 tuck [o]: It's filling up.
@@ -83,7 +85,8 @@ tuck [o]: doors?
 dot [smile]: Yes. That's all I was going to say. Doors.
 
 == smalls.4 | The Unsinkable
-note: There's a raft on the slip. It has a mast, a flag, two barrels and a seat.
+! prop tub tuck .8
+note: There's a raft on the slip. It used to be a washtub. It has a mast, a sail and one seat.
 dot [grin]: She's called the Unsinkable
 ! act tuck duck
 tuck [flat]: and she sank
@@ -132,8 +135,9 @@ dot [flat]: See?
 tuck [flat]: I'm just going home for a minute. I'll be back. I'm just going to do my bed.
 
 == smalls.6 | Until we mind
+! prop harborClock tuck .35
 ! act dot duck
-note: Tuck and Fen are looking at an alarm clock. Dot is right next to them, with her hands over her eyes.
+note: Tuck and Fen are looking at a clock. Dot is right next to them, with her hands over her eyes.
 tuck [flat]: Dot's hiding. We've got to count until we
 fen: mind.
 ?
@@ -180,6 +184,7 @@ dot [shut]: ...
 fen: It's only that if we stand in this order.
 
 == smalls.8 | Fourteen things
+! prop suitcase2 dot .5
 note: Dot has a bag, and she has waited until the other two were looking at a gull.
 ! act dot near
 dot [flat]: Don't tell the others. I'm going on Monday. On the post boat. I've packed and everything.
@@ -203,6 +208,7 @@ dot [shut]: That's for my feet.
 
 == smalls.9 | Monday
 @ weekday monday
+! prop ropeCoil tuck .8
 note: It's nearly time for the post boat. Tuck and Fen have the rope across the way to the jetty.
 ! act tuck near
 tuck [flat]: Halt.
@@ -229,6 +235,8 @@ note: They wave until there's nothing to wave at, and then a bit longer, to be p
 ! flag dotGone
 
 == smalls.10 | That was hers
+! prop ropeCoil tuck .8
+! prop groyne fen .35
 note: Two of them, and the rope. The other end is tied to a post.
 tuck [flat]: Halt! This is a very serious
 tuck [flat]: ...
@@ -264,6 +272,7 @@ tuck [flat]: We did that.
 tuck: Now we take turns. It's cold in it. It's by the door. She never said it was cold.
 fen: She said it was "airy."
 tuck [flat]: That's what I mean. That's the word people use.
+! prop lampPost fen .45
 ! act fen hop
 note: There's a bong. It's Fen, standing under the lamp, with a hand on top of the knitted hat.
 fen [o]: I hit it!

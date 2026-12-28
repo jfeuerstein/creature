@@ -3,7 +3,8 @@
 == pell.1 | The occupant
 ! act keeper startle
 note: Somebody knocks on your boot, politely, as if there might be stairs.
-pell: Parcel for the occupant. Are you the occupant?
+pell: Parcel. That last one was for the keeper. This one's for the occupant, and that's a different form.
+pell: Are you the occupant?
 > I live here.
   pell: Anyone can live somewhere. I need it in writing.
 > I think so.
@@ -17,6 +18,7 @@ pell: And how long do you intend to occupy?
 > A good long while.
   pell [smile]: Good. The last one wrote "until the soup's done."
 <
+! act keeper bow
 note: You open the parcel. It is a pad of forms, for receiving parcels.
 pell [smile]: You'll get through those. There's a great deal of post here, and I'm all of it.
 ! act pell shiver
@@ -24,8 +26,8 @@ note: The wind drops. Her lid rattles. She puts a claw up and holds it still.
 pell [flat]: That was the wind.
 
 == pell.2 | Roomy
-note: Pell is outside the post office with her eyes shut. One leg is sticking out of the spout.
 pell [shut]: I'm not stuck. I'm airing a leg.
+note: You hadn't asked. Her eyes are shut, and she is one leg short.
 > Is it comfortable in there?
   pell [flat]: I've a front hall, a back hall and a spout. Some people would give a leg for a spout.
 > Do you want a pull?
@@ -37,7 +39,7 @@ note: You look at the harbor. There is some scraping, and a word that isn't in t
 pell [smile]: There. You may turn round. Nothing happened.
 pell: It's roomy, if anything. I rattle. I'd have to put on weight to fill it.
 ! act pell stretch
-note: The leg is back in. The lid has gone up by about an inch.
+note: The leg is back where it goes. The lid has gone up by about an inch.
 pell [o]: That's ventilation.
 ! act pell near
 pell [flat]: Second post goes at four. Stand aside, please. A bit more.
@@ -82,6 +84,7 @@ pell [smile]: Still. From the top it's all downhill with an empty bag.
 pell: That's the only reason anybody takes the job.
 
 == pell.5 | Forty and one
+! prop postPile pell .5
 ! act pell bow
 note: Pell has an empty mailbag with her, as well as the full one. She dusts it, and folds it up again.
 pell: Twenty-three years in the post, and nothing lost. One bag is late.
@@ -150,7 +153,8 @@ pell: Now. Parcels.
 == pell.8 | Whoever is last out
 @ door 11
 ! act pell turn
-note: Pell looks up the street, and down it, and takes a sealed letter out of the bag.
+! prop letterSealed keeper .9
+note: Pell looks up the street, and down it, and puts a sealed letter in front of you.
 pell [flat]: "Whoever is last out." Well, you've been in that room since, and come out again. So it's yours.
 pell: I've looked it up. There's nothing I can do about it.
 note: "I am behind the counter. I am not dressed. Please bring something with a lid. P."
@@ -215,19 +219,23 @@ pell: That's a parcel knot. It'll do me to the end of the week. I've sent worse 
 == pell.11 | Ten minutes
 @ needs pot
 @ low
-note: Your pot is on the ground by the post office. Pell has walked round it twice.
+note: Your pot is round the side of the post office, out of the wind. Pell has walked round it twice.
 ! act pell point
 pell [flat]: You'll face the lighthouse. You'll count, out loud. If you get past ten, start again and I'll hurry.
 ! act keeper turn
+! look light
 note: You face the lighthouse. One. Two. String being cut. Three. Something quick, on stone.
 > Four. Five.
   pell: Slower. No. Faster.
 > The sea's a long way out, Pell.
   pell: Don't tell me where it is. Count!
 <
+! look light
 note: Six. Seven. Then nothing. Then a voice, from farther inside than you expected.
 pell: Hello?
 pell [o]: It says it back.
+! look board
+! moves pell
 pell: You may look round.
 ! act pell stretch
 pell: I put all my legs out, and I didn't touch the wall.
@@ -235,10 +243,10 @@ pell [smile]: There's a thumbprint by the door. That's you. No, leave it. I'll h
 pell: What was that, seven? I used to do it in four.
 ! act pell hop
 pell [grin]: Turn round. I'm going to do it again.
-! moves pell
 
 == pell.12 | The eighth card
-note: Pell has the teapot on. Nobody lives in it now. The crack is mended. Over the spout it says LETTERS.
+! prop letterTeapot keeper .8
+note: Pell has the teapot with her. Nobody lives in it now. The crack is mended. It says LETTERS on the front.
 pell [smile]: Spout for postcards, lid for parcels. First collection was nine this morning.
 pell: I'd never seen it from the outside. Somebody lived in there for twelve years. I don't know how.
 > How's the new place?
