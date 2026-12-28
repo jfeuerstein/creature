@@ -38,7 +38,7 @@ uniform sampler2D uClay; uniform vec4 uSee; uniform float uRain, uScale, uPrint,
 float caustic(vec2 q){ vec2 p = mod(q*6.2832,6.2832)-250., i = p; float c = 1., t = uTime*.55+23.; for(int n=0;n<3;n++){ float a = t*(1.-(3.5/float(n+1))); i = p+vec2(cos(a-i.x)+sin(a+i.y),sin(a-i.y)+cos(a+i.x)); c += 1./length(vec2(p.x/(sin(i.x+a)/.005),p.y/(cos(i.y+a)/.005))); } c = 1.17-pow(c/3.,1.4); return pow(abs(c),8.); } uniform vec3 uBoil, uSun, uSunCol, uRim;
 uniform mat3 normalMatrix;`)
       .replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
-if (uSee.w > .01) { vec3 a = uSee.xyz-cameraPosition; float L = length(a); a /= L; vec3 b = vWP-cameraPosition; float al = dot(b,a); if (al < L-1.5 && vWP.y > uSee.y-.5) { float d = length(b-a*al)/(1.7*uSee.w); if (fract(52.9829189*fract(dot(floor(gl_FragCoord.xy),vec2(.06711056,.00583715)))) > smoothstep(.62,1.,d)) discard; } }`)
+if (uSee.w > .01) { vec3 a = uSee.xyz-cameraPosition; float L = length(a); a /= L; vec3 b = vWP-cameraPosition; float al = dot(b,a); if (al < L-.8 && vWP.y > uSee.y-.5) { float d = length(b-a*al)/(1.7*uSee.w); if (fract(52.9829189*fract(dot(floor(gl_FragCoord.xy),vec2(.06711056,.00583715)))) > smoothstep(.62,1.,d)) discard; } }`)
       .replace('#include <roughnessmap_fragment>', `
 float gloss = vColor.a; float bead = smoothstep(.82,.95,gloss);
 float roughnessFactor = mix(.86,.20,max(gloss,uRain*.52*clamp(vWP.y+3.5,0.,1.)));`)
@@ -71,11 +71,19 @@ float roughnessFactor = mix(.86,.20,max(gloss,uRain*.52*clamp(vWP.y+3.5,0.,1.)))
 export function glowMaterial(hexFromVertex = true) {
   const m = new T.MeshBasicMaterial({ vertexColors: hexFromVertex, toneMapped: true });
   m.onBeforeCompile = (s) => {
-    s.uniforms.uNight = U.night;
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uNight;')
+    s.uniforms.uNight = U.night; s.uniforms.uSee = U.see;
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP;').replace('#include <begin_vertex>', `#include <begin_vertex>
+ { vec4 w = vec4(position, 1.);
+#ifdef USE_INSTANCING
+  w = instanceMatrix * w;
+#endif
+  vWP = (modelMatrix * w).xyz; }`);
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uNight; uniform vec4 uSee; varying vec3 vWP;')
+      .replace('#include <color_fragment>', `#include <color_fragment>
+ if (uSee.w > .01) { vec3 a = uSee.xyz-cameraPosition; float L = length(a); a /= L; vec3 b = vWP-cameraPosition; float al = dot(b,a); if (al < L-.8 && vWP.y > uSee.y-.5) { float d = length(b-a*al)/(1.7*uSee.w); if (fract(52.9829189*fract(dot(floor(gl_FragCoord.xy),vec2(.06711056,.00583715)))) > smoothstep(.62,1.,d)) discard; } }`)
       .replace('#include <opaque_fragment>', 'outgoingLight *= mix(.95, 2.1, uNight);\n#include <opaque_fragment>');
   };
-  m.customProgramCacheKey = () => 'glow1';
+  m.customProgramCacheKey = () => 'glow2';
   return m;
 }
 

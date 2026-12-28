@@ -42,19 +42,20 @@ export function seaMesh() {
  { vec3 w=(modelMatrix*vec4(position,1.)).xyz; float a=(.045+.10*uStorm); transformed.y+=a*sin(w.z*.55+uT*1.5+sin(w.x*.22)*1.6)+a*.6*sin(w.x*.6-w.z*.3+uT*1.1); vWP=vec3(w.x,w.y+transformed.y-position.y,w.z); }`);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
 varying vec3 vWP; uniform sampler2D uH,uClay; uniform vec4 uBox; uniform float uT,uStorm,uNight; uniform vec3 uSunCol; float foamA=0., dep=0.;
-float bed(vec2 p){ vec2 q=(p-uBox.xy)/uBox.zw; return texture2D(uH,clamp(q,.002,.998)).r; }`)
+float bed0(vec2 p){ vec2 q=(p-uBox.xy)/uBox.zw; return texture2D(uH,clamp(q,.002,.998)).r; }
+float bed(vec2 p){ return (bed0(p+vec2(.25,.12))+bed0(p+vec2(-.12,.25))+bed0(p+vec2(-.25,-.12))+bed0(p+vec2(.12,-.25)))*.25; }`)
       .replace('#include <color_fragment>', `#include <color_fragment>
  dep=vWP.y-bed(vWP.xz); if(abs(vWP.x)>21.) dep=max(dep,.6); if(dep<-.02) discard; float st=floor(uT*7.)/7.;
  float n=texture2D(uClay,vWP.xz*.16+vec2(st*.02,-st*.015)).z, n2=texture2D(uClay,vWP.xz*.37-vec2(st*.03,st*.02)).z;
  vec3 sh=mix(vec3(.36,.78,.74),vec3(.10,.24,.34),uNight), mdl=mix(vec3(.075,.42,.46),vec3(.03,.10,.19),uNight), dp=mix(vec3(.018,.20,.28),vec3(.012,.045,.10),uNight);
  vec3 col=mix(sh,mdl,smoothstep(.05,1.1,dep)); col=mix(col,dp,smoothstep(1.,4.2,dep)); 
  float lip=smoothstep(.16+.12*n,.0,dep-.02); float r2=abs(dep-.42-.22*n-.07*sin(st*1.1)); float ring=smoothstep(.085,.03,r2)*step(.44,n2)*.75; float r3=abs(dep-.95-.35*n-.1*sin(st*.9+2.)); ring=max(ring,smoothstep(.07,.03,r3)*step(.52,n2)*.45);
- float crest=smoothstep(.62,.78,n*.6+n2*.55+uStorm*.16)*uStorm*.8; foamA=clamp(max(max(lip,ring),crest),0.,1.); col=mix(col,mix(vec3(.96,.95,.90),vec3(.42,.52,.66),uNight),foamA);
+ float cw=sin(vWP.z*.95+sin(vWP.x*.31+st*.5)*1.5+sin(vWP.x*.83-st*.3)*.5-st*1.3)*.5+.5; float crest=smoothstep(.90,.975,cw-(n-.5)*.10)*smoothstep(.40,.56,n2+uStorm*.08)*smoothstep(.1,.5,uStorm)*smoothstep(.7,2.,dep)*.75; foamA=clamp(max(max(lip,ring),crest),0.,1.); col=mix(col,mix(vec3(.96,.95,.90),vec3(.30,.40,.54),uNight),foamA);
  diffuseColor.rgb=col; diffuseColor.a=mix(mix(.38,.93,smoothstep(.02,1.3,dep)),.96,foamA);`)
-      .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=mix(.12,.85,foamA);')
+      .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=mix(mix(.16,.34,uNight),.85,foamA);')
       .replace('#include <normal_fragment_maps>', `{ vec2 a=texture2D(uClay,vWP.xz*.11+vec2(uT*.012,uT*.02)).xy*2.-1., b=texture2D(uClay,vWP.zx*.19-vec2(uT*.018,uT*.01)).xy*2.-1.; vec3 bn=normalize(vec3((a.x+b.y)*(.55+uStorm*.5),1.,(a.y+b.x)*(.55+uStorm*.5))+vec3(0.,foamA*.3,0.)); normal=normalize((viewMatrix*vec4(bn,0.)).xyz); }`);
   };
-  m.customProgramCacheKey = () => 'sea2'; const o = new T.Mesh(g, m); o.renderOrder = 3; o.receiveShadow = false; o.position.z = 24; o.frustumCulled = false; return o;
+  m.customProgramCacheKey = () => 'sea3'; const o = new T.Mesh(g, m); o.renderOrder = 3; o.receiveShadow = false; o.position.z = 24; o.frustumCulled = false; return o;
 }
 
 /** still water in a rock pool */
@@ -65,8 +66,8 @@ export function poolMaterial(depth = 1) {
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP; varying vec2 vU;').replace('#include <begin_vertex>', '#include <begin_vertex>\n vWP=(modelMatrix*vec4(position,1.)).xyz; vU=uv;');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP; varying vec2 vU; uniform sampler2D uClay; uniform float uT,uNight;')
       .replace('#include <color_fragment>', `#include <color_fragment>
- float d=length(vU-.5)*2.; diffuseColor.rgb=mix(mix(vec3(.05,.34,.38),vec3(.30,.70,.66),smoothstep(.2,1.,d)),vec3(.03,.09,.17),uNight*.8); diffuseColor.a=mix(.74,.5,smoothstep(.3,1.,d)); float ed=d+(texture2D(uClay,vWP.xz*.22).z-.5)*.16; diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.80,.90,.80),smoothstep(.80,.885,ed)*(1.-smoothstep(.885,.92,ed))*.55*(1.-uNight*.7)); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.30,.22,.13),smoothstep(.90,.93,ed)); diffuseColor.a*=1.-smoothstep(.90,1.,ed)*.98; if(ed>.93) diffuseColor.a*=.55;`)
+ float d=length(vU-.5)*2.; diffuseColor.rgb=mix(mix(vec3(.05,.34,.38),vec3(.30,.70,.66),smoothstep(.2,1.,d)),vec3(.03,.09,.17),uNight*.8); diffuseColor.a=mix(.74,.5,smoothstep(.3,1.,d)); float an=atan(vU.y-.5,vU.x-.5); float ed=d+.022*sin(an*3.+vWP.x+uT*.25)+.014*sin(an*7.-uT*.2+vWP.z); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.80,.90,.80),smoothstep(.80,.885,ed)*(1.-smoothstep(.885,.92,ed))*.55*(1.-uNight*.7)); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.30,.22,.13),smoothstep(.90,.93,ed)); diffuseColor.a*=1.-smoothstep(.90,1.,ed)*.98; if(ed>.93) diffuseColor.a*=.55;`)
       .replace('#include <normal_fragment_maps>', `{ vec2 a=texture2D(uClay,vWP.xz*.2+vec2(uT*.01,uT*.016)).xy*2.-1.; vec3 bn=normalize(vec3(a.x*.30,1.,a.y*.30)); normal=normalize((viewMatrix*vec4(bn,0.)).xyz); }`);
   };
-  m.customProgramCacheKey = () => 'pool3'; return m;
+  m.customProgramCacheKey = () => 'pool4'; return m;
 }

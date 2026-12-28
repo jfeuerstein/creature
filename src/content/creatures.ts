@@ -83,6 +83,9 @@ export const CREATURES: Creature[] = T.trim().split('\n').map((l, n) => {
 });
 export const CREATURE: Record<string, Creature> = Object.fromEntries(CREATURES.map((c) => [c.id, c]));
 
+/** a name inside a sentence: small letters, except where it is somebody's name */
+export const low = (n = '') => n.split(' ').map((w) => (/^(John|Dory|Hobb|Bram|Ines|Wick|Pell|Otto|June|Sepple|Quill|Marguerite|Fen|Dot|Tuck|Smalls?|Dr|Mr|Christmas|January|February|March|April|May|July|August|September|October|November|December)\b/.test(w) ? w : w.toLowerCase())).join(' ');
+
 /** how each one takes to being met, once found: see scenes/meet.ts */
 export type Kind = 'run' | 'open' | 'pull' | 'shy' | 'hide' | 'swim';
 const LIST: Record<Kind, string> = {

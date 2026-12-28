@@ -2,7 +2,7 @@
 export interface Pad { id: string; name: string; x: number; z: number; rot: number; r: number; at: string[] }
 /** a spot, and the three things that can stand on it; r is how much of the ground it takes (0: you can walk through) */
 export const PADS: Pad[] = [
-  { id: 'green', name: 'The green', x: 3.2, z: -12.2, rot: 0, r: .95, at: ['fountain', 'sundial', 'maypole'] },
+  { id: 'green', name: 'The green', x: -3.1, z: -14.7, rot: 0, r: .95, at: ['fountain', 'sundial', 'maypole'] },
   { id: 'gate', name: 'The way up', x: .75, z: -11.3, rot: 0, r: 0, at: ['roseArch', 'jawArch', 'lanternArch'] },
   { id: 'seat', name: 'Where the café was', x: 9.3, z: -4.4, rot: -.15, r: .9, at: ['swingSeat', 'driftTable', 'barrelSeats'] },
   { id: 'wall', name: 'The harbor wall', x: 10.0, z: -1.9, rot: 0, r: .6, at: ['flagMast', 'figurehead', 'barometer'] },

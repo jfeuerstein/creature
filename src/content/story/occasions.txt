@@ -1,0 +1,509 @@
+// Twelve dates the village keeps. occ.<id> is the first time, occ2.<id> is every year after that.
+// Everybody who speaks is standing there, so Otto (low water only) has barks but no lines in the scenes.
+// Dates at low water are kept at the harbor wall when the tide is in, so those lines never insist on the sand.
+
+// ---------------------------------------------------------------- January 1
+== occ.firstTide | One foot
+note: Everybody's standing in a row with one boot off. Nobody's looking at anybody else's foot.
+wick: One puts a foot in it, on the first day. It has always been done.
+> Why?
+  wick: To be introduced. One would not like to start the year as strangers.
+> Which foot?
+  wick: The one that you mind less.
+<
+pell: I've ten. I've filled in a form to say which.
+ines: Soup's after. Soup's during, if you're quick.
+note: You put a foot in. It's exactly as cold as you thought, and then it's colder.
+hobb [flat]: I've only got the one. So with me it's all or nothing.
+note: Somebody has fetched Hobb some sea, in a bucket. Hobb looks at it for a while, and gets in.
+hobb: Wet. Same as last year.
+ines: That's everybody. Bram?
+bram [smile]: Oh, I did mine early. Before you were up.
+wick: I have it in the log for every year. "Bram, foot, reported."
+bram [flat]: A foot's a private thing.
+note: A small wave comes up, about as high as a biscuit, and settles it.
+bram [o]: It TOUCHED me!
+ines [grin]: There. Happy New Year. Soup.
+
+== occ2.firstTide | The same again
+note: The row's there already. There's a gap in it, just your width.
+pell: I'm using a different one this year. One shouldn't have favorites.
+ines: Just the one foot, mind. With two, it'd look as if we'd made it up.
+> Haven't we?
+  ines: We're on speaking terms.
+> It's only the sea.
+  ines: That's what it would like you to think.
+<
+hobb: Last year I said it was wet. I've nothing to add.
+note: Bram goes first. He stands there for some time. A wave comes up, and stops, and goes back.
+bram [o]: Did you see that? It backed down!
+wick: I will put, "Bram, foot, refused by sea."
+note: You put yours in. It goes once round your ankle, like a cat that knows you.
+
+~ pell | occ-firstTide | I've done my foot. It's been stamped.
+~ wick | occ-firstTide | The sea was four minutes late to the year. I have let it off.
+~ bram | occ-firstTide | My foot? Went in like a knife. Ask anybody who wasn't there.
+~ ines | occ-firstTide | Dry between those toes. I mean it. You'll get a cough in your boots.
+~ hobb | occ-firstTide | I've had the foot out since nine. It's drying. Don't rush it.
+
+// ---------------------------------------------------------------- February 2
+== occ.candles | Next door's
+wick: Half the dark is gone. I measured it. It went this morning, at twenty past nine.
+note: Everybody's out in the street with a candle, and nobody has gone near their own window.
+ines: You don't do your own. You do somebody else's. It's bad luck, otherwise.
+tuck: It isn't luck. It's so nobody gets left out.
+ines [smile]: That's what luck is, love.
+pell: I do the lighthouse. It's a great many stairs, to put a candle next to that.
+wick: It is very small, beside the lamp. I always know that it is there.
+quill: Mine is rather a climb. I only mention it. People have their knees to think of.
+> I'll do Dr. Quill's.
+  quill [o]: Will you? ... Mind the step. I've swept it. I happened to be sweeping.
+> I'll do whoever's left.
+  fen: That's Dr. Quill. She stands there every year, and says that about knees.
+<
+bram: Who did the Tide House, last year? There wasn't a soul in it.
+fen: We did. We thought that it might like one.
+note: You look back at your own house. There's a light in the window. It wasn't you.
+bram: That's the lot, then. Not that I was counting.
+
+== occ2.candles | One over
+note: There are seven candles in Dr. Quill's window. From down here it looks like a fire.
+tuck: She said she always got left till last, so
+fen: we all went first.
+quill: One was sufficient. Footnote: I've moved them to where they can be seen from the harbor.
+pell: I've one over. That's every window done, and one candle. There isn't a form for it.
+> The end of the jetty.
+  bram: I'll walk you there. As far as the dry bit.
+> The harbor wall.
+  wick: Yes. On the side that faces out.
+<
+ines: Who's it for, though?
+wick: Whoever is going past.
+fen [smile]: That's luck, that is.
+
+~ wick | occ-candles | Half the dark is gone, keeper. I would not say that we have used it well.
+~ ines | occ-candles | Half my flour, half my onions, half the dark. I've counted all three. We'll do.
+~ hobb | occ-candles | Somebody does mine. I don't know who. They've cut the wick straight, though.
+~ pell | occ-candles | I've a candle in my bag, for the lighthouse. It's like taking the sea a cup of water.
+~ tuck | occ-candles | I'm not allowed matches. I'm allowed to say when.
+
+// ---------------------------------------------------------------- March 20
+== occ.kites | Oak
+wick: Day and night are the same length today. The wind would like to settle it.
+note: Pell has put stones in her bag, so as to stay.
+note: Hobb has sent up a kite, for anybody who hasn't got one. It's oak. It took two people.
+> Will it fly?
+  bram: No. But there isn't a wind made that could hurt it.
+> It's beautifully made.
+  pell: They've sent that one up nine years running. It has never needed mending.
+<
+tuck: Ours is up. You can't see it, because
+fen: it's very far away. And also we've lost it.
+pell [o]: Who's holding the string?
+tuck: What string?
+fen: It was pulling. We thought that it must know where it was going.
+note: Mr. Sepple has a silk one under his arm. He's holding it the way you'd hold a hat in church.
+sepple: I couldn't possibly let it out in this. It hasn't been anywhere.
+bram: I had one so high that it didn't come down till the Tuesday.
+sepple: Perhaps as far as the end of the string.
+note: It goes up as if it had only been waiting to be asked. For four minutes, he forgets to be quite well.
+pell [smile]: You've gone exactly like the sky, Mr. Sepple.
+sepple [o]: Have I? ... I wasn't doing anything.
+
+== occ2.kites | A loan
+note: Pell has carried a flat parcel up the hill. It's bigger than she is. It has a tail.
+pell: "Came down in our cabbages last spring. We flew it all summer. Thank you for the loan."
+tuck [o]: That's ours! It did know where it was going!
+note: Hobb has sent the oak one up again. It has four legs now. Everybody agrees that it's a table.
+> Does it fly any better?
+  bram: No. But you can get six cups on it.
+> Is there anything to put on it?
+  pell: There's a bun. Quick, before it takes off.
+<
+sepple [smile]: I've brought a longer string.
+tuck: Are we going to hold on to ours, this time?
+fen: No. They liked having it.
+note: Up it goes. You all wave until it's a dot, and then for a bit longer.
+
+~ pell | occ-kites | Hold my bag. If I go up, keep the bag.
+~ bram | occ-kites | It's dry up there, you know. Bone dry. That kite's got the right idea.
+~ ines | occ-kites | There's a bun tied in that tail. It's for ballast. It's also in case.
+~ quill | occ-kites | A kite is a skate with ambitions. Footnote: the skate disagrees.
+~ hobb | occ-kites | Mine's had nine years, and not a scratch on it. Show me a silk one that can say that.
+
+// ---------------------------------------------------------------- April 12
+== occ.count | One thing each
+note: Everybody has a number today, and is trying very hard not to say it.
+pell: Gates. Sixty-one. One of them twice, because it banged.
+tuck: I counted every time somebody said "about." Nineteen.
+bram: About nineteen?
+tuck: Twenty.
+ines: Six people told me that they weren't hungry. Then I counted the clean plates. Six.
+bram [grin]: Waves! Eleven thousand.
+wick: All of them, Bram?
+bram: I did the first ten. After that I could see how it was going.
+fen: I counted things I'd never noticed. It's hard. Once you've counted it, you have.
+> Stones that I turned over.
+  wick: And turned back? ... Good. Then it is the same number twice, and we can check it.
+> I forgot to count anything.
+  wick: One day, then. I will put down one.
+<
+fen: What did you count, Wick?
+wick: The usual.
+note: He writes it at the bottom. It isn't a big number. You look round at everybody, and get the same.
+
+== occ2.count | The usual
+tuck: "About" is down to seven. I think they know I'm listening.
+bram [flat]: Six thousand, one hundred and eighty.
+wick [o]: You counted them all?
+bram: They don't stop, you know. I'd thought that they'd stop.
+sepple: Nine people asked me how I was. I said, "Quite well." One of them waited.
+fen: I did the gaps between people. There's always one less than there is people.
+> I counted everybody.
+  wick: Did you? ... So did I. Don't say it aloud. We will see if it is the same.
+> I counted the days since the last count.
+  wick: So did I. It is as well to have it checked.
+<
+ines: Is that all of us? Then come and eat, before somebody spoils it by going home.
+
+~ pell | occ-count | Don't talk to me. Forty-four. Don't. Forty... Now look.
+~ hobb | occ-count | I'm counting what people put down and don't pick up again. That's yours.
+~ ines | occ-count | I'm not telling you what I'm counting. Have a bun. Nine.
+~ sepple | occ-count | Thirteen people have told me that I look well. I'm counting the ones who looked.
+~ otto | occ-count | Stones. I've got to one. Good one, though.
+
+// ---------------------------------------------------------------- May 3
+== occ.boats | The
+note: The Smalls are painting the bottom of the boat. Bram is painting the name.
+bram: I've got as far as "The."
+tuck: I've got some on me.
+fen: You've got some on the boat, too.
+pell: The second post went out with a stripe down it. I'm calling it express.
+ines: There's buns. Eat round the blue.
+sepple: Tell me honestly. Is there any on me?
+note: Mr. Sepple has nine spots. Four of them are paint.
+> Four of those are paint.
+  sepple [o]: Which? ... No. Don't tell me.
+> You look like everybody else.
+  sepple [o]: Do I? ... Do I really? Good heavens.
+<
+wick: Every spot on this hat is a third of May.
+note: By now the boat's done, and so is everybody.
+bram [grin]: Finished! "The." It's a good strong start.
+fen: The what?
+bram: That's next year.
+
+== occ2.boats | The what
+bram: I've been stuck on it since last May. There's a great deal riding on the second word.
+tuck: You could put "Boat." Then it'd be right.
+> "The Magnificent."
+  bram: I'd have to live up to that. In the mornings, too.
+> "The Dry."
+  bram [o]: Shh! That's asking for it.
+<
+bram: Look at that gull! All of you. No, over there. Keep looking at it.
+note: Everybody looks at the gull. It's an ordinary gull. It does its best.
+note: When you turn round, there's a wet word next to the dry one. THE CREW.
+fen: That's us.
+bram [flat]: It's not after anybody. It's just a word.
+sepple: Bram, there's a drop of something. Just under your eye.
+bram: It's paint.
+
+~ bram | occ-boats | That's not a drip. That's the tail on the "e."
+~ pell | occ-boats | There's a spot of paint on every letter I've done today. I'm calling it a postmark.
+~ tuck | occ-boats | It says WET PAINT. I checked. It is.
+~ otto | occ-boats | Somebody's painted my wall. Only a bit. It's shy about it.
+~ hobb | occ-boats | That brush has got four hairs. I gave it out with sixty.
+
+// ---------------------------------------------------------------- June 21
+== occ.longTable | The latest there is
+note: Every table in the village is out, end to end. No two of them are the same height.
+ines: Sit anywhere, love. Not that end. That end gets wet first. That's June's.
+wick: Sunset is at 9:26. There isn't a later one. After this we begin to give it back.
+note: The table leans a little. The gravy sets off toward Bram.
+bram: I've a cushion under each foot. It's for the height.
+quill: I have prepared a few words.
+ines: Have they got footnotes?
+quill [flat]: ... Four.
+ines: After the pudding.
+> I'd like to hear one now.
+  quill [o]: Oh. It's only "thank you." The other three are about who to.
+> I'll hold on to the gravy.
+  bram [smile]: Good crew. Point it that way. Away from me.
+<
+sepple: Are the candles lit? One simply can't tell, in all this.
+wick: They are lit. They will get their turn.
+tuck: It isn't longer, you know. It's got twenty-four hours in it. I checked.
+fen: It's only got more in it that you can see.
+
+== occ2.longTable | Salt
+ines: Would somebody pass me the salt?
+note: The salt sets off down the table to the left, the way it always does.
+quill: It went to the left. Footnote: Ines is on the right.
+> I pass it to Ines.
+  ines [o]: ... Well. Nobody's ever done that.
+> I pass it to the left.
+  ines: There it goes. It'll be back. It came back once.
+<
+wick: There is a little less of tomorrow than there was of today. I have decided not to mention it.
+fen: This chair's still warm. Otto's only just gone.
+note: The sea has got as far as the end of the table, and round the legs of an empty chair.
+ines [smile]: And that'll be June. Shove up, all of you.
+
+~ ines | occ-longTable | There's eleven sorts of pie, and nobody's to start till... Who's started?
+~ otto | occ-longTable | Carried the tables down. They said thank you. The tables.
+~ june | occ-longTable | I've nothing to do till ten. I've been round and said sorry to all of them.
+~ wick | occ-longTable | This is the most day that we get. I would like to see some of it used.
+~ sepple | occ-longTable | I dressed for dinner, and then I sat on a crab. I'm told that I went violet.
+
+// ---------------------------------------------------------------- July 18
+== occ.race | And they're off
+note: In the water there's a washtub, a drawer, a tin bath and a stockpot. Nobody's in them. That's the rule.
+wick: It must float, and it must not be a boat. One year there was some trouble about a boat.
+bram: It was a very small boat.
+pell: Mine's the top drawer. The second drawer isn't speaking to me.
+quill: Mine is the bath. Footnote: I had to get out of it first.
+tuck: What makes them go?
+fen: Shouting.
+note: Wick blows his whistle. For some time, nothing happens. It's terribly exciting.
+> Come on, the drawer!
+  pell [o]: Don't frighten it! It sticks when it's frightened.
+> Come on, the stockpot!
+  ines: Leave it be. It'll come to the boil when it's ready.
+<
+note: The bath runs into the stockpot. It's the best noise of the year, and everybody wants it again.
+bram [o]: Look at that washtub! It's miles in front! And it's wearing a hat!
+sepple [o]: I only put it down for a moment.
+wick: Four minutes, twenty seconds. One washtub. One hat. Nobody else aboard.
+sepple [smile]: Good heavens. It has never won anything before.
+
+== occ2.race | Under new management
+note: The hat is racing again. This year it has a number on, and a manager.
+bram: I saw it come up from nothing. I said, that hat wants somebody behind it.
+quill: I have had the plug seen to. I don't wish to discuss last year.
+pell: I've lent the Smalls my drawer. There's a letter in it. It counts as sending it by sea.
+> I blow on the hat.
+  wick: I didn't see that. I was winding my watch.
+> I blow on the drawer.
+  tuck: That's allowed. We put you in the sums.
+<
+note: The hat goes out in front. Then it turns round, to see who's coming, and can't stop.
+bram: It's thinking! Let it think!
+note: The drawer goes past it, not fast, with its letter.
+tuck [o]: Did we win?
+fen: The letter did.
+
+~ bram | occ-race | I was ahead right up to the start.
+~ pell | occ-race | There's a crab in my top drawer. He says that he came second.
+~ hobb | occ-race | That's a good drawer. It was never meant to go that far.
+~ june | occ-race | I was the finish. They all came toward me. It was a lovely feeling.
+~ fen | occ-race | We blew on ours. It went the wrong way, but it did go.
+
+// ---------------------------------------------------------------- August 9
+== occ.glow | Somebody left the sea on
+june: I didn't light it. I want everybody to know that.
+note: Where the water moves, it shines. Then it stops, and it's dark, and you think that you made it up.
+quill: It's one very small animal, several million times over. They do it when they're bumped into.
+bram [flat]: Now you can see how much of it there is.
+tuck: If you put your hand in, it's got a glove on.
+fen: And you take it out, and it's just a hand.
+> I write my name in it.
+  note: The beginning has gone before you get to the end. It was very good while it lasted.
+> I throw a stone in.
+  bram [o]: Don't do that! It knows where we live.
+<
+ines: It's lovely. Don't eat it.
+pell: I've been up and down those steps four times. I said that it was for the post.
+wick: I have turned the big light the other way for five minutes. It is down in the log as "cleaning."
+june: It draws a line round me. I always wondered where I stopped.
+note: A long way out, a fish turns over, and the whole harbor knows about it.
+
+== occ2.glow | Giving it back
+tuck: Ours went out. We shook the jar, and it came on, but it was only cross.
+fen: So we've brought it back.
+note: They pour it in, off the wall. It's only water. Then it lands.
+quill: I haven't brought a jar this year. Footnote: I've brought nine, and left them in the bag.
+bram: I've dropped a biscuit in. You can watch it, all the way down.
+> I drop something in.
+  bram [o]: There, it stopped! There's a bottom! Nobody ever told me that there was a bottom.
+> Is there another biscuit?
+  bram: They're all down there. They look very well.
+<
+june: That's where I've been. Look, you can see it. I went past the steps twice.
+june: I was hoping that somebody might come down.
+note: So everybody comes down, and sits on the steps. Bram has the top one.
+
+~ wick | occ-glow | I have logged it as "bright." Then I went back, and put "very."
+~ sepple | occ-glow | Everybody's out in the dark, looking at something else. I'm quite well. No, truly.
+~ ines | occ-glow | I rinsed a pan in it. You should have seen that pan.
+~ june | occ-glow | It comes on when you touch it. I've known people like that.
+~ quill | occ-glow | Each one is as big as the dot on an "i." It's the longest sentence I have ever stood in.
+
+// ---------------------------------------------------------------- September 22
+== occ.soup | I'm not asking
+note: There's one big pot, in the middle of the street. Everybody has a hand behind their back.
+ines: In it goes. Don't tell me. I don't want to know.
+note: A plop. A splash. Something that rattles.
+ines [o]: What was... No. I'm not asking.
+sepple: Mine was perfectly clean. I ironed it.
+quill: Mine is edible. Footnote: to some.
+bram [smile]: Mine's round, and it made me cry, and that's all you'll get out of me.
+tuck: Onion.
+bram [o]: Who told you?
+> Something off the beach.
+  fen: Did it want to come?
+> The end of a loaf.
+  ines: That'll hold it together. Somebody has to.
+<
+wick: Something in there has just gone by for the second time. I have made a note of it.
+note: It turns three colors, one after another. Mr. Sepple keeps up with it, without meaning to.
+note: Ines tastes it. Nobody breathes.
+ines [flat]: It's better than mine.
+ines: What's in it? ... No. I'm not asking.
+
+== occ2.soup | Forty ways
+ines: I've been trying to make it again ever since. I've done it forty ways.
+note: Everybody has brought the same thing as last time. You can tell from how they're standing.
+tuck: We couldn't remember what ours was, so
+fen: we've brought something that it would have liked.
+> I've brought the same as before.
+  ines: Good. Don't tell me. Put it in from the same side.
+> I've brought something different.
+  ines: Well, that's torn it. In with it.
+<
+note: She tastes it. She walks round the pot, and tastes it from there.
+wick: Is it the same?
+ines [smile]: No. Not a bit.
+ines: I'd only ever tried making it on my own, you see.
+
+~ ines | occ-soup | There's something in there that floats and something that doesn't, and they've found each other.
+~ wick | occ-soup | I have had two bowls. I have written, "Cause unknown."
+~ hobb | occ-soup | There's a dowel gone from the bench. I'm saying nothing. It was in my bowl.
+~ otto | occ-soup | Stone in it's mine. It's only in for the warm. I'll want it back.
+~ bram | occ-soup | It was an onion. There. I've carried that all day.
+
+// ---------------------------------------------------------------- October 31
+== occ.lanterns | Set it down
+note: June is lighting the last of them. She tells each one what to expect.
+june: It's wet, but you're on top of it. And after a bit, there are a lot of you. That's all I know.
+pell: I've addressed mine. "The Sea, in person."
+tuck: You're not supposed to say who yours is for.
+fen: Mine's for whoever finds it.
+tuck: That's saying.
+sepple: Mine is lined. Nobody will see it. But it'll know.
+bram: I'm putting mine down on a string. It's more respectful.
+> I set mine down.
+  note: It turns round twice, like a cat, and goes off after the others.
+> I hold on to mine a bit longer.
+  june: That's all right. It's only just met you.
+<
+wick: They do this tonight in nine harbors. By midnight nobody could say whose are whose.
+fen: Bram's still got hold of his string.
+bram [flat]: I'm letting it get its feet.
+note: You look at something else, to be polite.
+note: When you look back, he's winding up the string. There's nothing on the end of it.
+
+== occ2.lanterns | One of theirs
+note: One of the lanterns is going the wrong way. It's coming in. There's writing on the side.
+pell: "Found one of yours last year. Here's one of ours." And then, smaller, "Nice lining."
+sepple [o]: Would you mind reading that again?
+> I read it again.
+  sepple [shut]: ... Once more. Slower.
+> I give it to him.
+  sepple [flat]: I'll only hold it for a moment.
+<
+wick: That has come round two headlands, and stayed lit. I have known ships that couldn't.
+tuck: So where are the rest of ours?
+fen: At other people's.
+bram: I've brought plenty of string this year. It's for other people.
+june: You've got to put it back, when you've done. It hasn't finished going.
+note: Mr. Sepple sets it down on the water himself. He has given it a button.
+
+~ june | occ-lanterns | I've lit a hundred and nine. My match arm's gone to sleep. The others are proud of it.
+~ pell | occ-lanterns | A hundred and nine, all going out, and hardly an address on them. I'm not looking.
+~ bram | occ-lanterns | I'm not seeing it off. I'm checking the string.
+~ hobb | occ-lanterns | I did the frames. They only have to last till they're out of sight. That's harder than it sounds.
+~ fen | occ-lanterns | They go so quietly. You'd think that they'd done it before.
+
+// ---------------------------------------------------------------- November 14
+== occ.returned | No such person
+pell: This is the post that never found anybody. By rights I burn it. I've never found the matches.
+pell: "To the man who held the gate for me at Ludd Fair. I said thank you, but the wind was up."
+bram: That was me.
+wick: Were you at Ludd Fair, Bram?
+bram [flat]: ... I've held a gate.
+pell: "To my sister, wherever you've moved to this time. The cat's fine. It was never about the cat."
+tuck: Then what was it about?
+ines: Give me that one. I'll keep it warm.
+pell: "To Father Christmas. I don't want anything. It's only to ask how you are."
+pell: Nobody has ever answered one. One could. I happen to have brought the ink.
+> I'll answer the one about the gate.
+  pell: You weren't there, either. Good. Put, "It was no trouble."
+> I'll answer for Father Christmas.
+  pell: Say that you're well. It's all they're asking.
+<
+fen: What if they write back?
+pell: Then it's post.
+note: She looks up, to read the next one. Everybody has got one open, and is asking somebody for a pencil.
+
+== occ2.returned | There isn't a column
+pell: And one reply. There has never been a reply. There isn't a column.
+pell: "To whoever wrote. That wasn't you at the gate. The man I meant had a beard."
+bram: I could have had a beard.
+pell: "But thank you. It was a very good letter. It's on the mantelpiece."
+pell: Next. "To the sea. Kindly return my husband's hat. He looks odd without it."
+sepple: What size?
+> I'll answer for the sea.
+  ines: Be civil, then. It's got to live here.
+> Wick ought to answer that one.
+  wick: Yes. I should know its style by now.
+<
+note: It goes round for everybody to sign. "Madam. Hat noted. The sea regrets."
+fen: That's just how it talks.
+
+~ pell | occ-returned | I don't read people's post. I read nobody's. It's different.
+~ wick | occ-returned | One of them was for a lighthouse. It wasn't this one. I have answered it all the same.
+~ bram | occ-returned | I've been thinking about that gate. It's coming back to me.
+~ tuck | occ-returned | I wrote to nobody, to see. It came back. It said NOT KNOWN.
+~ sepple | occ-returned | "Wherever you've moved to this time." I had to go away and press something.
+
+// ---------------------------------------------------------------- December 21
+== occ.longNight | Done with
+ines: One thing that you've finished with. Mine's a tea towel. It knows what it did.
+bram: Clause six. Nobody ever read it.
+pell: Twelve forms, for asking for more forms.
+quill: A review. It was a good one. I've read it enough.
+sepple: A waistcoat. We've both agreed to it.
+tuck: The number eleven. I wrote it down specially. I don't like it.
+fen: I haven't got anything I'm done with. Can I put in something I'm not?
+ines: No, love. You hang on to that.
+> I burn a list of things I meant to do.
+  wick: It burns well. It must have been very dry.
+> I just hold my hands out.
+  ines: That's what it's mostly for.
+<
+wick: I had brought something. I find that I am not done with it.
+note: Nobody asks. Ines moves up, to make room for him.
+june: I can't go near it. It's all right. I can see it on all of you.
+wick: There. That is as dark as it can do.
+
+== occ2.longNight | The other one
+ines: It's the other tea towel. They were in it together.
+bram: Clause six again. I wrote a better one. Nobody read that, either.
+wick: The old tide table. It was right about everything, and nobody ever told it so.
+> Well done, tide table.
+  wick [smile]: Thank you. I expect that it heard.
+> I've brought a piece of string.
+  pell: Is it too short to use? I've a whole drawer of those. Wait there.
+<
+june: It's the same fire. It's been somewhere, and it's come back taller.
+fen: I've got one, this time.
+tuck: What is it?
+fen: I was keeping it in case. I'm done with it now.
+note: It's very small. It goes up so bright that everybody takes a step back.
+
+~ hobb | occ-longNight | There's good ash in that fire. I can hear it. I've turned round, to do the back.
+~ ines | occ-longNight | Stand where you can feel it on your face. That's it. You're to stay till you're pink.
+~ pell | occ-longNight | Every letter will smell of smoke until March. I shan't apologize.
+~ wick | occ-longNight | Sixteen hours and nine minutes of dark. It has nothing longer than that, keeper.
+~ june | occ-longNight | I've got all night. I've never had so much of it. I don't know where to start.
