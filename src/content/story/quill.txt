@@ -22,6 +22,7 @@ note: She turns, so that you can admire the hat. A teaspoon that was in your poc
 
 == quill.2 | Not a whelk
 ! act quill peer
+! hold handPage quill
 note: You have brought her a page from the log. She corrects the date before you've said hello.
 quill [flat]: This is not a whelk.
 ? It is a whelk.
@@ -131,6 +132,7 @@ quill [shut]: There's no footnote to that.
 @ needs creature:roughPeriwinkle
 ! act keeper bow
 ! prop roughPeriwinkle keeper .5
+! hold handPencil quill
 note: You put down your page on the rough periwinkle. She picks up the correcting pencil, and holds it.
 ! act quill near
 quill [flat]: Where did you get this?
@@ -182,6 +184,8 @@ quill: "Whereas, in the matter of plate forty-one, and allowing for the hour, th
 > The wheelbarrow liked it.
   quill [flat]: The wheelbarrow isn't a Fellow of anything.
 <
+! hold none quill
+! hold handPencil keeper
 note: She gives you the pencil. You cross out page one, and then you don't stop until nearly the end.
 quill: What have you left me?
 ?

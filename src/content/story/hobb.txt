@@ -90,6 +90,7 @@ hobb [flat]: That ring. In the old shop. How big is it?
 hobb: Show me. Hands.
 ! act keeper lift
 ! act hobb stretch
+! hold handRule hobb
 note: You hold your hands apart. Hobb unfolds a rule and measures the air between them.
 hobb: Don't breathe. Eleven and a quarter.
 ! act hobb bow
@@ -104,6 +105,7 @@ hobb: You can put your hands down.
 @ low
 ! behind noticeBoard hobb 1.2
 note: The list is nailed up behind Hobb. Two lines are left on it.
+! hold handHammer hobb
 hobb [flat]: You're holding. I'm hammering. Dr. Quill's shutter, then the oar.
 ? They keep looking at the sky.
 > Can't the oar wait?
@@ -215,6 +217,7 @@ note: The shelf is straight. There's a faint round mark on your floor.
 
 == hobb.11 | With the grain
 ! prop scarA hobb 1.3
+! hold handBlock hobb
 note: Hobb is standing next to their mark, holding a sanding block.
 hobb [flat]: It's my mark. I can sand it if I want.
 hobb: I've been about to since seven.

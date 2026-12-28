@@ -150,11 +150,11 @@ def strawberry():
 def barley():
     """gone gold, and whispering"""
     r = random.Random(214); b = Bag('ba')
-    for i, (x, y, h, l) in enumerate(((-.0150, -.004, .036, -.010), (-.0095, .006, .047, -.006), (-.0045, -.008, .040, -.002), (.0010, .007, .053, .001), (.0060, -.005, .043, .003), (.0110, .005, .048, .007), (.0160, -.002, .037, .011))):
-        q = V((x + l * .5, y - .002, h)); stalk(b, [V((x * .35, y * .4, 0)), q], [.0017, .0013], [tone('#B98A34'), tone('#EAC25A')]); d = V((l * 38, -.30, 1)).normalized()
-        form(b, q, d, ((0, -.002), (.0050, .0050), (.0044, .0165), (0, .0260)), ('#C98F2C', '#F6D26A', '#E2AE40', '#FBE69A'), n=5, ph=i * .2, sq=.75)
-        for s_ in (-1, 1): X, Y, _ = S.axes(d); o = q + d * .016 + X * s_ * .0020; spike(b, o, o + d * .020 + X * s_ * .0075, .0013, tone('#E8C060'), tone('#FFF0B4'))
-    for i in range(6): a = TAU * i / 6 + .3; o = pol(.007, a); L = r.uniform(.024, .034); spike(b, o, o + pol(L * .45, a) + UP * L * .85, .0036, tone('#B48A36'), tone('#EED07A'))
+    for i, (x, y, h, l) in enumerate(((-.0190, -.004, .032, -.012), (-.0120, .008, .045, -.008), (-.0070, -.010, .035, -.004), (-.0015, .004, .053, -.001), (.0045, -.011, .037, .003), (.0085, .009, .049, .005), (.0135, -.004, .041, .009), (.0200, .002, .034, .013))):
+        q = V((x + l * .5, y - .002, h)); stalk(b, [V((x * .35, y * .4, 0)), q], [.0022, .0016], [tone('#A86A1E'), tone('#E8A83C')]); d = V((l * 36, -.34, 1)).normalized(); c = ('#F7B836', '#EFA428', '#FFC94E')[i % 3]
+        form(b, q, d, ((0, -.002), (.0066, .0060), (.0060, .0210), (0, .0330)), ('#A8601A', c, '#DE9426', '#FFE08A'), n=4, ph=.5 + i * .06, sq=.8); X, Y, _ = S.axes(d)
+        for s_ in (-1, 1): o = q + d * .0200 + X * s_ * .0030; spike(b, o, o + d * .0250 + X * s_ * .0085, .0015, tone('#E8A83C'), tone('#FFE9A6'))
+    for i in range(7): a = TAU * i / 7 + .3; o = pol(.008, a); L = r.uniform(.026, .036); spike(b, o, o + pol(L * .55, a) + UP * L * .80, .0046, tone('#A8701E'), tone('#F2BE4E'))
     return make('barley', [b], 260)
 
 
@@ -183,13 +183,18 @@ def conkers():
 def frostFern():
     """what the cold draws on a window, standing up"""
     r = random.Random(217); b = Bag('fr'); I0, I1, I2 = tone('#4F8CC8'), tone('#9CCBF0'), tone('#F4FBFF')
-    for a, L, c, w0 in ((-2.95, .050, .0105, .0030), (-.12, .040, .0092, .0028), (-1.75, .022, .0068, .0024)):       # a stem, then most of a snail
-        d = pol(1, a); top = d * L * .30 + UP * L; P = [pol(.002, a), d * L * .06 + UP * L * .34, d * L * .16 + UP * L * .70] + [top + d * c + d * c * (1 - .085 * k) * math.cos(math.pi - .80 * k) + UP * c * (1 - .085 * k) * math.sin(math.pi - .80 * k) for k in range(8)]; m = len(P)
-        stalk(b, P, [w0 * (1 - .055 * k) for k in range(m)], [mixt(I0, I1, k / 4) for k in range(m)])
-        for i, (k, t, w) in enumerate(((0, .35, .30), (0, .95, .36), (1, .75, .33), (2, .50, .26), (3, .60, .20))):
-            p = P[k].lerp(P[k + 1], t); u = (P[k + 1] - P[k]).normalized(); o = V((-u.z * d.x, -u.z * d.y, u.x * d.x + u.y * d.y)); o = -o if o.dot(d) > 0 else o
-            for q in (1, -1) if k < 3 else (1,): e_ = o * q * .92 + u * .40; h = L * w; f = V((0, -1, 0)) * h * .10; b.add([p, p + e_ * h * .45 - u * h * .20 + f, p + e_ * h, p + e_ * h * .42 + u * h * .24 + f], [(0, 1, 2), (0, 2, 3)], P_(.3), [I0, I1, I2, I2], V((0, -1, .2)))
-    for a in (-2.4, -.8, 1.6): o = pol(.004, a); spike(b, o, o + pol(.018, a) + UP * .008, .0034, I1, I2)
+    L1 = tone('#CFEAFF')
+    for a, L, w0, st, m in ((-2.86, .130, .0040, 1.60, 11), (-.20, .108, .0037, 1.42, 11), (-1.80, .064, .0029, 1.42, 8)):
+        d = pol(1, a); P = []; p, el, u0 = pol(.0025, a), st, 0.0
+        for k in range(m + 1):
+            u1 = 1 - (1 - k / m) ** 1.55
+            for j in range(12 if k else 0): du = (u1 - u0) / 12; u = u0 + du * (j + .5); el -= (.38 + 23 * u ** 3.4) * du; p = p + (d * math.cos(el) + UP * math.sin(el)) * L * du
+            u0 = u1; P.append(p.copy())
+        stalk(b, P, [w0 * (1 - .60 * k / m) for k in range(m + 1)], [mixt(I0, I1, k / (m * .6)) for k in range(m + 1)]); pairs = 5 if m > 9 else 3
+        for i in range(pairs):          # leaflets lean the way the stem is going, and the last ones are small
+            t_ = .55 + i * (.80 if m > 9 else .75); k = int(t_); p = P[k].lerp(P[k + 1], t_ - k); t = (P[k + 1] - P[k]).normalized(); o = V((-t.z * d.x, -t.z * d.y, t.x * d.x + t.y * d.y)); h = L * (.165, .205, .195, .150, .100)[i + (0 if m > 9 else 1)]
+            for q in (1, -1): e_ = (o * q + t * .42 + V((0, -.30, 0))).normalized(); b.add([p - t * h * .10, p + e_ * h * .50 - t * h * .13, p + e_ * h + t * h * .24, p + e_ * h * .42 + t * h * .19], [(0, 1, 2), (0, 2, 3)], P_(.3), [I0, I1, I2, L1], V((0, -1, .2)))
+    for a in (-2.4, -.9, 1.6): o = pol(.004, a); spike(b, o, o + pol(.020, a) + UP * .010, .0036, I1, L1)
     return make('frostFern', [b], 260)
 
 
@@ -455,14 +460,14 @@ def firTree():
     # a scrap of net, corks and all
     for e in (0, 1):
         P = [at(-2.75 + 2.35 * i / 12, .086 + .036 * i / 12 - .012 * math.sin(math.pi * i / 12) + (.0085 if (i + e) % 2 else -.0085), 1.02) for i in range(13)]; stick(b, P, .0016, C('#F0E2C0'), n=3, cap=None)
-    for i, c in enumerate(('#E8583A', '#F6F1E6', '#E8583A', '#F6F1E6')): p = at(-2.65 + .70 * i, .0765 + .0105 * i - .008 * math.sin(math.pi * i / 3), 1.05); blob(b, p, .0052, C(c, .3), sub=1)
+    for i, c in enumerate(('#E8583A', '#F6F1E6', '#E8583A', '#F6F1E6')): p = at(-2.65 + .70 * i, .0765 + .0105 * i - .008 * math.sin(math.pi * i / 3), 1.05); blob(b, p, .0060, C(c, .3), sub=0)
     # shells
     for a, z, c, q in ((-1.38, .071, '#F2A48E', .0110), (-2.35, .118, '#FFF0D8', .0100), (-.95, .142, '#E8B0C8', .0095)): p = at(a, z, 1.17); scallop(b, p, q, V((p.x, p.y, .042)).normalized(), (0, 0, 1), c, n=4, cup=.34)
     p = at(-.62, .094, 1.06); star(b, p, V((p.x, p.y, .02)), .0145, '#F08A3C', spin=.3, bumps=False); p = at(-1.75, .160, 1.10); star(b, p, V((p.x, p.y, .02)), .0105, '#D8583A', spin=-.2, bumps=False)
-    whelk(b, at(-1.72, .098, 1.10) + UP * .006, .0190, (.12, -.15, -1), '#F2DCB0', whorls=3, n=7)
     N = V((0, -1, .18)); star(b, (0, -.001, .2205), N, .0205, '#F0B73E', up=(.10, 0, 1), t=.36, gloss=.65, bumps=False); stick(b, [(0, 0, .205), (0, 0, .216)], .0030, C(BRASS, .6), n=5)
     # lights
-    for i, (a, z) in enumerate(((-2.95, .064), (-2.05, .062), (-.75, .060), (-.10, .070), (-2.70, .100), (-1.15, .112), (-.25, .106), (-2.05, .138), (-.55, .134), (-1.40, .172), (.9, .070), (2.2, .076))): p = at(a, z, .97); blob(g, p, (.0050, .0050, .0060), glow(('#FFC23A', '#FF8A2E', '#F2553E', '#5CC8A4')[i % 4], 1.6), sub=1, tint=(1, .92, .85), top=(1, 1.02, 1.05))
+    for i, (a, z) in enumerate(((-2.90, .066), (-2.02, .064), (-.72, .062), (-.12, .074), (-2.62, .104), (-1.62, .100), (-.30, .110), (-2.10, .142), (-1.05, .124), (-.62, .150), (-1.62, .176), (1.5, .078))):
+        p = at(a, z, 1.03); d = V((p.x, p.y, 0)).normalized() * .55 - UP; turn(g, [(.0032, -.0030), (.0090, .0046), (.0088, .0112), (0, .0172)], glow(('#FFC23A', '#FF8A2E', '#F2553E', '#5CC8A4')[i % 4], 1.6), p + UP * .010, n=7, ax=d, tints=[(.50, .42, .36), (.88, .82, .74), (1.08, 1.08, 1.08), (1.15, 1.2, 1.2)])
     return make('firTree', {'body': (None, [b]), 'glow': (None, [g])}, 1600, warp=bent(wob=.002, tw=.2, seed=234))
 
 

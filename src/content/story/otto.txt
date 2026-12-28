@@ -55,6 +55,7 @@ otto: She'll know it was me.
 
 == otto.3 | What dry is
 @ low
+! hold handPage otto
 note: Otto has a wet piece of paper. He's holding it by the corners, like something asleep.
 otto: From her. She's asked me a thing.
 otto: "What is dry like?"
@@ -66,7 +67,7 @@ otto: Never thought. It's only what's left when it stops.
   otto: That's biscuits.
 <
 ! act otto stretch
-! prop stoneA otto .4
+! hold handStone otto
 note: He looks at the sand for a while. Then he takes a flat gray stone down off the top of the wall.
 ! act keeper lift
 otto: Feel that. No, hold it. That's been up there all day.

@@ -2,6 +2,21 @@
 
 Why things are the way they are, newest first. The design doc says what the game is; this says where the build chose differently, or had to choose at all.
 
+- **A second book for the second half of the year** (`src/sim/late.ts`). By July a daily player has met most of what lives here, and a list with 40 gaps in it is not a reason to come back. Dr. Quill offers three slips of paper: pick one animal doing one thing, go and see it, and it becomes a page. You choose what the week is about.
+- **The old street gets lived in again.** Opening 24 doors was the whole story and then the rooms stood empty. Leave a pot in one and somebody from the sea moves in; who depends on the pot. They are called on, and they put something out for you.
+- **The lighthouse window is what glass is for.** Late in the year players had thousands and nothing to want. Each pane costs more than the last, holds an animal you choose, and goes over the hill as light every night afterward. The last one is June.
+- **A year has eight looks, not four** (`Cal.half`). Animals keep the real solstices, because that is when they arrive; trees, porches and lamps change every six weeks, so a player never looks at one village for a quarter of a year.
+- **Breakfast is a choice.** Food used to be one button with one effect. Now there are three dishes a day out of twenty, each good for a different sort of day.
+- **One fish each tide is a good deal longer than the others**, and only takes the bait it likes. Fishing had become a thing to finish. What you lack can be had from the tin on the post, for glass.
+- **An animal you know is met as somebody you know**: how much it has grown, how long it has been, that it once got away from you. A fish you have had many times goes back with one line and no card.
+- **Neighbors ask twice in different words**, and not for the same kind of thing twice in a day. The second asking remembers the first.
+- **The diary writes about people first.** It listed what you caught, and read like a receipt. Every scene now has one line in the keeper's own hand.
+- **Something held in the hand is held** (`! hold`). A list, seven cards, a pencil: they were words in the narration, and the picture showed empty claws.
+- **A known neighbor's birthday is a pot and a paper hat**, on a real date, said the night before.
+- **Animals can be known by name.** Meet one well enough and it turns up again by itself, with its own habits, and is never kept.
+- **The street under the water can be walked** (`src/scenes/under.ts`) once the diving bell works: the same twelve doors, from outside, on a day when nobody else could get there.
+- **A bed and a touch for each sort of ground.** The close-ups shared one set and one gesture in too many places.
+
 - **The same crab is not the same twice** (`src/content/odd.ts`, `src/render/odd.ts`). A player had met most of the animals they were going to meet that month by week five, and the shore started to repeat. Seventeen things can be going on with an animal (carrying eggs, just out of its old shell, half blue, asleep, living in a teacup), 320 pairs in all, each with its own line. They sit on the rules of the close-up instead of replacing them, they pay a little, and the log keeps an album per animal. They are never needed for the Book.
 - **Rowing out is for looking** (`src/scenes/voyage.ts`, `src/sim/sea.ts`). The boat used to be fishing with a different camera. Now one trip in three or so has something out there once: a few strokes, and then you keep still and it goes on. The first trip is always the village, seen whole and lit, because that is the moment the five pieces of a boat were for. Finishing the boat offers it on the spot.
 - **A house number comes ashore before its door does.** There were up to three weeks between one doorway and the next with nothing to say that another was coming. The number, one line about who polished it, and the number of days left do that. They hang on the harbor wall in order.

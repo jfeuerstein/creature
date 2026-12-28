@@ -7,13 +7,13 @@ function hang(a: Actor, garment: string) { if (!has(garment)) return; const g = 
 const hide = (a: Actor, ...parts: string[]) => { for (const n of parts) { const p = a.part(n); if (p) p.visible = false; } };
 
 /** changes whenever somebody's looks do, so that pictures of them are drawn again */
-export const worn = (id: string, s: Save) => (id === 'pell' && s.flags['moves:pell']) || (id === 'bram' && (s.ppl.bram?.scene ?? 0) >= 12) || (id === 'wick' && s.flags.page) || (id === 'sepple' && s.flags.seppleApron) ? '+' : '';
+export const worn = (id: string, s: Save) => (id === 'pell' && s.flags['moves:pell']) || (id === 'bram' && ((s.ppl.bram?.scene ?? 0) >= 12 || s.flags.bramFeet)) || (id === 'wick' && s.flags.page) || (id === 'sepple' && s.flags.seppleApron) ? '+' : '';
 
 export function wear(a: Actor, id: string, s: Save): (dt: number) => void {
-  const f = s.flags, scene = (w: string) => s.ppl[w]?.scene ?? 0; let tick: (dt: number) => void = () => {};
+  a.userData.worn = worn(id, s); const f = s.flags, scene = (w: string) => s.ppl[w]?.scene ?? 0; let tick: (dt: number) => void = () => {};
   if (id === 'pell' && f['moves:pell']) { const mine = s.pots.find((p) => p.id === s.ppl.pell?.pot), home = a.part('pot'); if (mine && home) {
     hide(a, 'lid'); home.children.forEach((c) => (c.visible = false)); const wide = Math.max(...mine.r), k = Math.min(.74 / wide, 1.5 / mine.h), m = potMesh(mine, k); m.rotation.x = TILT; m.position.set(0, -.52, 0).applyAxisAngle(new V(1, 0, 0), TILT); home.add(m); } }
-  if (id === 'bram' && scene('bram') >= 12) hide(a, 'boots');
+  if (id === 'bram' && (scene('bram') >= 12 || f.bramFeet)) hide(a, 'boots');
   if (id === 'wick' && (f.coatOn || f.page)) hang(a, 'wickCoat');
   if (id === 'sepple' && f.seppleApron) { hide(a, 'coat', 'sleeveL', 'sleeveR', 'frill', 'tape'); hang(a, 'seppleApron'); tick = blush(a); }
   return tick;

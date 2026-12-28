@@ -29,6 +29,7 @@ quill: There is to be an Appendix. It's quite usual. All the great books have th
 quill [smile]: I'll hold out three slips. You take one, and go down and see if it's so.
 quill: There's no hurry. They've been at it for a hundred million years. I've only just sat down.
 ! act quill near
+! hold handPencil quill
 note: It says "Appendix" at the top of the page, and then there's a lot of page. She holds the pencil out to you.
 ? It has teeth marks in it.
 > What they do when nobody is looking.
@@ -82,7 +83,7 @@ wick: I was told that it was very pretty, from the hill.
 ! act hobb turn
 hobb: Didn't you ever look?
 wick: I was in behind it, with the lamp. Somebody has to be.
-! prop seaglassC hobb .8
+! hold paneBlank hobb .5
 hobb: I can lead glass. Sea glass, it wants to be. The sea's had the edges off. It doesn't cut the light up.
 ? They hold a piece up to the sky, and then look at you.
 > What was in it before?

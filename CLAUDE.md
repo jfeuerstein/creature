@@ -19,11 +19,11 @@ A portrait life sim in TypeScript and three.js. Read [docs/DESIGN.md](docs/DESIG
 
 ## Shape of the code
 
-- `src/sim/` is the rules: pure, seeded, no screen. `plan.ts` decides a day (animals, bundles, fish), `state.ts` holds the save and everything that changes it, `cal.ts` tides, seasons and weather.
-- `src/content/` is what exists: animals, goods, map, and the story in `story/*.txt` (its little language is explained in WRITING.md and parsed by `script.ts`).
-- `src/scenes/` is what you touch: `shore.ts` the walkable world, `close.ts` the close-ups, `sights.ts` the things that happen once, `dress.ts` what the keeper wears, `quay.ts` fishing and rowing, `wheel.ts` pottery, `house.ts`, `doorway.ts`.
+- `src/sim/` is the rules: pure, seeded, no screen. `plan.ts` decides a day (animals, bundles, fish), `state.ts` holds the save and everything that changes it, `cal.ts` tides, seasons, the eight looks of a year and weather, `usual.ts` what keeps an ordinary day from being the last one (dishes, history lines, the long shadow), `late.ts` the second half of the year (slips, lodgers, the window), `long.ts` dates and the big events, `ways.ts` walking round things.
+- `src/content/` is what exists: animals, goods, map, and the story in `story/*.txt` (its little language is explained in WRITING.md and parsed by `script.ts`); `words.ts` gathers what the writers' files export (`daily.ts`, `late.ts`, `ink.ts`), with plain words to fall back on.
+- `src/scenes/` is what you touch: `shore.ts` the walkable world, `director.ts` who stands where and what gets out of the way while people talk, `close.ts` and `meet.ts` the close-ups, `under.ts` the walk along the bottom, `lodge.ts` the rooms with somebody in them, `window.ts` the stained glass, `sights.ts` the things that happen once, `dress.ts` what the keeper wears, `quay.ts` fishing and rowing, `wheel.ts` pottery, `house.ts`, `doorway.ts`.
 - `src/render/` is the look: `clay.ts` patches every material with thumbprints, soft light and water; `puppet.ts` moves everything at 12 poses a second.
-- `src/game.ts` joins them. `src/feel.ts` holds every number that decides how touch feels.
+- `src/game.ts` joins them; `long.ts` and `later.ts` do the same for the big days and for the second half of the year. `src/feel.ts` holds every number that decides how touch feels.
 
 ## Rules
 

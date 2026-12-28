@@ -2,7 +2,7 @@
 // Dot leaves in scene 9. After that the gaps are left open, on purpose, until scene 12.
 
 == smalls.1 | Customs
-! prop ropeCoil tuck .8
+! rope dot fen
 note: Three small fish are holding a rope across the lane. You could easily step over it.
 ! act dot near
 dot [flat]: Halt! This is a very serious

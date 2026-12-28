@@ -81,6 +81,7 @@ bram [smile]: Anyhow. Boots! That's the lesson. I'd have been lost in shoes.
 
 == bram.4 | Small apologies
 ! act bram lift
+! hold handList bram
 note: Bram has a list under one wing. It is longer than he is, and most of it has been crossed out and put back.
 bram [smile]: I've a few small apologies want delivering. You've got the face for it.
 bram: One. Pell. Parcel, marked "fragile." It wasn't, by the time I'd done with it.
@@ -291,6 +292,8 @@ bram [flat]: Mind these for me.
 > They've never been worn.
   bram: No. I kept thinking there'd be a day for them.
 <
+! flag bramFeet
+! hold dryBoots bram .5
 note: He has got the laces as far as his bill. Under them there is a clean white line round his neck.
 ! act bram point
 bram: When that bell's mended, send for me. I'll come down. Not along the wall. Down.

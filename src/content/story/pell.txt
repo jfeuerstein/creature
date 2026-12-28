@@ -131,6 +131,7 @@ note: She has forgotten the tape measure. It's still round the flowerpot.
 
 == pell.7 | Seven cards
 @ door 7
+! hold handCards pell
 note: Pell is holding seven cards, a little damp. She is not sorting them.
 pell: Hobb kept these for me, down there, in a chest. You can't get a chest up a whelk.
 ! act pell lift
@@ -145,6 +146,7 @@ pell [grin]: "Pell has moved. The Jam Jar." No privacy whatever. I gave wonderfu
   pell [flat]: The teapot suited me.
 <
 ! act pell droop
+! hold handPage pell .8
 note: There's an eighth card underneath. It has a border of small flowers and nothing written on it.
 pell [shut]: ...
 pell [flat]: That's a spare. One always buys a spare.
@@ -175,6 +177,7 @@ note: She looks up the street again, and down it, and does up the bag.
 pell: There. You've had your post.
 
 == pell.9 | Thank you for the
+! hold handPage pell
 note: Pell has a stack of paper under one arm. Every sheet begins "Thank you for the," and stops.
 pell: Twelve years I've been at this. I'm not usually slow.
 pell: Somebody came back down for me. The water was over the step by then. I could hear it.

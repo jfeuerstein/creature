@@ -66,6 +66,7 @@ sepple [smile]: Turn round for me. Good heavens. That coat.
 
 == sepple.4 | Third row, it will say so
 sepple [smile]: Pass me the green, would you? Third row. It will say so.
+! hold handSpool sepple
 note: A tray of two hundred spools, each with a paper label. The one you pick up has lost its label.
 ! act sepple lift
 sepple [flat]: Ah. And who is this?

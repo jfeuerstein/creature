@@ -14,6 +14,7 @@ wick: Spring tide, March. High water, the year of the herring. You.
   wick: By an inch. But it stayed longer.
 <
 ! act wick bow
+! hold handBook wick
 note: He opens a very large book, and licks a pencil.
 wick: "Keeper arrived. Four minutes late. Boots wet. Disposition." What is your disposition?
 > Cheerful.
@@ -29,6 +30,7 @@ wick [flat]: That is a crack. Good day, keeper.
 == wick.2 | Very ordinary
 ! prop bookPile wick .9
 ! act wick peer
+! hold handBook wick
 note: Wick has brought some of the old logs down with him. There are forty, up at the light. He finds the page by feel.
 wick: This day, nineteen years ago. "Wind west. Tide ordinary. Saw Bram. Could not be helped."
 wick: The day after. "Ordinary." The day after that. "Very ordinary."
@@ -95,6 +97,7 @@ wick: You have just had your thumb on it.
 
 == wick.5 | What came to hand
 ! act wick strike
+! hold handHammer wick
 note: Wick is tapping a dent out of the saucepan lid with a small hammer. He holds it out to you.
 wick: Hit it an inch from the knob. Not the middle. The middle is for people in a temper.
 ! act keeper strike
@@ -145,6 +148,7 @@ wick: There. You see how well it runs. Not a sound.
 == wick.7 | Harbor dues
 wick: Harbor dues, keeper. Call out the names, and I will say what is owing.
 ! act keeper peer
+! hold handBook keeper
 note: You read down the page. Post boat, paid. Market boat, paid. Bram, paid. Bram, paid. Bram, paid.
 > Bram's never missed a month.
   wick: No.

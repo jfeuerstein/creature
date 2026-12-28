@@ -158,6 +158,7 @@ note: The weather had the café in the night. It is back down by the barnacled p
 ines [flat]: Kettle's wet. Don't say anything.
 ! prop ropeCoil bram
 ! act pell near
+! hold handLetter pell
 note: Pell is on the step with a small parcel. Bram is behind her, looking at the sky, holding a rope.
 pell [flat]: Parcel for the café. I can't leave it here. It's addressed a bit further up.
 ines [o]: How far further up?

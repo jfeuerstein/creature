@@ -122,3 +122,5 @@ h2 small.odd { display:block; font-size:.62em; line-height:1.15; margin-top:4px;
 .baits .bait small svg { width:13px; height:13px; }
 .baits .bait.on { background:var(--red); color:#fff; transform:translateY(-6px); }
 .baits .bait.on small { opacity:.9; }
+
+.choice small { display:block; font-size:.8em; font-weight:700; opacity:.68; line-height:1.25; margin-top:1px; }
