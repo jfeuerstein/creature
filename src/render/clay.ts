@@ -31,7 +31,7 @@ export function loadTextures(base = './tex/') {
 export const LEAFY = `uniform vec3 uLeaf; uniform float uBloom,uFrost;
 float green(vec3 c){ float m=max(c.r,c.b)+1e-4; return smoothstep(1.02,1.24,c.g/m)*smoothstep(.80,.55,c.b/(c.g+1e-4)); }
 vec3 turned(vec3 c){ return uLeaf*clamp(dot(c,vec3(.27,.62,.11))/.30,.16,1.9); }`;
-export interface ClayOpts { leaf?: 0 | 1 | 2; frost?: boolean; see?: boolean; scale?: number; print?: number; boil?: boolean; side?: T.Side; under?: boolean }
+export interface ClayOpts { /** animals and stones: water tints them less than the ground they lie on */ clear?: boolean;  leaf?: 0 | 1 | 2; frost?: boolean; see?: boolean; scale?: number; print?: number; boil?: boolean; side?: T.Side; under?: boolean }
 
 export function clayMaterial(o: ClayOpts = {}) {
   const m = new T.MeshStandardMaterial({ vertexColors: true, roughness: .8, metalness: 0, side: o.side ?? T.FrontSide });
@@ -74,11 +74,12 @@ ${o.frost ? `  if(uFrost>.01){ vec3 wn=normalize(inverseTransformDirection(norma
   outgoingLight += warm*uSunCol*wrap*.115*(1.-bead);
   float fr = pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),3.); outgoingLight += uRim*fr*.16*(1.-bead)*(diffuseColor.rgb*.7+.3);
   float dp = clamp((uWaterY-vWP.y)*1.1,0.,1.);
-  if (dp > .01) { vec3 up = normalize((viewMatrix*vec4(0.,1.,0.,0.)).xyz); float face = clamp(dot(normal,up)*1.2,0.,1.); float ca = min(caustic(vWP.xz*.17+vWP.y*.05),1.3); outgoingLight = mix(outgoingLight, outgoingLight*vec3(.58,.96,1.), dp*.75); outgoingLight += diffuseColor.rgb*(uSunCol*.75+vec3(.05,.12,.14))*ca*face*dp*1.15; }
+  if (dp > .01) { vec3 up = normalize((viewMatrix*vec4(0.,1.,0.,0.)).xyz); float face = clamp(dot(normal,up)*1.2,0.,1.); float ca = min(caustic(vWP.xz*.17+vWP.y*.05),1.3); outgoingLight = mix(outgoingLight, outgoingLight*vec3(.58,.96,1.), dp*${o.clear ? '.28' : '.75'}); outgoingLight += diffuseColor.rgb*(uSunCol*.75+vec3(.05,.12,.14))*ca*face*dp*${o.clear ? '1.3' : '.95'};
+ ${o.clear ? 'outgoingLight = mix(vec3(dot(outgoingLight,vec3(.3,.55,.15))), outgoingLight, 1.+.22*dp)*(1.+.12*dp); outgoingLight += uRim*fr*dp*.35;' : 'outgoingLight *= 1.-.10*dp;'} }
 }
 #include <opaque_fragment>`);
   };
-  m.customProgramCacheKey = () => 'clay8' + (o.leaf ?? 0) + (o.frost ? 'f' : '');
+  m.customProgramCacheKey = () => 'clay9' + (o.clear ? 'c' : '') + (o.leaf ?? 0) + (o.frost ? 'f' : '');
   return m;
 }
 
@@ -112,5 +113,5 @@ export function glassMaterial() {
 
 export const MAT: { clay: T.Material; still: T.Material; glow: T.Material; glass: T.Material; folk: T.Material; fade: T.Material; leaf: T.Material; ever: T.Material } = {} as any;
 export function initMaterials() {
-  MAT.clay = clayMaterial(); MAT.still = clayMaterial({ boil: false, frost: true }); MAT.leaf = clayMaterial({ boil: false, leaf: 1, frost: true }); MAT.ever = clayMaterial({ boil: false, leaf: 2, frost: true }); MAT.glow = glowMaterial(); MAT.glass = glassMaterial(); MAT.folk = clayMaterial({ see: false }); MAT.fade = clayMaterial({ see: false });
+  MAT.clay = clayMaterial({ clear: true }); MAT.still = clayMaterial({ boil: false, frost: true }); MAT.leaf = clayMaterial({ boil: false, leaf: 1, frost: true }); MAT.ever = clayMaterial({ boil: false, leaf: 2, frost: true }); MAT.glow = glowMaterial(); MAT.glass = glassMaterial(); MAT.folk = clayMaterial({ see: false }); MAT.fade = clayMaterial({ see: false });
 }

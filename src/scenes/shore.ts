@@ -15,7 +15,7 @@ import { SHOWN } from './sights'; import { SIGHT } from '../sim/sights'; import 
 import { FEEL } from '../feel';
 import type { Game, Mode } from '../game';
 
-import { way, type Pt } from '../sim/ways'; import { occSeen, occToday, roomToday } from '../sim/long'; import { Turn } from './turn'; import * as Cal from '../sim/cal'; import { boxOf, dressYear } from './dressing'; import { dressDate, dressStreet, fly, paint, type Site } from './street'; const V = T.Vector3; const JX = map.jetty.x; const STEP = map.steps[0];
+import { way, type Pt } from '../sim/ways'; import { occSeen, occToday, roomToday } from '../sim/long'; import { Turn } from './turn'; import { dressKeeper } from './dress'; import { rail, RAIL_DAY } from '../sim/wear'; import * as Cal from '../sim/cal'; import { boxOf, dressYear } from './dressing'; import { dressDate, dressStreet, fly, paint, type Site } from './street'; const RAIL_AT = [.9, -7.5, 0]; const V = T.Vector3; const JX = map.jetty.x; const STEP = map.steps[0];
 import { wear } from './wear'; import { Clearing, PITCH, PLAYER_AT, fit, lens, seats, type Seat } from './director'; const clamp = (x: number, a: number, b: number) => Math.max(a, Math.min(b, x));
 export function waterY(bands: number, lvl: number) { const low = map.bandY[bands] + .12; return low + (map.highY - low) * lvl; }
 export function groundY(x: number, z: number, jetty = false) { if (jetty) return .02; if (Math.abs(x - STEP) < 1.75 && z > -1.1 && z < 3.4) { const t = Math.min(1, Math.max(0, (z + .3) / 3.1)); return Math.min(0, -Math.round(t * 7) / 7 * 3.02); } return height(x, z); }
@@ -51,7 +51,7 @@ export class Shore implements Mode {
   each: ((dt: number) => void) | null = null;
   get site(): Site { return { g: this.g, town: this.town, put: (p) => this.put(p), block: (x, z, r) => void this.dcols.push({ x, z, r }), add: (t) => void this.things.push(t as Thing), turn: (o, ax, how, sp, am) => void this.works.push({ o, ax, how, sp, am, r0: o.rotation[ax] }), lamp: (v) => void this.lampPts.push(v) }; }
   private solid(x: number, z: number, r: number) { this.cols.push({ x, z, r }); }
-  private dress() { const lan = this.g.save.tide === 'night' || this.g.save.clock > .7; this.hero.a.show('held', lan ? 'lantern' : null); const b = this.hero.a.part('bucket'); if (b) b.visible = !lan; }
+  dress() { dressKeeper(this.hero.a, this.g.save.on); const lan = this.g.save.tide === 'night' || this.g.save.clock > .7; this.hero.a.show('held', lan ? 'lantern' : null); const b = this.hero.a.part('bucket'); if (b) b.visible = !lan; }
 
   // -------------------------------------------------------------- fixed scenery
   private scenery() {
@@ -89,6 +89,7 @@ export class Shore implements Mode {
     if (Sim.here(s, 'ines')) { const step = Math.min(1, (s.ppl.ines?.scene ?? 0) / 12); const a = this.put(['cafe', 7.2 - step * .5, -3.9 - step * 5.2, -.1]); if (a) { paint(a, 'cafe', s.paint.cafe); this.roofs.push([7.2 - step * .5, -3.9 - step * 5.2]); this.dcols.push({ x: 7.2, z: -4.4 - step * 5.2, r: 2.1 }); this.lampPts.push(new V(6.2, 2, -2.4 - step * 5)); } }
     if (Sim.here(s, 'sepple')) { this.put(LATER.tailor); this.roofs.push([LATER.tailor[1], LATER.tailor[2]]); this.dcols.push({ x: LATER.tailor[1], z: LATER.tailor[2], r: 1.75 }); } else this.put(['crates', 3.0, -8.6, .4]); if (Sim.here(s, 'otto')) { this.put(LATER.quarryHut); this.dcols.push({ x: -10.6, z: 2.6, r: 1.4 }); }
     if (has('hookRow') && (s.ppl.marguerite?.scene ?? 0) >= 4) { const step = Math.min(1, (s.ppl.ines?.scene ?? 0) / 12), x = 9.6, z = -3.0 - step * 5.6; const a = this.put(['hookRow', x, z, -.12, .82]); if (a) { const f = a.part('scarf'); if (f) f.visible = !!s.flags.eleventhHook; for (const u of [-.95, 0, .95]) this.dcols.push({ x: x + u, z, r: .34 }); } }
+    if (s.days >= RAIL_DAY && has('pegRail')) { const [x, z, rot] = RAIL_AT, a = this.put(['pegRail', x, z, rot, 1]); this.dcols.push({ x: x - .8, z, r: .45 }, { x: x + .8, z, r: .45 }); if (a) { rail(s).filter((w) => !s.wear.includes(w.id) && has(w.id)).slice(0, 3).forEach((w, i) => { const p = a.part('peg' + (i + 1)); if (!p) return; const o = new Actor(w.id, true); p.add(o); }); } this.things.push({ id: 'rail', x, z: z + .3, r: 1.9, y: 2.2, label: 'The hat rail', icon: 'hat', mark: s.flags.rail && rail(s).every((w) => s.wear.includes(w.id)) || s.flags.railSaw === s.day ? null : 'new', act: () => { s.flags.railSaw = s.day; void g.hatRail(); } }); }
     // boats
     const wd = this.g.weekday; if (wd === 3 && Sim.here(s, 'marguerite')) this.afloat('marketBoat', 5.9, 11.5, 1.45); if (wd === 1) this.afloat('postBoat', 6.4, 18.4, 1.5); if (Sim.built(s, 'rowBoat')) this.afloat('rowBoat', 12.5, 21.5, 1.6);
     // machines
