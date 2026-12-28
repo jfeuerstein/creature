@@ -49,13 +49,14 @@ float bed(vec2 p){ return (bed0(p+vec2(.25,.12))+bed0(p+vec2(-.12,.25))+bed0(p+v
  float n=texture2D(uClay,vWP.xz*.16+vec2(st*.02,-st*.015)).z, n2=texture2D(uClay,vWP.xz*.37-vec2(st*.03,st*.02)).z;
  vec3 sh=mix(vec3(.36,.78,.74),vec3(.10,.24,.34),uNight), mdl=mix(vec3(.075,.42,.46),vec3(.03,.10,.19),uNight), dp=mix(vec3(.018,.20,.28),vec3(.012,.045,.10),uNight);
  vec3 col=mix(sh,mdl,smoothstep(.05,1.1,dep)); col=mix(col,dp,smoothstep(1.,4.2,dep)); 
- float lip=smoothstep(.16+.12*n,.0,dep-.02); float r2=abs(dep-.42-.22*n-.07*sin(st*1.1)); float ring=smoothstep(.085,.03,r2)*step(.44,n2)*.75; float r3=abs(dep-.95-.35*n-.1*sin(st*.9+2.)); ring=max(ring,smoothstep(.07,.03,r3)*step(.52,n2)*.45);
- float cw=sin(vWP.z*.95+sin(vWP.x*.31+st*.5)*1.5+sin(vWP.x*.83-st*.3)*.5-st*1.3)*.5+.5; float crest=smoothstep(.90,.975,cw-(n-.5)*.10)*smoothstep(.40,.56,n2+uStorm*.08)*smoothstep(.1,.5,uStorm)*smoothstep(.7,2.,dep)*.75; foamA=clamp(max(max(lip,ring),crest),0.,1.); col=mix(col,mix(vec3(.96,.95,.90),vec3(.30,.40,.54),uNight),foamA);
+ vec2 P=vWP.xz; float slope=length(vec2(bed0(P+vec2(.7,0.))-bed0(P-vec2(.7,0.)),bed0(P+vec2(0.,.7))-bed0(P-vec2(0.,.7))))/1.4; float far=max(dep,0.)/clamp(slope,.035,1.2);
+ float wob=sin(P.x*1.3+st*.8)*.10+sin(P.x*2.9-P.y*1.7-st*.6)*.06; float lip=smoothstep(.50+wob+.2*n,.16,far); float ring=smoothstep(.16,.07,abs(far-1.25-.35*sin(st*.9)-wob*2.-.3*n))*smoothstep(.42,.50,n2)*.62; ring=max(ring,smoothstep(.15,.06,abs(far-2.5-.4*sin(st*.8+2.)-wob*3.))*smoothstep(.48,.56,n2)*.38);
+ float cw=sin(vWP.z*.95+sin(vWP.x*.31+st*.5)*1.5+sin(vWP.x*.83-st*.3)*.5-st*1.3)*.5+.5; float n3=texture2D(uClay,vWP.xz*vec2(.10,.34)+vec2(st*.015,-st*.03)).z; float crest=smoothstep(.955,.988,cw-(n-.5)*.05)*smoothstep(.46,.60,n3+uStorm*.08)*smoothstep(.1,.5,uStorm)*smoothstep(.7,2.,dep)*.6; foamA=clamp(max(max(lip,ring),crest),0.,1.); col=mix(col,mix(vec3(.96,.95,.90),vec3(.30,.40,.54),uNight),foamA);
  diffuseColor.rgb=col; diffuseColor.a=mix(mix(.38,.93,smoothstep(.02,1.3,dep)),.96,foamA);`)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=mix(mix(.16,.34,uNight),.85,foamA);')
       .replace('#include <normal_fragment_maps>', `{ vec2 a=texture2D(uClay,vWP.xz*.11+vec2(uT*.012,uT*.02)).xy*2.-1., b=texture2D(uClay,vWP.zx*.19-vec2(uT*.018,uT*.01)).xy*2.-1.; vec3 bn=normalize(vec3((a.x+b.y)*(.55+uStorm*.5),1.,(a.y+b.x)*(.55+uStorm*.5))+vec3(0.,foamA*.3,0.)); normal=normalize((viewMatrix*vec4(bn,0.)).xyz); }`);
   };
-  m.customProgramCacheKey = () => 'sea3'; const o = new T.Mesh(g, m); o.renderOrder = 3; o.receiveShadow = false; o.position.z = 24; o.frustumCulled = false; return o;
+  m.customProgramCacheKey = () => 'sea5'; const o = new T.Mesh(g, m); o.renderOrder = 3; o.receiveShadow = false; o.position.z = 24; o.frustumCulled = false; return o;
 }
 
 /** still water in a rock pool */

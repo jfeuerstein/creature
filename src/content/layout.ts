@@ -6,10 +6,10 @@ export const BUILDINGS: Place[] = [
 ];
 export const LATER: Record<string, Place> = { cafe: ['cafe', 7.4, -4.6, -.12], tailor: ['tailor', 3.0, -9.0, -.04], quarryHut: ['quarryHut', -10.6, 2.6, .5] };
 export const PROPS: Place[] = [
-  ['tideBoard', .9, -1.9, .1], ['noticeBoard', -4.4, -6.6, .12], ['signpost', 2.0, -5.6, -.3], ['postbox', .3, -7.2, -.1], ['barrel', -10.9, -6.4], ['barrel', -11.6, -6.9, 1, .9], ['crates', 13.0, -8.6, .3], ['lobsterPot', 12.7, -6.8, .5], ['lobsterPot', 13.2, -6.1, 1.4, .9], ['netRack', -9.7, -1.5, .1], ['washingLine', -12.2, -8.6, .3], ['wheelbarrow', -6.2, -15.4, .7], ['ladder', -11.6, -16.6, .3], ['ropeCoil', 12.0, -.95], ['anchor', 13.4, -4.4, -.5], ['buoys', 8.3, -1.0, .2], ['flowerPot', -5.0, -7.0], ['flowerPot', -.2, -6.9, 1, .9],
-  ['bushA', -4.8, -11.6], ['bushB', .6, -11.8, 1], ['bushA', 12.8, -11.8, 2, .9], ['gorse', -11.6, -12.8], ['gorse', 7.6, -13.2, 1, 1.1], ['gorse', -.6, -21.8, 2], ['bushB', 8.0, -22.8, .5], ['pineA', -15.6, -14.4, .4], ['pineB', 15.8, -13.0, -.4], ['bushA', -15.2, -9.2, 1, 1.2], ['bushB', 15.4, -8.0, 1, 1.2], ['gorse', 17.0, -17.0, 0, 1.2], ['gorse', -17.6, -18.0, 0, 1.2],
+  ['tideBoard', .9, -1.9, .1], ['noticeBoard', -4.4, -6.6, .12], ['signpost', 2.0, -5.6, -.3], ['postbox', .3, -7.2, -.1], ['barrel', -10.9, -6.4], ['barrel', -11.6, -6.9, 1, .9], ['crates', 13.0, -8.6, .3], ['lobsterPot', 12.7, -6.8, .5], ['lobsterPot', 13.2, -6.1, 1.4, .9], ['netRack', -9.7, -1.5, .1], ['washingLine', -12.2, -8.6, .3], ['wheelbarrow', -6.8, -18.6, .4], ['ladder', -11.6, -16.6, .3], ['ropeCoil', 12.0, -.95], ['anchor', 13.4, -4.4, -.5], ['buoys', 8.3, -1.0, .2], ['flowerPot', -5.0, -7.0], ['flowerPot', -.2, -6.9, 1, .9],
+  ['bushA', -4.8, -11.6], ['bushB', -14.6, -12.4, 1], ['bushA', 12.8, -11.8, 2, .9], ['gorse', -11.6, -12.8], ['gorse', 7.6, -13.2, 1, 1.1], ['gorse', -.6, -21.8, 2], ['bushB', 8.0, -22.8, .5], ['pineA', -15.6, -14.4, .4], ['pineB', 15.8, -13.0, -.4], ['bushA', -15.2, -9.2, 1, 1.2], ['bushB', 15.4, -8.0, 1, 1.2], ['gorse', 17.0, -17.0, 0, 1.2], ['gorse', -17.6, -18.0, 0, 1.2],
 ];
-export const TREES: Place[] = [['pineA', -6.4, -22.0, .5], ['pineB', 6.8, -22.6, 1.7], ['pineA', 13.4, -15.4, 2.6, .9], ['pineB', -13.0, -27.4, .9]];
+export const TREES: Place[] = [['pineA', -6.4, -22.0, .5], ['pineB', 5.0, -23.9, 1.7], ['pineA', 13.4, -15.4, 2.6, .9], ['pineB', -13.0, -27.4, .9]];
 export const LAMPS: [number, number][] = [[-4.6, -2.3], [1.35, -7.7], [-1.0, -12.8], [8.2, -2.4]];
 export const JLAMPS: [number, number][] = [[10.5, 6], [10.5, 14], [10.5, 23]];
 /** Other places each neighbor drifts to in the course of a tide. The first is their usual spot in STAND. */

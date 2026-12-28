@@ -11,7 +11,7 @@ export interface Person { met: number; heart: number; scene: number; sday: numbe
 export interface Page { day: number; pic: string; lines: string[]; stamps: string[]; best?: string; weather: string; bands: number }
 export interface Loot { k: 'glass' | 'ing' | 'find' | 'part' | 'joke' | 'bait'; id: string; n: number }
 export interface Today {
-  plan: Plan; plan2?: Plan; done: string[]; clean: number; news: string[]; bundles: string[]; picked: number[]; fished: string[]; boat: number; casts: number; threw: number; favors: Record<string, 'asked' | 'ready' | 'done'>; talked: string[]; scenes: string[]; stamps: string[]; signed: boolean; night: boolean; door?: boolean; market: string[]; sat?: boolean; creelDone?: boolean; gift?: boolean; met: string[]; glassN: number; dives?: number; been: string[]; best?: string; fedTank?: boolean; room?: boolean; turn?: number; spoke?: string[];
+  plan: Plan; plan2?: Plan; done: string[]; clean: number; news: string[]; bundles: string[]; picked: number[]; fished: string[]; boat: number; casts: number; threw: number; favors: Record<string, 'asked' | 'ready' | 'done'>; talked: string[]; scenes: string[]; stamps: string[]; signed: boolean; night: boolean; door?: boolean; market: string[]; sat?: boolean; creelDone?: boolean; gift?: boolean; met: string[]; glassN: number; dives?: number; lit?: number[]; been: string[]; best?: string; fedTank?: boolean; room?: boolean; turn?: number; spoke?: string[];
 }
 export interface Save {
   v: number; seed: number; born: number; day: number; days: number; clock: number; tide: 'day' | 'night'; glass: number; earned: number;
