@@ -33,7 +33,7 @@ export const UPGRADES: Upgrade[] = [
 export interface Project { id: string; name: string; glass: number; days: number }
 /** Small works for the street. Each is visible the next morning. */
 export const PROJECTS: Project[] = [
-  { id: 'lamps', name: 'Lamps along the wall', glass: 60, days: 1 }, { id: 'bench', name: 'A bench facing the sea', glass: 90, days: 2 }, { id: 'boxes', name: 'Flower boxes', glass: 140, days: 5 }, { id: 'bunting', name: 'Bunting across the street', glass: 200, days: 9 },
-  { id: 'garden', name: 'Kitchen gardens', glass: 320, days: 16 }, { id: 'trees', name: 'Wind-bent pines', glass: 450, days: 26 }, { id: 'jettylamps', name: 'Lamps for the jetty', glass: 600, days: 36 }, { id: 'paint', name: 'Fresh paint for every door', glass: 900, days: 55 }, { id: 'birdbath', name: 'A bath for the gulls', glass: 1200, days: 75 }, { id: 'lights', name: 'Lights on every roof', glass: 2000, days: 110 },
+  { id: 'lamps', name: 'Lamps along the wall', glass: 60, days: 1 }, { id: 'kettle', name: 'A kettle by the bench', glass: 90, days: 2 }, { id: 'boxes', name: 'Flower boxes', glass: 140, days: 5 }, { id: 'bunting', name: 'Bunting across the street', glass: 200, days: 9 },
+  { id: 'garden', name: 'Kitchen gardens', glass: 320, days: 16 }, { id: 'trees', name: 'Wind-bent pines', glass: 450, days: 26 }, { id: 'jettylamps', name: 'Lamps for the jetty', glass: 600, days: 36 }, { id: 'buoys', name: 'Painted floats along the jetty', glass: 900, days: 55 }, { id: 'birdbath', name: 'A bath for the gulls', glass: 1200, days: 75 }, { id: 'lights', name: 'Lights on every roof', glass: 2000, days: 110 },
 ];
 export const BAITS = { worm: { name: 'Lugworm cast', cost: 0 }, mussel: { name: 'Mussel', cost: 2 }, bread: { name: 'Café bread', cost: 2 }, feather: { name: 'Feather lure', cost: 3 } } as const; export type Bait = keyof typeof BAITS;

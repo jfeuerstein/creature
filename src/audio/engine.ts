@@ -34,6 +34,12 @@ export class Engine {
     if (n >= MAX_VOICES) { if (!weak || weak.p > p) { this.dropped++; return false; } weak.g.gain.setTargetAtTime(0, when, 0.012); try { weak.src.stop(when + 0.07); } catch { /* already stopped */ } weak.end = when; this.dropped++; n--; }
     this.peakVoices = Math.max(this.peakVoices, n + 1); void end; return true;
   }
+  /** Phrases are planned ahead and can pile up on each other, so each tick the least important voices over the limit are let go. */
+  trim(): void {
+    const t = this.now, live = this.voices.filter((x) => x.start < t + 0.1 && x.end > t); if (live.length <= MAX_VOICES) return;
+    live.sort((x, y) => x.p - y.p || x.end - y.end);
+    for (const x of live.slice(0, live.length - MAX_VOICES)) { const at = Math.max(t, x.start); x.g.gain.cancelScheduledValues(at); x.g.gain.setTargetAtTime(0, at, 0.012); try { x.src.stop(at + 0.07); } catch { /* already stopped */ } x.end = at + 0.07; this.dropped++; }
+  }
   /** A rendered sound straight to the effects bus. */
   shot(key: string, o: Shot = {}): Voice | null {
     const s = this.bank.get(key), c = this.ctx; if (!s) return null; const t = Math.max(o.when ?? 0, this.now), rate = o.rate ?? 1, end = t + s.buf.duration / rate; if (!this.room(t, end, o.p ?? 4)) return null;
