@@ -7,34 +7,34 @@ const T = `
 seaSlater|Sea slater|Ligia oceanica|1|PSAW|dark|c|coax|20-30|.7|
 roughPeriwinkle|Rough periwinkle|Littorina saxatilis|1|PSAW||c|lift|4-16|.1|
 sandHopper|Sand hopper|Talitrus saltator|1|PSA|dark|c|dig|10-20|.8|
-bristletail|Bristletail|Petrobius maritimus|1|S||c|coax|10-17|.9|
+bristletail|Bristletail|Petrobius maritimus|1|PS||c|coax|10-17|.9|
 acornBarnacle|Acorn barnacle|Semibalanus balanoides|1|PSAW||c|coax|5-15|.5|
 razorClam|Razor clam|Ensis magnus|2|PSAW||u|dig|90-200|.8|
 commonCockle|Common cockle|Cerastoderma edule|2|PSAW||c|dig|20-50|.3|
-brownShrimp|Brown shrimp|Crangon crangon|2|PSA||c|sweep|30-85|.6|
+brownShrimp|Brown shrimp|Crangon crangon|2|PSAW||c|sweep|30-85|.6|
 maskedCrab|Masked crab|Corystes cassivelaunus|2|PS||u|dig|20-40|.5|
 lesserWeever|Lesser weever|Echiichthys vipera|2|S||u|follow|70-150|.6|
-sandGoby|Sand goby|Pomatoschistus minutus|2|PS||c|lift|40-95|.6|
-youngFlounder|Young flounder|Platichthys flesus|2|PS||c|follow|40-120|.7|
+sandGoby|Sand goby|Pomatoschistus minutus|2|PSAW||c|lift|40-95|.6|
+youngFlounder|Young flounder|Platichthys flesus|2|PSW||c|follow|40-120|.7|
 seaMouse|Sea mouse|Aphrodita aculeata|2|WA|storm|r|follow|80-180|.2|
-glassPrawn|Glass prawn|Palaemon elegans|3|PSA||c|sweep|25-63|.5|
+glassPrawn|Glass prawn|Palaemon elegans|3|PSAW||c|sweep|25-63|.5|
 flatTopshell|Flat topshell|Steromphala umbilicalis|3|PSAW||c|lift|10-22|.1|
 dogWhelk|Dog whelk|Nucella lapillus|3|PSAW||c|lift|18-42|.1|
 seaSpider|Sea spider|Pycnogonum litorale|3|P||r|coax|8-18|.3|
 cushionStar|Cushion star|Asterina gibbosa|3|PSAW||c|lift|15-50|.1|
 shoreCrab|Shore crab|Carcinus maenas|3|PSAW||c|lift|20-90|.7|
-rockGoby|Rock goby|Gobius paganellus|3|PSA||c|coax|50-120|.7|
-wormPipefish|Worm pipefish|Nerophis lumbriciformis|3|PS||u|sweep|70-170|.3|
+rockGoby|Rock goby|Gobius paganellus|3|PSAW||c|coax|50-120|.7|
+wormPipefish|Worm pipefish|Nerophis lumbriciformis|3|PSA||u|sweep|70-170|.3|
 peaCrab|Pea crab|Pinnotheres pisum|4|A||r|coax|6-14|.8|
 commonStarfish|Common starfish|Asterias rubens|4|PSAW||c|lift|60-300|.1|
-brittleStar|Brittle star|Ophiothrix fragilis|4|PSAW||c|lift|40-120|.6|
+brittleStar|Brittle star|Ophiothrix fragilis|4|PSAW||c|coax|40-120|.6|
 porcelainCrab|Porcelain crab|Porcellana platycheles|4|PSAW||c|lift|8-15|.5|
 scaleWorm|Scale worm|Harmothoe impar|4|PSAW||u|lift|12-25|.5|
 butterfish|Butterfish|Pholis gunnellus|4|W||u|lift|90-250|.9|
 chiton|Chiton|Lepidochitona cinerea|4|PSAW||c|lift|10-24|.1|
 seaHare|Sea hare|Aplysia punctata|5|PS||u|follow|60-200|.3|
 seaStickleback|Sea stickleback|Spinachia spinachia|5|P||u|coax|80-190|.6|
-velvetSwimmingCrab|Velvet swimming crab|Necora puber|5|SA||c|coax|40-90|.8|
+velvetSwimmingCrab|Velvet swimming crab|Necora puber|5|SAW||c|coax|40-90|.8|
 squatLobster|Squat lobster|Galathea squamifera|5|WA||u|coax|25-65|.9|
 longSpinedSeaScorpion|Long-spined sea scorpion|Taurulus bubalis|5|W||u|lift|70-170|.4|
 lumpsucker|Lumpsucker|Cyclopterus lumpus|5|W||r|coax|80-500|.2|
@@ -82,3 +82,16 @@ export const CREATURES: Creature[] = T.trim().split('\n').map((l, n) => {
   return { id, n, name, latin, zone, seasons, need, rarity: rarity as Creature['rarity'], verb: verb as Verb, min, max, nerves: +nerves, bait: bait ? bait.split(' ') : [] };
 });
 export const CREATURE: Record<string, Creature> = Object.fromEntries(CREATURES.map((c) => [c.id, c]));
+
+/** how each one takes to being met, once found: see scenes/meet.ts */
+export type Kind = 'run' | 'open' | 'pull' | 'shy' | 'hide' | 'swim';
+const LIST: Record<Kind, string> = {
+  run: 'seaSlater sandHopper bristletail shoreCrab velvetSwimmingCrab maskedCrab porcelainCrab squatLobster edibleCrab peaCrab butterfish',
+  open: 'acornBarnacle starSeaSquirt stalkedJellyfish lightBulbSeaSquirt cupCoral deadMansFingers queenScallop',
+  pull: 'razorClam commonCockle lumpsucker blueRayedLimpet chiton congerEel',
+  shy: 'roughPeriwinkle flatTopshell dogWhelk seaSpider cushionStar commonStarfish brittleStar scaleWorm seaHare seaLemon graySeaSlug cowrie spiderCrab commonSunstar cottonSpinner seaMouse',
+  hide: 'sandGoby rockGoby lesserWeever youngFlounder longSpinedSeaScorpion curledOctopus thornbackRay redGurnard anglerfish seaStickleback',
+  swim: '',
+};
+const KIND: Record<string, Kind> = {}; for (const k of Object.keys(LIST) as Kind[]) for (const id of LIST[k].split(' ')) if (id) KIND[id] = k;
+export const kindOf = (id: string): Kind => KIND[id] ?? 'swim';

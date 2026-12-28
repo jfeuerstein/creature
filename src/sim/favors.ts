@@ -12,9 +12,9 @@ export function possible(s: Save, f: FavorT): boolean {
     case 'creature': if (/^[1-7]$/.test(a)) return zoneOpen(s, a) && plan.spots.some((q) => String(q.zone) === a); if (a === 'Q') return true; return plan.spots.some((q) => q.c === a) || plan.shadows.some((q) => q.c === a); case 'glaze': return !!s.glazes[a]; case 'look': return !!PLACES[a] && (a !== 'street' || s.days > 14); case 'lift': case 'glass': case 'weed': return true; default: return false;
   }
 }
-export function pickFavors(s: Save, all: FavorT[]): string[] {
-  const r = new Rng(hash(s.seed, s.day, 'fav')); const n = s.days < 3 ? 1 : s.days < 12 ? 2 : 3; const out: FavorT[] = []; const pool = all.filter((f) => possible(s, f) && (s.flags['f:' + f.id] ?? -99) < s.day - 21);
-  const kinds = new Set<string>(); for (let i = 0; i < n; i++) { const f = r.weighted(pool, (f) => (out.some((o) => o.who === f.who) ? 0 : 1) * (kinds.has(f.kind) ? .15 : 1) * (s.flags['f:' + f.id] ? .35 : 1.4) * (f.kind === 'pot' && !homePots(s).length ? .5 : 1) * (s.days < 4 && ['lift', 'glass', 'deliver', 'weed'].includes(f.kind) ? 2.5 : 1)); if (!f) break; out.push(f); kinds.add(f.kind); } return out.map((f) => f.id);
+export function pickFavors(s: Save, all: FavorT[], busy: (who: string) => boolean = () => false): string[] {
+  const r = new Rng(hash(s.seed, s.day, 'fav')); const n = s.days < 2 ? 1 : s.days < 12 ? 2 : 3; const out: FavorT[] = []; const pool = all.filter((f) => possible(s, f) && (s.flags['f:' + f.id] ?? -99) < s.day - 21);
+  const kinds = new Set<string>(); for (let i = 0; i < n; i++) { const f = r.weighted(pool, (f) => (out.some((o) => o.who === f.who) ? 0 : busy(f.who) ? .08 : 1) * (kinds.has(f.kind) ? .15 : 1) * (s.flags['f:' + f.id] ? .35 : 1.4) * (f.kind === 'pot' && !homePots(s).length ? .5 : 1) * (s.days < 4 && ['lift', 'glass', 'deliver', 'weed'].includes(f.kind) ? 2.5 : 1)); if (!f) break; out.push(f); kinds.add(f.kind); } return out.map((f) => f.id);
 }
 /** Is the thing asked for in hand? Returns what would be handed over. */
 export function favorReady(s: Save, f: FavorT): { ok: boolean; pot?: Pot; find?: string } {

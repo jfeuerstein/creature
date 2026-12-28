@@ -1,6 +1,6 @@
 // Six ways to be with an animal, one for each kind of temper. Close.ts finds it; this is what happens between the two of you.
 import * as T from 'three';
-import { CREATURE } from '../content/creatures';
+import { CREATURE, kindOf, type Kind } from '../content/creatures';
 import { Actor, has } from '../render/models';
 import { creatureAct } from '../render/puppet';
 import { Rng } from '../sim/rng';
@@ -9,18 +9,7 @@ import { h } from '../ui/ui';
 import type { Meeting as Set3 } from './close';
 
 const V = T.Vector3; const clamp = (x: number, a: number, b: number) => Math.max(a, Math.min(b, x)); const ease = (t: number) => t * t * (3 - 2 * t); const TAU = Math.PI * 2;
-export type Kind = 'run' | 'open' | 'pull' | 'shy' | 'hide' | 'swim';
 export interface Area { x0: number; x1: number; z0: number; z1: number }
-const LIST: Record<Kind, string> = {
-  run: 'seaSlater sandHopper bristletail shoreCrab velvetSwimmingCrab maskedCrab porcelainCrab squatLobster edibleCrab peaCrab butterfish',
-  open: 'acornBarnacle starSeaSquirt stalkedJellyfish lightBulbSeaSquirt cupCoral deadMansFingers queenScallop',
-  pull: 'razorClam commonCockle lumpsucker blueRayedLimpet chiton congerEel',
-  shy: 'roughPeriwinkle flatTopshell dogWhelk seaSpider cushionStar commonStarfish brittleStar scaleWorm seaHare seaLemon graySeaSlug cowrie spiderCrab commonSunstar cottonSpinner seaMouse',
-  hide: 'sandGoby rockGoby lesserWeever youngFlounder longSpinedSeaScorpion curledOctopus thornbackRay redGurnard anglerfish seaStickleback',
-  swim: '',
-};
-const KIND: Record<string, Kind> = {}; for (const k of Object.keys(LIST) as Kind[]) for (const id of LIST[k].split(' ')) if (id) KIND[id] = k;
-export const kindOf = (id: string): Kind => KIND[id] ?? 'swim';
 /** what the top of the screen says: the feeling, and how, until you know */
 export const SAY: Record<Kind, [string, string]> = {
   run: ['It runs from your thumb', 'Use that. Drive it into the ring of stones.'],

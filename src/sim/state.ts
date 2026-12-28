@@ -33,7 +33,10 @@ export function newSave(now: Date, seed = hash(now.getTime(), Math.random())): S
   s.today = blank(s); return s;
 }
 function blank(s: Save): Today { return { plan: makePlan(s, 'day'), done: [], clean: 0, news: [], bundles: [], picked: [], fished: [], boat: 0, casts: 0, threw: 0, favors: {}, talked: [], scenes: [], stamps: [], signed: false, night: false, market: [], met: [], glassN: 0, been: [] }; }
-export function bandsToday(s: Save) { if (s.tide === 'night') return Math.max(2, bandsOpen(s.day) - 1); return s.days <= 3 ? Math.max(bandsOpen(s.day), 3 + (s.days > 1 ? 1 : 0)) : bandsOpen(s.day); }
+/** how far the water goes out, today or some days on. The moon decides, but the first week is arranged: each new stretch of shore is certain to be dry on the day it opens. */
+export const OPENS: Record<number, number> = { 4: 4, 5: 8 };
+export function bandsOn(s: Save, ahead = 0) { const n = s.days + ahead, b = bandsOpen(s.day + ahead); if (n < OPENS[4]) return 3; if (n < OPENS[5]) return n < OPENS[4] + 2 ? 4 : Math.min(4, Math.max(3, b)); return n < OPENS[5] + 2 ? Math.max(5, b) : Math.max(3, b); }
+export function bandsToday(s: Save) { return s.tide === 'night' ? Math.max(2, bandsOn(s) - 1) : bandsOn(s); }
 export const wx = (s: Save): Weather => (s.days === 1 ? 'clear' : weather(s.day, s.seed));
 export const wxTomorrow = (s: Save): Weather => weather(s.day + 1, s.seed);
 

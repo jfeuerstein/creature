@@ -1,6 +1,6 @@
 // Leaning in: the small sets where the touching happens. One finger, six touches, and then the look.
 import * as T from 'three';
-import { CREATURE } from '../content/creatures';
+import { CREATURE, kindOf } from '../content/creatures';
 import { MAT, U } from '../render/clay';
 import { G, groundMaterial } from '../render/ground';
 import { Actor, has } from '../render/models';
@@ -12,7 +12,7 @@ import { FEEL } from '../feel';
 import { h } from '../ui/ui';
 import { ICON } from '../ui/icons';
 import type { Game, Mode } from '../game';
-import { kindOf, manner, SAY, type Area, type Manner } from './meet';
+import { manner, SAY, type Area, type Manner } from './meet';
 
 const V = T.Vector3; const clamp = (x: number, a: number, b: number) => Math.max(a, Math.min(b, x)); const ease = (t: number) => t * t * (3 - 2 * t);
 export interface Look { ok: boolean; calm: number; stay: number }
