@@ -1,10 +1,10 @@
 // Photographs laid down on a table one after another: a month at the end of a month, the year at the end of everything.
-import type { Game } from '../game'; import * as Cal from '../sim/cal'; import * as Store from '../store'; import { sightPhoto } from '../sim/sights'; import { SIGHT_TEXT } from '../content/sights'; import { esc, h } from './ui';
+import type { Game } from '../game'; import * as Cal from '../sim/cal'; import * as Store from '../store'; import { sightPhoto } from '../sim/sights'; import { SIGHT_TEXT } from '../content/sights'; import { seaPhoto } from '../sim/sea'; import { SEA_TEXT } from '../content/sea'; import { esc, h } from './ui';
 export interface Print { day: number; src: string; say: string }
 /** every photograph taken between two days, in order */
 export async function printsOf(g: Game, from: number, to: number): Promise<Print[]> {
-  const s = g.save, page = new Map(s.log.map((p) => [p.day, p] as const)), days = Array.from({ length: Math.max(0, to - from + 1) }, (_, i) => from + i), seen = new Map(Object.entries(s.sights).map(([id, v]) => [v.day, id] as const));
-  const all = await Promise.all(days.map(async (day) => { const id = seen.get(day); const src = (id && await Store.getPhoto(sightPhoto(id))) || await Store.getPhoto(day); return src ? { day, src, say: id ? SIGHT_TEXT[id]?.name ?? '' : page.get(day)?.lines[0] ?? '' } : null; })); return all.filter((x): x is Print => !!x);
+  const s = g.save, page = new Map(s.log.map((p) => [p.day, p] as const)), days = Array.from({ length: Math.max(0, to - from + 1) }, (_, i) => from + i), seen = new Map([...Object.entries(s.sights).map(([id, v]) => [v.day, { k: sightPhoto(id), t: SIGHT_TEXT[id]?.name ?? '' }] as const), ...Object.entries(s.sea).map(([id, d]) => [d, { k: seaPhoto(id), t: SEA_TEXT[id]?.name ?? '' }] as const)]);
+  const all = await Promise.all(days.map(async (day) => { const id = seen.get(day); const src = (id && await Store.getPhoto(id.k)) || await Store.getPhoto(day); return src ? { day, src, say: id ? id.t : page.get(day)?.lines[0] ?? '' } : null; })); return all.filter((x): x is Print => !!x);
 }
 /** at most n of them, spread over the whole time, with the first and the last */
 export const thin = (l: Print[], n: number) => l.length <= n ? l : Array.from({ length: n }, (_, i) => l[Math.round(i * (l.length - 1) / (n - 1))]);

@@ -1,6 +1,10 @@
 // One place to ask for words. Falls back to something plain when a line is missing.
 import { LEFT_OUT, NUDGE } from './sights'; import { CREATURE } from './creatures'; import { Rng } from '../sim/rng'; import { OCC_TEXT } from './more'; import { YEAR } from '../sim/long'; import { parseStory, merge, type Story } from './script';
 const mod = Object.values(import.meta.glob('./text.ts', { eager: true }))[0] as any ?? {}; const raw = import.meta.glob('./story/*.txt', { eager: true, query: '?raw', import: 'default' }) as Record<string, string>;
+const odd = Object.values(import.meta.glob('./oddtext.ts', { eager: true }))[0] as { ODD_TEXT: Record<string, { tag: string; title: string; lines: string[]; soon: string[] }>; ODD_SAY: Record<string, string> } | undefined;
+/** what there is to say about a familiar animal that is not as usual */
+export const oddWords = (id: string, k: string, seed: number, again = false) => { const t = odd?.ODD_TEXT[k] ?? { tag: k, title: k, lines: ['You have not seen one do that.'], soon: ['Somebody you know is not quite as usual.'] }, nm = low(CREATURE[id]?.name ?? id), fill = (s: string) => s.replace(/\b([Aa]) \{it\}/g, (_, a) => a + (/^[aeiou]/.test(nm) ? 'n ' : ' ') + nm).replaceAll('{it}', nm); const own = odd?.ODD_SAY[`${id}:${k}`]; return { tag: t.tag, title: fill(t.title), line: fill(own && !again ? own : t.lines[seed % t.lines.length]), soon: fill(t.soon[seed % t.soon.length]) }; };
+const low = (s: string) => (/^(Montagu|Devonshire)/.test(s) ? s : s[0].toLowerCase() + s.slice(1));
 export const STORY: Story = merge(Object.entries(raw).map(([k, v]) => parseStory(v, k)));
 export const SCENE = Object.fromEntries(STORY.scenes.map((s) => [s.id, s]));
 export const NAMES: Record<string, string> = { pell: 'Pell', wick: 'Wick', ines: 'Ines', sepple: 'Mr. Sepple', bram: 'Bram', otto: 'Otto', june: 'June', hobb: 'Hobb', quill: 'Dr. Quill', dot: 'Dot', tuck: 'Tuck', fen: 'Fen', smalls: 'the Smalls', marguerite: 'Marguerite' };

@@ -1,23 +1,23 @@
 // Everything the game remembers, and the only code that changes it.
 import { BOOK, CREATURE, CREATURES } from '../content/creatures';
 import { ALL_FINDS, FINDS, GLAZE_LOOK, GLAZES, ING, MACHINES, PROJECTS, UPGRADES, glazeKey, type Ing, type Machine } from '../content/goods';
-import { bandsOpen, dayOf, season, weather, type Weather } from './cal';
+import { bandsOpen, dayOf, season, strength, weather, type Weather } from './cal';
 import { Rng, hash } from './rng';
-import { inSeason, makePlan, planDive, type Plan, type Spot } from './plan'; import { look, mend, putUp, weekly, type Asked, type News, type Study } from './long';
+import { oddsOf, type Odd } from '../content/odd'; import { inSeason, makePlan, planDive, type Plan, type Spot } from './plan'; import { look, mend, putUp, weekly, type Asked, type News, type Study } from './long';
 
 export interface Cre { met: number; clean: number; best: number; first: number; notes: number; last: number }
 export interface Pot { id: number; r: number[]; h: number; glaze: string; finish: string; name: string; day: number; to?: string; sold?: boolean; shape: string; score: number }
 export interface Person { met: number; heart: number; scene: number; sday: number; talk: number; said: string[]; pot?: number }
 export interface Page { day: number; pic: string; lines: string[]; stamps: string[]; best?: string; weather: string; bands: number }
-export interface Loot { k: 'glass' | 'ing' | 'find' | 'part' | 'joke' | 'bait'; id: string; n: number }
+export interface Loot { k: 'glass' | 'ing' | 'find' | 'part' | 'joke' | 'bait' | 'plate'; id: string; n: number }
 export interface Today {
   sight?: boolean; sightN?: boolean; plan: Plan; plan2?: Plan; done: string[]; clean: number; news: string[]; bundles: string[]; picked: number[]; fished: string[]; boat: number; casts: number; threw: number; favors: Record<string, 'asked' | 'ready' | 'done'>; talked: string[]; scenes: string[]; stamps: string[]; signed: boolean; night: boolean; door?: boolean; market: string[]; sat?: boolean; creelDone?: boolean; gift?: boolean; met: string[]; glassN: number; dives?: number; lit?: number[]; been: string[]; best?: string; fedTank?: boolean; room?: boolean; turn?: number; spoke?: string[];
 }
 export interface Save {
   v: number; seed: number; born: number; day: number; days: number; clock: number; tide: 'day' | 'night'; glass: number; earned: number;
   cre: Record<string, Cre>; finds: Record<string, number>; gave: Record<string, string>; ing: Record<string, number>; bait: Record<string, number>; glazes: Record<string, number>; pots: Pot[]; potN: number; shelf: (string | null)[];
-  parts: Record<string, number>; got: string[]; kiln: Pot[]; opened: Pot[]; ups: string[]; pend: string[]; projects: string[]; tanks: ({ id: string; since: number; mm: number } | null)[]; creel: { bait: string; slot: string; day: number } | null; haul: { id: string; mm: number }[] | null;
-  ppl: Record<string, Person>; mail: string[]; read: string[]; doors: number; doorDay: number; kept: Record<string, 'up' | 'sea'>; flags: Record<string, number>; log: Page[]; today: Today; away: number; quiet: number; visitors: { n: number; glass: number; fav: string } | null; bucket: { id: string; mm: number }[];
+  parts: Record<string, number>; got: string[]; kiln: Pot[]; opened: Pot[]; ups: string[]; pend: string[]; projects: string[]; tanks: ({ id: string; since: number; mm: number; odd?: Odd } | null)[]; creel: { bait: string; slot: string; day: number } | null; haul: { id: string; mm: number }[] | null;
+  ppl: Record<string, Person>; mail: string[]; read: string[]; doors: number; doorDay: number; kept: Record<string, 'up' | 'sea'>; flags: Record<string, number>; log: Page[]; today: Today; away: number; quiet: number; visitors: { n: number; glass: number; fav: string } | null; bucket: { id: string; mm: number; odd?: Odd }[]; odd: Record<string, number>; sea: Record<string, number>;
   works: string[]; pads: Record<string, string>; paint: Record<string, number>; stands: (number | null)[]; page: { week: number; offer: string[] } | null; study: Study | null; plates: Record<string, number>; orders: Asked[]; sent: Record<string, number>; reply: number[]; marks: Record<string, number>; rooms: Record<number, number>; sights: Record<string, { day: number; last: number; n: number }>; occ: Record<string, number>; wear: string[]; on: Record<'hat' | 'neck' | 'coat', string>; hung: string[]; rail: { day: number; ids: string[] } | null; jokes: number[]; set: { music: number; sfx: number; slow: boolean; text: number; left: boolean; look: number };
 }
 
@@ -60,6 +60,8 @@ export function wake(s: Save, now: Date, letters: { id: string; needs: string[] 
   for (let i = 0; i < nl && pool.length; i++) { const l = pool.splice(i === 0 ? 0 : r.int(0, Math.min(5, pool.length - 1)), 1)[0]; s.mail.push(l.id); m.letters.push(l.id); }
   m.week = weekly(s, gap); for (const i of m.week.reply) s.mail.push('reply:' + i); if (m.week.order !== null) s.mail.push('order:' + m.week.order); s.today = blank(s); return m;
 }
+/** The tide goes out twice on big tides, for everybody after three weeks, and every day once the harbor clock runs. */
+export const nightOpen = (s: Save) => s.days >= 3 && (s.days >= 20 || built(s, 'harborClock') || strength(s.day) > .38);
 /** The second low water of the same day: darker, shorter, with the animals that hide from the sun. */
 export function nightTide(s: Save) { if (s.today.night) return false; s.tide = 'night'; s.clock = 0; s.today.night = true; s.today.plan2 = makePlan(s, 'night'); return true; }
 export const planNow = (s: Save) => (s.tide === 'night' && s.today.plan2 ? s.today.plan2 : s.today.plan);
@@ -77,6 +79,10 @@ export function meet(s: Save, id: string, mm: number, calm: number, stay = 1): M
   const rare = { c: 0, u: 2, r: 5 }[CREATURE[id].rarity]; const glass = (first ? 6 : 2) + rare + (record ? 3 : 0) + (note === 4 ? 6 : 0); earn(s, glass); s.today.met.push(id);
   return { part, first, note, record, notes: c.notes, stars: Math.min(3, Math.floor(c.clean / 2) + (c.notes === 7 ? 1 : 0)), glass, prev, near };
 }
+/** Seen like this for the first time? Remembered apart from the notes: a year of these is never owed, only met. */
+export function meetOdd(s: Save, id: string, k: Odd): { first: boolean; glass: number; n: number; of: number; all: number } {
+  const key = `${id}:${k}`, first = !s.odd[key]; if (first) { s.odd[key] = s.day || 1; s.today.news.push('odd:' + key); } s.flags['odd:' + k] = s.day; const glass = (first ? 8 : 3) + (k === 'holding' ? 10 : 0) + (first && (k === 'white' || k === 'half') ? 12 : 0); earn(s, glass); const l = oddsOf(id); return { first, glass, n: l.filter((q) => s.odd[`${id}:${q}`]).length, of: l.length, all: Object.keys(s.odd).length };
+}
 /** An animal shows its secret only to somebody it has met often enough, and calmly at least once. */
 export const TRUST = 4; export const trust = (c: Cre) => c.met >= TRUST && c.clean >= 1;
 export const isNew = (s: Save, id: string) => !s.cre[id];
@@ -90,6 +96,7 @@ export const STAMPS = ['shore', 'strand', 'water', 'favor', 'clay'];
 export function take(s: Save, l: Loot) {
   if (l.k === 'glass') earn(s, l.n); else if (l.k === 'ing') s.ing[l.id] = (s.ing[l.id] ?? 0) + l.n; else if (l.k === 'bait') s.bait[l.id] = (s.bait[l.id] ?? 0) + l.n;
   else if (l.k === 'find') { if (!s.finds[l.id] && !s.gave[l.id]) s.today.news.push('find:' + l.id); s.finds[l.id] = (s.finds[l.id] ?? 0) + 1; }
+  else if (l.k === 'plate') { s.flags['plate:' + l.id] = s.day || 1; s.today.news.push('number:' + l.id); }
   else if (l.k === 'part') { if (!s.got.includes(l.id)) { s.got.push(l.id); s.today.news.push('part:' + l.id); } }
 }
 export function currentMachine(s: Save): Machine | null { return MACHINES.find((m) => (s.parts[m] ?? 0) < 5 && (m !== 'tideBell' || s.doors >= 24)) ?? null; }
@@ -124,7 +131,7 @@ const PAIRS: [string, string, string][] = [['peaCrab', 'commonStarfish', 'The cr
 export function pairNow(s: Save) { const h = s.tanks.map((t) => t?.id); return PAIRS.filter(([a, b]) => h.includes(a) && h.includes(b)); }
 export function appeal(s: Save) { let a = 0; for (const t of s.tanks) if (t) a += { c: 3, u: 5, r: 9 }[CREATURE[t.id].rarity] + bits(s.cre[t.id]?.notes ?? 0) - Math.min(3, Math.floor((s.day - t.since) / 9)); a += pairNow(s).length * 6; for (const k of s.shelf) if (k?.startsWith('pot:')) a += 1 + (s.pots.find((p) => p.id === +k.slice(4))?.score ?? 0) * .22; else if (k) a += 1.5; if (s.ups.includes('terrace')) a += 8; if (s.projects.includes('bunting')) a += 3; if (s.projects.includes('boxes')) a += 2; return Math.max(0, a); }
 function museum(s: Save, r: Rng) { const a = appeal(s); const guests = s.tanks.filter(Boolean) as { id: string }[]; if (!guests.length) return null; const n = Math.max(1, Math.round(a * .45 * r.range(.8, 1.25))); const g = Math.round(Math.pow(a, .82) * .95 * r.range(.85, 1.2)) + (s.visitors?.glass ?? 0); return { n, glass: g, fav: r.pick(guests).id }; }
-export function settle(s: Save, id: string, mm: number) { if (GIANT.has(id) || s.tanks.some((t) => t?.id === id)) return false; const i = s.tanks.indexOf(null); if (i < 0) return false; s.tanks[i] = { id, since: s.day, mm }; return true; }
+export function settle(s: Save, id: string, mm: number, odd?: Odd) { if (GIANT.has(id) || s.tanks.some((t) => t?.id === id)) return false; const i = s.tanks.indexOf(null); if (i < 0) return false; s.tanks[i] = { id, since: s.day, mm, ...(odd ? { odd } : {}) }; return true; }
 export function release(s: Save, i: number) { s.tanks[i] = null; }
 export function canBuy(s: Save, x: { id: string; glass: number; days: number }) { return s.glass >= x.glass && s.days >= x.days; }
 export function buyUpgrade(s: Save, id: string) { const u = UPGRADES.find((x) => x.id === id)!; if (!canBuy(s, u) || s.ups.includes(id) || s.pend.includes('up:' + id)) return false; s.glass -= u.glass; s.pend.push('up:' + id); return true; }
@@ -150,7 +157,10 @@ export function talk(s: Save, who: string) { const p = person(s, who); const fir
 
 // ------------------------------------------------------------ doorways
 export function doorToday(s: Save) { return s.doors < 24 && !s.today.door && s.tide === 'day' && s.days >= 5 && ((bandsToday(s) >= 7 && s.day - s.doorDay >= 9) || (built(s, 'divingBell') && s.day - s.doorDay >= 14)); }
-export function openDoor(s: Save) { s.doors++; s.doorDay = s.day; s.today.door = true; s.today.news.push('door:' + s.doors); return s.doors; }
+/** each doorway sends its number up the beach a week or so before it can be reached */
+export const plateDue = (s: Save) => { const n = s.doors + 1; return n <= 24 && s.days >= 7 && s.day - s.doorDay >= 4 && !s.flags['plate:' + n] ? n : 0; };
+export const doorIn = (s: Save) => { for (let i = 0; i <= 40; i++) if (bandsOn(s, i) >= 7 && s.day + i - s.doorDay >= 9 && (i || !s.today.door)) return i; return -1; };
+export function openDoor(s: Save) { s.doors++; s.flags['plate:' + s.doors] ??= s.day || 1; s.doorDay = s.day; s.today.door = true; s.today.news.push('door:' + s.doors); return s.doors; }
 
 // ------------------------------------------------------------ the count of 365
 export function tally(s: Save) { const notes = BOOK.reduce((a, c) => a + bits(s.cre[c.id]?.notes ?? 0), 0); const parts = MACHINES.reduce((a, m) => a + (s.parts[m] ?? 0), 0); const finds = ALL_FINDS.filter((f) => s.finds[f] || s.gave[f]).length; const gl = GLAZES.filter((g) => s.glazes[g]).length; return { notes, parts, finds, glazes: gl, doors: s.doors, page: s.flags.page ? 1 : 0, total: notes + parts + finds + gl + s.doors + (s.flags.page ? 1 : 0) }; }

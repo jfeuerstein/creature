@@ -1,0 +1,103 @@
+// Things seen from the rowing boat, once each. You glide up quietly, then keep still and watch. Tone: docs/WRITING.md
+export interface SeaText { id: string; name: string; hello: string; card: string; say: string[]; soon: string; talk?: { who: string; t: string } }
+
+/** hello: top of the screen, setting out. card: afterward. say: the page of the log. soon: the night before. talk: a day later */
+export const SEA_TEXT: Record<string, SeaText> = {
+  // The first voyage, always.
+  village: {
+    id: 'village', name: 'All of It at Once',
+    hello: 'Out past the bar. Then ship the oars, and turn round.',
+    card: 'The whole village is about as big as your hand, and every window in it is lit. One of them is yours, and you had not left a light on.',
+    say: ['You could cover all of them with one mitten. You tried it, and took it away again', 'Somebody was putting supper on. You could see the smoke', 'One of those lights was yours'],
+    soon: 'The boat is ready. You have never once seen the village from the outside.',
+    talk: { who: 'june', t: 'I did your window last, so that you\'d see one come on. ... What do we look like, from the dark?' },
+  },
+  gannets: {
+    id: 'gannets', name: 'The Folding Birds',
+    hello: 'Big white birds, a long way up. Keep your hat on.',
+    card: 'A gannet folds itself up and goes in at sixty miles an hour. It has no nostrils on the outside, and you can see the sense of that.',
+    say: ['One of them folded up, and the sea went bang', 'They came up looking as if they had only bent down for something', 'You kept your hat on. You held it on'],
+    soon: 'There are people out there who drop in without knocking.',
+    talk: { who: 'bram', t: 'Head first? Into it? All the way under? ... And nobody\'s making them? I need to sit down.' },
+  },
+  doorGull: {
+    id: 'doorGull', name: 'Not at Home',
+    hello: 'There is something flat ahead. Somebody is on it.',
+    card: 'It was a front door once, with two screw holes where the number had been, and a gull asleep in the middle. You went round by the side.',
+    say: ['A front door went by, lying down', 'You thought of knocking', 'The gull opened one eye, saw that it was only you, and shut it'],
+    soon: 'Somebody out there has found somewhere to lie down.',
+    talk: { who: 'hobb', t: 'Three hinges, or two? ... No. I only wondered. They float, doors. I\'ve always liked that about them.' },
+  },
+  eiders: {
+    id: 'eiders', name: 'Well, I Never',
+    hello: 'Listen. Somebody is being talked about.',
+    card: 'Eiders spend the winter at sea in a crowd, saying "ah-OOH" to each other, like aunts who have just been told something. You were what they had been told.',
+    say: ['Forty ducks said "ah-OOH," all at once', 'You checked your buttons', 'Whatever it was, they had heard it was you'],
+    soon: 'There is talk, out past the bar.',
+    talk: { who: 'pell', t: 'Eiders? I tried them on the post for a week. Every letter was delivered. Aloud.' },
+  },
+  bellBuoy: {
+    id: 'bellBuoy', name: 'By Itself',
+    hello: 'Something is ringing. It is not the pan.',
+    card: 'It marks a rock. The swell tips it and it rings, whatever the tide is doing, and there is no rope on it, and nobody has to remember.',
+    say: ['There was a bell, and nobody near it', 'It rang, and thought about it, and rang again', 'You looked back at the village. One window had been shut'],
+    soon: 'There is something past the bar that has never learned to tell the time.',
+    talk: { who: 'wick', t: 'One hears it when the wind is south, keeper. I get up and shut the window. ... It is the draft.' },
+  },
+  floe: {
+    id: 'floe', name: 'A Very Small Island',
+    hello: 'Something white, going the same way as you.',
+    card: 'The seal had its head and its tail up in the air, both at once, to keep them out of the cold. It could have got off at any time.',
+    say: ['A piece of ice went by, with a seal on it', 'It was the shape of a banana, and did not care to discuss it', 'It was getting smaller. The ice, that is'],
+    soon: 'It is cold enough for there to be an island.',
+    talk: { who: 'wick', t: 'Ice, four feet by three, one aboard, no lights. I have put it down under shipping.' },
+  },
+  puffins: {
+    id: 'puffins', name: 'Mouthfuls',
+    hello: 'Small round birds, in a great hurry.',
+    card: 'A puffin can hold ten fish in its beak, side by side, and open it for the next one without dropping any. It looks sorry about something the whole time.',
+    say: ['You said good morning. It had nine fish in its mouth, and could not', 'They fly like people who have left something on the stove', 'One of them landed twice. The first time was to find out where the water was'],
+    soon: 'Somebody out there is bringing home the supper.',
+    talk: { who: 'ines', t: 'Ten fish, and it carries them home in its mouth? All that way? ... And what does it have for itself?' },
+  },
+  lightship: {
+    id: 'lightship', name: 'Good Evening, Over There',
+    hello: 'A red ship, a long way off. It is not going anywhere.',
+    card: 'A lightship has a lamp, an anchor and no engine, and stays where it is, so that everybody else can tell where they are. Somebody on it held up a mug to you.',
+    say: ['Somebody waved. It was a mug', 'You had no mug with you, so you waved an oar', 'It was too far to shout. You both had a drink instead'],
+    soon: 'A long way out, somebody is putting a kettle on.',
+    talk: { who: 'wick', t: 'I have been saying good night to that lamp for years, keeper. ... He has a mug? What color is it?' },
+  },
+  aurora: {
+    id: 'aurora', name: 'Green',
+    hello: 'Turn the lantern down. Farther. Now look up.',
+    card: 'It happens about sixty miles up, and makes no noise at all. It was also in the puddle in the bottom of the boat.',
+    say: ['The sky went green, and moved', 'You put the lantern out, so as not to interrupt', 'The oars were green. So was the tea'],
+    soon: 'Wrap up well. There may be something on.',
+    talk: { who: 'sepple', t: 'The entire sky? In green? ... And did it carry it off?' },
+  },
+  whale: {
+    id: 'whale', name: 'Up, and Then Down',
+    hello: 'There is a smooth place on the water. Wait by it.',
+    card: 'A whale puts its tail up when it means to go straight down. This one was as wide as the café, and it went in like a hand into a pocket.',
+    say: ['The sea breathed out. It had been eating herring', 'A tail went up, and stood there, and went down', 'Afterward the water was flat, as if somebody had ironed it'],
+    soon: 'Something large is passing through, and would sooner that nobody made a fuss.',
+    talk: { who: 'bram', t: 'How big? ... Bigger than I told you mine was? ... Then it\'s the same one. It\'s grown.' },
+  },
+  bottles: {
+    id: 'bottles', name: 'Forty Bottles',
+    hello: 'A clinking noise, some way ahead.',
+    card: 'There were forty, all standing up, all going the same way at the same speed. You stopped, and let them cross.',
+    say: ['Forty bottles went by, upright, in no particular order', 'There was nothing in any of them. You looked in several', 'The last one was a little way behind. You waited for that one, too'],
+    soon: 'You may have to give way to something.',
+    talk: { who: 'pell', t: 'Forty, and not a message in one of them? ... Then that\'s an outing. Good for them.' },
+  },
+  moonroad: {
+    id: 'moonroad', name: 'Right Up to the Boat',
+    hello: 'There is a road on the water. It seems to be yours.',
+    card: 'It runs from the moon to whoever is looking at it. Everybody on the quay had one too, and each of them thought that it stopped at their own feet.',
+    say: ['The light came right up to the side of the boat', 'You put one hand in it. It was as cold as the rest', 'It came home with you, and stopped at the steps'],
+    soon: 'The moon will be up tonight, and pointing.',
+    talk: { who: 'fen', t: 'It came to me as well. I was on the step. So it goes to everybody. ... It must get so tired.' },
+  },
+};
