@@ -20,7 +20,7 @@ export const GLAZE_LOOK: Record<string, [string, string, number, 'drip' | 'speck
   'glass+slate': ['#7FA8B8', '#DDEBEA', .9, 'band'], 'glass+salt': ['#B9E2DE', '#F4D9E2', 1, 'bloom'], 'slate+salt': ['#56647A', '#D9DDF0', .8, 'crackle'],
 };
 export const MACHINES = ['rowBoat', 'handCart', 'shipLantern', 'weatherVane', 'divingBell', 'harmonium', 'cafeStove', 'printPress', 'copperBath', 'harborClock', 'orrery', 'tideBell'] as const; export type Machine = (typeof MACHINES)[number];
-export const MACHINE_AT: Record<Machine, [number, number, number]> = { rowBoat: [6.4, 3.0, 2.6], handCart: [1.7, -14.3, .5], shipLantern: [6.8, -1.6, 0], weatherVane: [9.8, -11.6, -.2], divingBell: [12.4, -2.9, -.3], harmonium: [10.6, -7.6, -.5], cafeStove: [11.6, -5.0, -.6], printPress: [5.2, -14.2, -.3], copperBath: [-12.4, -2.2, .4], harborClock: [2.6, -1.7, 0], orrery: [-1.2, -17.4, 0], tideBell: [-6.9, -1.6, 0] };
+export const MACHINE_AT: Record<Machine, [number, number, number]> = { rowBoat: [6.4, 3.0, 2.6], handCart: [1.7, -14.3, .5], shipLantern: [6.8, -1.6, 0], weatherVane: [9.8, -11.6, -.2], divingBell: [12.4, -2.9, -.3], harmonium: [10.6, -7.6, -.5], cafeStove: [11.6, -5.0, -.6], printPress: [5.2, -14.2, -.3], copperBath: [-12.4, -2.2, .4], harborClock: [5.3, -1.6, 0], orrery: [-1.2, -17.4, 0], tideBell: [-6.9, -1.6, 0] };
 export interface Upgrade { id: string; name: string; note: string; glass: number; days: number }
 export const UPGRADES: Upgrade[] = [
   { id: 'loft', name: 'Loft shelves', note: 'A dormer, a wall of shelves, and a better view of the weather.', glass: 220, days: 3 },
