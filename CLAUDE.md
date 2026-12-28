@@ -21,7 +21,7 @@ A portrait life sim in TypeScript and three.js. Read [docs/DESIGN.md](docs/DESIG
 
 - `src/sim/` is the rules: pure, seeded, no screen. `plan.ts` decides a day (animals, bundles, fish), `state.ts` holds the save and everything that changes it, `cal.ts` tides, seasons and weather.
 - `src/content/` is what exists: animals, goods, map, and the story in `story/*.txt` (its little language is explained in WRITING.md and parsed by `script.ts`).
-- `src/scenes/` is what you touch: `shore.ts` the walkable world, `close.ts` the close-ups, `quay.ts` fishing and rowing, `wheel.ts` pottery, `house.ts`, `doorway.ts`.
+- `src/scenes/` is what you touch: `shore.ts` the walkable world, `close.ts` the close-ups, `sights.ts` the things that happen once, `dress.ts` what the keeper wears, `quay.ts` fishing and rowing, `wheel.ts` pottery, `house.ts`, `doorway.ts`.
 - `src/render/` is the look: `clay.ts` patches every material with thumbprints, soft light and water; `puppet.ts` moves everything at 12 poses a second.
 - `src/game.ts` joins them. `src/feel.ts` holds every number that decides how touch feels.
 

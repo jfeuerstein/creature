@@ -274,6 +274,8 @@ A normal visit earns 60 to 130 glass, more as the year goes on: from the strandl
 
 **Hobb’s order book** is where most glass goes. From day 16 he draws a new page every Monday: three pieces for the street, chosen from 60. There are 36 pieces for twelve spots, so each spot can be changed again and again, plus painted roofs and stands for your own pots. A daily player owns all 60 in about a year, somebody who comes five days a week about 50.
 
+**The hat rail** is where the rest goes. From the second day a hat and one other thing hang outside, at 20 to 120 glass, with a slip pinned on in a very fine hand. There are 27 hats, 9 things for the neck and 13 coats. Six of the hats cannot be bought and turn up after something you did. Each one has a neighbor with an opinion about it. The mirror at home keeps them all.
+
 There is no second currency, no shop with real money and nothing to buy outside the game.
 
 ## The village and its people
@@ -297,7 +299,7 @@ Ten neighbors live up the hill, and each one wants something and is the main thi
 
 **Every arc is twelve short scenes.** Nobody gives more than one scene a visit, and after the first two, scenes for one neighbor sit at least three weeks apart. In the simulated year a daily player saw 117 of the 120. When an arc ends, that neighbor stops handing out lines and starts living differently, which you can see from the street.
 
-**No neighbor’s own species is ever collected.** Wild anemones in the pools are Ines’s cousins. You can say hello to them.
+**No neighbor’s own species is in the Book.** Wild anemones in the pools are Ines’s cousins, and you can say hello to them. Eight animals were left out of the Book for being common, and four of those are somebody’s kin. Dr. Quill would rather not discuss it.
 
 ### The street that isn’t there anymore
 
@@ -369,6 +371,8 @@ Collecting carries about six weeks. These carry the rest, and all of them are in
 | What | How often | Why it pulls |
 | --- | --- | --- |
 | Hobb’s order book | A new page every Monday | You change what the village looks like, and you can change your mind |
+| The hat rail | Something new every day | Small, cheap, and people talk about it |
+| Small things that happen once | Most visits in the first month, then now and then | You can't look them up, and you can't have them again |
 | Orders for a particular pot | One or two a week | The wheel gets a question to answer |
 | Dr. Quill’s question | Most days from the second week | You go and look at an animal you already know |
 | Twelve village dates | One a month | Something to do that exists on no other day, and a keepsake with the year on it |
