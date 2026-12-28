@@ -1,0 +1,35 @@
+# Working on Slackwater
+
+A portrait life sim in TypeScript and three.js. Read [docs/DESIGN.md](docs/DESIGN.md) for what it is, [docs/DECISIONS.md](docs/DECISIONS.md) for calls already made, [docs/WRITING.md](docs/WRITING.md) before writing any line a character says.
+
+## Commands
+
+| | |
+| --- | --- |
+| `npm run dev` | dev server on 5173; `/viewer.html?pack=c1&a=shoreCrab` shows a model |
+| `npm run check` | types |
+| `npm test` | rules, a simulated year for three kinds of player, script checks, sound |
+| `npm run build` | release in `dist/`, with the offline worker |
+| `node tools/offline.mjs` | opens the build, cuts the network, opens it again |
+| `tools/draft.sh` | stable copy on 5180 for playing while files change |
+| `tools/open.sh 7001 fresh` | a phone you can hold from a terminal; see [tools/PLAYING.md](tools/PLAYING.md) |
+| `tools/monkeys.sh 40 "- 1" "d30 2"` | random players looking for crashes |
+| `SAVES=1 npx vitest run tests/year.test.ts -t saves` | sample saves from day 3 to day 350 in `.shots/saves` |
+| `tools/blender.sh art/village.py` | sculpt a pack; writes `public/models/<pack>.glb` |
+
+## Shape of the code
+
+- `src/sim/` is the rules: pure, seeded, no screen. `plan.ts` decides a day (animals, bundles, fish), `state.ts` holds the save and everything that changes it, `cal.ts` tides, seasons and weather.
+- `src/content/` is what exists: animals, goods, map, and the story in `story/*.txt` (its little language is explained in WRITING.md and parsed by `script.ts`).
+- `src/scenes/` is what you touch: `shore.ts` the walkable world, `close.ts` the close-ups, `quay.ts` fishing and rowing, `wheel.ts` pottery, `house.ts`, `doorway.ts`.
+- `src/render/` is the look: `clay.ts` patches every material with thumbprints, soft light and water; `puppet.ts` moves everything at 12 poses a second.
+- `src/game.ts` joins them. `src/feel.ts` holds every number that decides how touch feels.
+
+## Rules
+
+- Simulation stays separate from rendering, and random choices come from `Rng`, never `Math.random`, in `src/sim/`.
+- Nothing punishes a missed day. No streaks, no timers to pay past, no currency for money.
+- Any change to rates or rewards: run `npm test` and read the table the year simulation prints.
+- Look at pictures of what you changed before calling it done. Close-ups must be finishable by `auto` in the play tool.
+- Models: Blender metres x 10 = game units, facing -Y, base at z 0, moving parts as child nodes named `<asset>.<part>`; variants start with `_` families such as `mouth_smile` ([docs/ART.md](docs/ART.md)).
+- No files from other games, no downloaded art, music or fonts beyond the two in `package.json`.
