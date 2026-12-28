@@ -6,7 +6,7 @@ import { MACHINES, MACHINE_AT } from '../content/goods';
 import { CREATURE } from '../content/creatures';
 import { G, groundMaterial, height, poolMaterial, seaMesh } from '../render/ground';
 import { MAT, U } from '../render/clay';
-import { Actor, has, scatter } from '../render/models';
+import { Actor, has, scatter, sweep } from '../render/models';
 import { Puppet, creatureAct } from '../render/puppet';
 import { Rng, hash } from '../sim/rng';
 import { SLOTS, zoneOpen, type Spot } from '../sim/plan';
@@ -79,7 +79,7 @@ export class Shore implements Mode {
 
   // -------------------------------------------------------------- things that depend on the save
   refresh() {
-    const s = this.g.save, g = this.g; this.town.clear(); this.daily.clear(); this.dcols = []; this.things = []; this.trails = []; this.glass = []; this.signs = []; this.people.clear(); this.lampPts = []; this.spin = []; this.works = []; this.folk = []; this.markers.clear(); const r = new Rng(hash(s.seed, s.day)); const has1 = (p: string) => s.projects.includes(p);
+    const s = this.g.save, g = this.g; sweep(this.town); sweep(this.daily); this.town.clear(); this.daily.clear(); this.dcols = []; this.things = []; this.trails = []; this.glass = []; this.signs = []; this.people.clear(); this.lampPts = []; this.spin = []; this.works = []; this.folk = []; this.markers.clear(); const r = new Rng(hash(s.seed, s.day)); const has1 = (p: string) => s.projects.includes(p);
     this.roofs = BUILDINGS.map((b) => [b[1], b[2]] as [number, number]); for (const b of BUILDINGS) { const a = this.put(b); if (!a) continue; paint(a, b[0], s.paint[b[0]]); if (b[0] === 'tideHouse') for (let i = 1; i <= 6; i++) { const u = a.part('up' + i); if (u) u.visible = s.ups.includes(['loft', 'tankroom', 'kiln2', 'terrace', 'lantern', 'slipway'][i - 1]); } if (b[0] === 'lighthouse') { const l = a.part('lamp'); if (l) this.spin.push(l); } }
     for (const p of PROPS) { this.put(p); if (['barrel', 'crates', 'netRack', 'signpost', 'tideBoard', 'noticeBoard'].includes(p[0])) this.dcols.push({ x: p[1], z: p[2], r: .55 }); } if (has1('trees')) TREES.forEach((p) => this.put(p));
     const lampAt = (x: number, z: number, y: number) => { const a = this.put(['lampPost', x, z, 0]); if (a) { a.position.y = y; this.lampPts.push(new V(x, y + 2.5, z)); } this.dcols.push({ x, z, r: .3 }); }; LAMPS.slice(0, has1('lamps') ? 4 : 1).forEach(([x, z]) => lampAt(x, z, groundY(x, z))); if (has1('jettylamps')) JLAMPS.forEach(([x, z]) => lampAt(x, z, 0)); else lampAt(10.5, 23, 0);

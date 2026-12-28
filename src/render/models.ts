@@ -54,6 +54,8 @@ export class Actor extends T.Group {
   reset() { for (const [k, r] of this.rest) { const n = this.parts.get(k)!; n.position.copy(r.p); n.quaternion.copy(r.q); n.scale.set(1, 1, 1); } }
 }
 export const has = (a: string) => assets.has(a);
+/** give back the memory of everything made on the spot in here (pots, sand, strings). Model shapes are shared and stay; anything still in use is simply sent to the screen again. */
+export function sweep(o: T.Object3D) { o.traverse((n) => { const m = n as T.Mesh; if (m.geometry && !m.geometry.userData.real) m.geometry.dispose(); if ((n as T.InstancedMesh).isInstancedMesh) (n as T.InstancedMesh).dispose(); }); }
 
 /** Merge many still copies of one model into instanced draws. */
 export function scatter(asset: string, mats: T.Matrix4[], still = true) {
