@@ -1,6 +1,7 @@
 const S = (b: string, v = '0 0 40 40') => `<svg viewBox="${v}" fill="none" stroke-linecap="round" stroke-linejoin="round">${b}</svg>`; const I = '#2F2924', R = '#BE4E31', G = '#E3A93C', T = '#2F7F7A', C = '#F6ECD8', B = '#8CD0C6';
 export const ICON: Record<string, string> = {
   log: S(`<path d="M7 9c5-2 9-1 13 2 4-3 8-4 13-2v22c-5-2-9-1-13 2-4-3-8-4-13-2z" fill="${R}" stroke="${I}" stroke-width="2.6"/><path d="M20 11v22M11 15c2-.5 4-.3 6 .6M11 20c2-.5 4-.3 6 .6M23 15.600c2-.9 4-1.100 6-.6M23 20.600c2-.9 4-1.100 6-.6" stroke="${C}" stroke-width="2.200"/>`),
+  sofa: S(`<path d="M9 18v-5c0-3 2-5 5-5h12c3 0 5 2 5 5v5" fill="${R}" stroke="${I}" stroke-width="2.6"/><path d="M5 20c0-4 6-4 6 0v5h18v-5c0-4 6-4 6 0v9c0 1-1 2-2 2H7c-1 0-2-1-2-2z" fill="${G}" stroke="${I}" stroke-width="2.6"/><path d="M9 31v3M31 31v3" stroke="${I}" stroke-width="2.8"/>`),
   bag: S(`<path d="M8 15c0-1 1-2 2-2h20c1 0 2 1 2 2l2 16c0 2-1 3-3 3H9c-2 0-3-1-3-3z" fill="${G}" stroke="${I}" stroke-width="2.6"/><path d="M14 17v-5c0-7 12-7 12 0v5" stroke="${I}" stroke-width="2.6"/><circle cx="20" cy="24" r="3" fill="${I}"/>`),
   glass: S(`<path d="M9 22c-1-7 6-13 13-12 7 1 11 7 9 13-2 7-8 9-14 8-5-1-7-4-8-9z" fill="${B}" stroke="${I}" stroke-width="2.600"/><path d="M16 18c1-2 3-3 5-3" stroke="#fff" stroke-width="3"/>`),
   x: S(`<path d="M9 9l22 22M31 9L9 31" stroke="${I}" stroke-width="6"/>`), back: S(`<path d="M26 7L12 20l14 13" stroke="${I}" stroke-width="6"/>`), next: S(`<path d="M6 12l14 16 14-16z" fill="${R}"/>`),
