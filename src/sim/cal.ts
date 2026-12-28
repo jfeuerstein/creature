@@ -30,5 +30,7 @@ export function weather(day: number, seed = 0): Weather {
   const w: Record<Weather, number> = { clear: 5 - front * 1.6, cloud: 3, wind: 1.6 + front * .5, rain: 1.7 + front * 1.2, fog: s === 'A' || s === 'P' ? 1.3 : .6, storm: Math.max(0, front - .75) * (s === 'A' || s === 'W' ? 2.6 : 1), snow: s === 'W' ? .8 : 0 };
   return r.weighted(Object.keys(w) as Weather[], (k) => w[k])!;
 }
+/** the weather over one keeper's shore. The first day is clear, and in the first week it never rains two days running */
+export function sky(s: { born: number; seed: number }, day: number): Weather { const n = day - s.born, w = weather(day, s.seed), wet = (x: Weather) => x === 'rain' || x === 'storm' || x === 'fog'; if (n === 0) return 'clear'; return n > 0 && n < 8 && wet(w) && wet(sky(s, day - 1)) ? (hash('dry', s.seed, day) % 2 ? 'cloud' : 'clear') : w; }
 export const WX_NAME: Record<Weather, string> = { clear: 'Clear', cloud: 'High cloud', wind: 'Fresh wind', rain: 'Rain', fog: 'Sea fog', storm: 'Storm', snow: 'Snow' };
 export function nextWhere(day: number, f: (d: number) => boolean, max = 60) { for (let i = 1; i <= max; i++) if (f(day + i)) return i; return -1; }

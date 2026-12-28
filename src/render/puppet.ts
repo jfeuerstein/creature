@@ -40,7 +40,7 @@ export class Puppet {
 
 const SOFT = ['feet', 'arms', 'crown', 'tent', 'polyp1', 'polyp2', 'polyp3', 'polyp4', 'polyp5', 'polyp6', 'polyp7', 'polyp8', 'polyp9'];
 /** how far something stuck to a rock has come out: 0 is shut. Called after creatureAct */
-export function shutTo(a: Actor, o: number) { const k = Math.max(.06, o * o * (3 - 2 * o)); for (const n of SOFT) { const p = a.part(n); if (p) { const w = .3 + k * .7; if (n === 'arms' || n === 'crown') p.scale.set(w, k, w); else p.scale.set(p.scale.x * w, p.scale.y * k, p.scale.z * w); p.visible = o > .04; } } const v = a.part('valveT'); if (v) v.rotation.x *= k; }
+export function shutTo(a: Actor, o: number) { const k = Math.max(.06, o * o * (3 - 2 * o)); for (const n of SOFT) { const p = a.part(n); if (p) { const w = .3 + k * .7; if (n === 'arms' || n === 'crown') p.scale.set(w, k, w); else p.scale.set(p.scale.x * w, p.scale.y * k, p.scale.z * w); p.visible = o > .04; } } const v = a.part('valveT'); if (v) v.rotation.x = v.rotation.x * k - .42 * k; if (a.asset === 'stalkedJellyfish') { const r = a.children[0]; if (r) r.scale.set(r.scale.x * (.5 + k * .5), r.scale.y * (1.25 - k * .25), r.scale.z * (.5 + k * .5)); } }
 /** idle life for an animal: whatever parts it has, they move */
 export function creatureAct(a: Actor, time: number, act: { move?: number; fear?: number; seed?: number; swim?: boolean } = {}) {
   const t = twos(time), m = act.move ?? 0, f = act.fear ?? 0, sd = act.seed ?? 0, rate = 1 + m * 2.5 + f * 2; const rot = (n: string, x: number, y: number, z: number) => { const p = a.part(n); if (p) p.rotation.set(x, y, z); };

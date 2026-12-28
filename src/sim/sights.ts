@@ -1,6 +1,6 @@
 // Sights: small things that happen on the shore once. One turns up on any day that would otherwise hold nothing the player has never seen.
 import map from '../content/map.json';
-import { season, weather } from './cal';
+import { season, sky } from './cal';
 import { Rng, hash } from './rng';
 import type { Save } from './state';
 
@@ -44,7 +44,7 @@ const SLOTS = map.slots as { id: string; zone: number; x: number; z: number; t: 
 /** could this one happen on that day? `day` and `n` let the good-night card look one day ahead */
 function fits(s: Save, x: SightDef, day: number, n: number, night: boolean) {
   if (!!x.night !== night || n < x.from || !x.seasons.includes(season(day))) return false; if (x.after && (!s.sights[x.after] || day - s.sights[x.after].day < 30)) return false;
-  if (x.id === 'ice' && ['rain', 'storm'].includes(weather(day, s.seed))) return false; return true;
+  if (x.id === 'ice' && ['rain', 'storm'].includes(sky(s, day))) return false; return true;
 }
 /** Which sight, if any, a day holds. `fresh` is how many animals the player has never met are out. */
 export function sightOn(s: Save, day: number, n: number, bands: number, fresh: number, night = false): { id: string; again: boolean } | null {

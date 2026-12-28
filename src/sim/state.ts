@@ -1,7 +1,7 @@
 // Everything the game remembers, and the only code that changes it.
 import { BACK } from '../content/replies'; import { BOOK, CREATURE, CREATURES } from '../content/creatures';
 import { ALL_FINDS, FINDS, GLAZE_LOOK, GLAZES, ING, MACHINES, PROJECTS, UPGRADES, glazeKey, type Ing, type Machine } from '../content/goods';
-import { bandsOpen, dayOf, season, strength, weather, type Weather } from './cal';
+import { bandsOpen, dayOf, season, sky, strength, type Weather } from './cal';
 import { Rng, hash } from './rng';
 import { oddsOf, type Odd } from '../content/odd'; import { inSeason, makePlan, planDive, type Plan, type Spot } from './plan'; import { comfort, type Home } from './home'; import { look, mend, putUp, weekly, type Asked, type News, type Study } from './long';
 
@@ -11,7 +11,7 @@ export interface Person { met: number; heart: number; scene: number; sday: numbe
 export interface Page { day: number; pic: string; lines: string[]; stamps: string[]; best?: string; weather: string; bands: number }
 export interface Loot { k: 'glass' | 'ing' | 'find' | 'part' | 'joke' | 'bait' | 'plate' | 'bottle'; id: string; n: number }
 export interface Today {
-  sight?: boolean; sightN?: boolean; /** what you have touched in the old street */ deep?: string[]; plan: Plan; plan2?: Plan; done: string[]; clean: number; news: string[]; bundles: string[]; picked: number[]; fished: string[]; boat: number; casts: number; threw: number; favors: Record<string, 'asked' | 'ready' | 'done'>; talked: string[]; scenes: string[]; stamps: string[]; signed: boolean; night: boolean; door?: boolean; market: string[]; sat?: boolean; creelDone?: boolean; gift?: boolean; met: string[]; glassN: number; dives?: number; lit?: number[]; been: string[]; best?: string; fedTank?: boolean; room?: boolean; turn?: number; spoke?: string[]; guest?: boolean;
+  sight?: boolean; sightN?: boolean; /** how rare the day's picture is */ shot?: number; /** what you have touched in the old street */ deep?: string[]; plan: Plan; plan2?: Plan; done: string[]; clean: number; news: string[]; bundles: string[]; picked: number[]; fished: string[]; boat: number; casts: number; threw: number; favors: Record<string, 'asked' | 'ready' | 'done'>; talked: string[]; scenes: string[]; stamps: string[]; signed: boolean; night: boolean; door?: boolean; market: string[]; sat?: boolean; creelDone?: boolean; gift?: boolean; met: string[]; glassN: number; dives?: number; lit?: number[]; been: string[]; best?: string; fedTank?: boolean; room?: boolean; turn?: number; spoke?: string[]; guest?: boolean;
 }
 export interface Save {
   v: number; seed: number; born: number; day: number; days: number; clock: number; tide: 'day' | 'night'; glass: number; earned: number;
@@ -30,7 +30,7 @@ export const GIANT = new Set(['harborPorpoise', 'baskingShark', 'congerEel', 'an
 
 export function newSave(now: Date, seed = hash(now.getTime(), Math.random())): Save {
   const day = dayOf(now); const s: Save = {
-    v: 1, seed, born: day, day, days: 1, clock: 0, tide: 'day', glass: 0, earned: 0, cre: {}, finds: {}, gave: {}, ing: { ash: 1, copper: 1 }, bait: { worm: 99 }, glazes: {}, pots: [], potN: 0, shelf: Array(12).fill(null), parts: {}, got: [], kiln: [], opened: [], ups: [], pend: [], projects: [], tanks: Array(4).fill(null), creel: null, haul: null,
+    v: 1, seed, born: day, day, days: 1, clock: 0, tide: 'day', glass: 0, earned: 0, cre: {}, finds: {}, gave: {}, ing: { ash: 1, copper: 1, shell: 1 }, bait: { worm: 99 }, glazes: {}, pots: [], potN: 0, shelf: Array(12).fill(null), parts: {}, got: [], kiln: [], opened: [], ups: [], pend: [], projects: [], tanks: Array(4).fill(null), creel: null, haul: null,
     ppl: {}, mail: [], read: [], wrote: {}, doors: 0, doorDay: -99, kept: {}, flags: {}, log: [], today: null as any, away: 0, quiet: 0, visitors: null, bucket: [], set: { music: .7, sfx: .8, slow: false, text: 1, left: false, look: 1 },
   } as any as Save; mend(s);
   s.today = blank(s); return s;
@@ -40,8 +40,8 @@ function blank(s: Save): Today { return { plan: makePlan(s, 'day'), done: [], cl
 export const OPENS: Record<number, number> = { 4: 4, 5: 8 };
 export function bandsOn(s: Save, ahead = 0) { const n = s.days + ahead, b = bandsOpen(s.day + ahead); if (n < OPENS[4]) return 3; if (n < OPENS[5]) return n < OPENS[4] + 2 ? 4 : Math.min(4, Math.max(3, b)); return n < OPENS[5] + 2 ? Math.max(5, b) : Math.max(3, b); }
 export function bandsToday(s: Save) { return s.tide === 'night' ? Math.max(2, bandsOn(s) - 1) : bandsOn(s); }
-export const wx = (s: Save): Weather => (s.days === 1 ? 'clear' : weather(s.day, s.seed));
-export const wxTomorrow = (s: Save): Weather => weather(s.day + 1, s.seed);
+export const wx = (s: Save): Weather => (s.days === 1 ? 'clear' : sky(s, s.day));
+export const wxTomorrow = (s: Save): Weather => sky(s, s.day + 1);
 
 // ------------------------------------------------------------ a new day
 export interface Morning { fresh: boolean; away: number; pots: Pot[]; haul: { id: string; mm: number }[]; visitors: Save['visitors']; habit: string[]; built: string[]; letters: string[]; week?: News }

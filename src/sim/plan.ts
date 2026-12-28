@@ -2,7 +2,7 @@
 import { CREATURES, CREATURE, kindOf, type Creature, type Verb } from '../content/creatures';
 import { ALL_FINDS, FINDS, ING, ING_DAY } from '../content/goods';
 import map from '../content/map.json';
-import { season, weather, dateOf } from './cal';
+import { season, sky, dateOf } from './cal';
 import { Rng, hash } from './rng';
 import { bandsOn, bits, built, OPENS, plateDue, nextPart, sizeOf, type Loot, type Save } from './state'; import { midOf } from './long'; import { placeSight, sightOn, type SightSpot } from './sights'; import { ODDS, oddsOf, type Odd } from '../content/odd'; import { about, palKind, palToday, type PalKind } from './pals';
 
@@ -21,7 +21,7 @@ export function zoneOpen(s: Save, z: string) {
 const LEAD: Record<string, number> = {}; for (const [q, was] of [['P', 'W'], ['S', 'P'], ['A', 'S'], ['W', 'A']]) { const l = CREATURES.filter((c) => c.seasons.includes(q) && !c.seasons.includes(was)).sort((a, b) => (hash('lead', a.id) % 997) - (hash('lead', b.id) % 997)); l.forEach((c, i) => (LEAD[c.id] = Math.round((i / Math.max(1, l.length - 1)) * 50))); }
 export const inSeason = (c: Creature, day: number) => c.seasons.includes(season(day)) || c.seasons.includes(season(day + (LEAD[c.id] ?? 0)));
 export function canAppear(s: Save, c: Creature, tide: 'day' | 'night') {
-  if (!zoneOpen(s, c.zone)) return false; if (!inSeason(c, s.day) && !(built(s, 'copperBath') && c.seasons.includes('S') && hash(s.seed, s.day, c.id, 'bath') % 6 === 0)) return false; const w = weather(s.day, s.seed), y = weather(s.day - 1, s.seed);
+  if (!zoneOpen(s, c.zone)) return false; if (!inSeason(c, s.day) && !(built(s, 'copperBath') && c.seasons.includes('S') && hash(s.seed, s.day, c.id, 'bath') % 6 === 0)) return false; const w = sky(s, s.day), y = sky(s, s.day - 1);
   if (c.need === 'dark') return tide === 'night' || c.zone === 'Q' || c.zone === 'B'; if (c.need === 'storm') return w === 'storm' || y === 'storm' || w === 'wind' && y === 'wind'; if (c.need === 'rain') return w === 'rain' || w === 'storm'; return true;
 }
 export function want(s: Save, c: Creature) { const k = s.cre[c.id]; const n = k ? bits(k.notes) : 0; const nov = !k ? 2.8 : n < 3 ? 1.5 : .45; return { c: 1, u: .5, r: .2 }[c.rarity] * nov * (k && k.last === s.day ? .15 : k && s.day - k.last < 2 ? .3 : k && s.day - k.last < 4 ? .7 : 1) * (s.quiet >= 2 && !k ? 3 : 1); }
@@ -36,7 +36,7 @@ export const findsBy = (d: number) => 36 * Math.min(1, Math.pow(d / 335, .6));
 export const partsBy = (d: number) => (d < 30 ? 15 * Math.pow(d / 30, .85) : Math.min(60, 15 + (45 * (d - 30)) / 305));
 
 export function makePlan(s: Save, tide: 'day' | 'night'): Plan {
-  const r = new Rng(hash(s.seed, s.day, tide)); const w = s.days === 1 ? 'clear' : weather(s.day, s.seed); const storm = w === 'storm' || (s.days > 2 && weather(s.day - 1, s.seed) === 'storm');
+  const r = new Rng(hash(s.seed, s.day, tide)); const w = s.days === 1 ? 'clear' : sky(s, s.day); const storm = w === 'storm' || (s.days > 2 && sky(s, s.day - 1) === 'storm');
   const bands = tide === 'night' ? Math.max(2, bandsOn(s) - 1) : bandsOn(s);
   const open = SLOTS.filter((x) => x.zone <= bands && zoneOpen(s, String(x.zone))); const goal = Math.min(open.length, tide === 'night' ? 4 : 5 + (bands >= 5 ? 1 : 0) + (bands >= 7 ? 1 : 0)); const spots: Spot[] = []; const used = new Set<string>(); const verbs: Record<string, number> = {}, ways: Record<string, number> = {};
   const pool = CREATURES.filter((c) => c.zone !== 'Q' && c.zone !== 'B' && canAppear(s, c, tide)); const dark = pool.filter((c) => c.need === 'dark');

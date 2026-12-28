@@ -1,12 +1,12 @@
 // What there is to see from the rowing boat besides animals: twelve things, once each, the first of them certain.
-import { moonName, moon, season, weather } from './cal';
+import { moonName, moon, season, sky } from './cal';
 import { Rng, hash } from './rng';
 import type { Save } from './state';
 
 export interface SeaDef { id: string; seasons: string; ok?: (s: Save) => boolean }
 export const SEAS: SeaDef[] = [
   { id: 'village', seasons: 'PSAW' }, { id: 'eiders', seasons: 'W' }, { id: 'lightship', seasons: 'PSAW' }, { id: 'floe', seasons: 'W' }, { id: 'doorGull', seasons: 'PSAW', ok: (s) => s.doors > 0 }, { id: 'puffins', seasons: 'PS' }, { id: 'bellBuoy', seasons: 'PSAW' }, { id: 'gannets', seasons: 'S' },
-  { id: 'moonroad', seasons: 'PSAW', ok: (s) => /ull|ibbous/.test(moonName(moon(s.day))) && !['storm', 'fog', 'rain'].includes(weather(s.day, s.seed)) }, { id: 'aurora', seasons: 'WA', ok: (s) => !['storm', 'fog', 'rain', 'snow'].includes(weather(s.day, s.seed)) }, { id: 'whale', seasons: 'A' }, { id: 'bottles', seasons: 'PSAW' },
+  { id: 'moonroad', seasons: 'PSAW', ok: (s) => /ull|ibbous/.test(moonName(moon(s.day))) && !['storm', 'fog', 'rain'].includes(sky(s, s.day)) }, { id: 'aurora', seasons: 'WA', ok: (s) => !['storm', 'fog', 'rain', 'snow'].includes(sky(s, s.day)) }, { id: 'whale', seasons: 'A' }, { id: 'bottles', seasons: 'PSAW' },
 ];
 /** the first row out is always the village; after that, one trip in three or so holds something new until there is nothing new left */
 export function seaToday(s: Save): string | null {

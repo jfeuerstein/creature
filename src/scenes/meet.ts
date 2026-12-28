@@ -12,7 +12,7 @@ const V = T.Vector3; const clamp = (x: number, a: number, b: number) => Math.max
 export interface Area { x0: number; x1: number; z0: number; z1: number }
 /** what the top of the screen says: the feeling, and how, until you know */
 /** the ones that open and shut, each in its own words */
-export const SHUT: Record<string, string> = { acornBarnacle: 'Shut tight', sandMason: 'Down its own chimney', beadletAnemone: 'Closed, like a fist', starSeaSquirt: 'Every door shut', stalkedJellyfish: 'All its arms folded', lightBulbSeaSquirt: 'Lights on, doors shut', cupCoral: 'Drawn right in', deadMansFingers: 'Only fingers, so far', queenScallop: 'Shut, and listening' };
+export const SHUT: Record<string, string> = { acornBarnacle: 'Feet in, waiting', sandMason: 'Down its own chimney', beadletAnemone: 'Closed, like a fist', starSeaSquirt: 'Every door shut', stalkedJellyfish: 'All its arms folded', lightBulbSeaSquirt: 'Lights on, doors shut', cupCoral: 'Drawn right in', deadMansFingers: 'Only fingers, so far', queenScallop: 'Shut, and listening' };
 export const SAY: Record<Kind, [string, string]> = {
   run: ['It runs from your thumb', 'Use that. Drive it into the ring of stones.'],
   open: ['Shut tight', 'Tap when the ring closes, and a drop will fall.'],

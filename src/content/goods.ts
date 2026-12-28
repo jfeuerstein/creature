@@ -23,7 +23,7 @@ export const MACHINES = ['rowBoat', 'handCart', 'shipLantern', 'divingBell', 'we
 export const MACHINE_AT: Record<Machine, [number, number, number]> = { rowBoat: [7.0, 1.9, 1.9], handCart: [1.7, -14.3, .5], shipLantern: [6.8, -1.6, 0], weatherVane: [12.9, -11.9, -.2], divingBell: [12.7, -3.2, -.3], harmonium: [-9.4, -21.7, .3], cafeStove: [11.3, -8.2, -.5], printPress: [5.2, -14.2, -.3], copperBath: [-12.4, -2.2, .4], harborClock: [5.3, -1.6, 0], orrery: [2.0, -21.5, 0], tideBell: [-6.9, -1.6, 0] };
 export interface Upgrade { id: string; name: string; note: string; glass: number; days: number }
 export const UPGRADES: Upgrade[] = [
-  { id: 'loft', name: 'Loft shelves', note: 'A dormer, and two long boards over the bed with room for twelve more things.', glass: 220, days: 3 },
+  { id: 'loft', name: 'Loft shelves', note: 'A dormer, and room for twelve more things: along the beam, and over the bed.', glass: 220, days: 3 },
   { id: 'tankroom', name: 'Tank room', note: 'Four more tanks behind a big window on the street.', glass: 650, days: 10 },
   { id: 'kiln2', name: 'Second kiln', note: 'Two pots a night instead of one.', glass: 1300, days: 22 },
   { id: 'terrace', name: 'Roof garden', note: 'Beds for your planters. Visitors linger.', glass: 2400, days: 45 },
