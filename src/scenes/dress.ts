@@ -3,7 +3,7 @@ import * as T from 'three';
 import { Actor, has } from '../render/models'; import { COATS } from '../content/wear'; import type { Save } from '../sim/state';
 const V = T.Vector3; const lin = (h: string) => new T.Color(h), dir = (c: T.Color) => new V(c.r, c.g, c.b).normalize();
 /** the clay the coat is made of in art/player.py */
-const CLOTH = lin('#3E7E78'), CD = dir(CLOTH), CM = (CLOTH.r + CLOTH.g + CLOTH.b) / 3; const NO_HAIR = new Set<string>(['divingHelmet']);
+const CLOTH = lin('#3E7E78'), CD = dir(CLOTH), CM = (CLOTH.r + CLOTH.g + CLOTH.b) / 3; const NO_HAIR = new Set<string>();
 type Ground = { mesh: T.Mesh; geo: T.BufferGeometry };
 /** every triangle in four, so that a pattern has an edge to sit on */
 function finer(g: T.BufferGeometry): T.BufferGeometry {
@@ -23,8 +23,8 @@ function tint(a: Actor, coat: string) {
 }
 /** put these on, whatever was on before */
 export function dressKeeper(a: Actor, on: { hat: string; neck: string; coat: string }) {
-  const key = `${on.hat}|${on.neck}|${on.coat}`; if (a.userData.has === key) return; const old = (a.userData.has as string | undefined)?.split('|') ?? []; a.userData.has = key; const folk = (a.part('body')?.children.find((m) => (m as T.Mesh).isMesh) as T.Mesh | undefined)?.material;
-  const hang = (slot: 'hat' | 'neck', id: string, joint: string, own: string, first: string) => { if (old[slot === 'hat' ? 0 : 1] === id) return; const was = a.userData['w:' + slot] as T.Object3D | undefined; was?.removeFromParent(); const mine = a.part(own), on2 = a.part(joint); const ok = id !== first && has(id) && on2; if (mine) mine.visible = !ok; if (!ok) return; const h = new Actor(id); h.traverse((n) => { const m = n as T.Mesh; if (m.isMesh && m.userData.kind === 'clay' && folk) m.material = folk; }); on2!.add(h); a.userData['w:' + slot] = h; };
+  const key = `${on.hat}|${on.neck}|${on.coat}`; if (a.userData.has === key) return; const old = (a.userData.has as string | undefined)?.split('|') ?? []; a.userData.has = key;
+  const hang = (slot: 'hat' | 'neck', id: string, joint: string, own: string, first: string) => { if (old[slot === 'hat' ? 0 : 1] === id) return; const was = a.userData['w:' + slot] as T.Object3D | undefined; was?.removeFromParent(); const mine = a.part(own), on2 = a.part(joint); const ok = id !== first && has(id) && on2; if (mine) mine.visible = !ok; if (!ok) return; const h = new Actor(id).folk(); on2!.add(h); a.userData['w:' + slot] = h; };
   hang('hat', on.hat, 'head', 'hat', 'woolHat'); hang('neck', on.neck, 'body', 'scarf', 'scarf'); const hair = a.part('hair'); if (hair) hair.visible = !NO_HAIR.has(on.hat); if (old[2] !== on.coat && (old[2] || on.coat !== 'teal')) tint(a, on.coat);
 }
 /** a small keeper for pictures */

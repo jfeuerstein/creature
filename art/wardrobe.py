@@ -677,17 +677,16 @@ def lash(b, c, d, r, k=4, w=.032, col='#E9D9B4', n=8):
 PEGS = [(-.92, -.60, 1.62), (0, -.61, 1.64), (.91, -.60, 1.61)]; DROP = .66       # tips of the pegs; the inside of a hat is this far above the joint of the head
 @prop('pegRail')
 def peg_rail(n):
-    """three pegs under a bit of roof, and a tin for whatever you think is fair. Hang a hat on `peg1`..`peg3` with no transform: each turns about the place where the head would be"""
+    """three pegs on a board, and a tin for whatever you think is fair. Hang a hat on `peg1`..`peg3` with no transform: each turns about the place where the head would be"""
     b = Bag(n); R = random.Random(8); PL = '#7FB0A6'
     for s, h in ((-1, 2.52), (1, 2.50)):
         x = 1.36 * s; b.tube([(x + s * .08, .14, .06), (x + s * .01, .12, .55), (x - s * .035, .13, 1.2), (x + s * .02, .12, 1.8), (x, .12, h)], [.125, .100, .095, .090, .085], wood(), seg=7, per=2, grain=.09); b.dome((x - s * .10, .06, .95), (-s, -.6, .2), .045, .03, (DR3, .1), seg=6)
-        b.tube([(x - s * .02, .10, 2.02), (x - s * .20, .02, 2.24), (x - s * .40, -.06, 2.46)], [.055, .050, .050], wood(DR2, DR3), seg=5, per=1)      # a crooked brace under the roof
         for k in range(3): a = R.uniform(0, 6) + k * 2.1; bead(b, (x + s * .08 + .17 * math.cos(a), .12 + .15 * math.sin(a), .035), Z, R.uniform(.075, .115), (['#8D9196', '#A79F92', '#6F767C'][k], .15), h=.7, seg=7)
     board(b, (-1.55, .02, 1.56), (1.55, .02, 1.57), .34, .075, PL, R, up=(0, -1, 0)); [lash(b, (s * 1.35, .10, 1.57), Z, .135, k=3, n=7) for s in (-1, 1)]; b.tube([(-1.32, .12, .42), (-.4, .10, .45), (.5, .13, .41), (1.32, .12, .44)], [.050, .058, .052, .050], wood(DR2, DR1, 11), seg=6, per=2, grain=.08)
     [b.dome((x, -.065, z), (0, -1, 0), .024, .014, ('#4E4742', .5), seg=5) for x in (-1.16, -.46, .45, 1.13) for z in (1.64, 1.49)]
     for x, y, z in PEGS: b.dome((x, -.055, z - .055), (0, -1, .1), .105, .045, (DR1, .15), seg=8); b.tube([(x, -.04, z - .060), (x + .01, y * .5, z - .050), (x, y + .05, z - .015)], [.062, .054, .050], wood(DR1, DR2, 9), seg=7, per=1, caps=(0, 0))
-    for i, (y, z, w, c) in enumerate(((.33, 2.62, .30, '#C9694A'), (.11, 2.555, .30, '#D98562'), (-.12, 2.48, .30, '#B95A3E'))): board(b, (-1.66 + R.uniform(-.06, .06), y, z + R.uniform(-.015, .015)), (1.66 + R.uniform(-.06, .06), y, z + R.uniform(-.015, .015)), w, .05, c, R, up=(0, -.30, 1))
-    b.tube([(-1.50, .46, 2.55), (1.50, .46, 2.56)], .04, wood(DR2, DR3), seg=5, per=1)
+    # no roof: the game looks down at this, and a roof would hide the hats. One pole across the top, with something hung from it
+    b.tube([(-1.62, .12, 2.40), (-.5, .10, 2.47), (.6, .13, 2.43), (1.62, .12, 2.49)], [.062, .074, .070, .058], wood(DR2, DR1, 11), seg=6, per=2, grain=.08, tip=.3); [lash(b, (s * 1.36, .12, 2.44), Z, .10, k=3, n=7) for s in (-1, 1)]
     # a tape measure over one end, and the tin on its shelf at the other
     for P in ([(-1.44, .06, 1.755), (-1.45, -.085, 1.735), (-1.42, -.095, 1.50), (-1.40, -.085, 1.12)], [(-1.46, .06, 1.755), (-1.48, -.085, 1.735), (-1.53, -.10, 1.40), (-1.55, -.10, .92)]): tail(b, [Vector(p) for p in P], .052, .014, [(i / 6, ('#FFDD55', .3) if i % 2 else ('#EDB526', .3)) for i in range(6)])
     board(b, (1.40, -.12, .80), (2.02, -.12, .80), .44, .055, DR1, R); b.tube([(1.40, .10, .46), (1.78, -.06, .79)], .045, wood(DR2, DR3), seg=5, per=1); TR, TC, TK = ('#D6402F', .55), ('#FBEBCB', .55), ('#8E2219', .5); o = Vector((1.73, -.13, .855))

@@ -9,7 +9,7 @@ export const U = {
   rimCol: { value: new T.Color('#9fc6d2') },
   night: { value: 0 },                           // 0 day, 1 night: lamps and windows
   time: { value: 0 },
-  see: { value: new T.Vector4() },               // where the keeper's chest is; w > 0 opens a soft window in what hides them
+  see: { value: new T.Vector4(0, 0, 0, 0) },               // where the keeper's chest is; w > 0 opens a soft window in what hides them
   rain: { value: 0 },                            // how wet the weather has made everything
   leaf: { value: new T.Color('#7E9A42') },        // what color growing things are this week
   leaf2: { value: new T.Color('#93A04C') },       // and the other green it is mixed with, in patches
@@ -35,7 +35,7 @@ export interface ClayOpts { /** animals and stones: water tints them less than t
 
 export function clayMaterial(o: ClayOpts = {}) {
   const m = new T.MeshStandardMaterial({ vertexColors: true, roughness: .8, metalness: 0, side: o.side ?? T.FrontSide });
-  const loc = { uScale: { value: o.scale ?? .5 }, uPrint: { value: o.print ?? 1 }, uBoil: o.boil === false ? { value: new T.Vector3() } : U.boil, uFade: { value: 1 }, uSee: o.see === false ? { value: new T.Vector4() } : U.see };
+  const loc = { uScale: { value: o.scale ?? .5 }, uPrint: { value: o.print ?? 1 }, uBoil: o.boil === false ? { value: new T.Vector3() } : U.boil, uFade: { value: 1 }, uSee: o.see === false ? { value: new T.Vector4(0, 0, 0, 0) } : U.see };
   (m as any).loc = loc;
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, loc, { uClay: U.clayTex, uSun: U.sunDir, uSunCol: U.sunCol, uRim: U.rimCol, uWaterY: U.waterY, uTime: U.time, uRain: U.rain, uLeaf: U.leaf, uBloom: U.bloom, uFrost: o.frost ? U.frost : { value: 0 } });
