@@ -3,7 +3,7 @@ import * as T from 'three';
 import { CREATURE } from '../content/creatures'; import { Actor, has } from '../render/models'; import { U, MAT } from '../render/clay'; import { Puppet, creatureAct } from '../render/puppet'; import { G } from '../render/ground'; import { light, pairNow, type Save } from '../sim/state'; import { potMesh } from '../render/pots'; import type { Game, Mode } from '../game';
 const V = T.Vector3; const clamp = (x: number, a: number, b: number) => Math.max(a, Math.min(b, x));
 /** x, y, z, turn, size */
-export const AT = { wheel: [-2.7, 0, 1.7, .5, .92], kiln: [-4.3, 0, -1.5, .5, .95], kilnB: [-2.6, 0, -2.5, .1, .8], jars: [-4.9, 0, .8, 1.2, .9], desk: [.1, 0, -2.3, 0, .95], bed: [-3.9, 3.35, -1.9, 0, .8], chair: [1.35, 0, 1.6, -.6, .9], rug: [-.1, .02, .5, 0, 1], shelf: [3.25, 2.75, -3.05, 0, .95], door: [.2, 0, 3.2, 0, 1] } as Record<string, number[]>;
+export const AT = { wheel: [-2.7, 0, 1.7, .5, .92], kiln: [-4.3, 0, -1.5, .5, .95], kilnB: [-2.6, 0, -2.5, .1, .8], jars: [-4.9, 0, .8, 1.2, .9], desk: [.1, 0, -2.3, 0, .95], bed: [-3.9, 3.35, -1.9, 0, .8], chair: [1.35, 0, 1.6, -.6, .9], rug: [-.1, .02, .5, 0, 1], shelf: [3.75, 2.75, -3.05, 0, .82], door: [.2, 0, 3.2, 0, 1] } as Record<string, number[]>;
 export const TANKS: number[][] = [[2.05, 0, -2.3, 0, .82], [4.2, 0, -2.3, 0, .82], [4.75, 0, -.1, -1.57, .82], [4.75, 0, 2.1, -1.57, .82]];
 export interface HThing { id: string; x: number; y: number; z: number; r: number; mark?: string; label: string; walk: [number, number] }
 export class House implements Mode {

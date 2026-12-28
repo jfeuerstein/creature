@@ -137,7 +137,7 @@ otto: Say it was weather.
 == otto.7 | How they walk
 @ low
 note: Behind the house there's a row of stones, each stood on its end. Otto is dusting them.
-otto: That's the three small ones. They go together. That's Dr. Quill. She'd a case. It hit every step.
+otto: That's Dr. Quill. She'd a case. It hit every step. Small ones on top, that's the Smalls. Got a ride up.
 otto: That big one's Wick. Heavy. Careful. Went up, came down, went up. That's Pell behind him. Rattling.
 > These are people?
   otto: It's how they walk.
@@ -309,7 +309,7 @@ otto [smile]: I did wonder.
 ~ otto | after 5 | Had my supper. With the lid on. Right up to when I took it off.
 ~ otto | after 6 | There was writing on the sill. All wet. It dried before I'd got my goggles up.
 ~ otto | after 7 | See that new one, on the end? That's you. You drag the left a bit.
-~ otto | after 7 | Heard you come down. Knew it was you by the third step.
+~ otto | after 12 | Hobb's been and changed our door. Didn't say why. Three screws in the top hinge.
 ~ otto | after 9 | Folded it myself today. Took four goes.
 ~ otto | after 10 | Eleven minutes. Got as far as the crooked lamp.
 ~ otto | after 11 before 12 | Goggles on, d'you think? Or off?

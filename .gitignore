@@ -4,3 +4,4 @@ art/build
 __pycache__
 *.log
 .shots
+.draft

@@ -102,16 +102,15 @@ ines [shut]: There's no call to go telling people how clean it is.
 
 == ines.7 | Page nine
 @ door 8
-ines [flat]: You've been in Sepple's fitting room. The old one. Down there.
-ines: And there was a book. Burnt corner. Gravy on the spine.
-ines [o]: I turned this place over for that book. Twelve years I've cooked from memory!
-? He had it the whole time.
-> He's written in the margins.
-  ines [o]: In MY margins? What?
-  note: You tell her. "Page 9. Burned. Page 9. Burned. Page 9. Better. Cannot ask her."
-> He could have asked for a lesson.
-  ines [flat]: Sepple? Ask? He'd sooner eat the pan. ... Which page was it open at?
-  note: You tell her. Page nine. It was worn thin.
+ines [flat]: Sepple's been in twice since breakfast to tell me that he hasn't got a book.
+ines: I never said he had. I never said a word about a book. I was doing the cups.
+ines [o]: I turned this place over for that book! Twelve years I've cooked from memory!
+? You were asked not to say.
+> What book?
+  ines [grin]: Oh, you're as bad as he is. He told you to say that. All right. Just the page. On your fingers.
+  note: You hold up nine.
+> He's on page nine.
+  ines [o]: Nine? All this time? Still on nine?
 <
 ines [shut]: Page nine's the dumplings.
 ines [flat]: Everybody has my dumplings. I said to him once, nobody's ever made me one.
@@ -136,39 +135,46 @@ ines [shut]: ...
 ines [flat]: When you've all finished not doing whatever it is you're doing, there's soup.
 ines: Everybody gets a bowl. Nobody gets a conversation.
 
-== ines.9 | Ten at table
+== ines.9 | Two over
 @ door 17
-note: Ines has a length of rope in her lap. She isn't mending it.
-ines [flat]: You saw the table, then. My knot'll still be on it. I do a good knot.
-ines: I tied myself on, so nothing could shift me till I'd counted everyone past.
-ines: Ten at table. So I counted ten, and I untied it, and I went up with the cups.
-? Ten at table.
-> The Smalls are three.
-  ines [o]: You got there quicker than I did. I was halfway up the hill.
-> That's everybody, isn't it?
-  ines [flat]: One cup, one chair. Three heads. Do it on your fingers.
+note: Ines has the ten good cups down. She's put a saucer on top of two of them.
+ines [flat]: I told you I came out short. I told you what I said to Bram. I left a bit off the end.
+ines: I'd got the cups in my apron. So up at the top I made something hot, and I gave them out.
+ines: And I'd two left over.
+? She turns the saucers so they sit straight.
+> Whose were they?
+  ines [flat]: The heavy one with the thumb-marks, and the thin one. I knew whose. I know my cups.
+> You'd counted everybody.
+  ines [flat]: I'd counted everybody past my step. I never counted them in at the top.
 <
-ines [flat]: Twelve. I stopped at ten, and there were two still down there.
-ines: One was holding the door. I said "Ta, love" and never looked to see who.
+ines: I thought, they'll have gone off somewhere quiet. So I put a saucer on each, and I sat down.
 ines [shut]: ...
-ines: One came up next low water and one came up next high. Both said the soup was lovely.
-ines: So now I do heads, not chairs.
+ines [flat]: One came for it at breakfast, and one came at supper. Stone cold. They both said it was lovely.
+ines: Neither of them ever said where they'd been. I said, "You're late."
+ines: So I do it properly now. Past, and in. And I do heads. It's ten cups, but it's twelve heads.
 ines [smile]: Have you eaten? That's not me changing the subject. Have you?
 
-== ines.10 | There's leeks
-ines [smile]: Wash your hands. You're on pie.
-note: Leeks. A great many leeks. She has been at this since before the lamps went out.
-ines: They ask for it, you know. Every winter. I say there's no leeks. There's always leeks.
-? What was it for?
-> What's special about leek pie?
-  ines [flat]: It's what was on the table. In the other place. They'd each had about two bites.
-> Why today?
-  ines [flat]: I went to say there's no leeks, and I had one in my hand.
+== ines.10 | A plate on it
+note: The soup is on. There's a dinner plate on top of the pan, and it doesn't fit.
+ines [flat]: Don't look at it. It's doing its best.
+ines: You've seen my good pan. It's still on the stove, down there. I had a pie keeping warm for a friend.
+ines: The whole street gone. All of us up here in blankets. And I lay there thinking, I left the stove on.
+? She means it.
+> The sea will have put it out.
+  ines [smile]: That's what Hobb said. I felt a good deal better.
+> For how long?
+  ines [flat]: Oh, about a year. I'd get as far as the wall in my nightdress.
 <
-ines [o]: Now, thumb round the edge. Press! You make pots, don't you? Same thing, with butter.
-note: By dusk it is gone. Wick had two helpings and asked what it was called.
-ines [grin]: He knows very well what it's called. He was being polite to the pie.
-ines [smile]: I saved you the side with your thumbs in it.
+ines [flat]: What I can't make out is the lid. I never left a pan without a lid in my life.
+note: CLANG. Up at the lighthouse, the tide has turned. Clang. Clang.
+?
+> I might know where that lid is.
+  ines [flat]: Don't you tell me. I've been cross with it for twelve years. It's most of my evenings.
+> Lids turn up.
+  ines [smile]: They do. That's why I've never bought another. You'd hurt its feelings.
+<
+ines: Listen to him. Every tide, whatever the weather.
+ines [flat]: I'd give a lot for a lid with a ring like that.
 
 == ines.11 | One chair wide
 note: Between the café and the harbor wall there's a gap you could just fit a chair in.
@@ -199,7 +205,7 @@ ines: Eleven. And one's away, but she wrote Monday, so that's twelve.
 ines [smile]: And you. Thirteen. Now that's everybody.
 ? The café is against the wall.
 > Right where it's always been.
-  ines [grin]: Exactly where it's always been. I don't know why people go on about it.
+  ines [grin]: Exactly where it's always been. I don't know why people make such a thing of it.
 > There's a good view from up here.
   ines [flat]: It's the view we've always had. Sit down.
 <
@@ -253,7 +259,7 @@ note: There are ten. Yours is the jam jar. Somebody has put a handle on it.
 ~ ines | after 7 | He was in for lunch. I left the big pan out where he could see it. I said nothing.
 ~ ines | after 8 | The post had a parcel for me again. They get heavier, those buns.
 ~ ines | after 9 | That's twelve in and twelve out. I sleep better on twelve.
-~ ines | after 10 | It's leek pie Thursday. It's on the board. I wrote it in paint.
+~ ines | after 10 | The plate slid off in the night. It got as far as the door. I put it back. Nobody's cross.
 ~ ines | after 12 | We shut at high water. Yes, I know it's dry in here. Drink up. Out!
 
 // ---------- favors

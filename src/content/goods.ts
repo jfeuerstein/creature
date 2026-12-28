@@ -7,7 +7,7 @@ export const FINDS = {
 export const ALL_FINDS = [...FINDS.sea, ...FINDS.street, ...FINDS.far];
 export const ING = ['ash', 'copper', 'shell', 'rust', 'coal', 'glass', 'slate', 'salt'] as const; export type Ing = (typeof ING)[number];
 /** day in the log from which each ingredient can turn up */
-export const ING_DAY: Record<Ing, number> = { ash: 1, copper: 1, shell: 3, rust: 12, coal: 30, glass: 55, slate: 90, salt: 150 };
+export const ING_DAY: Record<Ing, number> = { ash: 1, copper: 1, shell: 3, rust: 14, coal: 40, glass: 85, slate: 145, salt: 215 };
 export const glazeKey = (a: Ing, b: Ing) => (ING.indexOf(a) < ING.indexOf(b) ? `${a}+${b}` : `${b}+${a}`);
 export const GLAZES = ING.flatMap((a, i) => ING.slice(i + 1).map((b) => `${a}+${b}`));
 /** base colour, second colour, gloss, pattern */

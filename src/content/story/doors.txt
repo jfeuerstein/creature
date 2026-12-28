@@ -159,11 +159,11 @@ note: A round room. The door is blocked, so you climb in at the window, over wha
 note: The brass plate on the desk says DR. QUILL. It has been polished a good deal more at the DR. end.
 note: A pile of books, swollen until they've joined up. They are all the same book.
 note: By the door stands a suitcase. Beside it is a space of the same shape, one size bigger.
-note: Everything in it is folded, with paper between. It was packed before any water came.
+note: It's full of winter stockings, folded, with paper between. It was packed before any water came.
 note: On the top is a ticket for the night boat. One way.
 
-== doorafter.10 | A conference
-quill [smile]: I was going to a conference. A conference is a meeting of scholars. Chiefly soup.
+== doorafter.10 | A lecture tour
+quill [smile]: I was about to give a lecture tour. One goes from hall to hall. Chiefly for the soup.
 quill: The ticket is one way because one buys the other half when one gets there. That was the system.
 note: All of her spines have gone flat.
 quill [flat]: Was my book there? On the desk? Was it open? At which page?
@@ -208,7 +208,7 @@ bram [flat]: What would you take, not to have found them?
 note: Steps, going up. They're worn on the left, where people kept a hand to the wall.
 note: A candle, trodden flat by a good many feet.
 note: A doormat, four steps higher than anybody would put a doormat.
-note: And the door. It has come right off its hinges. The hinges didn't break. The frame did.
+note: And the door, right off its hinges. The top one has holes for three screws. There are two screws.
 note: The back of it is faced with clay, to keep out drafts. There are two hand marks in it, wrist deep.
 note: Between them, lower down, is a round dent, where somebody put his forehead.
 note: You put your own hands into the marks. You have to lean your whole weight in before they fit.
@@ -252,7 +252,7 @@ fen: Dr. Quill was going to bring it. She looked right at it.
 tuck [flat]: She'd got her hands full.
 fen: She'd got one hand full. I was on her back. I could see.
 tuck [o]: That's true. It was a suitcase.
-fen [smile]: She's made us a boat every birthday since.
+fen [smile]: She made us another. It comes to bits every spring, so she can mend it. We help it.
 
 == door.16 | An archway
 note: The top of the stair goes under an arch, with no windows. At night it would be like the inside of a boot.

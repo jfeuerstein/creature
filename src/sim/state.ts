@@ -11,7 +11,7 @@ export interface Person { met: number; heart: number; scene: number; sday: numbe
 export interface Page { day: number; pic: string; lines: string[]; stamps: string[]; best?: string; weather: string; bands: number }
 export interface Loot { k: 'glass' | 'ing' | 'find' | 'part' | 'joke' | 'bait'; id: string; n: number }
 export interface Today {
-  plan: Plan; plan2?: Plan; done: string[]; clean: number; news: string[]; bundles: string[]; picked: number[]; fished: string[]; boat: number; casts: number; threw: number; favors: Record<string, 'asked' | 'ready' | 'done'>; talked: string[]; scenes: string[]; stamps: string[]; signed: boolean; night: boolean; door?: boolean; market: string[]; sat?: boolean; creelDone?: boolean; gift?: boolean; met: string[]; glassN: number; been: string[]; best?: string; fedTank?: boolean;
+  plan: Plan; plan2?: Plan; done: string[]; clean: number; news: string[]; bundles: string[]; picked: number[]; fished: string[]; boat: number; casts: number; threw: number; favors: Record<string, 'asked' | 'ready' | 'done'>; talked: string[]; scenes: string[]; stamps: string[]; signed: boolean; night: boolean; door?: boolean; market: string[]; sat?: boolean; creelDone?: boolean; gift?: boolean; met: string[]; glassN: number; dives?: number; been: string[]; best?: string; fedTank?: boolean;
 }
 export interface Save {
   v: number; seed: number; born: number; day: number; days: number; clock: number; tide: 'day' | 'night'; glass: number; earned: number;
@@ -67,11 +67,13 @@ export interface Met { first: boolean; note: 0 | 1 | 2 | 4; record: boolean; not
 export function meet(s: Save, id: string, mm: number, calm: number, stay = 1): Met {
   const c = (s.cre[id] ??= { met: 0, clean: 0, best: 0, first: s.day, notes: 0, last: -1 }); const first = c.met === 0; const prev = c.best; const record = !first && mm > c.best;
   c.met++; if (calm > .999) { c.clean++; s.today.clean++; } c.best = Math.max(c.best, mm); let note: Met['note'] = 0;
-  if (!(c.notes & 1)) note = 1; else if (c.last < s.day || stay >= 3) { if (!(c.notes & 2) && stay >= 2) note = 2; else if (!(c.notes & 4) && c.notes & 2 && stay >= 3) note = 4; }
+  if (!(c.notes & 1)) note = 1; else if (c.last < s.day || stay >= 3) { if (!(c.notes & 2) && stay >= 2) note = 2; else if (!(c.notes & 4) && c.notes & 2 && stay >= 3 && trust(c)) note = 4; }
   if (note) { c.notes |= note; c.last = s.day; s.today.news.push(`${id}:${note}`); }
   const rare = { c: 0, u: 2, r: 5 }[CREATURE[id].rarity]; const glass = (first ? 6 : 2) + rare + (record ? 3 : 0) + (note === 4 ? 6 : 0); earn(s, glass); s.today.met.push(id);
   return { first, note, record, notes: c.notes, stars: Math.min(3, Math.floor(c.clean / 2) + (c.notes === 7 ? 1 : 0)), glass, prev };
 }
+/** An animal shows its secret only to somebody it has met often enough, and calmly at least once. */
+export const trust = (c: Cre) => c.met >= 4 && c.clean >= 1;
 export const isNew = (s: Save, id: string) => !s.cre[id];
 export const bits = (n: number) => (n & 1) + ((n >> 1) & 1) + ((n >> 2) & 1);
 export function earn(s: Save, n: number) { s.glass += n; s.earned += Math.max(0, n); }
@@ -116,7 +118,7 @@ export const giantsOut = GIANT;
 const PAIRS: [string, string, string][] = [['peaCrab', 'commonStarfish', 'The crab holds its breath until the star has passed.'], ['cushionStar', 'commonStarfish', 'They have piled up. Nobody is in charge.'], ['shoreCrab', 'velvetSwimmingCrab', 'A long argument about one stone.'], ['glassPrawn', 'rockGoby', 'The prawn is cleaning the goby. The goby has closed its eyes.'], ['seahorse', 'wormPipefish', 'They bow, every morning, on the same blade of weed.'], ['sandGoby', 'brownShrimp', 'Both think the other cannot see them.'], ['lumpsucker', 'seaLemon', 'Two round things, side by side, refusing to leave.'], ['brittleStar', 'porcelainCrab', 'All arms, all sharing the same draft of water.'], ['commonSunstar', 'commonStarfish', 'The smaller star has moved to the far wall.'], ['compassJellyfish', 'whiting', 'The young fish shelter under the bell.'], ['curledOctopus', 'edibleCrab', 'The crab has been given a wide berth. So has the octopus.'], ['dogWhelk', 'acornBarnacle', 'One of them is having lunch, slowly.'], ['cowrie', 'starSeaSquirt', 'A pink bean on a painted meadow.'], ['seaStickleback', 'sandSmelt', 'He is guarding a nest against nobody at all.']];
 export function pairNow(s: Save) { const h = s.tanks.map((t) => t?.id); return PAIRS.filter(([a, b]) => h.includes(a) && h.includes(b)); }
 export function appeal(s: Save) { let a = 0; for (const t of s.tanks) if (t) a += { c: 3, u: 5, r: 9 }[CREATURE[t.id].rarity] + bits(s.cre[t.id]?.notes ?? 0) - Math.min(3, Math.floor((s.day - t.since) / 9)); a += pairNow(s).length * 6; for (const k of s.shelf) if (k?.startsWith('pot:')) a += 1 + (s.pots.find((p) => p.id === +k.slice(4))?.score ?? 0) * .22; else if (k) a += 1.5; if (s.ups.includes('terrace')) a += 8; if (s.projects.includes('bunting')) a += 3; if (s.projects.includes('boxes')) a += 2; return Math.max(0, a); }
-function museum(s: Save, r: Rng) { const a = appeal(s); const guests = s.tanks.filter(Boolean) as { id: string }[]; if (!guests.length) return null; const n = Math.max(1, Math.round(a * .45 * r.range(.8, 1.25))); const g = Math.round(a * .9 * r.range(.85, 1.2)) + (s.visitors?.glass ?? 0); return { n, glass: g, fav: r.pick(guests).id }; }
+function museum(s: Save, r: Rng) { const a = appeal(s); const guests = s.tanks.filter(Boolean) as { id: string }[]; if (!guests.length) return null; const n = Math.max(1, Math.round(a * .45 * r.range(.8, 1.25))); const g = Math.round(Math.pow(a, .82) * .95 * r.range(.85, 1.2)) + (s.visitors?.glass ?? 0); return { n, glass: g, fav: r.pick(guests).id }; }
 export function settle(s: Save, id: string, mm: number) { if (GIANT.has(id) || s.tanks.some((t) => t?.id === id)) return false; const i = s.tanks.indexOf(null); if (i < 0) return false; s.tanks[i] = { id, since: s.day, mm }; return true; }
 export function release(s: Save, i: number) { s.tanks[i] = null; }
 export function canBuy(s: Save, x: { id: string; glass: number; days: number }) { return s.glass >= x.glass && s.days >= x.days; }
@@ -133,7 +135,7 @@ export function meets(s: Save, need: string): boolean {
   if (k === 'machine') return s.parts[MACHINES[+v - 1]] >= 5; if (k === 'after') { const [w, n] = v.split(' '); return (s.ppl[w]?.scene ?? 0) >= +n; } if (k === 'day') return s.days >= +v; if (k === 'flag') return !!s.flags[v]; return true;
 }
 /** Days between scenes: quick to make friends, then slower. */
-const GAP = [0, 0, 1, 3, 6, 9, 12, 15, 18, 20, 22, 24, 26]; const HEART = [0, 0, 1, 3, 6, 10, 14, 19, 24, 30, 36, 42, 48];
+const GAP = [0, 0, 1, 3, 7, 12, 17, 22, 27, 31, 35, 39, 42]; const HEART = [0, 0, 1, 3, 6, 10, 14, 19, 24, 30, 36, 42, 48];
 export function sceneFor<X extends { id: string; who: string; n: number; needs: string[] }>(s: Save, who: string, all: X[]): X | null {
   if (s.today.scenes.length >= 3 || s.today.scenes.some((x) => x.startsWith(who + '.'))) return null; const p = s.ppl[who]; const n = (p?.scene ?? 0) + 1; const sc = all.find((x) => x.who === who && x.n === n); if (!sc) return null;
   if (n > 1) { if (s.day - (p?.sday ?? -99) < (GAP[n] ?? 24) || (p?.heart ?? 0) < (HEART[n] ?? 48)) return null; } return sc.needs.every((x) => meets(s, x)) ? sc : null;
@@ -142,7 +144,7 @@ export function sawScene(s: Save, who: string, id: string, n: number) { const p 
 export function talk(s: Save, who: string) { const p = person(s, who); const first = p.talk !== s.day; if (first) { p.heart += 1; p.talk = s.day; } if (!s.today.talked.includes(who)) s.today.talked.push(who); return first; }
 
 // ------------------------------------------------------------ doorways
-export function doorToday(s: Save) { return s.doors < 24 && !s.today.door && s.tide === 'day' && s.days >= 5 && ((bandsToday(s) >= 7 && s.day - s.doorDay >= 9) || (built(s, 'divingBell') && s.day - s.doorDay >= 6)); }
+export function doorToday(s: Save) { return s.doors < 24 && !s.today.door && s.tide === 'day' && s.days >= 5 && ((bandsToday(s) >= 7 && s.day - s.doorDay >= 9) || (built(s, 'divingBell') && s.day - s.doorDay >= 14)); }
 export function openDoor(s: Save) { s.doors++; s.doorDay = s.day; s.today.door = true; s.today.news.push('door:' + s.doors); return s.doors; }
 
 // ------------------------------------------------------------ the count of 365

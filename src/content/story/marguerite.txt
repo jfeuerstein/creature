@@ -1,0 +1,140 @@
+// Marguerite: cormorant, Wednesday market boat. Six scenes. She was going to move in twelve years ago: the eleventh hook.
+// Cormorant feathers really do soak through, which is why she is always drying.
+
+== marguerite.1 | Drying
+note: A green boat has tied up at the jetty. On its roof a cormorant holds out both wings, like washing.
+marguerite [flat]: I'm not greeting you. I'm drying.
+marguerite: Forty harbors, and I've never met a duck I didn't envy.
+marguerite [smile]: You're the new Tide House. That's an honest face. It'll cost you.
+?
+> What do you sell?
+  marguerite [flat]: Things people swore they'd never part with. That's the only stock that moves.
+> What do you buy?
+  marguerite [flat]: Turn out your pockets, and I'll tell you what you think it's worth.
+<
+marguerite: That's a decent bucket. Three glass.
+marguerite [flat]: I'm not offering. I'm telling you what you're carrying.
+marguerite: Wednesdays. In on the water, out on the water. If I'm not here, it's some other day.
+marguerite [smile]: First thing's free. After that we'll be friends, and I charge friends.
+note: It's a coin from a country that isn't there anymore. She says that's why it's free.
+! give foreignCoin
+
+== marguerite.2 | News, half a glass
+marguerite [flat]: News is half a glass. Good news is two. Gossip I do by weight.
+note: You put down half a glass.
+marguerite: At Little Hythe they've painted the sea wall pink. It was meant to be a boat.
+marguerite: Cold Harbor's got two clocks, five minutes apart. Half the town's married to each.
+marguerite [smile]: In Port Lorne there's a man selling maps of here. Your house is on it. It says "vacant."
+?
+> Did you correct him?
+  marguerite [smile]: I sold him a pen.
+> What do they say about us?
+  marguerite [flat]: They say your bell's a saucepan.
+<
+marguerite [flat]: Every harbor I tie up in has a bell. I asked about yours, once. All over the village, I asked.
+marguerite: Seven people told me about the weather, and I was given a bun.
+marguerite [smile]: That's half a glass. You've had more than you paid for. Don't let it happen again.
+
+== marguerite.3 | The lot
+marguerite [flat]: I value things. It's not a hobby, I can't turn it off. I did this village on my second trip.
+marguerite: One café, not staying where it's put. Eleven glass.
+marguerite: One lighthouse, leaning. Forty, buyer collects.
+marguerite: One ferryman. For that, I'd want to be paid.
+?
+> What does the lot come to?
+  marguerite [flat]: Three hundred and twelve. I've spent more than that on rope, tying up here.
+> What about the Tide House?
+  marguerite [flat]: Nine, last year. It was empty, and the roof was sulking.
+  marguerite [smile]: I'd have to look at it again.
+<
+marguerite: They'll give you the coat off their back here. Then you ask what's wrong, and they give you the hat.
+marguerite [flat]: I know a harbor where everyone tells you the truth. I'm in and out of there in an hour.
+note: She turns round to do the other side. For a while she faces the village with her wings wide open.
+
+== marguerite.4 | Not on the list
+@ door 1
+note: By her cabin door hangs a brass coat hook. Everything else aboard has a ticket on it.
+?
+> How much is the hook?
+  marguerite [flat]: It isn't.
+> Reach for it.
+  marguerite [flat]: Hands.
+<
+marguerite [flat]: You've been in a hallway, I expect. Down where it's wet. Did you count them?
+marguerite: Ten. I was going to be eleven. Hobb had put a cross on the wall.
+marguerite: I said, next week. I'll bring my trunk. I'd sold the bed off this boat.
+marguerite [shut]: ...
+marguerite [flat]: I came round the point the next week, and there wasn't a street.
+marguerite: They were all up the hill, building. Ines came down to ask me if I'd eaten.
+marguerite [flat]: So I tie up with a slipknot. It saves a minute, each end.
+
+== marguerite.5 | Two glass
+@ after smalls 9
+marguerite [smile]: Sit. I'm giving this one away, and if you repeat that I'll sue.
+marguerite: Port Lorne, Saturday. There's a deckhand going along my stall. About so high. Chin like an anchor.
+marguerite: She wants an oilskin. I say five. She says, "What's wrong with it?"
+marguerite: Nothing's wrong with it, I say. She says, "Then why've you still got it?"
+?
+> What did she pay?
+  marguerite [grin]: Two. TWO. I haven't been robbed like that since I was an egg.
+> How did she look?
+  marguerite [smile]: Wet, and shouting. She looked very well.
+<
+marguerite: She did stop, once. Halfway along a sentence. Left the end off, and stood there.
+marguerite [flat]: Nobody on that quay knew it was their turn.
+marguerite [shut]: ...
+marguerite [flat]: Leave that bit out when you tell the other two. Tell them two glass.
+
+== marguerite.6 | An old scarf
+@ after ines 12
+note: Along the café wall there's a row of coat hooks. Ten have something on them.
+marguerite [flat]: Who put that one there?
+ines [flat]: It's always been there.
+marguerite [flat]: That's new brass. I know brass. That's this week's.
+ines [flat]: Eat your dumpling.
+? It is a good deal higher than the others.
+> It's about your height.
+  marguerite [flat]: I'd noticed. That's Hobb. They'll have done it by eye.
+> Nobody's using it.
+  marguerite [flat]: Then it's a waste of a hook.
+<
+marguerite: What do you want for it?
+ines [o]: For a hook?
+marguerite [flat]: Everything's something.
+ines [smile]: Wednesdays.
+marguerite [flat]: I'm not stopping. The scarf's stopping. It's an old scarf.
+note: When the green boat goes out on the tide it's still hanging there. It is her best one.
+! flag eleventhHook
+
+// ---------- barks: all used while trading
+
+~ marguerite | market | That's worth four. I'll say three. You say five. There, we've saved ten minutes.
+~ marguerite | market | You're holding it like you love it. Never do that. It's gone up in front of me.
+~ marguerite | market | Don't tell me what it means to you. I'd have to add that on, and you can't afford it.
+~ marguerite | market | I'll give you six, and I'll look sorry about it.
+~ marguerite | market | Cracked. I like cracked. You know where the trouble is.
+~ marguerite | market | Take your time. It's the tide that's in a hurry.
+~ marguerite | market | I don't do refunds. I do swaps, and I do looks.
+~ marguerite | market | That? That's from Cold Harbor. They'd a cupboardful. Now you've got the problem.
+~ marguerite | market | The price is the price. It's a different price if you sit down.
+~ marguerite | market | You've come up since last week. You nearly walked away. Next time, take the hat.
+~ marguerite | market | Somebody made that, somebody dropped it, and somebody bent down. I pay for the bending.
+~ marguerite | market | Bram offered me nine for a six-glass rope. I took ten.
+~ marguerite | market | I never lie about goods. I pause.
+~ marguerite | market | One's an ornament. Two's a pair. Three's a shop, and then I'd have to compete with you.
+~ marguerite | market | Mind the wing. It's nearly dry. It's been nearly dry since March.
+~ marguerite | market rain | Rain. I've had both wings out since six. I don't want to discuss it.
+~ marguerite | market fog | Found you by the smell of soup. It's better than a lighthouse. Don't tell Wick.
+~ marguerite | market storm | I'll be leaving early. That sky's asking more than I'd pay.
+~ marguerite | market wind | Hold that down. No, buy it, or hold it down.
+~ marguerite | market spring | Everyone wants seeds in spring and string in autumn. I sell the same string.
+~ marguerite | market summer | Mackerel are in from here to Port Lorne. You can't give one away. I've tried.
+~ marguerite | market autumn | Good storms, good stock. The sea's been through somebody's attic.
+~ marguerite | market winter | Lamp oil's up. Everyone's sitting up late, all down the coast, thinking.
+~ marguerite | market new | You've met something new. It's in the way you put your bag down. Out with it. No charge.
+~ marguerite | market pot | I sold one of your pots at Little Hythe. She asked who made it. I said, it's extra to know.
+~ marguerite | market pot | Your pots go first now. I hide one under the counter. I don't know why. It's bad business.
+~ marguerite | market away | There you are. I kept something back for you. No, it isn't cheaper. It's kept.
+~ marguerite | market after 3 | I looked at the Tide House again. I've put it up. I shan't say how far, you'd raise the rent.
+~ marguerite | market after 5 | A deckhand sent me a customer. "Tell her two glass," she said. To strangers! It's ruin.
+~ marguerite | market after 6 | I'm in no rush. I've left a scarf somewhere, and I ought to go and see that it's all right.

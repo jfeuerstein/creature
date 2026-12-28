@@ -1,7 +1,7 @@
 @import '@fontsource/bagel-fat-one/latin-400.css'; @import '@fontsource/nunito/latin-600.css'; @import '@fontsource/nunito/latin-800.css';
 :root { --cream:#F6ECD8; --cream2:#EBDCC0; --ink:#2F2924; --soft:#75675A; --red:#BE4E31; --teal:#2F7F7A; --gold:#E3A93C; --navy:#1B2A33; --ts:1; --sat:env(safe-area-inset-top,0px); --sab:env(safe-area-inset-bottom,0px); }
 #ui { position:fixed; inset:0; font:600 calc(16px*var(--ts))/1.35 Nunito,system-ui,sans-serif; color:var(--ink); pointer-events:none; -webkit-font-smoothing:antialiased; }
-#ui * { box-sizing:border-box; } #ui button { font:inherit; color:inherit; border:0; background:none; padding:0; margin:0; pointer-events:auto; touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+:where(#ui) * { box-sizing:border-box; } :where(#ui button) { font:inherit; color:inherit; border:0; background:none; padding:0; margin:0; pointer-events:auto; touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
 .d { font-family:'Bagel Fat One',Nunito,sans-serif; font-weight:400; letter-spacing:.005em; }
 .clay { background:var(--cream); border-radius:26px 30px 24px 32px/30px 24px 32px 26px; box-shadow:0 1px 0 #fff9 inset,0 -5px 0 #C9B48C66 inset,0 5px 0 #0003,0 12px 26px #0005; }
 .hide { opacity:0!important; pointer-events:none!important; }

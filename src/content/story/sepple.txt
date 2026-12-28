@@ -65,7 +65,8 @@ sepple [flat]: None of us can. We are every color there is, and we see the lot i
 sepple: It's considered funny. I have found it funny twice.
 sepple: So I learned my trade by label, and my own face from other people's.
 sepple: They look, and then they look away. And I think, what have I done now?
-? You might tell me, now and then. What am I at present?
+sepple: You might tell me, now and then. What am I at present?
+?
 > A sort of blue.
   sepple [o]: Blue. Is that a good one? ... No, don't say. Just blue.
 > Pearl, with a bit of green.
@@ -162,7 +163,8 @@ fen [smile]: There's a box we never filled in, at the bottom. I'll bring the cra
 == sepple.10 | A great deal left over
 note: A length of cloth on the cutting table. For once there's no label on it.
 sepple [smile]: Marguerite asked what color. I said, whatever you have that nobody wants.
-? What is it, in fact?
+sepple: What is it, in fact?
+?
 > It hasn't got one, really.
   sepple [o]: None? Good gracious. How do people know where to look?
 > Oatmeal.

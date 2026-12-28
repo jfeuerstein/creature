@@ -1,0 +1,319 @@
+// The Smalls: Dot (bold), Tuck (literal), Fen (dreamy). One sentence between three. A line with no full stop is handed to the next one.
+// Dot leaves in scene 9. After that the gaps are left open, on purpose, until scene 12.
+
+== smalls.1 | Customs
+note: Three small fish are holding a rope across the lane, at about the height of your ankles.
+dot [flat]: Halt! This is a very serious
+tuck [flat]: rope,
+fen [smile]: and we're so pleased you've come.
+dot [flat]: Fen. We're Customs. What have you got to
+tuck [flat]: declare? That means say.
+?
+> Nothing to declare.
+  dot [flat]: Nobody's got nothing. Look at them, they've got
+  tuck: a hat.
+> One sandwich.
+  dot: We'll have to
+  tuck: inspect it.
+  fen [shut]: It was cheese.
+> I live here.
+  dot [flat]: That's what
+  fen: the last one said.
+<
+dot [smile]: I'm Dot. I'm the oldest. By nine minutes.
+tuck: I'm Tuck.
+fen [o]: Oh. Fen. I was looking at something.
+dot [grin]: You can pass!
+fen [smile]: You have to come back this way as well. That's why we picked it.
+
+== smalls.2 | A brave boot
+note: The Smalls have dug a hole in the beach and are standing round it with their hats off.
+dot [flat]: We are gathered here
+tuck [flat]: at ten past four
+fen [shut]: for my boot.
+? Fen is wearing one boot.
+> Which boot?
+  tuck: The other one. It's lost, so
+  dot: we can't put it in, so
+  fen: we're just being sad near it.
+> Shouldn't there be a boot in there?
+  tuck [flat]: That's what I said.
+  dot [flat]: We had a vote.
+<
+dot: It was a brave boot. It always went first, and it was never
+tuck: the right one. It was the left one.
+dot [flat]: Does anybody want to say anything?
+fen [smile]: It might be having a nice time.
+note: The bottom of the hole goes dark, and then shiny.
+tuck [o]: It's filling up.
+fen [o]: Oh, it's a pool now. Something'll come and live in it.
+
+== smalls.3 | No more door
+note: The Smalls live in an upturned boat. Up one side of the door go three ladders of pencil marks.
+tuck [flat]: You hold the ruler, because
+dot: we can't do it ourselves, because
+fen [smile]: we all go up on our toes.
+note: Fen is up by a thumb. Tuck is up by a thumb exactly. Dot's pencil goes off the top of the wood.
+dot [grin]: There's no more door!
+tuck [flat]: That's not right. The door goes up as far as it goes.
+?
+> We could carry on up the hull.
+  tuck [flat]: The hull bends. She'd start growing sideways.
+  dot [grin]: Do it! Do it sideways!
+> You'll have to duck, Dot.
+  dot [smile]: I've been ducking since
+  tuck: March.
+  dot [o]: You noticed?
+  tuck [flat]: You hit the lamp. Every day. It goes bong.
+<
+fen: Her feet come out of the end of the bed now. I put my hat on them.
+dot [flat]: It's only a door. There's bigger
+tuck [o]: doors?
+dot [shut]: ...
+dot [smile]: Yes. That's all I was going to say. Doors.
+
+== smalls.4 | The Unsinkable
+note: There's a raft on the slip. It has a mast, a flag, two barrels and a seat.
+dot [grin]: She's called the Unsinkable
+tuck [flat]: and she sank
+fen [smile]: but only in the middle.
+?
+> I'll do the knots with you.
+  dot [smile]: Good. Pull it like you don't like it.
+> Where's she going?
+  dot [grin]: Round the point!
+  tuck: What's round the point?
+  dot [grin]: That's what she's for!
+<
+tuck [flat]: There's one seat.
+dot [flat]: The others get on later.
+tuck [flat]: I measured. There's room for one seat and a box.
+fen [o]: What goes in the box?
+dot: Sandwiches.
+fen [o]: That's a lot of sandwiches.
+fen [smile]: If you sat on the box, and I sat on you, and Tuck held on, we'd fit.
+dot [shut]: ...
+
+== smalls.5 | In case
+@ door 5
+tuck [flat]: We've been thinking about the beds. The first ones. You said one was
+fen: made.
+?
+> Dot's was.
+  tuck [flat]: We were late for supper that night. I said, leave it. She said, one minute.
+> The other two were a muddle.
+  tuck [flat]: Mine wasn't a muddle. I'd got out of it. That's what it looks like after.
+<
+fen [smile]: Mine still had the shape of me in.
+tuck [o]: Why do you, though? Every time?
+dot [flat]: So it's done. In case.
+tuck [o]: In case what?
+dot [flat]: In case you don't come back to it.
+tuck [flat]: Who doesn't come back to their bed?
+fen: We didn't.
+note: It goes quiet. Tuck looks at Fen. Dot looks at the boat with the mail in it.
+dot [flat]: See?
+tuck [flat]: I'm just going home for a minute. I'll be back. I'm just going to do my bed.
+
+== smalls.6 | Until we mind
+note: Two of the Smalls are sitting on the harbor wall with an alarm clock.
+tuck [flat]: Dot's hiding. We've got to count until we
+fen: mind.
+?
+> Until you mind?
+  tuck: It's a game. She made it up. You see how long it is before you want her back.
+> Shall we go and find her?
+  tuck [flat]: That's not the game. That's a different game. That one's got finding in it.
+<
+tuck: Monday it was four minutes. Yesterday it was nineteen. She says we're getting
+fen: worse
+tuck [flat]: better. She said better.
+note: You all look at the clock. A gull looks at it too.
+dot [grin]: Forty! That was FORTY! And nobody even shouted!
+tuck [smile]: I got interested in the clock.
+dot [grin]: You didn't mind at all!
+fen [smile]: I minded at two. I didn't say. You were doing so well.
+
+== smalls.7 | It only works in order
+note: Dot is on your step by herself, with her arms folded.
+dot [flat]: We've had a fight. I'm not speaking to them. You can tell them that I'm
+note: She waits for somebody to do the next bit. There's only you. She goes home the long way.
+tuck [flat]: I'm not speaking to Dot. Tell her not
+tuck [o]: ... It's got no end on.
+fen [flat]: I'm not cross. I just do the ends. I've only got one word this time.
+?
+> What's the word?
+  fen [flat]: It's "going."
+> You don't have to say it.
+  fen [flat]: I know. It's "going," though.
+<
+note: You get all three of them onto the step at once. Nobody looks at anybody.
+dot [flat]: I'm
+tuck [flat]: not
+fen [flat]: going.
+tuck [smile]: Good. That's settled, then.
+dot [shut]: ...
+fen: It's only that if we stand in this order.
+
+== smalls.8 | Fourteen things
+note: Dot has a bag, and she has checked behind her twice.
+dot [flat]: Don't tell the others. I'm going on Monday. On the post boat. I've packed and everything.
+?
+> They'll want to know.
+  dot [flat]: They'd want to come. And then it'd just be here again, but on a boat.
+> What did you pack?
+  dot [smile]: A knife. A map. It's of here, but it's got edges.
+<
+note: She opens the bag to show you. On top there's a list in very square writing.
+dot [o]: I never put that in.
+dot: "One. Socks. Two. The other socks. Nine, sandwich, eat first."
+dot [flat]: "Fourteen. Ten envelopes, with the stamps on. Sent to the Tide House, as we are a boat."
+dot: "We do not have a letterbox."
+dot [o]: They know.
+dot [shut]: ...
+note: Under the socks there's a knitted hat, very small. It isn't on the list.
+dot [shut]: That's for my feet.
+
+== smalls.9 | Monday
+note: The post boat is in. Tuck and Fen have the rope across the end of the jetty.
+tuck [flat]: Halt.
+dot [flat]: You can't say halt. I'm going out, not in.
+tuck [flat]: What have you got to
+dot [smile]: declare? Nothing.
+tuck [flat]: Nobody's got nothing.
+dot [o]: ...
+?
+> Hold the bag while she gets in.
+  dot [flat]: Careful. It's got the socks in. Both.
+> Ten envelopes, Dot.
+  dot [smile]: I know. I'll have to do big things or it's a waste of a stamp.
+<
+dot [grin]: I'll start. Then you do your bits. Right. I'm off to see
+tuck [flat]: what there is
+fen: and then you have to come back this way. There's only the one jetty.
+note: Tuck lets the rope down. She could always have stepped over it.
+note: They wave until there's nothing to wave at, and then a bit longer, to be polite.
+! moves dot
+! flag dotGone
+
+== smalls.10 | That was hers
+note: Two of them, and the rope. The other end is tied to a post.
+tuck [flat]: Halt! This is a very serious
+tuck [flat]: ...
+fen: ...
+?
+> Say it: "Rope."
+  tuck [flat]: That's right. That's the word. It isn't how she does it, though.
+> Wait.
+  note: You wait with them. The post doesn't say anything either.
+<
+fen: We leave it in. If you go straight over the top, it's like there was never
+tuck [flat]: a bit there.
+fen: You left hers out.
+tuck [o]: I did mine! Mine was "a bit there"!
+fen [o]: Then whose was the first bit?
+tuck [flat]: ... I still get out three bowls.
+fen: I get out three spoons. So it's not just you.
+tuck [flat]: You can go through. There's nobody on that end.
+
+== smalls.11 | The bed by the door
+note: Dot's bed has the covers on the floor, a wet sock in it, and crumbs.
+tuck [flat]: We did that.
+?
+> Why?
+  tuck [flat]: It was made, so you couldn't get in it, so it wasn't a bed. It was a shelf.
+> Won't she mind?
+  fen [smile]: She'll be furious. She'll have to make it.
+  tuck [flat]: That's the plan.
+<
+tuck: Now we take turns. It's cold in it. It's by the door. She never said it was cold.
+fen: She said it was "airy."
+tuck [flat]: That's what I mean. That's the word people use.
+note: There's a bong. It's Fen, standing under the lamp, with a hand on top of the knitted hat.
+fen [o]: I hit it!
+tuck [o]: You've never hit it. Do it again.
+note: Bong.
+fen [grin]: I'm as big as a lamp!
+tuck [smile]: Stand by the door. I'll get the pencil.
+
+== smalls.12 | All of it
+tuck [flat]: Halt! This is a very serious rope.
+note: Tuck looks round to see who finished it.
+fen [o]: That was you. You did all of it.
+tuck [o]: I just didn't stop.
+?
+> Do another one.
+  tuck [flat]: It's Monday and I had an egg.
+  tuck [grin]: It had TWO things in it!
+> Fen, you have a go.
+  fen [o]: From the front? By myself?
+  tuck [flat]: You start where you usually stop, and go backwards.
+<
+fen: I was looking at the boat, and it wasn't her one, and I was all right, and there's another one Monday.
+tuck [flat]: That's four ends.
+fen [smile]: I know. I kept finding more.
+tuck [flat]: She'll want a turn when she's home. We'll have to go back to bits.
+fen: We can do bits. It's only that now we don't have to.
+tuck [flat]: You can pass.
+fen [flat]: You can pass.
+note: You've gone by before they start on who said it first.
+! flag smallsGrown
+
+// ---------- barks
+
+~ dot | before 9 | You're slow. We've been up since we woke up.
+~ dot | before 9 | I can hold my breath till Thursday. Ask Tuck. Tuck was counting.
+~ dot | before 9 | What's the farthest you've ever been? Farther than that? What was past it?
+~ dot | before 9 | I've been to the end of the jetty and it isn't the end. It just stops.
+~ dot | before 9 | Bram says I can row. He said it about himself, but I was in the boat.
+~ dot | before 9 rain | It's only water. We're FISH.
+~ dot | before 9 storm | I counted nine waves over the wall and I only ducked for one!
+~ dot | before 9 clear | You can see an island. Tuck says it's a cloud. I'm going to go and stand on it.
+~ dot | before 9 market | Marguerite's been to forty harbors. FORTY. I asked what they're like. She said, "Wet."
+~ dot | before 9 new | What was it? Did it bite? Did you bite it back?
+~ dot | before 9 pot | We've got your pot! Fen's got a snail in it and Tuck's got it down as "pot, one."
+~ dot | before 9 away | You went somewhere! Where? Was it far? Did it have a different smell?
+~ dot | before 9 after 5 | I've made my bed. I've made it twice. I was up.
+~ tuck | any | I've counted the steps. There are forty-one, or forty and a big one.
+~ tuck | any | Pell says "drop me a line." I dropped one. She said not like that.
+~ tuck | any | My hat's too big. It isn't. My head's not finished.
+~ tuck | any | Wick said "any minute now." It was six minutes. I told him which one.
+~ tuck | any | If you turn a stone over, it's a different stone. Then you have to turn it back.
+~ tuck | any | Ines says we'll eat her out of house and home. We only had a bun.
+~ tuck | any | There's a sign that says NO. It doesn't say what. So I've stopped.
+~ tuck | before 9 | and that's why it's wet.
+~ tuck | morning | It's morning. I looked.
+~ tuck | rain | Rain's just high tide, but from the top.
+~ tuck | winter | They say it's cold enough to freeze your ears off. I've been holding mine.
+~ tuck | new | How many legs? Did you count them all, or one side and double it?
+~ tuck | pot | Your pot holds eleven winkles. Ten, if they don't like each other.
+~ tuck | away | You were gone, and then you weren't. I've put both down.
+~ tuck | after 9 | There's a lot of soup. I still make it for three. I don't know how you make it for two.
+~ tuck | after 9 | It's Monday. The post boat comes at ten. I'm not waiting. I'm just standing here till ten.
+~ tuck | after 12 | I said a whole one to Pell this morning. She gave me a stamp.
+~ fen | any | There's a noise that's only there when you stop.
+~ fen | any | Do you think the sea knows it's the same sea?
+~ fen | any | I've only got one boot, so I know which foot I'm on.
+~ fen | any | Mr. Sepple's nicest when he's cross. It goes all down his arms.
+~ fen | any | Somebody lives in that pool, and they've just tidied up. You can tell.
+~ fen | any | When you wave at the lighthouse, it's waving at everybody, so you have to wave twice.
+~ fen | before 9 | and then it looked at me.
+~ fen | fog | It's nice in the fog. Everybody's nearby and nobody knows.
+~ fen | low | The sea's gone to see somebody else.
+~ fen | summer | I stayed up till it was dark, and it wasn't, so I stayed up.
+~ fen | new | Was it pleased? I think I'd be pleased. If somebody looked that hard.
+~ fen | pot | I put my ear to your pot. It's still going round.
+~ fen | away | We kept a bit of the beach for you. It's that bit. We didn't step on it.
+~ fen | after 9 | I heard a boat in the night. It wasn't. It was Tuck being asleep like her.
+~ fen | after 10 | I do some of her bits now. I do them shouting. Tuck says it's quite good.
+
+// ---------- favors
+
+% smalls.f1 | look jetty | We can't go to the end by ourselves. You go, and tell us what's | It's just water? All of it? We'll put that down. "Just water. All of it."
+% smalls.f2 | creature 2 | We want to meet somebody who lives in the sand. Bring one, and we'll be very quiet, mostly. | It went straight back in! It didn't even say anything! Fen says it did.
+% smalls.f3 | find far | We're collecting proof of other places. It has to be from really, really far. | It smells of somewhere. We've put it on the shelf marked SOMEWHERE.
+% smalls.f4 | pot cup | We need a cup with room for three to hold on. Nobody's got enough handles. | There's room for everybody, if one of us does the bottom.
+% smalls.f5 | deliver pell | It's a parcel for Pell. It's from us. It's rattling because it's nice. | She sent us a receipt! It says "One crab, live, returned to sender." We got a RECEIPT.
+% smalls.f6 | find rubberDuck | We've lost a duck. It wasn't ours. It was going past, and we liked it. | That's him! He's been round the world. You can tell by his expression.
+% smalls.f7 | fish mackerel | Is it true a mackerel can't stop? We need to ask one. You'll have to be quick. | It didn't stop. We ran along the jetty with it as far as the jetty went.
+% smalls.f8 | glass 10 | Ten bits of sea glass, please. It's for a window. Our house was a boat, so it hasn't got one. | Now it's green in here in the mornings. We all look seasick. We love it.
