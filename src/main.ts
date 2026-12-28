@@ -15,7 +15,7 @@ async function boot() {
   t.style.background = 'transparent'; void g.fade(1, .9); (t.querySelector('.load') as HTMLElement).style.display = 'none'; (t.querySelector('.go') as HTMLElement).style.display = ''; (t.querySelector('p') as HTMLElement).textContent = fresh ? 'The sea goes out. You go and look.' : `Day ${g.save.days + (dayOf(new Date()) > g.save.day ? 1 : 0)}. ${WORDS.loading()}`; document.title = 'Slackwater'; document.body.dataset.ready = '1';
   t.addEventListener('pointerup', async () => { if (t.dataset.go) return; t.dataset.go = '1'; void audio.init(); g.sfx('open'); t.style.transition = 'opacity .5s'; t.style.opacity = '0'; t.style.pointerEvents = 'none'; setTimeout(() => t.remove(), 600); await g.fade(0, .5); g.shore.hero.a.visible = true; g.shore.locked = false; g.shore.focusOn = null; g.shore.zoomT = 1; g.shore.pos.set(-7, 0, -4.6); await g.start(fresh); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) { if (g.started) g.flush(); audio.suspend(); } else { audio.resume(); last = performance.now(); void g.checkDay(); } }); addEventListener('pagehide', () => g.started && g.flush()); setInterval(() => void g.checkDay(), 30000);
-  if ('serviceWorker' in navigator && import.meta.env.PROD && location.protocol === 'https:') navigator.serviceWorker.register('./sw.js').catch(() => {});
+  if ('serviceWorker' in navigator && import.meta.env.PROD && isSecureContext && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('./sw.js').catch(() => {});
 }
 function input(g: Game) {
   const c = document.getElementById('c')!; let finger = -1, live = false; // a press that lands while a scene is still opening counts as soon as it has opened
