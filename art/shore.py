@@ -41,7 +41,7 @@ _kit_ao = K._ao
 def _ao(objs, dist):
     skip = [o for o in objs if o.name in NOAO]
     for o in skip: o.hide_render = True
-    _kit_ao([o for o in objs if o not in skip], dist)
+    if len(skip) < len(objs): _kit_ao([o for o in objs if o not in skip], dist)
     for o in skip: o.hide_render = False
     for o in objs:       # seventy-two steps per channel: the eye cannot tell, and the pack is a tenth smaller
         a = o.data.color_attributes.get('Col')
@@ -892,9 +892,9 @@ def brick(b, c, x, y, z, w, h, d, col, edge=None, full=False, jit=.05, tone=.12)
     top = c + z * d * 1.04; b.loft(rings, cols, None, top, cb=C(top))
 
 
-def cube(b, c, size, col, rot=(0, 0, 0), jit=.05, bottom=True, tone=.12):
+def cube(b, c, size, col, rot=(0, 0, 0), jit=.05, bottom=True, tone=.12, cut=.2):
     """a free-standing soft block: capstones, lintels, crates. c is the centre"""
-    M = Euler(rot).to_matrix(); c = Vector(c); w, d, h = size; P = outline(w, d, b.R, c=.2, jit=jit); f = col if callable(col) else (lambda p: (col, .12)); t = b.R.uniform(-tone, tone); e = min(size) * .16
+    M = Euler(rot).to_matrix(); c = Vector(c); w, d, h = size; P = outline(w, d, b.R, c=cut, jit=jit); f = col if callable(col) else (lambda p: (col, .12)); t = b.R.uniform(-tone, tone); e = min(size) * .16
     def R_(k, z): return [c + M @ Vector((px * k, py * k, z)) for px, py in P]
     def C(p, k=0): q, g = f(p); return mix(mix(q, '#FFF3DC' if t > 0 else '#1E1C22', abs(t)), '#2A2422', k), g
     k = 1 - 1.6 * e / max(w, d); rings = [R_(k, -h / 2), R_(1, -h / 2 + e), R_(.98, h / 2 - e), R_(k, h / 2)]

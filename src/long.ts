@@ -42,9 +42,9 @@ export class Long {
   count() { return this.s.works.length; }
   /** the top of the works board */
   page(b: El, close: () => void) {
-    const s = this.s, g = this.g; if (s.days < L.BOOK_DAY || !s.page) { b.append(h('p', 'note', s.days < L.BOOK_DAY ? `Hobb is drawing up an order book for the street. First page in ${L.BOOK_DAY - s.days} days.` : '')); return; }
+    const s = this.s, g = this.g; if (s.days < L.BOOK_DAY || !s.page) { b.append(h('p', 'note', s.days < L.BOOK_DAY ? `Hobb is drawing up an order book for the street. First page ${inDays(L.BOOK_DAY - s.days)}.` : '')); return; }
     const left = s.page.offer.filter((x) => !s.works.includes(x)); b.append(h('div', 'big d mt', "This week in Hobb's order book"), h('div', 'sub', `${this.count()} of ${TOTAL} pieces for the street. What you leave comes round again.`)); if (!left.length) b.append(h('p', 'note', s.works.length >= TOTAL ? 'Every page is done. Hobb has bought a new pencil anyway.' : 'That is the whole page. There will be a new one on Monday.'));
-    for (const id of left) { const n = L.workGlass(id), pend = s.pend.includes('wk:' + id); b.append(g.ui.item({ img: this.pic(id), title: this.name(id), sub: pend ? 'Hobb is on it. Ready in the morning.' : this.note(id), cost: pend ? '' : n, dis: pend || s.glass < n, act: () => { if (!L.buyWork(s, id)) return; g.sfx('coin'); g.sfx('fit'); close(); g.touchSave(); g.ui.toast('Hobb will have it up by morning'); } })); }
+    for (const id of left) { const n = L.workGlass(id), pend = s.pend.includes('wk:' + id); b.append(g.ui.item({ img: this.pic(id), title: this.name(id), sub: pend ? 'Hobb is on it. Ready in the morning.' : this.note(id), cost: pend ? '' : n, have: pend ? undefined : s.glass, dis: pend || s.glass < n, act: () => { if (!L.buyWork(s, id)) return; g.sfx('coin'); g.sfx('fit'); close(); g.touchSave(); g.ui.toast('Hobb will have it up by morning'); } })); }
     if (s.works.some((x) => !x.startsWith('stand'))) b.append(h('button', 'btn alt mt', 'Arrange the street', () => { close(); this.arrange(); }));
   }
   /** every spot and roof with something owned for it: tap to change what is there */

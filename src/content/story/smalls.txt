@@ -173,6 +173,7 @@ note: Under the socks there's a knitted hat, very small. It isn't on the list.
 dot [shut]: That's for my feet.
 
 == smalls.9 | Monday
+@ weekday monday
 note: It's nearly time for the post boat. Tuck and Fen have the rope across the way to the jetty.
 tuck [flat]: Halt.
 dot [flat]: You can't say halt. I'm going out, not in.

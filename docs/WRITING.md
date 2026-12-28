@@ -87,7 +87,7 @@ pell: Off you go. The post doesn't walk itself. Well. It does. I walk it.
 
 - Moods in brackets pick the face: `smile flat o grin shut` (shut = eyes closed). No bracket keeps the last one.
 - `note:` is quiet narration, for what is seen or done. Use it sparingly, at most three in a scene.
-- Conditions: `@ needs pot`, `@ needs creature:<id>`, `@ needs find:<id>`, `@ door 6` (doorway 6 has been opened), `@ low` or `@ high` (tide), `@ season winter`, `@ machine 6`. A scene also waits for its place in the order.
+- Conditions: `@ needs pot`, `@ needs creature:<id>`, `@ needs find:<id>`, `@ door 6` (doorway 6 has been opened), `@ low` or `@ high` (tide), `@ season winter`, `@ machine 6`, `@ after hobb 5` (Hobb's fifth scene is done), `@ day 60` (days played), `@ weekday monday`, `@ flag <name>`. A scene also waits for its place in the order.
 - Effects: `! give <item>`, `! moves <who>`, `! flag <name>`.
 
 ### Daily lines (barks)

@@ -332,10 +332,10 @@ def tea_chest(n):
 def moon_jelly(n):
     """a moon jelly just under the surface, lit from inside: four rings of light in a soft bell"""
     b = Bag(n + 'g', glow('#8FE8E4', 1.6)); NOAO.add('~' + n + 'g'); S = 20; R = random.Random(5); ring_ = lambda r, z: [pol(r, TAU * j / S, z) for j in range(S)]; two = lambda c, d: [(c, 0), (mix(c, d, .5), 0)] * (S // 2)
-    b.loft([ring_(.60, -.38), ring_(.75, -.31), ring_(.725, -.19), ring_(.62, -.09), ring_(.44, -.01), ring_(.20, .04)], [('#2F7FA6', 0), two('#DDFDF4', '#A2E8E6'), two('#9CE6E4', '#6CC6D6'), two('#5FBFD2', '#48A6C4'), two('#6CCBD8', '#58B4CE'), ('#A9EEE8', 0)], None, Vector((0, 0, .05)), cb=('#E2FFF6', 0))
+    b.loft([ring_(.60, -.38), ring_(.75, -.31), ring_(.725, -.19), ring_(.62, -.09), ring_(.44, -.01), ring_(.20, .04)], [('#1E5F88', 0), two('#A8ECE4', '#6CC4CC'), two('#62BAC8', '#3E98B4'), two('#2F88AC', '#24749C'), two('#3A97B4', '#2F86A8'), ('#5CC0C8', 0)], None, Vector((0, 0, .05)), cb=('#A8F0E4', 0))
     for i in range(4):      # the four horseshoes
-        a = TAU * i / 4 + .5; c = pol(.225, a); q = [c + pol(.125, a + t) for t in (-2.35, -1.7, -1.02, -.34, .34, 1.02, 1.7, 2.35)]; b.tube([Vector((p.x, p.y, .062 - .30 * (p.x * p.x + p.y * p.y))) for p in q], [.032, .044, .051, .054, .054, .051, .044, .032], (('#FBE3FF', '#F3C2F6')[i % 2], 0), seg=4, per=1)
-    for j in range(8): a = TAU * j / 8 + .2; b.tube([pol(.71, a, -.30), pol(.77, a + .07, -.50), pol(.70, a + .18, -.74 - .10 * R.random())], [.026, .020, .010], ('#A4EEE8', 0), seg=3, per=1, caps=(0, 1))
+        a = TAU * i / 4 + .5; c = pol(.225, a); q = [c + pol(.125, a + t) for t in (-2.35, -1.7, -1.02, -.34, .34, 1.02, 1.7, 2.35)]; b.tube([Vector((p.x, p.y, .062 - .30 * (p.x * p.x + p.y * p.y))) for p in q], [.032, .044, .051, .054, .054, .051, .044, .032], (('#F3C8F4', '#DE9CE8')[i % 2], 0), seg=4, per=1)
+    for j in range(8): a = TAU * j / 8 + .2; b.tube([pol(.71, a, -.30), pol(.77, a + .07, -.50), pol(.70, a + .18, -.74 - .10 * R.random())], [.026, .020, .010], ('#74C8CC', 0), seg=3, per=1, caps=(0, 1))
     for i in range(3): a = TAU * i / 3 + 1.28; strap(b, [pol(.10, a, -.18), pol(.24, a + .15, -.52), pol(.22, a + .5, -.86), pol(.34, a + .7, -1.12)], [.075, .10, .075, .03], lambda t: (mix('#E6D2FA', '#7FA6DC', t), 0), up=pol(1, a), ruff=.04)
     return A(n, [b.obj()])
 
@@ -354,8 +354,8 @@ def soup_pot(n):
     b.tube([(.05, .12, 1.0), (.17, .20, 1.22), (.30, .28, 1.42), (.37, .32, 1.48), (.43, .34, 1.44), (.44, .34, 1.38)], [.034, .032, .034, .036, .032, .028], ('#C2C9CC', .6), seg=6, per=2)
     warm(b, (0, -.35, .22), .62, k=.42)
     for i in range(11):      # licks that curl up past the belly of the pot, orange tips against the blue
-        a = TAU * i / 11 - 1.40; h = .54 + .10 * math.sin(i * 2.4); tongue(g, pol(.53, a, .06), h, .085, FIRE, lean=pol(.17, a + .15 * math.sin(i * 3)), curl=.5, seg=6, ph=i * 1.7)
-        if math.sin(a + .28) < .2: tongue(g, pol(.60, a + .28, .05), h * .58, .060, ['#FFF6CC', '#FFE680', '#FFC24A', '#FF9A34'], lean=pol(.12, a + .28), curl=.5, seg=5, ph=i * 2.7)
+        a = TAU * i / 11 - 1.40; h = .54 + .10 * math.sin(i * 2.4); fr = max(0, -math.sin(a)); tongue(g, pol(.53 + .13 * fr, a, .05), h * (1 - .10 * fr), .080, FIRE, lean=pol(.17 * (1 - fr), a), curl=.5, seg=6, ph=i * 1.7)
+        if math.sin(a + .28) < .2: tongue(g, pol(.60 + .12 * fr, a + .28, .04), h * .55, .055, ['#FFF6CC', '#FFE680', '#FFC24A', '#FF9A34'], lean=pol(.10 * (1 - fr), a), curl=.5, seg=5, ph=i * 2.7)
     b2 = Bag(n + 'e', glow('#FF6A24', 1.2)); NOAO.add('~' + n + 'e'); turned(b2, [(.42, .07), (.25, .13)], [('#B8381A', 0), ('#F07A2C', 0)], S=9, z=.14); return A(n, {'body': (None, [b.obj(), b2.obj()]), 'flame': (Vector((0, 0, .12)) * U, [g.obj()])})
 
 
@@ -448,7 +448,7 @@ def post_pile(n):
         for i in range(m):
             t = i - (m - 1) / 2; l = R.uniform(.50, .74); P = [(x + .02 * t, y)] + [(x + (.05 + .13 * q) * t * 1.2 + .035 * math.sin(q * 7 + i * 2) + s_ * .06 * q, y - l * q) for q in (.25, .5, .75, 1)]; P = [p + (q + VW * 2).normalized() * (.016 + .010 * i) for p, q in (hit(*p) for p in P)]
             frond(c_, P, [.020, .028, .032, .034, .026], grad(['#4A431E', '#6E6428', '#A08C3A'], .55), per=1, lite=True, up=VW, th=.35); [bead(c_, P[j] + VW * .008, VW, .034, ('#7E7230', .7), top=('#C2AC54', .75), h=1.0, seg=6) for j in (2, 3) if (i + j) % 2]
-    for x, y, r in ((-.40, .30, .050), (-.33, .265, .036), (-.42, .235, .032), (.02, -.02, .042), (.075, .01, .030)): p, m = hit(x, y); acorn(c_, p, m, r, '#EBD8C4', '#5A4440')
+    for x, y, r in ((-.36, .28, .040), (-.29, .255, .030), (-.34, .215, .026), (.02, -.02, .036), (.075, .01, .026)): p, m = hit(x, y); acorn(c_, p, m, r, '#D9BFA8', '#5A4440')
     crab(c_, (-.17, .08, 1.06), .42, .15); return A(n, [o, c_.obj()], ao=.05)
 
 
@@ -483,12 +483,12 @@ def keep_candle(n):
     """the night of candles: a stub in a scallop shell"""
     b, f = Bag(n), fires(n + 'f'); S = 17; an = [-1.22 + 2.44 * j / (S - 1) for j in range(S)]; hinge = Vector((0, -.16, .045)); T = .72; back = Y * math.cos(T) + Z * math.sin(T); out = Y * math.sin(T) - Z * math.cos(T)      # opens up and back, hollow side to the candle
     def R_(k, d): return [hinge + (X * math.sin(a) + back * math.cos(a)) * .50 * k * (1 - .16 * (a / 1.22) ** 2) * (1 + (.022 if j % 2 else -.022) * k) + out * (.30 * k * (1 - k) + .05 * k * abs(math.sin(a)) * -1 + (.012 if j % 2 else -.012) * k + d) for j, a in enumerate(an)]
-    st = lambda c1, c2, g=.3: [((c1, c2)[j % 2], g) for j in range(S)]; b.loft([R_(.10, 0), R_(.38, 0), R_(.68, 0), R_(.90, 0), R_(1.0, 0)][::-1], [st('#C9503C', '#F0B49A'), st('#E2806E', '#FBE6D2'), st('#EDA890', '#FFF0E0'), st('#F0B8A2', '#FCE6D6'), st('#E89A86', '#F6D2BE')], None, hinge, closed=False)
-    b.loft([R_(.10, .03), R_(.38, .035), R_(.68, .03), R_(.90, .022), R_(1.0, .004)], [st('#D9654F', '#E8907A'), st('#D9654F', '#F0B49A'), st('#D9654F', '#F2C2A8'), st('#C9503C', '#F2C2A8'), st('#C9503C', '#F0B49A')], hinge + out * .03, None, closed=False)
-    for s in (-1, 1): press(b, on(hinge + Vector((s * .10, .03, .02)), back.cross(X) * -1 if back.cross(X).y > 0 else back.cross(X)), [(-.08, -.05), (.08, -.05), (.09 * (s > 0) + .05, .085), (-.09 * (s < 0) - .05, .085)], .035, ('#E89A86', .3), puff=.01)
+    st = lambda c1, c2, g=.3: [((c1, c2)[j % 2], g) for j in range(S)]; b.loft([R_(.10, 0), R_(.38, 0), R_(.68, 0), R_(.90, 0), R_(1.0, 0)], [st('#E89A86', '#F6D2BE'), st('#F0B8A2', '#FCE6D6'), st('#EFAE98', '#FFF0E0'), st('#E58B78', '#FBE2CC'), st('#CF5A46', '#F0B49A')], hinge, None, closed=False)
+    b.loft([R_(1.0, .004), R_(.90, .022), R_(.68, .03), R_(.38, .035), R_(.10, .03)], [st('#C9503C', '#F0B49A'), st('#C9503C', '#F2C2A8'), st('#D9654F', '#F2C2A8'), st('#D9654F', '#F0B49A'), st('#D9654F', '#E8907A')], None, hinge + out * .03, closed=False)
+    press(b, on(hinge + out * .03 + back * .05, back.cross(X) * -1), [(-.20, -.055), (.20, -.055), (.17, .085), (-.17, .085)], .045, ('#E58B78', .3), puff=.006)
     c = Vector((0, -.055, .025)); WX_ = ('#FBF0D6', .4); turned(b, [(.170, .0), (.150, .050), (.118, .10), (.115, .29), (.100, .315), (.070, .300)], [('#F4E2BC', .45), WX_, WX_, WX_, ('#FFF8E6', .45), ('#FFE9B0', .5)], S=11, p=c, z=.29)
     for a, l in ((-1.9, .15), (-.9, .10), (-2.9, .08)): b.tube([c + pol(.108, a, .31), c + pol(.124, a, .30 - l * .5), c + pol(.126, a, .30 - l)], [.022, .021, .028], WX_, seg=5, per=1)
-    b.tube([c + Z * .28, c + Vector((.008, 0, .345))], .010, (INK, .1), seg=4, per=1); tongue(f, c + Vector((.006, 0, .325)), .24, .062, ['#FFF6CC', '#FFE48A', '#FFB648', '#F98A2C'], seg=7); return A(n, {'body': (None, [b.obj()]), 'flame': ((c + Z * .33) * U, [f.obj()])})
+    b.tube([c + Z * .28, c + Vector((.008, 0, .345))], .010, (INK, .1), seg=4, per=1); tongue(f, c + Vector((.006, 0, .325)), .24, .062, ['#FFF6CC', '#FFE48A', '#FFB648', '#F98A2C'], seg=7); return A(n, {'body': (None, [sized(b, .90).obj()]), 'flame': ((c + Z * .33) * .90 * U, [sized(f, .90).obj()])})
 
 
 @prop('keepKite')
@@ -515,13 +515,14 @@ def keep_tally(n):
 
 @prop('keepBrush')
 def keep_brush(n):
-    """boat painting: a brush so stiff with blue that it stands on its own hair"""
+    """boat painting: a brush so stiff with three colors, mostly blue, that it stands on its own hair"""
     b = Bag(n); BL = '#2F78A8'; S = 14; M = Matrix.Rotation(.13, 3, 'Y'); P = lambda x, y, z: M @ Vector((x, y, z)) + Vector((-.02, 0, .0)); ring_ = lambda w, d, z, j_=.0: [P(w * math.cos(TAU * j / S) * (1 + (j_ if j % 2 else -j_)), d * math.sin(TAU * j / S) * (1 + (j_ if j % 2 else -j_)), z - (j_ * .12 if j % 2 else 0)) for j in range(S)]
-    hair = lambda t: [(mix(mix(BL, '#7FB6D6', .55 * (j % 2)), '#D9B878', t), .45) for j in range(S)]; b.loft([ring_(.235, .125, .012, .10), ring_(.215, .110, .06, .10), ring_(.170, .085, .16, .06), ring_(.140, .070, .235, .03), ring_(.132, .066, .29)], [hair(0), hair(0), hair(.0), hair(.25), hair(.8)], P(0, 0, .02), None)
+    CO = [BL] * 9 + ['#D2452F'] * 2 + ['#EDB23C'] * 2 + [BL]      # mostly blue; the front is at three quarters round
+    hair = lambda t: [(mix(mix(CO[j], '#FFFFFF', .30 * (j % 2)), '#D9B878', t), .45) for j in range(S)]; b.loft([ring_(.235, .125, .012, .10), ring_(.215, .110, .06, .10), ring_(.170, .085, .16, .06), ring_(.140, .070, .235, .03), ring_(.132, .066, .29)], [hair(0), hair(0), hair(.0), hair(.25), hair(.8)], P(0, 0, .02), None)
     b.loft([ring_(.140, .074, .275), ring_(.144, .078, .285), ring_(.140, .072, .33), ring_(.144, .076, .345), ring_(.136, .070, .385), ring_(.120, .060, .395)], [('#8E979C', .6), ('#D3DADD', .65), ('#A8B1B6', .6), ('#D3DADD', .65), ('#B9C0C4', .6), ('#8E979C', .6)])
     q = lambda *a: [P(0, 0, z) for z in a]; b.tube(q(.385, .44, .52, .62, .70, .745), [.112, .082, .046, .044, .060, .045], lambda t: (mix('#D8663A', '#B84A28', .5 + .5 * math.sin(t * 7)), .45), seg=9, per=1, flat=.55, up=(0, 1, 0), tip=.5); b.dome(P(0, -.030, .70), (0, -1, 0), .018, .004, (INK, .3), seg=6)
     for x, z, l in ((-.05, .33, .10), (.07, .36, .07)): b.tube([P(x, -.074, z), P(x, -.078, z - l * .5), P(x, -.080, z - l)], [.016, .015, .021], (BL, .6), seg=5, per=1)
-    return A(n, [b.obj()])
+    m = min(p.z for p in b.V); b.V = [p - Z * m for p in b.V]; return A(n, [b.obj()])
 
 
 @prop('keepSpoon')
@@ -562,8 +563,8 @@ def keep_glow(n):
 def keep_tin(n):
     """soup night: the tin you ate out of, dented, spoon and all"""
     b = Bag(n); S = 18; EN, BL = ('#F4EDDC', .6), ('#2F5F94', .6); turned(b, [(.205, .0), (.225, .012), (.228, .045), (.228, .050), (.226, .12), (.226, .19), (.226, .26), (.226, .33), (.228, .385), (.228, .390), (.240, .415), (.236, .435), (.212, .425), (.205, .33)], [('#B9B2A2', .5), BL, BL, EN, EN, EN, EN, EN, EN, BL, BL, ('#4F86BE', .6), ('#DAD3C2', .6), ('#C9C2B0', .5)], S=S, a=.0)
-    q0 = pol(.235, -2.25, .24)
-    for i, v in enumerate(b.V): t = max(0, 1 - ((v - q0) / .19).length_squared); b.V[i] = v - pol(1, -2.25) * .105 * t * t; b.C[i] = (mix(cg(b.C[i])[0], '#7E7C7A', .60 * t * t), .6)      # somebody dropped it
+    q0 = pol(.235, -2.25, .19)
+    for i, v in enumerate(b.V): t = max(0, 1 - ((v - q0) / .17).length_squared); b.V[i] = v - pol(1, -2.25) * .100 * t * t; b.C[i] = (mix(cg(b.C[i])[0], '#7E7C7A', .60 * t * t), .6)      # somebody dropped it
     turned(b, [(.212, .36), (.10, .365)], [('#D9742E', .75), ('#E88F40', .75)], S=S, z=.366); [bead(b, (x, y, .36), Z, r, (c, .6), h=.6, seg=6) for x, y, r, c in ((-.10, -.06, .036, '#F2C04A'), (-.02, .10, .032, '#F3DFA8'), (.03, -.12, .030, '#6FA03C'))]
     b.tube([(.215, 0, .33), (.34, 0, .34), (.375, 0, .22), (.33, 0, .10), (.215, 0, .10)], [.026, .030, .030, .028, .026], BL, seg=5, per=2, flat=.75, up=(0, 1, 0)); d = Vector((-.42, .16, 1)).normalized(); o = Vector((.03, -.02, .34)); q = lambda t: o + d * t
     b.tube([q(0), q(.12), q(.24), q(.34)], [.024, .020, .024, .046], ('#C9D0D4', .7), seg=6, per=2, flat=.45, up=(0, -1, .2), tip=.5); [b.dome(pol(.227, a, z), pol(1, a), r, .004, ('#5A4A44', .3), seg=7, sink=.02) for a, z, r in ((-1.52, .30, .016), (-1.60, .15, .022), (-1.42, .19, .012))]; return A(n, [b.obj()])
@@ -596,9 +597,9 @@ def keep_letter(n):
 
 @prop('keepStar')
 def keep_star(n):
-    """the longest night: five sticks of driftwood and a length of red wool"""
+    """the longest night: five twists of straw and a length of red wool"""
     b = Bag(n); c = Vector((0, .0, .335)); r = .355; tip = [Vector((r * math.sin(TAU * i / 5), 0, r * math.cos(TAU * i / 5))) for i in range(5)]; R = b.R
-    for i in range(5): p, q = tip[i], tip[(i + 2) % 5]; d = (q - p).normalized(); w = Y * (.024 if i % 2 else -.024); b.tube([c + p - d * .035 + w, c + (p + q) / 2 + w * .4 + Vector((R.uniform(-.008, .008), 0, R.uniform(-.008, .008))), c + q + d * .035 - w], [.030, .034, .028], grain(DRIFT[i % 4], DRIFT[(i + 1) % 4], 13), seg=6, per=2, grain=.10, tip=.4)
+    for i in range(5): p, q = tip[i], tip[(i + 2) % 5]; d = (q - p).normalized(); w = Y * (.024 if i % 2 else -.024); b.tube([c + p - d * .035 + w, c + (p + q) / 2 + w * .4 + Vector((R.uniform(-.008, .008), 0, R.uniform(-.008, .008))), c + q + d * .035 - w], [.030, .034, .028], grain(('#E9C566', '#DDB24E', '#F0D07C')[i % 3], '#C4933A', 13), seg=6, per=2, grain=.16, tip=.4)
     def wrap(p, d, r_, k):
         for i in range(k): u, v, d_ = frame(d); o = p + d * .022 * (i - (k - 1) / 2); b.tube([o + (u * math.cos(TAU * j / 7) * r_ + v * math.sin(TAU * j / 7) * r_ * 1.25) for j in range(8)], .0150, (('#D2352A', '#EE5A48')[i % 2], .1), seg=3, per=1, caps=(0, 0))
     for i in range(5): wrap(c + tip[i] * .86, tip[i].normalized(), .050, 2)

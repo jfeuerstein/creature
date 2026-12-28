@@ -136,13 +136,13 @@ export function meets(s: Save, need: string): boolean {
   const [k, ...a] = need.split(/\s+/); const v = a.join(' ');
   if (k === 'needs') { if (v === 'pot') return homePots(s).length > 0; const [t, id] = v.split(':'); return t === 'creature' ? !!s.cre[id] : t === 'find' ? !!s.finds[id] || !!s.gave[id] : true; }
   if (k === 'door') return s.doors >= +v; if (k === 'low') return s.clock < .55; if (k === 'high') return s.clock >= .6; if (k === 'season') return season(s.day) === ({ spring: 'P', summer: 'S', autumn: 'A', fall: 'A', winter: 'W' } as any)[v];
-  if (k === 'machine') return s.parts[MACHINES[+v - 1]] >= 5; if (k === 'after') { const [w, n] = v.split(' '); return (s.ppl[w]?.scene ?? 0) >= +n; } if (k === 'day') return s.days >= +v; if (k === 'flag') return !!s.flags[v]; return true;
+  if (k === 'machine') return s.parts[MACHINES[+v - 1]] >= 5; if (k === 'after') { const [w, n] = v.split(' '); return (s.ppl[w]?.scene ?? 0) >= +n; } if (k === 'day') return s.days >= +v; if (k === 'weekday') return new Date(Date.UTC(2026, 0, 1) + s.day * 86400000).getUTCDay() === ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'].indexOf(v); if (k === 'flag') return !!s.flags[v]; return true;
 }
 /** Days between scenes: quick to make friends, then slower. */
 const GAP = [0, 0, 1, 3, 7, 12, 17, 22, 27, 31, 35, 39, 42]; const HEART = [0, 0, 1, 3, 6, 10, 14, 19, 24, 30, 36, 42, 48];
 export function sceneFor<X extends { id: string; who: string; n: number; needs: string[] }>(s: Save, who: string, all: X[]): X | null {
   if (s.today.scenes.length >= 3 || s.today.scenes.some((x) => x.startsWith(who + '.'))) return null; const p = s.ppl[who]; const n = (p?.scene ?? 0) + 1; const sc = all.find((x) => x.who === who && x.n === n); if (!sc) return null;
-  if (n > 1) { if (s.day - (p?.sday ?? -99) < (GAP[n] ?? 24) || (p?.heart ?? 0) < (HEART[n] ?? 48)) return null; } return sc.needs.every((x) => meets(s, x)) ? sc : null;
+  if (n > 1) { if (s.day - (p?.sday ?? -99) < (GAP[n] ?? 24) || (p?.heart ?? 0) < (HEART[n] ?? 48)) return null; } const late = s.day - (p?.sday ?? -99) > (GAP[n] ?? 24) + 9; return sc.needs.every((x) => meets(s, x) || (late && x.startsWith('weekday'))) ? sc : null; // somebody who never plays on a Monday still gets there
 }
 export function sawScene(s: Save, who: string, id: string, n: number) { const p = person(s, who); p.scene = Math.max(p.scene, n); p.sday = s.day; p.heart += 1; s.today.scenes.push(id); if (n > 2) s.today.news.push('scene:' + id); }
 export function talk(s: Save, who: string) { const p = person(s, who); const first = p.talk !== s.day; if (first) { p.heart += 1; p.talk = s.day; } if (!s.today.talked.includes(who)) s.today.talked.push(who); return first; }
