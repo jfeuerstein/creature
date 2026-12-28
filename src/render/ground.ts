@@ -37,10 +37,16 @@ float h21(vec2 p){ p=fract(p*vec2(123.34,345.45)); p+=dot(p,p+34.345); return fr
 }
 
 /** The sea: poured resin with a foam lip that moves in steps, like replacement pieces. */
-export function seaMesh() {
+/** what the sea sees: the same ground with the rock pools filled level, or it would draw surf inside them */
+function seaTex(pools: { x: number; z: number }[]) {
+  const f = new Float32Array(H.length); for (let i = 0; i < f.length; i++) f[i] = H[i] / 500;
+  for (const p of pools) { let rim = 0; for (let k = 0; k < 16; k++) rim += height(p.x + Math.cos(k * .3927) * 2.5, p.z + Math.sin(k * .3927) * 2.5) / 16; for (let j = Math.max(0, Math.floor((p.z - 2.5 - z0) / step)); j <= Math.min(nz - 1, (p.z + 2.5 - z0) / step); j++) for (let i = Math.max(0, Math.floor((p.x - 2.5 - x0) / step)); i <= Math.min(nx - 1, (p.x + 2.5 - x0) / step); i++) { const d = Math.hypot(x0 + i * step - p.x, z0 + j * step - p.z), k = j * nx + i; if (d < 2.5) f[k] = Math.max(f[k], rim - Math.max(0, d - 2.1) * .2); } }
+  const hf = new Uint16Array(f.length); for (let i = 0; i < f.length; i++) hf[i] = T.DataUtils.toHalfFloat(f[i]); const t = new T.DataTexture(hf, nx, nz, T.RedFormat, T.HalfFloatType); t.minFilter = t.magFilter = T.LinearFilter; t.needsUpdate = true; return t;
+}
+export function seaMesh(pools: { x: number; z: number }[] = []) {
   const g = new T.PlaneGeometry(76, 130, 76, 130).rotateX(-Math.PI / 2);
   const m = new T.MeshPhysicalMaterial({ color: '#ffffff', roughness: .13, transparent: true, depthWrite: false, clearcoat: 0, polygonOffset: true, polygonOffsetFactor: 0, polygonOffsetUnits: -1400 }); // the edge is drawn from the height map, a little in front of the coarser sand, so it never breaks into facets
-  const u = { uH: { value: heightTex() }, uBox: { value: new T.Vector4(x0, z0, x1 - x0, z1 - z0) }, uT: G.foamT, uClay: U.clayTex, uStorm: G.storm, uNight: U.night, uSunCol: U.sunCol };
+  const u = { uH: { value: pools.length ? seaTex(pools) : heightTex() }, uBox: { value: new T.Vector4(x0, z0, x1 - x0, z1 - z0) }, uT: G.foamT, uClay: U.clayTex, uStorm: G.storm, uNight: U.night, uSunCol: U.sunCol };
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, u);
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP; uniform float uT,uStorm;').replace('#include <begin_vertex>', `#include <begin_vertex>
@@ -52,17 +58,18 @@ float bed(vec2 p){ return (bed0(p+vec2(.42,.2))+bed0(p+vec2(-.2,.42))+bed0(p+vec
       .replace('#include <color_fragment>', `#include <color_fragment>
  dep=vWP.y-bed(vWP.xz); if(abs(vWP.x)>21.) dep=max(dep,.6); if(dep<-.12) discard; float st=floor(uT*7.)/7.;
  float n=texture2D(uClay,vWP.xz*.16+vec2(st*.02,-st*.015)).z, n2=texture2D(uClay,vWP.xz*.37-vec2(st*.03,st*.02)).z;
- dep+=(n-.5)*.16+(n2-.5)*.07; float edge=smoothstep(-.012,.022,dep); if(edge<.01) discard;
+ vec2 P=vWP.xz; float slope=length(vec2(bed0(P+vec2(.7,0.))-bed0(P-vec2(.7,0.)),bed0(P+vec2(0.,.7))-bed0(P-vec2(0.,.7))))/1.4, sl=clamp(slope,.035,1.2);
+ float s1=textureLod(uClay,P*.07+vec2(st*.006,-st*.004),4.5).z, s2=textureLod(uClay,P*.21-vec2(st*.01,0.),4.5).z; float lob=abs(sin(P.x*1.05+s1*9.+st*.12)), lob2=abs(sin(P.x*1.9-P.y*.7+s2*7.-st*.2)); 
+ dep+=((s1-.5)*1.5+(lob-.6)*.44+(lob2-.6)*.16)*min(sl,.3); float far=max(dep,0.)/sl; float edge=smoothstep(-.004,.05,dep/sl); float lee=smoothstep(-.20,0.,dep/sl); if(lee<.01) discard;
  vec3 sh=mix(vec3(.36,.78,.74),vec3(.10,.24,.34),uNight), mdl=mix(vec3(.075,.42,.46),vec3(.03,.10,.19),uNight), dp=mix(vec3(.018,.20,.28),vec3(.012,.045,.10),uNight);
  vec3 col=mix(sh,mdl,smoothstep(.05,1.1,dep)); col=mix(col,dp,smoothstep(1.,4.2,dep)); 
- vec2 P=vWP.xz; float slope=length(vec2(bed0(P+vec2(.7,0.))-bed0(P-vec2(.7,0.)),bed0(P+vec2(0.,.7))-bed0(P-vec2(0.,.7))))/1.4; float far=max(dep,0.)/clamp(slope,.035,1.2);
- float wob=sin(P.x*1.3+st*.8)*.10+sin(P.x*2.9-P.y*1.7-st*.6)*.06; float lip=smoothstep(.50+wob+.2*n,.16,far); float ring=smoothstep(.16,.07,abs(far-1.25-.35*sin(st*.9)-wob*2.-.3*n))*smoothstep(.42,.50,n2)*.62; ring=max(ring,smoothstep(.15,.06,abs(far-2.5-.4*sin(st*.8+2.)-wob*3.))*smoothstep(.48,.56,n2)*.38);
- float cw=sin(vWP.z*.95+sin(vWP.x*.31+st*.5)*1.5+sin(vWP.x*.83-st*.3)*.5-st*1.3)*.5+.5; float n3=texture2D(uClay,vWP.xz*vec2(.10,.34)+vec2(st*.015,-st*.03)).z; float crest=smoothstep(.955,.988,cw-(n-.5)*.05)*smoothstep(.46,.60,n3+uStorm*.08)*smoothstep(.1,.5,uStorm)*smoothstep(.7,2.,dep)*.6; foamA=clamp(max(max(lip,ring),crest),0.,1.); col=mix(col,mix(vec3(.96,.95,.90),vec3(.30,.40,.54),uNight),foamA);
- diffuseColor.rgb=col; diffuseColor.a=mix(mix(.38,.93,smoothstep(.02,1.3,dep)),.96,foamA)*edge;`)
+ float wob=sin(P.x*1.3+st*.8)*.10+sin(P.x*2.9-P.y*1.7-st*.6)*.06; float wide=.40+wob*.6+.30*lob2; float lip=smoothstep(wide+.05,wide-.03,far); float roll=sin(3.1416*clamp(far/(wide+.04),0.,1.)); float ring=smoothstep(.16,.07,abs(far-1.25-.35*sin(st*.9)-wob*2.-.3*n))*smoothstep(.42,.50,n2)*.62; ring=max(ring,smoothstep(.15,.06,abs(far-2.5-.4*sin(st*.8+2.)-wob*3.))*smoothstep(.48,.56,n2)*.38);
+ float cw=sin(vWP.z*.95+sin(vWP.x*.31+st*.5)*1.5+sin(vWP.x*.83-st*.3)*.5-st*1.3)*.5+.5; float n3=texture2D(uClay,vWP.xz*vec2(.10,.34)+vec2(st*.015,-st*.03)).z; float crest=smoothstep(.955,.988,cw-(n-.5)*.05)*smoothstep(.46,.60,n3+uStorm*.08)*smoothstep(.1,.5,uStorm)*smoothstep(.7,2.,dep)*.6; foamA=clamp(max(max(lip,ring),crest),0.,1.); col=mix(col,mix(vec3(.97,.955,.905),vec3(.30,.40,.54),uNight)*(1.-lip*.26*(1.-roll)),foamA);
+ diffuseColor.rgb=col; diffuseColor.a=mix(mix(.38,.93,smoothstep(.02,1.3,dep)),.98,foamA)*edge; if(edge<1.){ float sh2=lee*.34*(1.-edge); diffuseColor.rgb=mix(vec3(.16,.10,.07),diffuseColor.rgb,edge/(edge+sh2+1e-4)); diffuseColor.a=max(diffuseColor.a,sh2); }`)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=mix(mix(.16,.34,uNight),.85,foamA);')
-      .replace('#include <normal_fragment_maps>', `{ vec2 a=texture2D(uClay,vWP.xz*.11+vec2(uT*.012,uT*.02)).xy*2.-1., b=texture2D(uClay,vWP.zx*.19-vec2(uT*.018,uT*.01)).xy*2.-1.; vec3 bn=normalize(vec3((a.x+b.y)*(.55+uStorm*.5),1.,(a.y+b.x)*(.55+uStorm*.5))+vec3(0.,foamA*.3,0.)); normal=normalize((viewMatrix*vec4(bn,0.)).xyz); }`);
+      .replace('#include <normal_fragment_maps>', `{ vec2 a=texture2D(uClay,vWP.xz*.11+vec2(uT*.012,uT*.02)).xy*2.-1., b=texture2D(uClay,vWP.zx*.19-vec2(uT*.018,uT*.01)).xy*2.-1.; vec3 bn=normalize(vec3((a.x+b.y)*(.55+uStorm*.5),1.,(a.y+b.x)*(.55+uStorm*.5))+vec3(0.,foamA*1.2,0.)); normal=normalize((viewMatrix*vec4(bn,0.)).xyz); }`);
   };
-  m.customProgramCacheKey = () => 'sea6'; const o = new T.Mesh(g, m); o.renderOrder = 3; o.receiveShadow = false; o.position.z = 24; o.frustumCulled = false; return o;
+  m.customProgramCacheKey = () => 'sea7'; const o = new T.Mesh(g, m); o.renderOrder = 3; o.receiveShadow = false; o.position.z = 24; o.frustumCulled = false; return o;
 }
 
 /** still water in a rock pool */
