@@ -21,6 +21,8 @@ function tint(a: Actor, coat: string) {
       const c = two ? B : A, k = Math.min(1.5, l / CM); out[i * 3] = c.r * k; out[i * 3 + 1] = c.g * k; out[i * 3 + 2] = c.b * k; }
     g.setAttribute('color', new T.BufferAttribute(out, 3)); mesh.geometry = g; }
 }
+/** the mitten in a close-up has the cuff of the coat you are wearing */
+export const cuff = (a: Actor, coat: string) => { if (coat !== 'teal') tint(a, coat); return a; };
 /** put these on, whatever was on before */
 export function dressKeeper(a: Actor, on: { hat: string; neck: string; coat: string }) {
   const key = `${on.hat}|${on.neck}|${on.coat}`; if (a.userData.has === key) return; const old = (a.userData.has as string | undefined)?.split('|') ?? []; a.userData.has = key;
