@@ -3,6 +3,7 @@
 
 == smalls.1 | Customs
 note: Three small fish are holding a rope across the lane. You could easily step over it.
+! act dot near
 dot [flat]: Halt! This is a very serious
 tuck [flat]: rope,
 fen [smile]: and we're so pleased you've come.
@@ -14,6 +15,7 @@ tuck [flat]: declare? That means say.
   tuck: a hat.
 > One sandwich.
   dot: We'll have to
+  ! act tuck peer
   tuck: inspect it.
   fen [shut]: It was cheese.
 > I live here.
@@ -22,12 +24,16 @@ tuck [flat]: declare? That means say.
 <
 dot [smile]: I'm Dot. I'm the oldest. By nine minutes.
 tuck: I'm Tuck.
+! act fen turn
 fen [o]: Oh. Fen. I was looking at something.
+! act dot hop
 dot [grin]: You can pass!
 fen [smile]: You have to come back this way as well. That's why we picked it.
 
 == smalls.2 | A brave boot
+! prop digHole tuck .5
 note: The Smalls have dug a hole by their boat, and are standing next to it, very straight.
+! act dot bow
 dot [flat]: We are gathered here
 tuck [flat]: by our boat
 fen [shut]: for my boot.
@@ -45,15 +51,19 @@ tuck: the right one. It was the left one.
 dot [flat]: Does anybody want to say anything?
 fen [smile]: It might be having a nice time.
 note: The bottom of the hole goes dark, and then shiny.
+! act tuck startle
 tuck [o]: It's filling up.
+! act fen peer
 fen [o]: Oh, it's a pool now. Something'll come and live in it.
 
 == smalls.3 | No more door
 note: The Smalls live in an upturned boat. Up one side of the door go three ladders of pencil marks.
 tuck [flat]: You hold the ruler, because
 dot: we can't do it ourselves, because
+! act smalls stretch
 fen [smile]: we all go up on our toes.
 note: Fen is up by a thumb. Tuck is up by a thumb exactly. Dot's pencil goes off the top of the wood.
+! act dot hop
 dot [grin]: There's no more door!
 tuck [flat]: That's not right. The door goes up as far as it goes.
 ?
@@ -61,6 +71,7 @@ tuck [flat]: That's not right. The door goes up as far as it goes.
   tuck [flat]: The hull bends. She'd start growing sideways.
   dot [grin]: Do it! Do it sideways!
 > You'll have to duck, Dot.
+  ! act dot duck
   dot [smile]: I've been ducking since
   tuck: March.
   dot [o]: You noticed?
@@ -74,12 +85,14 @@ dot [smile]: Yes. That's all I was going to say. Doors.
 == smalls.4 | The Unsinkable
 note: There's a raft on the slip. It has a mast, a flag, two barrels and a seat.
 dot [grin]: She's called the Unsinkable
+! act tuck duck
 tuck [flat]: and she sank
 fen [smile]: but only in the middle.
 ?
 > I'll do the knots with you.
   dot [smile]: Good. Pull it like you don't like it.
 > Where's she going?
+  ! act dot point
   dot [grin]: Round the point!
   tuck: What's round the point?
   dot [grin]: That's what she's for!
@@ -91,6 +104,7 @@ fen [o]: What goes in the box?
 dot: Sandwiches.
 fen [o]: That's a lot of sandwiches.
 fen [smile]: If you sat on the box, and I sat on you, and Tuck held on, we'd fit.
+! act dot turn
 dot [shut]: ...
 
 == smalls.5 | In case
@@ -106,15 +120,19 @@ fen: made.
 fen [smile]: Mine still had the shape of me in.
 tuck [o]: Why do you, though? Every time?
 dot [flat]: So it's done. In case.
+! act tuck near
 tuck [o]: In case what?
 dot [flat]: In case you don't come back to it.
 tuck [flat]: Who doesn't come back to their bed?
 fen: We didn't.
+! act dot turn
 note: It goes quiet. Tuck looks at Fen. Dot looks at the jetty.
 dot [flat]: See?
+! act tuck back
 tuck [flat]: I'm just going home for a minute. I'll be back. I'm just going to do my bed.
 
 == smalls.6 | Until we mind
+! act dot duck
 note: Tuck and Fen are looking at an alarm clock. Dot is right next to them, with her hands over her eyes.
 tuck [flat]: Dot's hiding. We've got to count until we
 fen: mind.
@@ -127,13 +145,17 @@ fen: mind.
 tuck: The first time it was four minutes. Yesterday it was nineteen. She says we're getting
 fen: worse
 tuck [flat]: better. She said better.
+! act keeper peer
+! act smalls peer
 note: You all look at the clock. A gull looks at it too.
+! act dot hop
 dot [grin]: Forty! That was FORTY! And nobody even shouted!
 tuck [smile]: I got interested in the clock.
 dot [grin]: You didn't mind at all!
 fen [smile]: I minded at two. I didn't say. You were doing so well.
 
 == smalls.7 | It only works in order
+! act smalls turn
 note: The Smalls are all looking different ways. Dot has her arms folded.
 dot [flat]: We've had a fight. I'm not speaking to them. You can tell them that I'm
 note: She waits for somebody to do the next bit. There's only you.
@@ -146,16 +168,20 @@ fen [flat]: I'm not cross. I just do the ends. I've only got one word this time.
 > You don't have to say it.
   fen [flat]: I know. It's "going," though.
 <
+! act keeper near
+! act smalls spin
 note: You turn all three of them round to face the front. Nobody looks at anybody.
 dot [flat]: I'm
 tuck [flat]: not
 fen [flat]: going.
 tuck [smile]: Good. That's settled, then.
+! act dot droop
 dot [shut]: ...
 fen: It's only that if we stand in this order.
 
 == smalls.8 | Fourteen things
 note: Dot has a bag, and she has waited until the other two were looking at a gull.
+! act dot near
 dot [flat]: Don't tell the others. I'm going on Monday. On the post boat. I've packed and everything.
 ?
 > They'll want to know.
@@ -163,18 +189,22 @@ dot [flat]: Don't tell the others. I'm going on Monday. On the post boat. I've p
 > What did you pack?
   dot [smile]: A knife. A map. It's of here, but it's got edges.
 <
+! act dot bow
 note: She opens the bag to show you. On top there's a list in very square writing.
 dot [o]: I never put that in.
 dot: "One. Socks. Two. The other socks. Nine, sandwich, eat first."
 dot [flat]: "Fourteen. Ten envelopes, with the stamps on. Sent to the Tide House, as we are a boat."
 dot: "We do not have a letterbox."
+! act dot droop
 dot [o]: They know.
 note: Under the socks there's a knitted hat, very small. It isn't on the list.
+! act dot turn
 dot [shut]: That's for my feet.
 
 == smalls.9 | Monday
 @ weekday monday
 note: It's nearly time for the post boat. Tuck and Fen have the rope across the way to the jetty.
+! act tuck near
 tuck [flat]: Halt.
 dot [flat]: You can't say halt. I'm going out, not in.
 tuck [flat]: What have you got to
@@ -190,7 +220,10 @@ dot [o]: ...
 dot [grin]: I'll start. Then you do your bits. Right. I'm off to see
 tuck [flat]: what there is
 fen: and then you have to come back this way. There's only the one jetty.
+! act tuck bow
 note: Tuck lets the rope down. She could always have stepped over it.
+! act dot leave
+! act smalls wave
 note: They wave until there's nothing to wave at, and then a bit longer, to be polite.
 ! moves dot
 ! flag dotGone
@@ -208,9 +241,12 @@ fen: ...
 <
 fen: We leave it in. If you go straight over the top, it's like there was never
 tuck [flat]: a bit there.
+! act fen point
 fen: You left hers out.
+! act tuck startle
 tuck [o]: I did mine! Mine was "a bit there"!
 fen [o]: Then whose was the first bit?
+! act tuck droop
 tuck [flat]: ... I still get out three bowls.
 fen: I get out three spoons. So it's not just you.
 tuck [flat]: You can go through. There's nobody on that end.
@@ -228,21 +264,26 @@ tuck [flat]: We did that.
 tuck: Now we take turns. It's cold in it. It's by the door. She never said it was cold.
 fen: She said it was "airy."
 tuck [flat]: That's what I mean. That's the word people use.
+! act fen hop
 note: There's a bong. It's Fen, standing under the lamp, with a hand on top of the knitted hat.
 fen [o]: I hit it!
+! act tuck startle
 tuck [o]: You've never hit it. Do it again.
 note: Bong.
+! act fen stretch
 fen [grin]: I'm as big as a lamp!
 tuck [smile]: Stand by the door. I'll get the pencil.
 
 == smalls.12 | All of it
 tuck [flat]: Halt! This is a very serious rope.
+! act tuck turn
 note: Tuck looks round to see who finished it.
 fen [o]: That was you. You did all of it.
 tuck [o]: I just didn't stop.
 ?
 > Do another one.
   tuck [flat]: It was Monday and I had an egg.
+  ! act tuck hop
   tuck [grin]: It had TWO things in it!
 > Fen, you have a go.
   fen [o]: From the front? By myself?
@@ -250,6 +291,7 @@ tuck [o]: I just didn't stop.
 <
 fen: I was looking at the boat, and it wasn't her one, and I was all right, and there's another one Monday.
 tuck [flat]: That's four ends.
+! act fen laugh
 fen [smile]: I know. I kept finding more.
 tuck [flat]: She'll want a turn when she's home. We'll have to go back to bits.
 fen: We can do bits. It's only that now we don't have to.

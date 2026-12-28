@@ -13,8 +13,10 @@ hobb: Nine steps from my mark. I'm Hobb. I do doors. Yours sticks.
 > It's all right, I shove it.
   hobb: I know. I heard that as well.
 <
+! act keeper lift
 note: You go home, take the front door off, and carry it up the hill.
 hobb: Other way up.
+! act hobb bow
 note: Four strokes with the plane. It takes about as long as a sneeze.
 hobb [flat]: That's her. Best get back. You've got no door.
 
@@ -30,10 +32,13 @@ note: Then the sun touched the hill. They put down the pencil and left. It was n
 <
 note: Hobb finds the place again.
 hobb [flat]: ... and the way that's quicker. Pass me that pencil.
+! act hobb point
 hobb: You're standing in my light. Two steps left.
 
 == hobb.3 | Stools for Ines
+! prop stool hobb 1.2
 note: Six stools stand outside the workshop. No stool has two legs the same.
+! act keeper bow
 hobb [flat]: Hold that one steady. It won't be.
 ? It isn't.
 > They wobble.
@@ -57,11 +62,13 @@ hobb: I've got a pump at twenty-four. Is there a pump?
   hobb: Bram said trough. ... Ferrymen.
 > There's a bench now, too.
   hobb [o]: A bench. Who made it?
+  ! act hobb turn
   hobb [flat]: Is it any good? Don't tell me.
 <
 hobb: Everyone's given me their bit. The Smalls say there's a lion. I've put it in small.
 hobb: All that was built after we came up. I made the doors. People fetched them.
 hobb: Thirty-one doors. I've never seen one shut.
+! act hobb near
 hobb [flat]: Here. You do it. Pump handle. Left or right?
 
 == hobb.5 | Between your hands
@@ -74,11 +81,15 @@ hobb [flat]: That ring. In the old shop. How big is it?
   hobb: "About" isn't a size.
 <
 hobb: Show me. Hands.
+! act keeper lift
+! act hobb near
 note: You hold your hands apart. Hobb unfolds a rule and measures the air between them.
 hobb: Don't breathe. Eleven and a quarter.
+! act hobb bow
 note: They lay the rule across the mark they are on.
 hobb [flat]: Thirteen.
 hobb [shut]: ...
+! act hobb droop
 hobb [flat]: Salt does that. Gets into a stone and shrinks it.
 hobb: You can put your hands down.
 
@@ -91,10 +102,12 @@ hobb [flat]: You're holding. I'm hammering. Dr. Quill's shutter, then the oar.
   hobb: No.
   hobb: If it goes up in the morning it comes down by dark. That's all the rule there is.
 > Hold the shutter.
+  ! act keeper lift
   hobb: Up. Up. Down a hair. Whose hair? Not mine. That's it.
 <
 note: They cross out the oar and spike the sheet on a pile as high as a chair. Twelve years. Every line is crossed.
 hobb: Eight minutes over. We could've had tea.
+! act keeper peer
 note: The bottom sheet is stained with salt. You can see the edge of it, and one line with nothing through it.
 ? They see you looking.
 > What's that one?
@@ -102,6 +115,7 @@ note: The bottom sheet is stained with salt. You can see the edge of it, and one
 > Square up the pile so it's covered.
   hobb [flat]: ... Ta.
 <
+! act hobb turn
 hobb: Don't you go crossing it off for me.
 
 == hobb.7 | The far end of the string
@@ -120,7 +134,9 @@ hobb: Twenty-three.
 hobb [o]: It's a pump.
 hobb [flat]: Handle's on the right. I'll be having a word with Bram.
 note: Across the way, somebody had gone indoors. A blue door closed behind them.
+! act hobb peer
 hobb [o]: That was one of mine.
+! act hobb nod
 hobb [smile]: Did you hear it? No. Nor did I.
 
 == hobb.8 | Three to a hinge
@@ -136,6 +152,7 @@ hobb: I was busy with trestles for a do. It was getting dark. I thought, morning
   hobb: No. I've done the sum. The sea was always having that door.
   hobb [flat]: It could have had it with three in, though.
 <
+! act hobb sit
 hobb [flat]: So nothing stays up overnight. And I'm here when it gets dark. In case it's a door again.
 hobb: They never said who it was that held it. I've asked. People look at their feet.
 hobb: Whoever it was, they've got a door coming. I've had the wood by for years.
@@ -143,6 +160,8 @@ hobb: Whoever it was, they've got a door coming. I've had the wood by for years.
 == hobb.9 | It's the cart that's going
 @ low
 @ machine 2
+! prop handCart hobb .8
+! act hobb into .4
 note: You have had Hobb out in the handcart, with their eyes shut.
 hobb [shut]: I didn't go anywhere. I was sat down. It was the cart that was going.
 note: You took it down the slip, over the wet sand, and as far as the old shop floor.
@@ -155,15 +174,18 @@ hobb [shut]: What number was that?
 <
 hobb [o]: And there it was.
 note: They had climbed down, shuffled over, turned round once, and sat on the ring. The shell rocked.
+! act hobb shiver
 hobb [flat]: It doesn't fit.
 hobb: I hang over. All the way round.
 hobb [shut]: Twelve years I've thought the good one was down there.
 hobb [flat]: Rocks like one of Ines's stools.
+! act hobb out
 hobb: Coming back up was slower. I'd got my eyes open.
 
 == hobb.10 | Pine
 note: Last night Hobb was in your kitchen, twenty-two steps out, putting up a shelf. The window went blue.
 hobb [flat]: Left end up. Bit more. Level. That was her.
+! act hobb startle
 hobb [o]: And I said, what's that lamp doing on?
 ? Nobody had said anything for a moment.
 > It had been dark a while, Hobb.
@@ -173,6 +195,7 @@ hobb [o]: And I said, what's that lamp doing on?
 <
 hobb [shut]: ...
 hobb [flat]: I didn't know what people do.
+! act hobb sit
 note: You had found a blanket. Hobb put it on over the shell, and sat down on your floor, and held on.
 hobb [shut]: Pine. Soft.
 hobb [shut]: You didn't stop talking. I'd never known how the evenings go.
@@ -189,10 +212,14 @@ hobb: I've been about to since seven.
 > You don't have to.
   hobb [flat]: No. That's what's slowing me down. If I had to, it'd be done by dark.
 <
+! act keeper bow
+! act hobb bow
 note: You take turns. It comes up the color of bread.
+! act hobb spin
 hobb: I made this in one night. First night up here. No tools. I just turned round and round.
 hobb: Couldn't sit still till I had somewhere to sit still in.
 hobb [flat]: Nice bit of wood under it. I never knew.
+! act hobb sit
 note: When it's smooth they go to sit down, and stop halfway.
 hobb [o]: Where do I go?
 
@@ -210,9 +237,11 @@ hobb: This morning it was at three hundred and ninety. End of the jetty.
 > It's getting dark, Hobb.
   hobb [flat]: I'm told it does. I'm told there's lamps.
 <
+! act hobb point
 hobb: Post office gutter's come loose. I could see it from there.
 note: You wait for them to go and see to it. It gets a little darker.
 hobb [shut]: ...
+! act hobb sit
 hobb [flat]: I'll do it in the morning.
 ! moves hobb
 ! flag hobbBoard

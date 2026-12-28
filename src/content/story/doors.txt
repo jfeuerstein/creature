@@ -11,8 +11,10 @@ note: Nearly everybody. Under the lowest hook stands one boot. It would be a tig
 note: It is full of sand, and it is still tied, in a very careful double bow.
 
 == doorafter.1 | One boot
+! act dot shake
 dot [flat]: That isn't ours.
 tuck: It's a boot.
+! act fen near
 fen [smile]: It's my boot.
 dot [flat]: We don't know whose it is.
 tuck: It says FEN inside.
@@ -26,8 +28,10 @@ note: It is laid for ten. Ten plates, ten spoons, and ten rings on the cloth whe
 note: You rub a plate with your thumb. It's clean. Nobody ever ate off it.
 
 == doorafter.2 | The good plates
+! act ines startle
 ines [o]: Ten? Is it ten? I always lay ten. You're thin. Stay there.
 ines [smile]: It was a supper. People have suppers. Eat that. That's got leeks in it.
+! act ines droop
 ines: Those were my good plates, you know. The ones with the...
 ines [flat]: Well, there's no story in a plate. Finish your crust.
 
@@ -40,9 +44,12 @@ note: It's still sealed. The ink has gone brown. "Whoever is last out."
 note: Whoever wrote it has put a stamp on.
 
 == doorafter.3 | Misdirected
+! act pell startle
 pell [o]: Where did you get that?
+! act pell near
 pell [flat]: That's been misdirected. Give it here. By the edges.
 pell: It isn't addressed to you. It's addressed to whoever was last out, and that was never settled.
+! act pell turn
 pell [shut]: ...
 pell [flat]: I know what's in it. I wrote it. It wasn't urgent.
 pell: You'd be surprised how much of the post isn't. Good day.
@@ -56,11 +63,15 @@ note: Red, and then gold, and a collar like a sunrise. It has one sleeve.
 note: Round the other shoulder there's a row of pins, all still in line.
 
 == doorafter.4 | A commission
+! prop dressForm sepple .9
+! act sepple shiver
 note: Mr. Sepple goes a thin lemon color, and then, very quickly, navy.
 sepple [smile]: Quite well, thank you.
 sepple: That? A commission. The occasion was... withdrawn.
+! act sepple turn
 note: He turns the coat until the pinned side is facing the wall.
 sepple [flat]: One does not sew a collar like that for a Tuesday.
+! act sepple bow
 sepple: I never could abide a person asking after a sleeve. Good day.
 
 == door.5 | A bedroom
@@ -76,7 +87,9 @@ dot [grin]: That's mine. I always make mine.
 tuck: You made it at night. You're meant to make it in the morning.
 dot [flat]: I like it done.
 fen: She does it so it looks as if she's coming back.
+! act dot droop
 dot [shut]: ...
+! act dot spin
 dot [grin]: I can stand on my head. Count.
 
 == door.6 | The street clock
@@ -89,11 +102,13 @@ note: You put your ear against the post. You find that you're waiting for the ne
 
 == doorafter.6 | It wants winding
 wick: Eight minutes to twelve. Yes. That was a good clock.
+! act wick turn
 wick: The tide turned at eleven, that night. I have it written... I had it written down.
 > What happened in between?
   wick [shut]: ...
   wick [flat]: A great deal of knocking.
 > So the water came in slowly?
+  ! act wick shake
   wick [flat]: No, keeper. It did not.
 <
 wick: It was due to be wound on the Thursday.
@@ -110,7 +125,9 @@ hobb [flat]: That's the old mark. You stood in it, didn't you. People do.
 hobb: Chest is Pell's. She moved house a lot. I didn't. So I had the chest.
 hobb: Tarred the lid every spring. She never asked me to. I never brought it up.
 > The letters are dry.
+  ! act hobb peer
   hobb [o]: Are they?
+  ! act hobb nod
   hobb [flat]: Good tar, that.
 > Did you ever read them?
   hobb [flat]: Says on the lid. Not mine.
@@ -125,11 +142,15 @@ note: The margin is full of tailor's chalk. "Page 9. Burned." "Page 9. Burned. B
 note: And at the very bottom, quite small: "Page 9. Better. Cannot ask her."
 
 == doorafter.8 | A pattern book
+! prop recipeBook sepple .5
+! act sepple duck
 note: Mr. Sepple goes the exact brown of gravy, and puts both hands over the cover.
 sepple [smile]: A pattern book.
 sepple: For a dumpling. A sort of... sleeve.
+! act sepple near
 sepple [flat]: She must not hear that I have it. She would want it back, and I have not finished.
 > She'd be glad to show you.
+  ! act sepple droop
   sepple [shut]: One cannot ask a person how to make the thing one is making for them.
 > What page are you on?
   sepple [flat]: Nine. It is rather a long page.
@@ -144,6 +165,7 @@ note: Next to the fork is a stone chisel. The handle has worn to the shape of a 
 
 == doorafter.9 | Doing the pans
 @ low
+! act otto lift
 note: Otto wipes the chisel on his apron, and tries the edge against his thumb.
 otto: That's mine.
 otto: She kept the kitchen lit for me. After closing. Never said that was why. Said she was doing the pans.
@@ -152,6 +174,7 @@ otto: She kept the kitchen lit for me. After closing. Never said that was why. S
 > On your own?
   otto: No. She was doing the pans.
 <
+! act otto nod
 otto [smile]: Still sharp.
 
 == door.10 | A study
@@ -163,9 +186,12 @@ note: It's full of winter stockings, folded, with paper between. It was packed b
 note: On the top is a ticket for the night boat. One way.
 
 == doorafter.10 | A lecture tour
+! act quill bow
 quill [smile]: I was about to give a lecture tour. One goes from hall to hall. Chiefly for the soup.
 quill: The ticket is one way because one buys the other half when one gets there. That was the system.
+! act quill droop
 note: All of her spines have gone flat.
+! act quill near
 quill [flat]: Was my book there? On the desk? Was it open? At which page?
 quill: It is a very sound book, you know.
 quill [flat]: Very nearly all of it.
@@ -179,9 +205,12 @@ note: A winkle. A whelk. An inkwell. A jam jar. A bigger whelk. A mustard pot. A
 note: After the sugar bowl there's a space. It has been dusted, and there's nothing on it.
 
 == doorafter.11 | The Mustard Pot
+! prop sevenShells pell .6
 pell [smile]: Oh, that's the Mustard Pot. I had a balcony.
 pell: You'd wake up one morning and your elbows were wrong, and you'd think, well. That's that, then. Next.
+! act pell wave
 pell: And you'd go across the street in nothing at all, with your cap on. I used to wave.
+! act pell bow
 note: She tries one claw in the sugar bowl. It goes in as far as the first joint.
 pell [flat]: I used to wave.
 pell: They're all much too small. I checked. I mean, I looked at them.
@@ -194,6 +223,8 @@ note: Beside the door is a parcel in oilcloth, with post office string. You undo
 note: They're dry. The soles are clean. You put your hand in, and there is still newspaper in the toes.
 
 == doorafter.12 | Somebody's boots
+! prop dryBoots bram .7
+! act bram startle
 bram [smile]: Boots! Well, well. Somebody's boots.
 bram: Could be anybody's, those. There's a lot of people that size, with a B.
 > You always wear your boots in the boat.
@@ -201,7 +232,9 @@ bram: Could be anybody's, those. There's a lot of people that size, with a B.
 > They're dry, Bram.
   bram [flat]: They would be. It was good oilcloth.
 <
+! act bram turn
 bram [shut]: ...
+! act bram droop
 bram [flat]: What would you take, not to have found them?
 
 == door.13 | The foot of the stair
@@ -215,11 +248,13 @@ note: You put your own hands into the marks. You have to lean your whole weight 
 
 == doorafter.13 | Somebody on the stair
 @ low
+! act otto lift
 otto: Hinges went. It was coming down across the steps. So I stood behind it.
 otto: Nobody saw. That's all right. They'd things to carry.
 otto: Then they were all up. But there was still a light, on the bend. Still talking.
 otto: Couldn't let go. Not with somebody on the stair.
 otto: So I waited for them to go up.
+! act otto sit
 otto [shut]: Took them a while.
 
 == door.14 | The turn of the stair
@@ -232,11 +267,14 @@ note: You couldn't have seen who was down there. You could have heard them, thou
 
 == doorafter.14 | Edith
 @ high
+! prop burntLamp june .8
+! act june near
 june [o]: Edith! Oh, look at you. You've gone all the way down.
 june: She was my stair lamp. I stood by her, so people would know which way was up.
 june: They all came past. They were very good about it. And then there was still somebody down at the door.
 june: I couldn't go up and leave them in the dark. So I talked. It's what I had on me.
 june: They never came up. It was hours. I was quite worried about them.
+! act june turn
 june [flat]: I can't think what they were waiting for.
 
 == door.15 | A nursery shelf
@@ -247,10 +285,13 @@ note: At the end of the shelf is a boat made of rags. It has a button for a port
 note: Just above it a purple spine has snapped off in the wood. She stopped here. Then she didn't.
 
 == doorafter.15 | One hand
+! prop ragBoat tuck .6
 tuck: That's Dot's boat. It was on the shelf. It was on the shelf the whole time.
 fen: Dr. Quill was going to bring it. She looked right at it.
+! act tuck lift
 tuck [flat]: She'd got her hands full.
 fen: She'd got one hand full. I was on her back. I could see.
+! act tuck startle
 tuck [o]: That's true. It was a suitcase.
 fen [smile]: She made us another. It comes to bits every spring, so she can mend it. We help it.
 
@@ -264,14 +305,17 @@ note: In the middle is a patch with no color at all, where somebody stood flat a
 note: Even now, with your lantern down, you could find your way past by it.
 
 == doorafter.16 | A private remark
+! act sepple droop
 note: Mr. Sepple goes gray from the top down, like a blind being drawn.
 sepple [flat]: That will be the damp. One does get it in archways.
 > It's every color there is.
+  ! act sepple near
   sepple [o]: Every... Together? Nobody mentioned "every."
 > It's still bright, down there.
   sepple [o]: Still? After all this time?
 <
 sepple [shut]: ...
+! act sepple turn
 sepple [flat]: It was a private remark.
 
 == door.17 | The café step
@@ -283,9 +327,11 @@ note: The other end of the rope is a loop, about as big as a waist with an apron
 note: There's a groove in the edge of the step where the rope went over. Somebody leaned on it, hard.
 
 == doorafter.17 | One short
+! act ines point
 ines [flat]: I can't swim, love. I'm a sitter. So I tied on, and stood on the step, and counted them past me.
 ines: I did it by suppers. No onions. Extra gravy. Three small ones, cut up.
 ines: I came out short. Wick said, "I know." He took my teapot off the table and went back down.
+! act ines droop
 ines [shut]: ...
 ines [flat]: And I put Bram in to make the ten. I said, "He's in his boat." I didn't know that. I just said it.
 ines: Then he came up the road at midnight, with his feet wet, and I said it to him.
@@ -301,12 +347,14 @@ note: On a nail hangs a coat. Brass buttons, a pencil in the pocket, and one cuf
 == doorafter.18 | Second-best coat
 wick [flat]: That is my second-best coat.
 wick: I pulled the line at eleven, and it ran. So I came down to see. I hung my coat up. One does.
+! act wick peer
 wick: And I looked at that bracket for... I should say, a quarter of a minute.
 > The bolts were set in a row.
   wick [o]: Were they? I didn't see that. It was only a quarter of a minute.
 > Then you knew it was gone.
   wick [flat]: Yes. I have let people say that it was late. It was not late.
 <
+! act wick near
 wick: I would be obliged, keeper, if that stayed between you and me and the coat.
 
 == door.19 | A shed
@@ -317,10 +365,12 @@ note: A flat tin. You get it open. It smells like a handful of old coins.
 note: On the floor is a clean ring as wide as a barrel, where something heavy stood, and was turned, and was turned.
 
 == doorafter.19 | Through the wall
+! prop polishTin hobb .6
 hobb [flat]: My shed. Not my tin.
 hobb: Lent it to Bram for the afternoon. He wanted a bolt on the inside. So I put one on.
 hobb: I could hear him through the wall. Rubbing, and singing. Same song, four times.
 hobb: Didn't ask what he'd got in there. He was happy. You leave a person alone, when they're happy.
+! act hobb droop
 hobb [shut]: ...
 hobb [flat]: I lent him the cart, too.
 
@@ -333,8 +383,10 @@ note: A sun, a lighthouse, small handprints. The words are down in the last fold
 note: 20 YEARS, WICK
 
 == doorafter.20 | Still a surprise
+! act tuck hop
 tuck [o]: You can't tell him! It's a surprise.
 fen: It's still a surprise. It hasn't happened yet.
+! act tuck stretch
 tuck: We were all going to sit in the dark, and he'd come in, and we'd shout.
 fen [smile]: I did the comma.
 tuck: We did sit in the dark.
@@ -352,8 +404,10 @@ note: There's a box of matches beside it. One has been taken out already, and la
 ines [smile]: It's lemon. He said once that he liked lemon. In passing, nine years before. I wrote it down.
 ines: We'd have started at low water, for Otto, and kept at it till it was high, for June. That's how you get ten.
 ines: They'd all have been at the one table. Not all at once. But the one table.
+! act ines droop
 ines [shut]: ...
 ines [flat]: I've not made it since. He asked me, once. I told him there weren't any lemons.
+! act ines shake
 ines: He was standing next to the lemons.
 
 == door.22 | The hill road
@@ -367,12 +421,14 @@ note: Every twelve steps. Then every eight. Then every four.
 
 == doorafter.22 | How many times
 bram [flat]: It was a good cart. I put too much in it.
+! act bram bow
 bram: I'd tucked it in. So it shouldn't get a mark on it.
 > You carried it from there?
   bram: The weight's all right. It's the shape. There's nowhere to get hold of it.
 > It's a long way down, with that.
   bram: It's four hundred and six steps.
 <
+! act bram droop
 bram [flat]: I kept putting it down. That's what I think about. How many times I put it down.
 
 == door.23 | A mantelpiece
@@ -384,8 +440,11 @@ note: You get your thumb under it, and the wax breaks. "Back by eleven. Don't te
 note: You are the first person who has ever read it.
 
 == doorafter.23 | Sealed
+! act bram lift
 bram [flat]: That's it. That's my note. I told you. I left word.
+! act bram peer
 note: He turns it over. The wax has a clean new edge, where your thumb went through.
+! act bram startle
 bram [o]: This was shut.
 bram [shut]: ...
 bram [flat]: They never opened it. So they never knew. So nobody's been decent about anything.
@@ -401,6 +460,7 @@ note: You put both arms round it, and heave. Your knee knocks against it. It doe
 note: You walk from the bell to the post, counting. Eleven steps.
 
 == doorafter.24 | Which way it was going
+! act wick near
 wick [flat]: Is it whole?
 > It's dented. It isn't cracked.
   wick: No. It would not be. It was a good one.
@@ -408,6 +468,8 @@ wick [flat]: Is it whole?
   wick: Yes. You had to know it was there.
 <
 wick: And how far from the post, keeper? ... Eleven steps.
+! act wick droop
 wick [shut]: ...
 wick [flat]: Then it was coming back.
+! act wick turn
 wick: I had thought it was leaving. I have had it going the other way for twelve years.

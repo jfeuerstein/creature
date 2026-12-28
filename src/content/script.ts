@@ -12,7 +12,7 @@ export interface Story { scenes: Scene[]; barks: Bark[]; favors: FavorT[]; error
 export const PEOPLE = ['pell', 'wick', 'ines', 'sepple', 'bram', 'otto', 'june', 'hobb', 'quill', 'dot', 'tuck', 'fen', 'smalls', 'marguerite'];
 const MOODS = ['smile', 'flat', 'o', 'grin', 'shut'];
 /** small physical things a person can do in a scene; see src/render/puppet.ts and the end of src/scenes/shore.ts act() */
-export const ACTS = ['hop', 'wave', 'spin', 'bow', 'duck', 'shake', 'nod', 'shiver', 'startle', 'droop', 'laugh', 'point', 'peer', 'stretch', 'turn', 'lift', 'sit', 'near', 'back', 'leave', 'into'];
+export const ACTS = ['hop', 'wave', 'spin', 'bow', 'duck', 'shake', 'nod', 'shiver', 'startle', 'droop', 'laugh', 'point', 'peer', 'stretch', 'turn', 'lift', 'sit', 'near', 'back', 'leave', 'into', 'out', 'carry', 'strike', 'pull'];
 const MAX = 125;
 
 export function parseStory(src: string, file = ''): Story {

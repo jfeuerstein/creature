@@ -2,13 +2,16 @@
 
 == bram.1 | Never wet a foot
 note: Somebody is standing on the driest plank of the jetty, with a pair of boots round his neck.
+! act bram peer
 bram [smile]: New keeper! How deep is that?
 note: It is a puddle.
 > It's a puddle.
   bram: That's how they start.
 > About an inch.
+  ! act bram startle
   bram [o]: An inch! And you're just standing in it! With your feet!
 <
+! act bram bow
 bram [grin]: You'll have heard of me. Finest ferryman on this coast. Never lost a passenger. Never wet a foot.
 bram: I'll let you carry me over. I'd charge, as a rule. Call it half.
 > You'd charge me to carry you?
@@ -16,12 +19,15 @@ bram: I'll let you carry me over. I'd charge, as a rule. Call it half.
 > Why not wear the boots?
   bram [flat]: These are good boots. I'm not getting them wet.
 <
+! act keeper carry bram
 note: You carry him over the puddle. He weighs almost nothing, and he gives directions the whole way.
+! act bram point
 bram [smile]: Left. Left. Mind that one, it's got a friend. Splendid.
 bram [grin]: Same time tomorrow? I've somewhere to be on the other side.
 
 == bram.2 | Terms
 bram [smile]: I've drawn up terms. You're crew. Don't thank me.
+! act bram lift
 note: The paper says CREW at the top, and underneath, in larger letters, WET.
 bram: It's a fair split. Above the knee, that's captain's work. Below the knee, that's you.
 > Where's the boat?
@@ -32,10 +38,12 @@ bram: It's a fair split. Above the knee, that's captain's work. Below the knee, 
 <
 bram: Clause two. If I say "mind that," you mind it. Clause three. Nobody mentions herons.
 > What's wrong with herons?
+  ! act bram shiver
   bram [flat]: They stand in it. On purpose. All afternoon. With that look on.
 > What's clause four?
   bram: Clause four's a limpet. It was on the paper when I sat down. I left it in.
 <
+! act bram peer
 bram: Clause five. If anybody asks where I was, I was in the boat.
 > When?
   bram [flat]: Generally. It's just good practice.
@@ -46,6 +54,7 @@ bram [grin]: Mind your sleeve. The ink's wet. That's your department.
 
 == bram.3 | Past the bar
 bram [smile]: Did I tell you I was out in it? That night? By myself, in the boat, past the bar?
+! act bram stretch
 bram: There came a wave as high as the lighthouse. I said, good evening. You want to be civil to a big one.
 > You said it was as high as the café.
   bram: It was coming toward me! They get bigger!
@@ -56,20 +65,24 @@ bram: I saw the whole thing from out there. All of them, going up the stair in a
 bram: There was a light on the bend, and it never moved. They'd go past it, and you'd see each face.
 bram [flat]: You'd see who it was. And then they'd go up.
 > You saw their faces from past the bar?
+  ! act bram startle
   bram [o]: It was a clear night!
   bram [flat]: ...
 > I don't say anything.
   bram [flat]: ...
   bram: You can see a good way, over water.
 <
+! act bram droop
 note: He has put his wings down. He had been doing the wave with them.
 bram [smile]: Anyhow. Boots! That's the lesson. I'd have been lost in shoes.
 
 == bram.4 | Small apologies
+! act bram lift
 note: Bram has a list. It is longer than he is, and most of it has been crossed out and put back.
 bram [smile]: I've a few small apologies want delivering. You've got the face for it.
 bram: One. Pell. Parcel, marked "fragile." It wasn't, by the time I'd done with it.
 bram: Two. Sepple. I said his hat looked like a wreck. I meant the good sort. People dive on them.
+! act bram duck
 bram: Three. Hobb. I don't know what I did to Hobb. They looked at me.
 > You could tell them yourself.
   bram: I could. And then they'd say something back. That's where it goes wrong.
@@ -78,11 +91,13 @@ bram: Three. Hobb. I don't know what I did to Hobb. They looked at me.
 <
 note: The end of the list has been folded under, and pinned.
 > What's under the fold?
+  ! act bram turn
   bram [flat]: The date.
 > I leave the fold alone.
   bram [flat]: ...
   bram: Good. Right.
 <
+! act bram back
 bram [smile]: Start with Pell. Stand well back when you say "fragile."
 
 == bram.5 | Oars up
@@ -97,8 +112,10 @@ note: Out past the last lamp he had lifted both oars, and laid them down. The bo
   bram [flat]: It's only stones.
   bram: That was a chimney.
 <
+! act bram droop
 bram [shut]: ...
 bram [flat]: You don't put an oar in it. That's all. You wouldn't stamp about on somebody's roof.
+! act bram peer
 note: A long way down, something square had gone by.
 > I kept my voice down.
   bram: You needn't have whispered. They're all up the hill. I just don't like to knock.
@@ -106,10 +123,12 @@ note: A long way down, something square had gone by.
   bram: Pell's. Then Sepple. Then there's a gap, and then it's deep.
 <
 bram: Anyhow. That's us over, and back.
+! act bram bow
 bram [smile]: That's four glass, by the way. Ballast goes half price.
 
 == bram.6 | Counting fish
 @ high
+! act bram point
 note: It's late. Bram is looking back at the village, pointing at things with his bill.
 bram: Don't talk. Four. Five. Café's on, that's six. The Smalls, they count as one. Seven.
 > What are you counting?
@@ -118,8 +137,10 @@ bram: Don't talk. Four. Five. Café's on, that's six. The Smalls, they count as 
   bram: I had that one. Don't help.
 <
 bram: Eight. Nine.
+! act bram peer
 note: Then he stops. There's one window with no light in it. It's the Tide House.
 bram [flat]: Who's not...
+! act bram hop
 bram [o]: Oh. That's you. You're here.
 bram [smile]: Ten. That's the lot.
 > Do you do this every night?
@@ -128,12 +149,15 @@ bram [smile]: Ten. That's the lot.
   bram [o]: I know where I am!
 <
 bram [flat]: There was an hour, once, when I didn't know how many it was. I shouldn't like another.
+! act bram sit
 bram: Go and put your light on. I'll wait.
 
 == bram.7 | On carts
 @ machine 2
+! prop anvil bram 1.2
 note: There is an anvil on the jetty, for Hobb. You have brought the handcart down for it.
 bram [smile]: A cart? For a little thing like that? Give it here. I'll carry it.
+! act bram duck
 note: He gets it as far as the second plank.
 > The cart's just there, Bram.
   bram [flat]: I don't hold with carts. They let you down.
@@ -143,12 +167,15 @@ note: He gets it as far as the second plank.
 bram [flat]: It's the axle. You can't see it going. You're walking along, pleased with yourself...
 bram: You get one crack. That's all the notice you get.
 > What was in it?
+  ! act bram back
   bram [o]: In what? I'm speaking of carts in general.
 > Come and look at this axle.
+  ! act bram hop
   note: He presses on it with one foot, then the other. Then he stands on it.
   bram: That's a good axle. Somebody's done that properly.
 <
 bram [flat]: I'd still sooner carry. You know where you are, with your arms full.
+! act bram lift
 note: He picks up his end. It's going to take the two of you a good long while.
 
 == bram.8 | Very small firewood
@@ -157,6 +184,7 @@ bram [smile]: Firewood. I'm making some very small firewood.
 > It's a spoon.
   bram: It's got a round end. A lot of firewood has.
 > Is it for Wick?
+  ! act bram startle
   bram [o]: Who said Wick?
 <
 bram: He hits too hard. They split. You get a year out of ash, if you go with the grain.
@@ -164,17 +192,21 @@ bram [flat]: So I'm told.
 bram: You could leave it on his step. Don't knock. If he comes out, you found it.
 > You could take it up yourself.
   bram [flat]: I can't go up there. Every time he waves I think, this is it, he's going to say it.
+  ! act bram wave
   bram: And then he just waves.
 > I'll tell him it's from a friend.
   bram [flat]: Don't tell him that.
 <
+! act bram lift
 note: He sands the handle with a bit of sharkskin, and tries it in his own grip, and sands it some more.
 bram: Twice a day I hear it. Clang. You can hear it right out past the jetty.
+! act bram droop
 bram: I think, well. That much of it's mine.
 
 == bram.9 | Where I was
 @ door 12
 note: Bram lets you come right up to him. He hasn't shouted, or offered you a price for anything.
+! act bram droop
 bram [flat]: I wasn't in the boat.
 bram: That night. I wasn't out in it.
 bram: I came up the hill road, after. They were all up top in blankets. And Ines got hold of me.
@@ -188,6 +220,7 @@ bram: And there was a blanket on me before I'd opened my mouth. So I said, yes.
 <
 bram: It was only meant to last till morning. Then the Smalls wanted to hear about the wave.
 bram: There wasn't one. I never saw any wave. It just came up, and went on coming up.
+! act bram peer
 note: There is a puddle by his foot. He looks at it for some time, and moves over.
 
 == bram.10 | Very decent about it
@@ -201,17 +234,22 @@ bram [flat]: They do that for me. So I shan't have to stand there.
 <
 bram: I'd sooner they threw something.
 > I could ask them.
+  ! act bram startle
   bram [o]: Don't you dare. They've gone to such trouble.
 > What did you do?
   bram [flat]: You've been down there. You'll come to it. I'd just as soon you didn't.
 <
 note: He has a bun. Ines came past, and looked at his face, and put it in his wing, and walked on.
+! act bram sit
 note: He is holding it as if it were somebody else's hat.
+! act bram droop
 bram [flat]: You see?
 
 == bram.11 | As far as the name
 @ door 19
+! act keeper droop
 bram: Stand there. You're Wick. Slower. Stoop a bit. No, that's horrible. Go back.
+! act bram wave
 bram [smile]: Wick! It's a fine evening.
 bram [flat]: No. Wick, you'll have noticed... No. He doesn't notice. He logs.
 bram: Wick, I've always said that's a very good hat.
@@ -220,6 +258,7 @@ bram: Wick, I've always said that's a very good hat.
 > Just say the first bit.
   bram [flat]: That is the first bit. There's "Wick," and then there's all the rest of it.
 <
+! act bram turn
 note: He turns away, and turns back, and begins again. He does this nine times.
 bram [flat]: He used to come down for his bread. I'd tell him about fish. He never believed one word.
 bram: He'd stand there, not believing it, till the bread went cold.
@@ -229,10 +268,12 @@ bram: He'd stand there, not believing it, till the bread went cold.
   bram [smile]: "Wick. It's about a fish." It's not bad. It's a start.
 <
 bram: I once sold fog to a man who was standing in it.
+! act bram droop
 bram [flat]: And I can't get past a name.
 
 == bram.12 | Mind these for me
 @ door 22
+! act bram lift
 note: Bram takes the boots from round his neck and holds them out to you.
 bram [flat]: Mind these for me.
 > Don't you want them?
@@ -241,13 +282,16 @@ bram [flat]: Mind these for me.
   bram: No. I kept thinking there'd be a day for them.
 <
 note: Where the laces used to hang, there is a clean white line round his neck.
+! act bram point
 bram: When that bell's mended, send for me. I'll come down. Not along the wall. Down.
 bram: I want the tide on the turn, so there's some water in it. It's no good doing it dry.
 bram: He went to every door in the wet, that night. He's got short legs.
+! act bram peer
 bram [flat]: What's it like? In the feet?
 > Cold. Then you stop noticing.
   bram: That's what a heron would say.
 > Horrible.
+  ! act bram hop
   bram [grin]: I knew it! I've always said so.
 <
 bram: Well. It's only water. People keep it in jugs.

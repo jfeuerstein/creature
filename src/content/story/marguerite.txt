@@ -2,6 +2,7 @@
 // Cormorant feathers really do soak through, which is why she is always drying.
 
 == marguerite.1 | Drying
+! act marguerite stretch
 note: A red boat has tied up at the jetty. Beside it a cormorant holds out both wings, like washing.
 marguerite [flat]: I'm not greeting you. I'm drying.
 marguerite: Forty harbors, and I've never met a duck I didn't envy.
@@ -12,15 +13,18 @@ marguerite [smile]: You're the new Tide House. That's an honest face. It'll cost
 > What do you buy?
   marguerite [flat]: Turn out your pockets, and I'll tell you what you think it's worth.
 <
+! act marguerite peer
 marguerite: That's a decent bucket. Three glass.
 marguerite [flat]: I'm not offering. I'm telling you what you're carrying.
 marguerite: Wednesdays. In on the water, out on the water. If I'm not here, it's some other day.
 marguerite [smile]: First thing's free. After that we'll be friends, and I charge friends.
+! drop foreignCoin marguerite .6
 note: It's a coin from a country that isn't there anymore. She says that's why it's free.
 ! give foreignCoin
 
 == marguerite.2 | News, half a glass
 marguerite [flat]: News is half a glass. Good news is two. Gossip I do by weight.
+! act keeper bow
 note: You put down half a glass.
 marguerite: At Little Hythe they've painted the sea wall pink. It was meant to be a boat.
 marguerite: Cold Harbor's got two clocks, five minutes apart. Half the town's married to each.
@@ -29,14 +33,17 @@ marguerite [smile]: In Port Lorne there's a man selling maps of here. Your house
 > Did you correct him?
   marguerite [smile]: I sold him a pen.
 > What do they say about us?
+  ! act marguerite peer
   marguerite [flat]: They say your bell's a saucepan.
 <
 marguerite [flat]: Every harbor I tie up in has a bell. I asked about yours, once. All over the village, I asked.
 marguerite: Seven people told me about the weather, and I was given a bun.
+! act marguerite turn
 marguerite [smile]: That's half a glass. You've had more than you paid for. Don't let it happen again.
 
 == marguerite.3 | The lot
 marguerite [flat]: I value things. It's not a hobby, I can't turn it off. I did this village on my second trip.
+! act marguerite point
 marguerite: One café, not staying where it's put. Eleven glass.
 marguerite: One lighthouse, leaning. Forty, buyer collects.
 marguerite: One ferryman. For that, I'd want to be paid.
@@ -49,6 +56,7 @@ marguerite: One ferryman. For that, I'd want to be paid.
 <
 marguerite: They'll give you the coat off their back here. Then you ask what's wrong, and they give you the hat.
 marguerite [flat]: I know a harbor where everyone tells you the truth. I'm in and out of there in an hour.
+! act marguerite turn
 note: She turns round to do the other side. For a while she faces the village with her wings wide open.
 
 == marguerite.4 | Not on the list
@@ -58,11 +66,14 @@ note: By her cabin door hangs a brass coat hook. Everything else aboard has a ti
 > How much is the hook?
   marguerite [flat]: It isn't.
 > Reach for it.
+  ! act keeper point
+  ! act marguerite startle
   marguerite [flat]: Hands.
 <
 marguerite [flat]: You've been in a hallway, I expect. Down where it's wet. Did you count them?
 marguerite: Ten. I was going to be eleven. Hobb had put a cross on the wall.
 marguerite: I said, next Wednesday. I'll bring my trunk. I'd sold the bed off this boat.
+! act marguerite droop
 marguerite [shut]: ...
 marguerite [flat]: I came round the point next Wednesday, and there wasn't a street.
 marguerite: They were all up the hill, building. Ines came down to ask me if I'd eaten.
@@ -70,27 +81,33 @@ marguerite [flat]: So I tie up with a slipknot. It saves a minute, each end.
 
 == marguerite.5 | Two glass
 @ after smalls 9
+! act marguerite peer
 marguerite [smile]: Listen. I'm giving this one away, and if you repeat that I'll sue.
+! act marguerite point
 marguerite: Port Lorne, Saturday. There's a deckhand going along my stall. About so high. Chin like an anchor.
 marguerite: She wants an oilskin. I say five. She says, "What's wrong with it?"
 marguerite: Nothing's wrong with it, I say. She says, "Then why've you still got it?"
 ?
 > What did she pay?
+  ! act marguerite startle
   marguerite [grin]: Two. TWO. I haven't been robbed like that since I was an egg.
 > How did she look?
   marguerite [smile]: Wet, and shouting. She looked very well.
 <
 marguerite: She did stop, once. Halfway along a sentence. Left the end off, and stood there.
 marguerite [flat]: Nobody on that quay knew it was their turn.
+! act marguerite turn
 marguerite [shut]: ...
 marguerite [flat]: Leave that bit out when you tell the other two. Tell them two glass.
 
 == marguerite.6 | An old scarf
 @ after ines 12
 note: Along the café wall there's a row of coat hooks. Ten have something on them.
+! act marguerite peer
 marguerite [flat]: Who put that one there?
 ines [flat]: It's always been there.
 marguerite [flat]: That's new brass. I know brass. That's this week's.
+! act ines turn
 ines [flat]: Eat your dumpling.
 ? It is a good deal higher than the others.
 > It's about your height.
@@ -98,11 +115,13 @@ ines [flat]: Eat your dumpling.
 > Nobody's using it.
   marguerite [flat]: Then it's a waste of a hook.
 <
+! act marguerite near
 marguerite: What do you want for it?
 ines [o]: For a hook?
 marguerite [flat]: Everything's something.
 ines [smile]: Wednesdays.
 marguerite [flat]: I'm not stopping. The scarf's stopping. It's an old scarf.
+! act marguerite leave
 note: When the red boat goes out on the tide it's still hanging there. It is her best one.
 ! flag eleventhHook
 

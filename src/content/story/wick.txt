@@ -3,6 +3,7 @@
 
 == wick.1 | In case you are tidal
 wick: Stand against the tide board, keeper. Heels in. Thank you.
+! act wick stretch
 note: He draws a chalk line over your head. There are other lines on the board, with dates by them.
 wick: Spring tide, March. High water, the year of the herring. You.
 > Why are you measuring me?
@@ -10,6 +11,7 @@ wick: Spring tide, March. High water, the year of the herring. You.
 > Am I taller than the herring one?
   wick: By an inch. But it stayed longer.
 <
+! act wick bow
 note: He opens a very large book, and licks a pencil.
 wick: "Keeper arrived. Four minutes late. Boots wet. Disposition." What is your disposition?
 > Cheerful.
@@ -19,9 +21,11 @@ wick: "Keeper arrived. Four minutes late. Boots wet. Disposition." What is your 
 <
 note: There is one more line, a long way above your head. It has no date.
 wick [shut]: ...
+! act wick turn
 wick [flat]: That is a crack. Good day, keeper.
 
 == wick.2 | Very ordinary
+! act wick peer
 note: Wick has brought an old log down with him. There are forty, up at the light. He finds the page by feel.
 wick: This day, nineteen years ago. "Wind west. Tide ordinary. Saw Bram. Could not be helped."
 wick: The day after. "Ordinary." The day after that. "Very ordinary."
@@ -34,11 +38,14 @@ wick [smile]: That was a fine week.
 wick: The first eight books are Keeper Nance's. Her handwriting is better than mine.
 wick: Her language is not. "Same blasted sea as yesterday."
 wick: She retired inland. She writes that nothing there goes in or out, and she cannot sleep.
+! act wick nod
 note: He taps the forty out on his sleeve. At one book the claw lifts, passes over, and comes down on the next.
 wick: Forty years, keeper, and every day written down.
+! act wick droop
 wick [flat]: Every day.
 
 == wick.3 | Checking you
+! act wick point
 wick: Read me the tide gauge, keeper. I am checking you.
 note: The gauge is as tall as a door. The numbers on it are as big as your hand.
 > It says four foot two.
@@ -46,6 +53,7 @@ note: The gauge is as tall as a door. The numbers on it are as big as your hand.
 > What do you make it?
   wick: I make it... rather more than yesterday. What do you make it?
 <
+! act wick bow
 note: The page in front of him is blank. He writes it down.
 wick: And the boat, by the wall. How many aboard?
 note: There isn't a boat. There is a rock.
@@ -53,6 +61,7 @@ note: There isn't a boat. There is a rock.
   wick: Nobody aboard. Good.
 > Wick, that's a rock.
   wick [shut]: ...
+  ! act wick peer
   wick: Yes. I thought it was very patient, for a boat.
 <
 wick [flat]: I put the notice in for a keeper myself. "Must be punctual. Must have eyes."
@@ -66,21 +75,28 @@ note: You are airing the old logs. In the twenty-eighth book, Tuesday is followe
 > There's a page gone.
   wick [flat]: Is there.
 <
+! act keeper peer
 note: Down in the fold there is a quarter of an inch of paper, torn very straight.
 wick: Some weeks run short.
 wick: It will have been the damp. Or mice. I had a mouse, that year.
 wick [shut]: ...
 wick [flat]: No. There was no mouse. I won't have that put down to a mouse.
+! act wick near
 note: He takes the book from you, shuts it, and straightens his hat with both claws.
 wick: I have told that log one lie in thirty-two years, keeper.
+! act wick turn
 wick: You have just had your thumb on it.
 
 == wick.5 | What came to hand
+! act wick strike
 note: Wick is tapping a dent out of the saucepan lid with a small hammer. He holds it out to you.
 wick: Hit it an inch from the knob. Not the middle. The middle is for people in a temper.
+! act keeper point
 note: You hit it. It goes tunk.
 wick: That is a cupboard. Again.
+! act keeper point
 note: CLANG. A long way up the hill, a door opens, and somebody starts to walk home.
+! act wick nod
 wick [smile]: There. You have sent somebody in to supper.
 > Where did you get it?
   wick: I borrowed it.
@@ -97,6 +113,7 @@ wick: I have always meant to take it back.
 wick: But then what would I hit?
 
 == wick.6 | Four hundred and ten feet
+! prop ropeCoil wick
 note: A rope comes down the hill from the lighthouse, over a pulley. It stops here, at the harbor wall.
 wick: Hold the oil, keeper. I do the pulley once a month.
 > What is it for?
@@ -106,6 +123,7 @@ wick: Hold the oil, keeper. I do the pulley once a month.
 <
 wick: You wanted a steady pull. Not a hard one. You would feel the weight come onto it, and then...
 wick [flat]: And then you would hear it.
+! act wick lift
 note: He turns the smaller of his two claws over, as if he had only just been handed it.
 wick: I pulled hard, once. There was less on the end of it than I expected.
 wick: It took this one with it. They grow back. Nobody ever tells them how big the last one was.
@@ -114,11 +132,13 @@ wick: It took this one with it. They grow back. Nobody ever tells them how big t
 > It's a good claw.
   wick: It is a good claw. It writes the sevens.
 <
+! act wick pull
 note: He gives the rope a pull. The wheel goes round and round.
 wick: There. You see how well it runs. Not a sound.
 
 == wick.7 | Harbor dues
 wick: Harbor dues, keeper. Call out the names, and I will say what is owing.
+! act keeper peer
 note: You read down the page. Post boat, paid. Market boat, paid. Bram, paid. Bram, paid. Bram, paid.
 > Bram's never missed a month.
   wick: No.
@@ -128,9 +148,11 @@ note: You read down the page. Post boat, paid. Market boat, paid. Bram, paid. Br
 note: Every "paid" on Bram's line is in Wick's writing. It has the same careful sevens.
 wick: He came up to the light the first winter, with a jar of money. I told him it was settled.
 wick: He asked who had settled it. I said it was a clerical matter.
+! act wick wave
 wick [flat]: He has not been up since. He waves, from the jetty. He does it with his back to me.
 > Are you angry with him?
   wick [o]: With Bram?
+  ! act wick shake
   wick: No. Does he say that I am?
 > Why do you pay for him?
   wick: I am the harbor, keeper. I pay myself. It comes out even.
@@ -141,6 +163,7 @@ wick: I have it down as "vessel unknown."
 == wick.8 | Fifty-two minutes
 @ door 6
 wick: Hold the watch, keeper. I do this now and then. Up here, where it is dry.
+! act wick point
 note: He raps on the tide board, once for every name, as if each time it were somebody's door.
 wick: Four minutes past eleven, Dr. Quill. No answer. Six minutes past, Mr. Sepple. No answer.
 wick: Nine minutes past, the post room. Somebody said, "Coming." Nobody came.
@@ -153,15 +176,18 @@ wick: Twelve minutes past. There they were. All in the one house, in the dark, i
 wick: The stair was lit. The stair door was held. I never saw who. I was looking at people's feet.
 wick: Eleven thirty-eight, back for one more. Eleven forty-nine, everybody up.
 > And nobody was hurt.
+  ! act wick nod
   wick: Nobody. That is what everyone says first, and it is quite right.
 > You have it to the minute.
   wick: I have been over it. There are nine minutes in it that I could have saved.
 <
 wick [flat]: Eleven fifty-one...
+! act wick turn
 wick: A noise. It was nothing. Eleven fifty-two, the clock.
 wick: You may stop the watch.
 
 == wick.9 | Four cups
+! act wick bow
 note: Wick has a flask of tea. He pours it with his head turned to one side, listening for the top.
 wick: How is Miss Pell? I hear her on the hill. She stops more than she did.
 > She says she's checking addresses.
@@ -172,10 +198,12 @@ wick: How is Miss Pell? I hear her on the hill. She stops more than she did.
 wick: It was full, you see. I tipped it onto the café floor. I have always been sorry about that.
 wick: One could not hand a person a pot full of tea.
 wick [shut]: ...
+! act wick turn
 wick [flat]: I did not look, keeper. I should like her to know that. I put my arm round the door, and I looked at the wall.
 > You could tell her.
   wick: I have started to. It is not a thing one says across a counter.
 > I think she knows.
+  ! act wick near
   wick [o]: Do you?
   wick: I had it down as "not established."
 <
@@ -183,6 +211,8 @@ wick: It was a green wall. There was a poster on it, about parcels. "Is it tied?
 wick [smile]: I think of it whenever I do up a boot.
 
 == wick.10 | Ten past four
+! prop telescope wick .8
+! act wick peer
 note: Wick is looking at the hill road through the telescope. He has it the wrong way round.
 wick: What time is it, keeper? No. Don't tell me.
 wick [flat]: I do not care for ten past four.
@@ -201,15 +231,19 @@ wick: Nobody did. I went down for my bread, and they all stopped talking. Miss P
 <
 wick: So when I saw the cart, I thought I would go down and see about it. And then I thought...
 wick [shut]: ...
+! act wick droop
 wick [flat]: I thought, let them.
+! act wick peer
 note: He turns the telescope the right way round, and looks again, and puts the cap on it.
 
 == wick.11 | Under half an ounce
 @ door 18
 note: A gust has had Wick's hat off. He went after it faster than you have ever seen him move.
+! act wick startle
 wick [o]: The hat, keeper! Never mind me! The hat!
 note: You caught it on the harbor steps. There is something flat inside the band, folded small.
 > I hand it straight back.
+  ! act wick bow
   wick [shut]: Thank you.
   wick [flat]: You didn't shake it. The last keeper would have shaken it.
 > There's something in the band.
@@ -222,8 +256,10 @@ wick: One ought to tell a person a thing before he has to ask. I am slow on hill
 > I could take a message.
   wick: No, keeper. It is light enough. I can carry it myself.
 <
+! act wick lift
 note: He puts the hat on, and holds it there with one claw, though the wind has dropped.
 wick: Miss Pell weighed it for me once, on the parcel scale. She didn't ask. Under half an ounce.
+! act wick droop
 wick: My neck aches all the same.
 
 == wick.12 | Pencil
@@ -234,18 +270,22 @@ wick: You say what it was like. I will say whether it goes in.
 > Wind west. Tide ordinary.
   wick [smile]: You have been reading my books.
 > Bram fell off the jetty.
+  ! act wick near
   wick [o]: At what time?
 <
+! act wick sit
 note: He shuts his eyes, and listens to the pencil.
 wick [shut]: Smaller. It is one page, whatever happens.
 wick: Nance told me that, on my first night. I had written four pages, about a seal.
 > Was it a good seal?
+  ! act wick nod
   wick [smile]: It was a very good seal.
 > What did she keep?
   wick [smile]: "Seal."
 <
 wick: You press harder at the end of a line. I shall get used to it.
 wick [flat]: Pencil, for now. I would not hand anybody the pen for a book with a page out of it.
+! act wick droop
 wick: I must see to that first.
 
 // ---- daily lines

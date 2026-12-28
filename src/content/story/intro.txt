@@ -4,15 +4,20 @@
 note: The sea has gone out. There's a stone here, and something under it.
 
 == intro.1 | The keeper
+! act keeper startle
 note: Somebody behind you has been holding his breath.
 wick [smile]: Good. You looked, and then you put the roof back on. You will be the new keeper.
+! act wick bow
 wick: I am Wick. I have the light, up there.
 
 == intro.2 | Your book
+! act wick near
 note: He puts a book in your arms. There is an inky claw print on the cover.
 wick: Your log. One page a day. What you saw, and what time you saw it.
+! act wick shake
 wick: Not what you would have liked to see. People get that wrong.
 wick: I keep another, up at the light. I compare them.
+! act wick point
 wick: In an hour or two this will all be sea again. So go and look.
 ! give log
 
@@ -20,10 +25,14 @@ wick: In an hour or two this will all be sea again. So go and look.
 note: One chair, one kettle, and a great many empty shelves.
 
 == intro.3 | A parcel for the next one
+! act pell shiver
 note: A teapot with legs has come down the steps, rattling. There is a parcel on its lid.
+! prop bucket pell .5
 pell: Parcel. One hand net, one bucket. From the last keeper, to the next one.
+! act pell peer
 pell: Is that you? Say yes. I have eleven more of these.
 > Yes.
+  ! act pell point
   pell [smile]: Sign here. And here. That one's for the bucket.
 > I suppose so.
   pell: There's no box for "suppose." I'm putting yes.
@@ -32,12 +41,15 @@ pell: Is that you? Say yes. I have eleven more of these.
 ! give bucket
 
 == intro.4 | Clang
+! act wick strike
 note: Clang. Clang. Clang. Wick is hitting a saucepan lid with a spoon.
 wick: That is the tide turning, keeper. When you hear it, you come up.
 wick: You do not finish what you are doing and then come up.
 > Isn't there a bell?
+  ! act wick droop
   wick [shut]: ...
   wick: It is a very good lid.
 > I'm coming.
+  ! act wick nod
   wick [smile]: Yes. Everybody does. That is the use of it.
 <

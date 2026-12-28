@@ -1,6 +1,7 @@
 // Pell, hermit crab, postmistress. She will not move house. The last time she changed, the sea came.
 
 == pell.1 | The occupant
+! act keeper startle
 note: Somebody knocks on your boot, at about the height of the ankle.
 pell: Parcel for the occupant. Are you the occupant?
 > I live here.
@@ -8,6 +9,7 @@ pell: Parcel for the occupant. Are you the occupant?
 > I think so.
   pell: You'll want to be firmer than that. There's a form.
 <
+! act pell peer
 pell: Name. Good. Width, for the doorway. Do you bite?
 pell: And how long do you intend to occupy?
 > I haven't decided.
@@ -17,6 +19,7 @@ pell: And how long do you intend to occupy?
 <
 note: You open the parcel. It is a pad of forms, for receiving parcels.
 pell [smile]: You'll get through those. There's a great deal of post here, and I'm all of it.
+! act pell shiver
 note: The wind drops. Her lid rattles. She puts a claw up and holds it still.
 pell [flat]: That was the wind.
 
@@ -28,27 +31,35 @@ pell [shut]: I'm not stuck. I'm airing a leg.
 > Do you want a pull?
   pell [flat]: I do not. I want eleven seconds, and for you to look at the harbor.
 <
+! act keeper turn
+! act pell duck
 note: You look at the harbor. There is some scraping, and a word that isn't in the postal guide.
 pell [smile]: There. You may turn round. Nothing happened.
 pell: It's roomy, if anything. I rattle. I'd have to put on weight to fill it.
+! act pell stretch
 note: The leg is back in. The lid has gone up by about an inch.
 pell [o]: That's ventilation.
+! act pell near
 pell [flat]: Second post goes at four. Stand aside, please. A bit more.
 pell: A bit more than that.
 
 == pell.3 | No such street
+! prop postPile pell .5
 note: Pell is stamping envelopes. Every one gets the same stamp: NO SUCH STREET.
 pell: Hold that flat for me. Number six, Lower Street. No such street. Next.
 pell: Number two, Lower Street. No such street. That's somebody's aunt. She will keep writing.
 > Where was Lower Street?
+  ! act pell turn
   pell [shut]: ...
   pell [flat]: It's a stamp. You don't ask a stamp.
 > Do they all go back?
   pell [o]: Back? Certainly not. That's people's post.
 <
+! act pell bow
 note: When the pile is done she sorts it all over again, by who it's for, and ties it with string.
 pell: Number six is Ines. Number two is Dr. Quill. They'll have them before supper.
 pell: The stamp is correct. The delivery is also correct. I don't see the difficulty.
+! act pell peer
 pell [smile]: You've got ink on your nose. It says NO SUCH.
 
 == pell.4 | The hill has got longer
@@ -61,14 +72,17 @@ pell: I'd got to twelve hundred and seven, and you talked to me. Don't talk to m
   pell: Two thousand, two hundred and four. It was nineteen hundred when I started.
   pell: Hills get longer. Nobody tells you.
 > We could have sat down for a minute.
+  ! act pell sit
   pell: The post doesn't sit. It pauses. It never used to pause.
 <
 pell: I did it in nineteen hundred when I'd a longer stride. I expect I've got more careful.
+! act pell stretch
 note: Her feet come out from under the teapot just as far as they can, which is not very far.
 pell [smile]: Still. From the top it's all downhill with an empty bag.
 pell: That's the only reason anybody takes the job.
 
 == pell.5 | Forty and one
+! act pell bow
 note: Pell has an empty mailbag with her, as well as the full one. She dusts it, and folds it up again.
 pell: Twenty-three years in the post, and nothing lost. One bag is late.
 > How late?
@@ -85,9 +99,12 @@ pell [smile]: You have to bring it in naturally.
 > Do people notice?
   pell [smile]: Sepple cried once. I'd only said his cousin was enjoying the boots.
 <
+! act pell near
 pell [flat]: And nobody's ever asked how I know what was in them. So don't you start.
 
 == pell.6 | For a friend
+! prop flowerPot pell 1.2
+! act pell startle
 note: Pell is measuring a flowerpot. She sees you, and measures the ground next to it instead.
 pell [o]: Routine inspection. Those pots of yours. How wide do they come, at the neck?
 > Are you looking for a pot?
@@ -95,6 +112,7 @@ pell [o]: Routine inspection. Those pots of yours. How wide do they come, at the
 > Who's it for?
   pell [flat]: A friend. You haven't met. She's about my height.
 <
+! act pell turn
 pell: She'd want to be able to turn round. All of her, at once. Not in stages.
 pell: She'd want a good lip on it, for rain. And she can't be doing with stripes.
 pell: Not that she's moving. She's perfectly happy. She wondered what there was.
@@ -112,15 +130,18 @@ note: She has forgotten the tape measure. It's still round the flowerpot.
 @ door 7
 note: Pell is holding seven cards, a little damp. She is not sorting them.
 pell: Hobb kept these for me, down there, in a chest. You can't get a chest up a whelk.
+! act pell lift
 pell [smile]: Change-of-address cards. I drew them myself. One for every house.
 pell: "Pell has moved. The Whelk, Lower Street. Mind the draft."
 pell: "Pell has moved. The Inkwell." Everything I owned was blue for a year.
 pell [grin]: "Pell has moved. The Jam Jar." No privacy whatever. I gave wonderful suppers.
 > You liked moving.
+  ! act pell spin
   pell [grin]: I was good at it. Out, across, in. Four seconds. People brought chairs.
 > Why did you stop?
   pell [flat]: The teapot suited me.
 <
+! act pell droop
 note: There's an eighth card underneath. It has a border of small flowers and nothing written on it.
 pell [shut]: ...
 pell [flat]: That's a spare. One always buys a spare.
@@ -128,12 +149,14 @@ pell: Now. Parcels.
 
 == pell.8 | Whoever is last out
 @ door 11
+! act pell turn
 note: Pell looks up the street, and down it, and takes a sealed letter out of the bag.
 pell [flat]: "Whoever is last out." Well, you've been in that room since, and come out again. So it's yours.
 pell: I've looked it up. There's nothing I can do about it.
 note: "I am behind the counter. I am not dressed. Please bring something with a lid. P."
 pell [shut]: ...
 pell [flat]: I was between houses. I'd taken off the seventh, and the eighth was a tight fit.
+! act pell startle
 pell: Then Wick hammered on the door, and I jumped, and it broke.
 > You could have called out.
   pell: I'd have had to say why.
@@ -143,6 +166,7 @@ pell: Then Wick hammered on the door, and I jumped, and it broke.
 pell: So I wrote to somebody. It's what I do. There was nobody to give it to.
 pell: I changed house, and the sea came. I know the one isn't because of the other.
 pell: I've told myself so in writing.
+! act pell turn
 note: She looks up the street again, and down it, and does up the bag.
 pell: There. You've had your post.
 
@@ -150,6 +174,7 @@ pell: There. You've had your post.
 note: Pell has a stack of paper under one arm. Every sheet begins "Thank you for the," and stops.
 pell: Twelve years I've been at this. I'm not usually slow.
 pell: Somebody came back down for me. The water was over the step by then. I could hear it.
+! act pell lift
 pell: The door opened about so far. A claw came round it, holding a teapot. Then it went away.
 pell: He didn't look in. He didn't say a word. There was ink all down the claw.
 > You never asked who it was?
@@ -158,15 +183,19 @@ pell: He didn't look in. He didn't say a word. There was ink all down the claw.
   pell [flat]: When? "Two stamps, and thank you for the teapot, I had nothing on"?
 <
 pell: And he'd have to log it. You know he would.
+! act pell duck
 pell [smile]: "Nine forty-five. Letter from Pell. Went red."
 pell: It must have come straight off the café table. It was still warm.
+! act pell bow
 note: She takes a clean sheet and writes "Dear Wick." Then she puts the cap back on the pen.
 pell: That's further than last year.
 
 == pell.10 | Tick
+! act pell startle
 note: Tick. It is a very small sound. Pell stops in the middle of a word.
 pell [o]: That was the gate.
 note: Tick. A line runs down from the handle to the spout. You could post a stamp through it.
+! act pell back
 pell: Don't touch it. Don't breathe on it. What time is low water?
 > You'll have to come out, Pell.
   pell [flat]: I know that. I can count. I'm asking what time.
@@ -177,7 +206,9 @@ pell: Don't touch it. Don't breathe on it. What time is low water?
 pell [flat]: I had Wick work it out for me. The safest ten minutes there are. Water right out, no wind.
 pell: I've had it ringed in red for two years. I kept being busy.
 pell: I'll want a wide neck, a good lip and no stripes.
+! act pell droop
 pell: There isn't a friend.
+! act pell turn
 note: You wind string round the teapot, nine times, and she ties the knot herself.
 pell: That's a parcel knot. It'll do me to the end of the week. I've sent worse abroad.
 
@@ -185,7 +216,9 @@ pell: That's a parcel knot. It'll do me to the end of the week. I've sent worse 
 @ needs pot
 @ low
 note: Your pot is on the ground by the post office. Pell has walked round it twice.
+! act pell point
 pell [flat]: You'll face the lighthouse. You'll count, out loud. If you get past ten, start again and I'll hurry.
+! act keeper turn
 note: You face the lighthouse. One. Two. String being cut. Three. Something quick, on stone.
 > Four. Five.
   pell: Slower. No. Faster.
@@ -196,9 +229,11 @@ note: Six. Seven. Then nothing. Then a voice, from farther inside than you expec
 pell: Hello?
 pell [o]: It says it back.
 pell: You may look round.
+! act pell stretch
 pell: I put all my legs out, and I didn't touch the wall.
 pell [smile]: There's a thumbprint by the door. That's you. No, leave it. I'll hang my cap there.
 pell: What was that, seven? I used to do it in four.
+! act pell hop
 pell [grin]: Turn round. I'm going to do it again.
 ! moves pell
 
@@ -207,14 +242,17 @@ note: Pell has the teapot on. Nobody lives in it now. The crack is mended. Over 
 pell [smile]: Spout for postcards, lid for parcels. First collection was nine this morning.
 pell: I'd never seen it from the outside. Somebody lived in there for twelve years. I don't know how.
 > How's the new place?
+  ! act pell spin
   pell [grin]: I've lost a stamp in it. Lost it! There's that much floor.
 > How's the hill?
   pell [grin]: Sixteen hundred and forty. I had to wait at the top for the post to catch up.
 <
 pell [flat]: I've one letter left out of that bag. It's Wick's. I can't take it up until he's been told something.
 pell: It isn't mine to tell. I only carry things.
+! act pell near
 note: She gives you a card with a border of small flowers. "Pell has moved. Come and see."
 note: You look for the pen, to sign for it.
+! act pell bow
 pell [smile]: Put that away. It isn't post. It's from me.
 ! flag letterbox
 

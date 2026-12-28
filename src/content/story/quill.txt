@@ -12,17 +12,21 @@ quill [flat]: You're staring. It is a hat.
 > Good day.
   quill: Is it? ... Yes. You're quite right. I've checked.
 <
+! act quill bow
 quill: Dr. Quill. You'll have read my book. "The Shores of the World, Chiefly This One."
 quill: Seventy-two plates. In all these years it has not been corrected once.
 quill [flat]: You are to keep the log, I hear. You'll be drawing animals. You'll be drawing them wrong.
 quill [smile]: Bring them to me first. That's the part I enjoy.
+! act quill spin
 note: She turns, so that you can admire the hat. A teaspoon that was in your pocket turns with her.
 
 == quill.2 | Not a whelk
+! act quill peer
 note: You have brought her a page from the log. She corrects the date before you've said hello.
 quill [flat]: This is not a whelk.
 ? It is a whelk.
 > It is a whelk.
+  ! act quill startle
   note: Every spine she has stands straight up.
   quill [flat]: ... It is not a whelk of any distinction. I had not finished.
 > What is it, then?
@@ -36,18 +40,22 @@ note: She turns the plates of her book for you, one by one. Thirty-nine. Forty. 
 > Say nothing about it.
   quill [flat]: You're looking at my thumb. It's the salt. Pages stick.
 <
+! act quill point
 quill: Your whelk has its shadow on the wrong side. Or else you've found a second sun.
 quill [smile]: In which case, footnote, well done.
 
 == quill.3 | Things that adhere
 note: Today it's the lid, two corks, a doll's arm, one gray glove and somebody's gate latch.
+! act quill near
 quill [flat]: I do not take things. I brush past, and they adhere.
+! act quill turn
 quill: The glove is Mr. Sepple's. That cork is from the café, in March. The latch is Pell's.
 quill: I hear her looking for it. She has a very distinct sort of rummage.
 ? She has turned so you can see the latch.
 > Why not give them back?
   quill: One waits to be asked. Footnote: somebody would have to call.
 > Could I have my lid?
+  ! act quill hop
   quill [o]: You're asking for it? You've come about it? ... No. But do ask again.
 <
 quill [flat]: Eleven years I have been brushing past people. Not one knock at the door about a cork.
@@ -55,19 +63,23 @@ quill [flat]: You may come about the lid on Tuesday. I'm in on Tuesdays.
 note: The card on her door says IN. When you turn it over, the other side is blank.
 
 == quill.4 | A jar with a label on it
+! act fen lift
 note: Fen has come up the hill with a jar. The jar already has a label. TIDEWIFE.
 fen [smile]: She walks out when the sea goes out, and walks back in when it comes back. That's all she does.
 fen: She's on plate forty-one. Dr. Quill's the only person who's ever seen one.
 quill [flat]: That jar's too small.
 fen [o]: You said she's as big as a thumb.
+! act quill startle
 quill [o]: Did I? Yes. A thumb.
 ? Dr. Quill is looking at the sky.
 > How long have you been looking, Fen?
   fen: Since I could hold the jar. Only at low water, though.
 > Where should Fen look, Doctor?
+  ! act quill point
   quill [flat]: Farther out. Footnote: a good deal farther out.
 <
 fen: What was she like, when you saw her?
+! act quill turn
 quill [shut]: ...
 quill [flat]: Busy.
 fen [smile]: I thought she'd be busy.
@@ -75,8 +87,10 @@ note: The label has been gone over in fresh ink where the sea has worn it. More 
 
 == quill.5 | With the greatest respect
 note: A letter with a gold crest is stuck to Dr. Quill's front, where nobody could miss it.
+! act quill bow
 quill [smile]: Oh, that? It adhered. I'm to be a Fellow of the Royal Society of Shores.
 quill [flat]: They'd like to see a specimen first. Of plate forty-one. With the greatest respect.
+! prop dogWhelk quill .6
 quill: I have a whelk, a gull's feather and a pot of fish glue. Pass me the whelk.
 ? She has rolled up her net.
 > You're making one?
@@ -87,6 +101,7 @@ quill: I have a whelk, a gull's feather and a pot of fish glue. Pass me the whel
 note: It takes an hour. It has five legs down one side, and it looks as if it has had bad news.
 quill: It's very convincing at a distance.
 quill [flat]: At, say, the distance of the next bay.
+! act quill startle
 note: The whelk puts out a foot and walks the whole thing off the end of the step. It wasn't an empty whelk.
 quill [flat]: Write to the Society. Say that the specimen had another engagement.
 
@@ -97,12 +112,14 @@ quill [flat]: I told you that I was about to give a lecture tour.
 > The ticket was one way.
   quill [flat]: I explained about the ticket. ... I explained it badly.
 > Where was the tour?
+  ! act quill turn
   quill: Away.
 <
 quill [flat]: There were two cases. That one was stockings. The bigger one had the plates for my book.
 quill: So I came up the hill with seventy-two sheets of copper, and wet feet.
 quill: I'd had a letter that week, from a child on the north coast. It wanted to know the time.
 quill: What time of night does the tidewife come out? It had been nine nights on the beach. In mittens.
+! act quill droop
 note: She takes off her pince-nez and cleans it on the glove. It isn't her glove.
 quill [flat]: Anyone else would have written back. I packed.
 quill [shut]: There's no footnote to that.
@@ -110,6 +127,7 @@ quill [shut]: There's no footnote to that.
 == quill.7 | Plate twelve, bottom left
 @ needs creature:roughPeriwinkle
 note: You put down your page on the rough periwinkle. She picks up the correcting pencil, and holds it.
+! act quill near
 quill [flat]: Where did you get this?
 ? It is about as rare as rain.
 > Off the harbor wall.
@@ -118,15 +136,19 @@ quill [flat]: Where did you get this?
   quill: I know perfectly well what's on my doorstep. Footnote: I do not.
 <
 quill: Lives above the sea, breathes air, bears its young alive. With their shells on. That is absurd.
+! act quill peer
 note: She opens the book and puts her glass to the corner of plate twelve. There are some dots.
+! act quill hop
 quill [o]: I drew them. There. There are forty of them. I even labeled them. Read it to me.
 note: It says "gravel."
+! act quill droop
 quill [shut]: ...
 quill [flat]: The printer's box held seventy-two. I went up and down that shore and could only find him seventy-one.
 quill: I was leaning on it.
 
 == quill.8 | In for repairs
 @ door 15
+! act quill bow
 note: Dr. Quill is sewing. Blue rag, a stick, a bit of string. She is not good at it.
 quill [flat]: You've seen the nursery shelf, so you know what was on it.
 quill: I was nearest. I had three Smalls stuck to me and a case in my hand.
@@ -140,9 +162,12 @@ quill: Dot said, "My boat." And I said, "We have it."
 quill: In the morning I said that the sea had pulled it out of my hand. Dot said, "All right."
 quill: So I made this one. Dot said thank you very much, and gave it to Fen.
 quill [flat]: It comes in every spring to be mended. I say I'm far too busy.
+! act quill turn
 quill [shut]: I have the thread out by February.
 
 == quill.9 | Eleven pages
+! prop wheelbarrow quill .9
+! act quill stretch
 note: Dr. Quill is standing as tall as she can, reading a speech to a wheelbarrow.
 quill: "Whereas, in the matter of plate forty-one, and allowing for the hour, the author..." How is that?
 ? There are eleven pages. Nine of them are footnotes.
@@ -160,17 +185,22 @@ quill: What have you left me?
   quill [flat]: It was noon. I was at my desk. ... Cross that out too.
 <
 quill [shut]: I made it up.
+! act quill peer
 note: The wheelbarrow says nothing.
 quill [o]: I had expected some sort of noise.
+! act quill near
 quill [flat]: Again, please. This time you be Fen.
 
 == quill.10 | A correction
+! prop stool quill 1.4
+! act quill into .9
 note: Everybody has come up to the study. Dr. Quill is standing on a stool with the book open at the page that sticks.
 quill [flat]: I have a correction.
 bram [o]: You do?
 quill: Plate forty-one. The tidewife. I made it up.
 tuck [o]: All of it? The legs as well?
 quill [flat]: The legs as well.
+! act quill bow
 note: She draws a line through it from corner to corner. Everyone can hear the nib.
 quill [shut]: Fen. I ought to have...
 fen [smile]: I know. I've been every low water there is. I'd have seen her.
@@ -178,8 +208,10 @@ fen [smile]: I know. I've been every low water there is. I'd have seen her.
 > Then why did you keep going?
   fen: If you just stand there, people ask what's wrong. If you've got a jar, they don't.
 > Give Dr. Quill a hand down.
+  ! act quill out
   quill [flat]: Thank you. It's higher than it looked from the ground.
 <
+! act fen lift
 fen: I saw lots of things. When I was looking for her. I put them in here.
 note: Fen's notebook is as thick as a loaf.
 quill [o]: May I?
@@ -195,16 +227,21 @@ quill: One still answers one's letters.
   note: "The tidewife does not come out. I am sorry. What does come out, at that hour, is as follows."
 > What comes after this?
   quill: Fen's list. A hundred and six animals and one boot. I checked it for mistakes and found two.
+  ! act quill droop
   quill [flat]: They were in my book.
 <
 quill: Now, how does one end? "Yours faithfully" seems a bit rich.
+! act quill nod
 quill [flat]: Just the name, I think. We'll leave the Doctor off.
+! act quill shiver
 note: She licks the stamp. The letter sticks to her at once, and it takes you both some time to get it off.
 
 == quill.12 | Second edition
+! act quill lift
 note: She has the new edition in her arms. Under the title it says "Corrected, and open to it."
 note: Plate forty-one is a rough periwinkle, in crayon, signed F. The shadow is on the wrong side.
 tuck [flat]: There's a mistake on page nine.
+! act quill startle
 quill [flat]: Where?
 quill [shut]: ...
 quill [smile]: So there is. Thank you, Tuck.
@@ -212,11 +249,13 @@ tuck [smile]: There's one on page ten, too.
 quill [flat]: One a day, please. I'm new at it.
 ? She is still wearing your jam lid.
 > I've come about the lid.
+  ! act quill hop
   quill [o]: At last! It's not Tuesday. No, no, don't go. I'll have to look for it. It may take all afternoon.
 > Keep the lid.
   quill [smile]: I'm aware that it suits me. Footnote: thank you.
 <
 quill: There's a pencil on a string by the door, for anyone who finds anything.
+! act quill bow
 quill: They'll have to come in to use it. That's the clever part.
 
 // ---------- barks

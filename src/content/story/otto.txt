@@ -7,6 +7,8 @@
 otto: You're on my roof.
 note: He is up to his waist in a small heap of sand. Your left foot is on it.
 otto: Other foot as well.
+! act keeper back
+! act otto bow
 note: He looks at the dent you made, and pats it flat.
 otto: No harm. Sand forgives. Stone doesn't.
 otto: Otto. I do the wall.
@@ -15,9 +17,11 @@ otto: Otto. I do the wall.
 > Sorry about the roof.
   otto: Had worse. Had a heron.
 <
+! prop stoneF otto .5
 otto: This one's new here. Don't stare at her. She's not settled.
 note: He means the stone.
 > Hello.
+  ! act otto nod
   otto [smile]: There. She liked that.
 > What do you say to a stone?
   otto: Not much. They've heard it.
@@ -36,6 +40,7 @@ otto: Twelve years. Nice and quiet. Never met.
 otto: Hobb did it. After. Short of rooms. "You're never in," they said. "Neither's she."
 otto: June. It's on the door. She does lamps.
 otto: There's a basin in the corner with a cloth over it. I don't lift the cloth.
+! act otto lift
 note: He has a mallet in his hand. There's a sock on the end of it.
 otto: So as not to wake her.
 > Does it work?
@@ -45,6 +50,7 @@ otto: So as not to wake her.
   otto: Don't say it was me.
 <
 otto [shut]: ...
+! act otto duck
 otto: She'll know it was me.
 
 == otto.3 | What dry is
@@ -59,10 +65,14 @@ otto: Never thought. It's only what's left when it stops.
 > It's sort of crumbly.
   otto: That's biscuits.
 <
+! act otto stretch
+! prop stoneA otto .4
 note: He looks at the sand for a while. Then he takes a flat gray stone down off the top of the wall.
+! act keeper lift
 otto: Feel that. No, hold it. That's been up there all day.
 otto: Would you take it to her? When the water's in. Quick as you can.
 > It'll be wet by the time it gets there.
+  ! act otto droop
   otto: Ah.
 > I'll keep it in my pocket.
   otto: Inside pocket.
@@ -73,6 +83,8 @@ otto [smile]: She'll know it was dry, though. When it set off.
 @ low
 note: There is one stone left over. Otto has tried it in the wall six ways. It won't sit.
 otto: Not its fault. Been in the wrong gap for years. It thinks it's the wrong shape.
+! prop stoneE keeper .5
+! act keeper bow
 otto: You try.
 > I turn it on its side.
   otto: Hm. No. It's thinking about it, though.
@@ -80,6 +92,7 @@ otto: You try.
   otto [smile]: There. People never try that.
 <
 otto: You don't knock the corner off. You find out who it goes next to.
+! act otto nod
 note: It goes in between a cracked one and one with a tuft of weed. None of the three moves again.
 otto: Bram walks past that every night. Shouts at it. I'll tell him it's in.
 note: Farther up, there are new steps cut in the rock. They run from the café's front door to nothing at all.
@@ -92,6 +105,7 @@ otto: So I keep a step ahead.
 
 == otto.5 | Salt
 @ low
+! act otto sit
 note: There is a covered plate on the wall. Otto eats with his back to the café and his head on one side.
 otto: She thinks I don't like company.
 > Do you?
@@ -101,6 +115,7 @@ otto: She thinks I don't like company.
 <
 otto: Used to eat in the kitchen. Down there. After closing. Me and the pan.
 otto: One night I was meant to be next door, with everybody. Couldn't go in. Thought, I'll have a bite first.
+! act otto turn
 otto: Turned round for the salt. Turned back, and there's no lid on the pan.
 > Where did it go?
   otto: Somebody'd had it. I could hear it, all down the street. Clang. Clang.
@@ -110,6 +125,7 @@ otto: Turned round for the salt. Turned back, and there's no lid on the pan.
 otto: So I put the salt down and went to see.
 otto: Left my good chisel there. By the fork.
 otto [shut]: ...
+! act otto droop
 otto: Never did have that supper.
 otto: Fish pie.
 
@@ -122,20 +138,25 @@ otto: I don't need one. I'm under the floor.
 > Make it bigger.
   otto: Lets the cold in. She's mostly water.
 > Put it lower down.
+  ! act otto duck
   otto [o]: Lower. For the basin. Hm.
 <
 otto: I do a bit while she's asleep. Blow the dust the other way.
+! act otto sit
 note: There is dust all down one side of his face. He has been lying in there, to see what you'd see.
 otto: Chimney. Bit of wall. Then it's all sky.
 > She'll want to know who did it.
   otto: No.
 > Shall I tell her?
+  ! act otto shake
   otto: No, no.
 <
+! act otto turn
 otto: Say it was weather.
 
 == otto.7 | How they walk
 @ low
+! act otto bow
 note: By the house there's a row of stones, each stood on its end. Otto has been dusting them.
 otto: That's Dr. Quill. She'd a case. It hit every step. Small ones on top, that's the Smalls. Got a ride up.
 otto: That big one's Wick. Heavy. Careful. Went up, came down, went up. That's Pell behind him. Rattling.
@@ -148,6 +169,7 @@ otto: No Bram. I listened for him. He'd have been complaining.
 > Where were you?
   otto: Behind a door.
 > Didn't you look?
+  ! act otto turn
   otto: Couldn't. Had my face to it.
 <
 otto: Said "go on" to all of them. Go on. Go on up. Don't think they knew it was me.
@@ -160,6 +182,7 @@ otto: Told me about lamps. One at a time. Got as far as one called Gerald, and t
   otto: Twelve years I could've asked.
 <
 otto [shut]: ...
+! act otto droop
 otto: Might not be, though. If I asked.
 
 == otto.8 | Six o'clock
@@ -170,12 +193,14 @@ otto: Better have the other half.
 otto: I felt it at six. That evening. I was in bed. Sand going past me, all one way. Down.
 otto: It never does that. Not that long.
 > What did you do?
+  ! act otto stretch
   otto: Got up. Put my good apron on.
 > Who did you tell?
   otto: Nobody.
 <
 otto: There was something on that night. They'd been so careful over it. Good coats and all.
 otto: Thought, I'll say it after. Don't be the one.
+! act otto droop
 otto [shut]: ...
 otto: Five hours. "Sand's wrong." That's two words.
 > You're telling me now.
@@ -183,6 +208,7 @@ otto: Five hours. "Sand's wrong." That's two words.
 > They'd have listened.
   otto: They would. That's it. They would have.
 <
+! act otto lift
 note: He picks up his mallet and looks at the end of it, and doesn't hit anything.
 otto: So I held the door.
 
@@ -198,11 +224,14 @@ otto: Thought I'd do her a letter. Took me a week. It's out of date.
 <
 otto: What do people put? At the bottom?
 > "Yours, Otto."
+  ! act otto startle
   otto [o]: That's a bit much.
 > Just your name.
   otto: She knows my name. It's on the door. Under hers.
 <
+! act otto bow
 note: He turns the slate over and thinks until the pool beside him has drained. Then he cuts four words.
+! act otto turn
 otto: Don't read it.
 otto: Read it. Is it spelled right?
 note: I LIKE THE FOLDING.
@@ -218,6 +247,7 @@ otto: Only did four minutes, the night before.
   otto: Nothing. Seeing what I miss.
 <
 otto: Stayed up late once before. Didn't notice it, then. I'd somebody to listen to.
+! act otto point
 note: He points along the quay, at one lamp. Then the one next to it. Then the next.
 otto [o]: Is that how she does it? One at a time?
 > She says hello to each of them.
@@ -225,14 +255,17 @@ otto [o]: Is that how she does it? One at a time?
 > How did you think they came on?
   otto: Thought they just did. I'm in bed.
 <
+! act otto peer
 note: You turn the glass over. He looks at the lamps until it has run out, and you don't say.
 otto: Nine minutes, that was.
+! act otto nod
 otto [smile]: That's long enough for a hello, that is. If you were quick.
 
 == otto.11 | Hands
 @ low
 otto: Wick says it stops. Between. Doesn't come in, doesn't go out. Six minutes.
 otto: Third step, he says. I cut that one wide. Years back. Told people it was for buckets.
+! act otto bow
 note: There are four stones laid out on a clean cloth. He moves one a little to the left.
 otto: Which would you take her?
 > The speckled one.
@@ -244,9 +277,11 @@ otto: What if I've nothing to say?
 > She'll have plenty.
   otto [smile]: She will, won't she.
 > Then stand there.
+  ! act otto nod
   otto [smile]: I'm good at that.
 <
 note: He folds the cloth over all four stones. He folds it twice, badly, and then once more.
+! act otto lift
 otto: No. I'll keep my hands free.
 otto: Last time I had a door in them.
 
@@ -261,14 +296,17 @@ otto: That's it, then. That's slack.
 > You've scrubbed your goggles.
   otto: Twice.
 <
+! act june near
 note: Something pale is coming along under the lamps. It has a pole over its shoulder. It isn't hurrying.
 june [o]: You're not as tall as the hammering.
 otto: No.
 june: I had it all in order, what I'd say. Now I can't find the front of it.
 otto: Go on.
+! act june stretch
 note: She stops where she is. All her rings come up bright, one after another.
 june: Oh.
 june: It was you.
+! act otto near
 otto: You'd got as far as Gerald.
 june [smile]: He smokes.
 otto [smile]: I did wonder.

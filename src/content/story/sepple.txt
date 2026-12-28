@@ -3,6 +3,7 @@
 
 == sepple.1 | Quite well, thank you
 note: The tailor looks up from his pins. He is a pleasant lilac pink.
+! act sepple startle
 sepple [o]: Quite well, thank you!
 note: You had not asked. He goes mustard, starting at the collar.
 sepple [smile]: One likes to be ahead. You are the Tide House. Thirty-six round, and you lean to the left.
@@ -12,13 +13,16 @@ sepple [smile]: One likes to be ahead. You are the Tide House. Thirty-six round,
 > I don't lean.
   sepple [flat]: Certainly not. The street leans. We shall cut it for the street.
 <
+! act keeper stretch
 sepple: Arms out. Do breathe. People will hold their breath, and then the thing won't button.
 sepple: Two pockets outside, for whatever you find. One inside, for what you'd rather not show people.
+! act sepple bow
 sepple [smile]: No charge for the first. Do up the top one. There. Nobody will ask you a thing.
 ! give coat
 
 == sepple.2 | A key to Mr. Sepple
 note: Pinned by the door is a chart in crayon: WOT CULLER IS HE. The spelling is corrected in fine black ink.
+! act sepple point
 sepple [flat]: The Smalls made it. I have amended the spelling. The science I leave to them.
 note: Mustard, asked him a thing. Green, Bram was singing. Purple, soup.
 ? He is waiting to hear what you think.
@@ -27,20 +31,25 @@ note: Mustard, asked him a thing. Green, Bram was singing. Purple, soup.
 > Is it accurate?
   sepple: I'm told it's extremely accurate. Dr. Quill has asked for a copy.
 > You're mustard now.
+  ! act sepple startle
   sepple [o]: Am I? Still? You only came for thread.
 <
 sepple: One can't be expected to keep an eye on one's own face. One has customers.
 sepple [flat]: You'll see there's a row at the bottom. It says FINE. They have left the box empty.
+! act sepple droop
 sepple [shut]: ...
+! act sepple turn
 sepple [smile]: An oversight. They are very young. Was it the gray thread, or the other gray?
 
 == sepple.3 | The glass is resting
+! prop mirrorSheet sepple .9
 note: Your coat wants letting out. By the shop door there is a tall mirror with a sheet over it.
 sepple [smile]: The glass is being cleaned.
 ? There is dust on the sheet.
 > Then how do I look?
   sepple: Substantial. You look like a door somebody is proud of.
 > Lift the corner of the sheet.
+  ! act sepple startle
   sepple [o]: Please don't.
   note: He goes white, all at once, like a page. You let it drop.
   sepple [flat]: Thank you. Quite well. Thank you.
@@ -49,11 +58,13 @@ sepple: You don't need a glass. Walk into a room and watch the other fellow's fa
 sepple: That's all a mirror is. Another fellow, with no manners.
 sepple: And a loud coat is a kindness to him. He says, "Good heavens, Sepple, that coat."
 sepple [flat]: Then he's said something, and one has said something back, and nobody's had to look higher.
+! act keeper spin
 sepple [smile]: Turn round for me. Good heavens. That coat.
 
 == sepple.4 | Third row, it will say so
 sepple [smile]: Pass me the green, would you? Third row. It will say so.
 note: A tray of two hundred spools, each with a paper label. The one you pick up has lost its label.
+! act sepple lift
 sepple [flat]: Ah. And who is this?
 ? He is holding it up to the light.
 > It's green.
@@ -64,19 +75,23 @@ sepple [flat]: Ah. And who is this?
 sepple [flat]: None of us can. We are every color there is, and we see the lot in gray.
 sepple: It's considered funny. I have found it funny twice.
 sepple: So I learned my trade by label, and my own face from other people's.
+! act sepple droop
 sepple: They look, and then they look away. And I think, what have I done now?
 sepple: You might tell me, now and then. What am I at present?
 ?
 > A sort of blue.
   sepple [o]: Blue. Is that a good one? ... No, don't say. Just blue.
 > Pearl, with a bit of green.
+  ! act sepple spin
   sepple [o]: Two at once? At my age?
 <
+! act sepple bow
 note: He writes it on a slip of paper and ties it to his own button.
 
 == sepple.5 | Next box down
 @ door 4
 note: The lid of the box sticks, then comes all at once. Inside is a single sleeve, silk-lined, in tissue.
+! act sepple startle
 sepple [o]: Buttons! I said the button box!
 ? You have seen the coat it belongs to.
 > It's from the window. Down there.
@@ -87,11 +102,14 @@ sepple [o]: Buttons! I said the button box!
 sepple: I was setting it in. I had one arm for the needle and seven for the stairs.
 sepple: It was for an occasion.
 note: He turns the pink of paper hats. It gets as far as his eyes, and stops.
+! act sepple droop
 sepple [flat]: The occasion did not take place.
 sepple: I press it every spring. A sleeve will crease, you know, if there's nobody in it.
+! act sepple turn
 sepple [shut]: I never discuss a client. Buttons are the next one down.
 
 == sepple.6 | A pinch
+! act sepple stretch
 note: There's smoke coming under the shop door. Mr. Sepple stands in front of it, the color of the smoke.
 sepple [smile]: Quite well, thank you! A small fire. We were expecting it.
 ? There's a pan behind him, with something in it.
@@ -101,8 +119,10 @@ sepple [smile]: Quite well, thank you! A small fire. We were expecting it.
   sepple [o]: You recognized it? ... You recognized it.
 <
 sepple [flat]: "Add a pinch," it says. I have eight arms. Whose pinch?
+! act sepple droop
 sepple: I can set a sleeve so it hangs like water. I cannot make a thing rise.
 sepple: You might ask Ines, in passing, if the lid stays on. Don't say who wants to know.
+! act sepple near
 sepple: Say a friend. No. Say a friend of someone you've never met.
 note: Next morning he has a new pincushion. It is just the right size, and very firm.
 
@@ -110,6 +130,7 @@ note: Next morning he has a new pincushion. It is just the right size, and very 
 @ high
 note: There was a light behind the tailor's just now. Blue, then rose, then green.
 note: You came round the corner, and it went dark like a lid coming down.
+! act sepple startle
 sepple [o]: One moment! Dressing!
 sepple [smile]: Quite well, thank you. It's extremely late. You're extremely quiet.
 ? He is out of breath.
@@ -120,14 +141,17 @@ sepple [smile]: Quite well, thank you. It's extremely late. You're extremely qui
 <
 sepple [flat]: Some nights I take the coat off. One ought to air the skin.
 sepple: I don't know what it does. It feels rather like humming.
+! act keeper near
 note: You tell him what came round the corner, and in what order.
 sepple [o]: Rose?
+! act sepple spin
 sepple [shut]: Well. Good night. ... Rose.
 
 == sepple.8 | The archway
 @ door 16
 note: It is his loudest coat yet. Above the collar he is as gray as a plate.
 sepple [flat]: You've seen the wall. I had hoped the sea might have scrubbed it.
+! act sepple shiver
 sepple: It was dark. I was more frightened than I have ever been, and so out it came.
 sepple: Everything I have. On the arch, on the steps, on people's faces. I could not stop it.
 ? It was the only light they had.
@@ -137,13 +161,17 @@ sepple: Everything I have. On the arch, on the steps, on people's faces. I could
   sepple [flat]: Everyone else was frightened in private.
 <
 sepple: They thanked me afterward. All of them. For losing my head in the street.
+! act sepple droop
 sepple [shut]: ...
 sepple [flat]: In the morning I made a coat with a high collar, out of a curtain.
 sepple: I have been adding to it ever since.
 
 == sepple.9 | The empty box
+! prop crateOld fen
+! act fen into .9
 note: Fen is being fitted for a winter coat, standing on a crate.
 fen [smile]: Do the colors.
+! act sepple startle
 sepple [o]: I beg your pardon?
 fen: The stairs ones. I was on Dr. Quill's back, going up. I could see all of you.
 fen [smile]: I thought you were doing it for us.
@@ -156,6 +184,7 @@ fen: So there'd be something to look at that wasn't the water.
   note: You hold the pins. It takes him four tries to thread a needle.
 <
 fen: Everyone says it was scary. I had a nice time.
+! act sepple turn
 sepple [shut]: ...
 sepple [flat]: Stand straight, please.
 fen [o]: Oh, you've got a new one! It's not on the chart.
@@ -173,19 +202,24 @@ sepple: What is it, in fact?
 <
 sepple: It's for an apron. I have ruined a good many coats with chalk for want of one.
 sepple [flat]: I noticed after I'd cut it that aprons don't have a collar.
+! act sepple lift
 note: He holds it up against himself. It covers about a third.
+! act sepple spin
 sepple [o]: There is a great deal of me left over.
 sepple: Well, it's made. It's on the back of the door. I thought I might wear it Thursday.
+! act sepple turn
 sepple [shut]: Not this Thursday.
 
 == sepple.11 | The client
 @ door 20
 note: There's a festive coat on the stand in the shop window. It has both its sleeves.
+! act sepple bow
 sepple [flat]: You've seen the banner. So I may discuss the client.
 sepple: Twenty years at the lamp. Everybody was to bring something. I was to bring a coat.
 sepple: I had the one sleeve. I have cut the rest again to go with it.
 ? The old sleeve has faded. Anybody could see which it is. Almost anybody.
 > That sleeve's a different shade.
+  ! act sepple peer
   sepple [o]: Is it? Very? ... No, leave it. Then he'll see which one is twelve years old.
 > It's perfect.
   sepple [flat]: You said that to the lapel. The sleeve's gone over, hasn't it? I read faces, you know.
@@ -193,11 +227,13 @@ sepple: I had the one sleeve. I have cut the rest again to go with it.
 <
 sepple: He lost a claw that week, and grew another. I've let that sleeve out twice, as it came along.
 sepple: He goes by at six each evening. Yesterday he stopped. "Good stitching," he said. "Whose is it?"
+! act sepple droop
 sepple [shut]: I said the client hadn't been in yet.
 ! flag wickCoat
 
 == sepple.12 | Thursday
 note: The tailor's door is open. He is in a plain apron, and every color he has is going over him.
+! act sepple shiver
 sepple [o]: I'm terrified. How are you?
 ? He seems to want to know.
 > Quite well, thank you.
@@ -205,12 +241,15 @@ sepple [o]: I'm terrified. How are you?
 > A bit nervous. You're orange.
   sepple [o]: Orange! And I've only put the kettle on.
 <
+! act bram peer
 bram [flat]: I'm here for a button. You're green.
 sepple [smile]: I expect I am. That's two buttons you owe me for.
 bram [o]: Now you're red.
 sepple [grin]: That one I felt.
 note: By six he has sewn nine buttons, and been looked at by everyone in the village.
 sepple [flat]: There's a pan on the stove. I think they've risen. I should like some company as far as the café.
+! act sepple lift
+! act sepple leave
 note: He carries it down the street himself with the lid off, rose to the ends of his arms.
 ! flag seppleApron
 

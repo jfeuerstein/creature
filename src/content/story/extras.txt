@@ -1,11 +1,15 @@
 // Small scenes the game sets off by itself.
 
 == extra.boot | The other one
+! prop smallBoot fen .8
 note: You put the boot down in front of Fen. It doesn't take up much of the lane.
+! act tuck shake
 tuck [flat]: That can't be it. It went in the sea.
 fen [shut]: It's got my toe in it. The shape of it.
 fen: I've grown it since.
+! act fen into .3
 note: Fen puts it on anyway. The heel sticks out of the back like somebody waiting at a door.
+! act tuck peer
 tuck [o]: Now you don't know which foot you're on.
 fen [smile]: Both.
 ! flag bootHome
