@@ -71,7 +71,7 @@ export function keepDate(s: Save, o: Occ) { const again = !!s.occ[o.id]; s.occ[o
 
 // ------------------------------------------------------------ each morning
 /** old saves learn about new things */
-export function mend(s: Save) { s.works ??= []; s.pads ??= {}; s.paint ??= {}; s.stands ??= []; s.page ??= null; s.study ??= null; s.plates ??= {}; s.orders ??= []; s.sent ??= {}; s.reply ??= []; s.marks ??= {}; s.rooms ??= {}; s.sights ??= {}; s.occ ??= {}; s.jokes ??= []; s.wear ??= []; s.on ??= { ...FIRST_WEAR }; s.hung ??= []; s.rail ??= null; s.odd ??= {}; s.sea ??= {}; s.home ??= blankHome(); for (let i = 1; i <= s.doors; i++) s.flags['plate:' + i] ??= s.day || 1; if (!Object.keys(s.marks).length) for (const p of s.pots) s.marks[p.glaze + ':' + p.shape] = p.day; return s; }
+export function mend(s: Save) { s.pals ??= {}; s.recent ??= []; s.works ??= []; s.pads ??= {}; s.paint ??= {}; s.stands ??= []; s.page ??= null; s.study ??= null; s.plates ??= {}; s.orders ??= []; s.sent ??= {}; s.reply ??= []; s.marks ??= {}; s.rooms ??= {}; s.sights ??= {}; s.occ ??= {}; s.jokes ??= []; s.wear ??= []; s.on ??= { ...FIRST_WEAR }; s.hung ??= []; s.rail ??= null; s.odd ??= {}; s.sea ??= {}; s.home ??= blankHome(); for (let i = 1; i <= s.doors; i++) s.flags['plate:' + i] ??= s.day || 1; if (!Object.keys(s.marks).length) for (const p of s.pots) s.marks[p.glaze + ':' + p.shape] = p.day; return s; }
 export interface News { page: boolean; study: boolean; order: number | null; reply: number[] }
 export function weekly(s: Save, gap: number): News {
   const n: News = { page: false, study: false, order: null, reply: s.reply.splice(0) }; const past = (w: number) => Array.from({ length: Math.min(gap, 7) }, (_, i) => s.day - i).some((d) => dateOf(d).w === w);

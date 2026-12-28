@@ -4,7 +4,7 @@ import { Actor, has } from './models';
 import { MAT } from './clay';
 import { creatureAct } from './puppet';
 import { Rng } from '../sim/rng';
-import type { Odd } from '../content/odd';
+import type { Mark } from '../content/friends'; import type { Odd } from '../content/odd';
 
 const V = T.Vector3; const CARRY = new Set('shoreCrab velvetSwimmingCrab maskedCrab porcelainCrab squatLobster edibleCrab peaCrab spiderCrab hermitCrab brownShrimp glassPrawn sandHopper seaSlater seahorse wormPipefish'.split(' '));
 const RIDERS = ['roughPeriwinkle', 'porcelainCrab', 'cushionStar', 'flatTopshell', 'dogWhelk', 'brittleStar', 'acornBarnacle'], HOMES = ['oddCup', 'oddJar', 'oddTin', 'oddBoot'];
@@ -53,6 +53,17 @@ export function dressOdd(a: Actor, id: string, kind: Odd, seed: number) {
   else if (kind === 'cup') { const h = homeOf(seed); if (h) { const o = new Actor(h), seat = o.part('seat')?.position ?? new V(0, .1, 0), inner = { oddCup: .95, oddJar: .92, oddTin: 1.21, oddBoot: .76 }[h] ?? .9, k = (wide * .92) / inner; o.scale.setScalar(k); o.position.copy(seat).multiplyScalar(-k); a.add(o); a.children[0].position.y += .001; a.userData.home = o; } }
   pose(a); return m;
 }
+/** the small thing by which you know one from all the others */
+const TAG: Record<Mark, [string, number] | null> = { barnacle: ['oddBarnacles', .4], limpet: ['commonLimpet', .3], weed: ['oddWeed', .42], glass: ['seaglassC', .3], button: ['sailorButton', .27], coral: ['cupCoral', .28], shell: ['cowrie', .28], thread: null, dab: null, feather: null };
+const lump = (g: T.BufferGeometry, col: string, gloss = .1) => { const c = new T.Color(col), n = g.attributes.position.count, a = new Float32Array(n * 4); for (let i = 0; i < n; i++) a.set([c.r, c.g, c.b, gloss], i * 4); g.setAttribute('color', new T.BufferAttribute(a, 4)); return new T.Mesh(g, MAT.clay); };
+export function markPal(a: Actor, mark: Mark) {
+  const m = measure(a), w = Math.max(m.w, m.d * .7), top = m.spot[1].clone().lerp(m.spot[0], .5); top.y = Math.max(m.spot[0].y, m.spot[1].y) - .015; const t = TAG[mark]; if (t) { const o = stick(a, t[0], Math.min(w * t[1], .62), top, .5, mark === 'button' ? -.3 : 0); if (o) return a; }
+  const g = new T.Group(), q = Math.min(w, 1.7); if (mark === 'thread') { const r = lump(new T.TorusGeometry(q * .17, q * .032, 7, 22), '#B93A2B'); r.rotation.x = Math.PI / 2 - .3; r.position.y = q * .05; const e = lump(new T.CapsuleGeometry(q * .028, q * .2, 3, 6), '#B93A2B'); e.position.set(q * .2, q * .07, q * .1); e.rotation.z = 1.1; g.add(r, e); }
+  else if (mark === 'feather') { const L = q * .52, n = 13; /* a gull's feather: a curved shaft, and soft barbs laid along it like fish scales */ for (let i = 0; i < n; i++) { const t = i / (n - 1), w2 = q * .085 * Math.sin(Math.PI * (.16 + t * .74)) + q * .012, x = Math.pow(t, 1.8) * L * .34, y = L * (.18 + t * .82), tip = t > .72; for (const sd of [-1, 1]) { const e = lump(new T.SphereGeometry(1, 8, 5), tip ? '#565C66' : '#F1EDE2'); e.scale.set(w2, q * .042, q * .016); e.position.set(x + sd * w2 * .72, y + q * .012, 0); e.rotation.z = sd * .62 - .3 * t; g.add(e); } const k = lump(new T.SphereGeometry(1, 6, 5), '#CFC6B4'); k.scale.set(q * .016, q * .034, q * .022); k.position.set(x, y, q * .008); g.add(k); } const u = lump(new T.CapsuleGeometry(q * .014, L * .24, 3, 6), '#CFC6B4'); u.position.y = L * .1; g.add(u); g.rotation.set(-.34, .25, .42); }
+  else { const d = lump(new T.SphereGeometry(1, 12, 7), '#E5B12F', .5); d.scale.set(q * .17, q * .05, q * .14); g.add(d); const e = lump(new T.SphereGeometry(1, 8, 6), '#E5B12F', .5); e.scale.set(q * .05, q * .02, q * .05); e.position.set(q * .17, -q * .01, q * .06); g.add(e); }
+  g.position.copy(top); g.userData.odd = 1; (a.children[0] ?? a).add(g); return a;
+}
+export function palFigure(id: string, mark: Mark) { const a = new Actor(id); creatureAct(a, .4, {}); return markPal(a, mark); }
 /** the parts that the everyday animation would put back */
 export function pose(a: Actor) { const u = a.userData; if (u.claw) a.part(u.claw)?.scale.setScalar(1.75); if (u.stump) a.part(u.stump)?.scale.setScalar(.34); }
 function halo(a: T.Object3D, w: number, col: string) { const g = new T.PlaneGeometry(w * 2, w * 2).rotateX(-Math.PI / 2), m = new T.Mesh(g, new T.ShaderMaterial({ transparent: true, depthWrite: false, blending: T.AdditiveBlending, uniforms: { c: { value: new T.Color(col) } }, vertexShader: 'varying vec2 v;void main(){v=uv-.5;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying vec2 v;uniform vec3 c;void main(){float d=length(v)*2.;gl_FragColor=vec4(c,pow(max(0.,1.-d),2.2)*.55);}' })); m.position.y = .06; m.userData.halo = 1; a.add(m); }

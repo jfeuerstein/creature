@@ -9,7 +9,7 @@ export interface Cre { met: number; clean: number; best: number; first: number; 
 export interface Pot { id: number; r: number[]; h: number; glaze: string; finish: string; name: string; day: number; to?: string; sold?: boolean; shape: string; score: number }
 export interface Person { met: number; heart: number; scene: number; sday: number; talk: number; said: string[]; pot?: number }
 export interface Page { day: number; pic: string; lines: string[]; stamps: string[]; best?: string; weather: string; bands: number }
-export interface Loot { k: 'glass' | 'ing' | 'find' | 'part' | 'joke' | 'bait' | 'plate'; id: string; n: number }
+export interface Loot { k: 'glass' | 'ing' | 'find' | 'part' | 'joke' | 'bait' | 'plate' | 'bottle'; id: string; n: number }
 export interface Today {
   sight?: boolean; sightN?: boolean; /** what you have touched in the old street */ deep?: string[]; plan: Plan; plan2?: Plan; done: string[]; clean: number; news: string[]; bundles: string[]; picked: number[]; fished: string[]; boat: number; casts: number; threw: number; favors: Record<string, 'asked' | 'ready' | 'done'>; talked: string[]; scenes: string[]; stamps: string[]; signed: boolean; night: boolean; door?: boolean; market: string[]; sat?: boolean; creelDone?: boolean; gift?: boolean; met: string[]; glassN: number; dives?: number; lit?: number[]; been: string[]; best?: string; fedTank?: boolean; room?: boolean; turn?: number; spoke?: string[]; guest?: boolean;
 }
@@ -18,6 +18,8 @@ export interface Save {
   cre: Record<string, Cre>; finds: Record<string, number>; gave: Record<string, string>; ing: Record<string, number>; bait: Record<string, number>; glazes: Record<string, number>; pots: Pot[]; potN: number; shelf: (string | null)[];
   parts: Record<string, number>; got: string[]; kiln: Pot[]; opened: Pot[]; ups: string[]; pend: string[]; projects: string[]; tanks: ({ id: string; since: number; mm: number; odd?: Odd } | null)[]; creel: { bait: string; slot: string; day: number } | null; haul: { id: string; mm: number }[] | null;
   ppl: Record<string, Person>; mail: string[]; read: string[]; doors: number; doorDay: number; kept: Record<string, 'up' | 'sea'>; flags: Record<string, number>; log: Page[]; today: Today; away: number; quiet: number; visitors: { n: number; glass: number; fav: string } | null; bucket: { id: string; mm: number; odd?: Odd }[]; odd: Record<string, number>; sea: Record<string, number>;
+  /** what has been worth telling lately, for the newspaper */ recent: { d: number; k: string }[];
+  /** animals known by name */ pals: Record<string, import('./pals').Pal>;
   works: string[]; pads: Record<string, string>; paint: Record<string, number>; stands: (number | null)[]; page: { week: number; offer: string[] } | null; study: Study | null; plates: Record<string, number>; orders: Asked[]; sent: Record<string, number>; reply: number[]; marks: Record<string, number>; rooms: Record<number, number>; sights: Record<string, { day: number; last: number; n: number }>; occ: Record<string, number>; wear: string[]; on: Record<'hat' | 'neck' | 'coat', string>; hung: string[]; rail: { day: number; ids: string[] } | null; home: Home; jokes: number[]; set: { music: number; sfx: number; slow: boolean; text: number; left: boolean; look: number };
 }
 
@@ -47,7 +49,7 @@ export interface Morning { fresh: boolean; away: number; pots: Pot[]; haul: { id
 export function wake(s: Save, now: Date, letters: { id: string; needs: string[] }[] = []): Morning | null {
   const d = dayOf(now); if (d <= s.day) return null; mend(s);
   const gap = d - s.day; const r = new Rng(hash(s.seed, 'wake', d)); const m: Morning = { fresh: true, away: gap - 1, pots: [], haul: [], visitors: null, habit: [], built: [], letters: [] };
-  s.quiet = s.today.news.length ? 0 : s.quiet + 1; s.away = gap - 1; s.day = d; s.days += 1; s.clock = 0; s.tide = 'day';
+  s.recent = [...s.recent, ...s.today.news.map((k) => ({ d: s.day, k }))].filter((q) => q.d > d - 9).slice(-80); s.quiet = s.today.news.length ? 0 : s.quiet + 1; s.away = gap - 1; s.day = d; s.days += 1; s.clock = 0; s.tide = 'day';
   // kiln
   if (s.kiln.length) { m.pots = s.kiln.map((p) => finish(p, r)); s.opened.push(...m.pots); s.kiln = []; }
   // animals that stayed the night show a habit
@@ -72,7 +74,7 @@ export interface Met { part: 'small' | 'large' | 'calm' | null; first: boolean; 
 /** Log a meeting. calm: 0 to 1, how undisturbed it was. stay: how far the player kept watching (1 to 3). */
 export function meet(s: Save, id: string, mm: number, calm: number, stay = 1): Met {
   const c = (s.cre[id] ??= { met: 0, clean: 0, best: 0, first: s.day, notes: 0, last: -1 }); const first = c.met === 0; const prev = c.best; const record = !first && mm > c.best;
-  c.met++; if (calm > .999) { c.clean++; s.today.clean++; } c.best = Math.max(c.best, mm); const part = look(s, id, mm, calm); let note: Met['note'] = 0;
+  c.met++; if (calm > .999) { c.clean++; s.today.clean++; } c.best = Math.max(c.best, mm); if (record) s.recent?.push({ d: s.day, k: `record:${id}:${mm}` }); const part = look(s, id, mm, calm); let note: Met['note'] = 0;
   if (!(c.notes & 1)) note = 1; else if (c.last < s.day || stay >= 3) { if (!(c.notes & 2) && stay >= 2) note = 2; else if (!(c.notes & 4) && c.notes & 2 && stay >= 3 && trust(c)) note = 4; }
   const near = !note && !first && stay >= 3 && c.notes & 2 && !(c.notes & 4) ? Math.max(1, TRUST - c.met) : 0;
   if (note) { c.notes |= note; c.last = s.day; s.today.news.push(`${id}:${note}`); }
