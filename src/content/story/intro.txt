@@ -1,20 +1,26 @@
-// The first visit. Very short: the player must be playing within 30 seconds.
+// The first visit. The player lifts a stone before anybody says a word to them; the talking comes after, and is short.
 
-== intro.1 | An empty house
-note: One chair, one kettle, and a great many empty shelves.
-wick: Keeper. Good. I am Wick. I have the light, up there.
-wick: I would show you round, but this is all of it, and the water is out.
+== intro.0 | A stone
+note: The sea has gone out. There's a stone here, and something under it.
+
+== intro.1 | The keeper
+note: Somebody behind you has been holding his breath.
+wick [smile]: Good. You looked, and then you put the roof back on. You will be the new keeper.
+wick: I am Wick. I have the light, up there.
 
 == intro.2 | Your book
 note: He puts a book in your arms. There is an inky claw print on the cover.
 wick: Your log. One page a day. What you saw, and what time you saw it.
 wick: Not what you would have liked to see. People get that wrong.
 wick: I keep another, up at the light. I compare them.
-wick: In an hour or two that will all be sea again. So go and look.
+wick: In an hour or two this will all be sea again. So go and look.
 ! give log
 
+== intro.home | An empty house
+note: One chair, one kettle, and a great many empty shelves.
+
 == intro.3 | A parcel for the next one
-note: A teapot with legs is coming down the path, rattling. There is a parcel on its lid.
+note: A teapot with legs is coming down the steps, rattling. There is a parcel on its lid.
 pell: Parcel. One hand net, one bucket. From the last keeper, to the next one.
 pell: Is that you? Say yes. I have eleven more of these.
 > Yes.

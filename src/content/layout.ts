@@ -19,3 +19,9 @@ export const STROLL: Record<string, [number, number, number][]> = {
 export const STAND: Record<string, [number, number, number]> = { // where people wait: x, z, facing
   pell: [-.4, -5.9, .1], wick: [1.9, -1.9, -.2], bram: [8.4, 22.4, -1.2], ines: [5.2, -3.4, -.3], hobb: [-8.0, -14.2, .3], smalls: [-10.4, -3.0, .5], quill: [-2.2, -15.2, .1], otto: [-7.6, 3.2, .5], sepple: [3.2, -6.0, -.1], june: [-3.6, -3.4, .4], marguerite: [8.4, 10.8, -1.4],
 };
+/** The first tide: Wick and Pell come down to the sand to find you. */
+export const FIRST: Record<string, [number, number, number]> = { wick: [-.7, 5.0, -.7], pell: [-4.3, 4.6, .9] };
+/** Where everybody stands on the last night: Bram down on the steps, the rest along the wall above him. */
+export const PARTY: Record<string, [number, number, number]> = { bram: [-2.5, 1.5, .3], wick: [-1.5, -.9, -.5], pell: [-5.0, -1.5, .5], ines: [.3, -1.6, -.5], hobb: [-6.6, -1.3, .6], otto: [1.9, -1.1, -.7], june: [-3.7, -3.2, .2], sepple: [-1.2, -3.0, -.1], quill: [1.4, -3.4, -.4], smalls: [-5.6, -3.3, .4] };
+/** What comes up the hill after the ending, by doorway: the thing that mattered in that room. */
+export const KEPT: string[] = ['', 'smallBoot', 'longTable', 'letterSealed', 'dressForm', 'threeBeds', 'streetClock', 'letterChest', 'recipeBook', 'chisel', 'suitcase', 'sevenShells', 'dryBoots', 'brokenDoor', 'burntLamp', 'ragBoat', 'colorSplash', 'ropeTable', 'bellBracket', 'polishTin', 'banner', 'cake', 'brokenCart', 'mantel', 'oldBell'];
