@@ -11,11 +11,11 @@ export const G = { wet: { value: -3 }, sand: { value: null as T.Texture | null }
 export function groundMaterial() {
   const m = new T.MeshStandardMaterial({ vertexColors: true, roughness: .9 });
   m.onBeforeCompile = (s) => {
-    Object.assign(s.uniforms, { uClay: U.clayTex, uSand: G.sand, uWaterY: U.waterY, uWet: G.wet, uSun: U.sunDir, uSunCol: U.sunCol, uTime: G.foamT, uSnow: G.snow });
+    Object.assign(s.uniforms, { uClay: U.clayTex, uSand: G.sand, uWaterY: U.waterY, uWet: G.wet, uSun: U.sunDir, uSunCol: U.sunCol, uTime: G.foamT, uSnow: G.snow, uRain: U.rain });
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP;').replace('#include <begin_vertex>', '#include <begin_vertex>\n vWP=(modelMatrix*vec4(position,1.)).xyz;');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
-varying vec3 vWP; uniform sampler2D uClay,uSand; uniform float uWaterY,uWet,uTime,uSnow; uniform vec3 uSun,uSunCol; uniform mat3 normalMatrix;`)
-      .replace('#include <roughnessmap_fragment>', `float beach=smoothstep(-.8,.4,vWP.z); float wet=beach*(1.-smoothstep(uWaterY+.05,uWaterY+1.25,vWP.y))*.85+beach*.12; float roughnessFactor=mix(.92,.30,wet);`)
+varying vec3 vWP; uniform sampler2D uClay,uSand; uniform float uWaterY,uWet,uTime,uSnow, uRain; uniform vec3 uSun,uSunCol; uniform mat3 normalMatrix;`)
+      .replace('#include <roughnessmap_fragment>', `float beach=smoothstep(-.8,.4,vWP.z); float wet=beach*(1.-smoothstep(uWaterY+.05,uWaterY+1.25,vWP.y))*.85+beach*.12; wet=max(wet,uRain*mix(.45,.72,beach)); float roughnessFactor=mix(.92,.30,wet);`)
       .replace('#include <normal_fragment_maps>', `
 { vec3 on=normalize(vec3(vWP.x,0.,0.)); vec3 gn=inverseTransformDirection(normal,viewMatrix); float flatn=smoothstep(.86,.97,gn.y);
   vec3 s1=texture2D(uSand,vWP.xz*vec2(.085,.12)).xyz, s2=texture2D(uSand,vWP.zx*.31+.3).xyz, c1=texture2D(uClay,vWP.xz*.23).xyz;
