@@ -181,11 +181,11 @@ def bowl(x, y, d):
 
 def rim(n, sk, paint, R, seed, back=(1.9, 2.4, 2.0), sides=True, tris=1.0, jit=.12, **kw):
     """overlapping tiers round a pool: low slabs at the water's edge, shoulders on them, big rocks behind"""
-    T = [(-2.55, 4.15, (3.0, 1.6, .56), .10, .08, .42), (.05, 4.3, (2.9, 1.5, .44), -.04, .08, .42), (2.6, 4.1, (2.9, 1.6, .60), -.12, .08, .42)]
+    T = [(-2.6, 4.42, (3.0, 1.6, .56), .10, .08, .42), (.05, 4.5, (2.9, 1.5, .44), -.04, .08, .42), (2.65, 4.4, (2.9, 1.6, .60), -.12, .08, .42)]
     T += [(-3.9, 4.9, (2.9, 2.0, 1.20), .2, .15, .55), (-1.35, 4.95, (2.9, 1.7, 1.0), .02, .12, .5), (1.35, 5.0, (2.8, 1.6, .9), -.05, .12, .5), (3.95, 4.8, (2.8, 2.1, 1.3), -.22, .15, .55)]
     T += [(-3.2, 6.2, (3.9, 2.3, back[0]), .1, .3, .7), (.35, 6.35, (4.2, 2.2, back[1]), -.05, .3, .7), (3.7, 6.1, (3.9, 2.4, back[2]), -.1, .3, .7)]
     if sides:
-        for s, ys in ((-1, (2.95, 1.05, -.95, -2.9, -4.9)), (1, (2.75, .75, -1.25, -3.2, -5.1))): T += [(s * (3.85 + .12 * (i % 2)), y, (1.9, 2.65, (.62, .46, .56, .40, .34)[i] * (1 if s < 0 else (.8, 1.2, .8, 1.15, .9)[i])), s * (-.06 + .1 * (i % 2)), .06, .42) for i, y in enumerate(ys)]
+        for s, ys in ((-1, (2.95, 1.05, -.95, -2.9, -4.9)), (1, (2.75, .75, -1.25, -3.2, -5.1))): T += [(s * (4.12 + .10 * (i % 2)), y, (1.9, 2.65, (.62, .46, .56, .40, .34)[i] * (1 if s < 0 else (.8, 1.2, .8, 1.15, .9)[i])), s * (-.06 + .1 * (i % 2)), .06, .42) for i, y in enumerate(ys)]
         T += [(-4.75, 2.2, (1.9, 2.6, 1.15), .1, .15, .6), (-4.8, -.4, (1.8, 2.5, .95), -.1, .15, .55), (-4.75, -3.0, (1.7, 2.6, .7), .1, .15, .55), (4.8, 1.8, (1.9, 2.8, 1.05), -.1, .15, .6), (4.75, -1.0, (1.8, 2.5, .9), .1, .15, .55), (4.75, -3.7, (1.7, 2.5, .65), -.1, .15, .55)]
     out = []
     for i, (x, y, sz, ro, sink, flat) in enumerate(T):
@@ -236,7 +236,7 @@ def basin(n):
         bloom(b, *an(-3.2, -.9), .26, '#B8402E', '#E2664A', '#F6B39A'); bloom(b, *an(2.35, 3.65), .22, '#B8402E', '#E2664A', '#F6B39A')
         for x, y, r in ((-1.6, 3.75, .36), (-2.05, 3.65, .26), (3.3, .9, .32), (-3.4, 1.2, .3)): b.ruffle(an(x, y)[0] + Z * .06, (0, -.4, 1), r, grad(GREEN[R.randrange(3)], .5), seg=11, wave=.24, lift=.4)
     shell_fan(b, an(-2.55, -3.6)[0] + Z * .02, .22, '#F2E2C4', '#C98A5A', rot=.8, S=6); shell_spire(b, an(2.7, -2.2)[0] - Z * .02, .30, .09, '#EADCC0', '#B08D66', rot=2.4, S=5, whorls=2)
-    rs = tidy(rs, [fl]); print('PARTS', n, 'floor', K._tris(fl), 'rocks', sum(K._tris(o) for o in rs), len(rs), 'bits', b.tris()); return A(n, [fl] + rs + [b.obj()], ao=.07)
+    rs = tidy(rs, [fl]); return A(n, [fl] + rs + [b.obj()], ao=.07)
 
 
 
@@ -262,8 +262,8 @@ def crevice(n):
     def paint(p, nn):
         s_ = spill(p.x, p.y); rip = .5 + .5 * math.sin(2 * math.pi * (s_ + .25 * nz(p, .6, 4)) / .72); c = mix('#8E6F55', '#D8B888', .35 + .5 * rip * sm(.8, 2.2, s_) + .3 * nz(p, 1.2, 2)); c = mix(c, '#141012', sm(Y0 - .45, Y0 + .25, p.y) * sm(1.5, .7, abs(p.x))); c = mix(c, '#4A3A32', sm(1.4, .3, s_) * .4); k = sm(.18, .4, p.z) * sm(2.7, 3.2, abs(p.x)); q = rk(p, nn); return mix(c, q[0], k), .4
     xs = steps(-5.6, -3.2, .8) + steps(-3.2, 3.2, .53) + steps(3.2, 5.6, .8) + [5.6]; ys = steps(-8.0, -4.6, .7) + steps(-4.6, 3.4, .27) + [3.4, 4.2, 5.4]; fl = terrain(n + 'f', xs, ys, h, paint, k=1.3); sk = Skin([fl])
-    T = [(-1.86, 2.85, (1.6, 1.2, 1.25), .35, .1, .6), (1.90, 2.8, (1.6, 1.3, .85), -.3, .08, .5), (-3.2, 2.7, (2.3, 1.8, .75), .25, .08, .45), (3.3, 2.5, (2.2, 1.8, 1.05), -.3, .08, .5),
-         (-3.95, 1.0, (2.0, 2.5, .62), .0, .06, .42), (3.9, .6, (2.0, 2.6, .5), .06, .06, .42), (-4.0, -1.2, (1.9, 2.5, .48), .1, .06, .42), (3.95, -1.7, (1.9, 2.4, .6), -.1, .06, .42), (-4.0, -3.4, (1.9, 2.3, .4), -.05, .06, .42), (4.0, -3.9, (1.9, 2.3, .4), .1, .06, .42),
+    T = [(-1.86, 2.85, (1.6, 1.2, 1.25), .35, .1, .6), (1.90, 2.8, (1.6, 1.3, .85), -.3, .08, .5), (-3.45, 3.1, (2.3, 1.8, .75), .25, .08, .45), (3.5, 3.0, (2.2, 1.8, 1.05), -.3, .08, .5),
+         (-4.15, 1.0, (2.0, 2.5, .62), .0, .06, .42), (4.12, .6, (2.0, 2.6, .5), .06, .06, .42), (-4.12, -1.2, (1.9, 2.5, .48), .1, .06, .42), (4.12, -1.7, (1.9, 2.4, .6), -.1, .06, .42), (-4.0, -3.4, (1.9, 2.3, .4), -.05, .06, .42), (4.0, -3.9, (1.9, 2.3, .4), .1, .06, .42),
          (-4.8, 2.6, (1.9, 2.4, 1.5), .1, .1, .6), (4.8, 2.0, (1.9, 2.6, 1.3), -.1, .1, .6), (-4.8, -.2, (1.7, 2.6, .95), 0, .1, .55), (4.8, -.6, (1.7, 2.4, .9), .05, .1, .55)]
     rs = [boulder(f'{n}r{i}', (x, y), sz, ro, rk, tris=int(46 + 11 * sz[0] * sz[1]), skin=sk, sink=sink, flat=fl_, seed=300 + i, planes=7 + i % 3, zr=(-.2, .5), k=14, strata=.15, sf=3.2, tilt=(R.uniform(-.03, .08), R.uniform(-.05, .05))) for i, (x, y, sz, ro, sink, fl_) in enumerate(T)]
     lin_ = [(.0, 3.98, 1.50, (2.7, 1.2, .6), .05), (-2.7, 3.75, 1.75, (2.8, 1.5, .8), .1), (2.6, 3.8, 1.6, (3.0, 1.5, .7), -.1), (-.3, 4.75, 2.45, (3.2, 1.5, .8), -.05), (-4.0, 4.6, 2.6, (2.8, 1.8, 1.2), .15), (3.3, 4.7, 2.5, (3.4, 1.8, 1.1), -.15), (.3, 5.3, 3.3, (4.4, 1.9, 1.1), .03)]
@@ -277,8 +277,8 @@ def crevice(n):
     # the midden: empty shells either side of the door, none in the way
     for i, (x, y, r) in enumerate(((-1.15, 1.95, .24), (-1.55, 1.5, .20), (1.1, 1.75, .26), (1.6, 1.25, .18), (-1.95, .9, .22), (2.1, .55, .2))): g = S_.down(x, y)[0] + Z * .02; (shell_fan(b, g, r, *(('#F2E2C4', '#C98A5A'), ('#F6D5C6', '#D9786E'))[i % 2], rot=R.uniform(0, 6), S=6) if i % 3 < 2 else mussel(b, g + Z * .05, pol(1, i), Z, r * 1.6, R))
     shell_spire(b, S_.down(1.45, 2.0)[0], .34, .11, '#EADCC0', '#B08D66', rot=.5, S=5, whorls=2); shell_spire(b, S_.down(-.95, 1.35)[0], .30, .09, '#F0DCD0', '#B8536A', rot=2.6, S=5, whorls=2)
-    pebbles(b, S_, R, [(s * R.uniform(.75, 1.5), R.uniform(2.1, 2.75)) for s in (-1, 1) for _ in range(5)] + [(R.choice((-1, 1)) * R.uniform(2.6, 3.1), R.uniform(-4.5, 1.6)) for _ in range(12)], ['#C9BBA2', '#8B8790', '#A4705A', '#E9DCC4', '#5E5A64'])
-    rs = tidy(rs, [fl, wall]); print('PARTS', n, 'floor', K._tris(fl), 'rocks', sum(K._tris(o) for o in rs), len(rs), 'bits', b.tris()); return A(n, [fl, wall] + rs + [b.obj()], ao=.08)
+    pebbles(b, S_, R, [(s * R.uniform(.75, 1.5), R.uniform(2.1, 2.75)) for s in (-1, 1) for _ in range(5)] + [(R.choice((-1, 1)) * R.uniform(2.6, 3.1), R.uniform(-4.5, 1.6)) for _ in range(9)], ['#C9BBA2', '#8B8790', '#A4705A', '#E9DCC4', '#5E5A64'])
+    rs = tidy(rs, [fl, wall]); return A(n, [fl, wall] + rs + [b.obj()], ao=.08)
 
 
 # ---------------------------------------------------------------- the surge gully
@@ -306,7 +306,7 @@ def channel(n):
     for o in rs[6:11] + rs[15:26]: barnacles_on(b, o, R, 2, (.07, .15), lambda p, q: q.z > .5 and abs(p.x) < 4.6 and p.z > .3, .18, seg=5)
     for x, y, r in ((-2.7, 2.35, .27), (3.3, 2.3, .25), (-.2, 2.55, .22), (3.4, -2.2, .24)): bloom(b, *S_.down(x, y + bend(x)), r, '#A8302C', '#D9503F', '#F5A896')
     pebbles(b, S_, R, [(R.uniform(-4.5, 4.5), bend(0) + s * R.uniform(1.75, 2.15) + .2 * s) for s in (1, 1, -1) for _ in range(6)], ['#E4DCC8', '#8E979A', '#5E6A70', '#B98A74', '#C9BBA2'], r=(.07, .2), gloss=.55)
-    rs = tidy(rs, [fl]); print('PARTS', n, 'floor', K._tris(fl), 'rocks', sum(K._tris(o) for o in rs), len(rs), 'bits', b.tris()); return A(n, [fl] + rs + [b.obj()], ao=.07)
+    rs = tidy(rs, [fl]); return A(n, [fl] + rs + [b.obj()], ao=.07)
 
 
 # ---------------------------------------------------------------- open sand
@@ -329,7 +329,7 @@ def sandflat(n):
     shell_fan(b, S_.down(-1.7, -5.2)[0] + Z * .02, .2, '#F4E6CB', '#B9704A', rot=1.0, S=6); shell_spire(b, S_.down(1.5, -5.7)[0], .3, .09, '#EFE2C8', '#B8536A', rot=2.0, S=5, whorls=2)
     for i in range(3): wrack(b, S_.down(3.6, -1.9 - .2 * i)[0], 2.6 + i * .5, .9, WR[(i + 1) % 3], R, skin=S_, z=.03, rise=.12, w=.07)
     pebbles(b, S_, R, [(R.choice((-1, 1)) * R.uniform(2.3, 3.9), R.uniform(-6, 5)) for _ in range(22)], ['#E9DCC4', '#8B8A8C', '#B97F68', '#5F6872', '#D9C7A6', '#6FA08E'], r=(.05, .13))
-    print('PARTS', n, 'floor', K._tris(fl), 'bits', b.tris()); return A(n, [fl, water, b.obj()], ao=.05)
+    return A(n, [fl, water, b.obj()], ao=.05)
 
 
 # ---------------------------------------------------------------- under the kelp
@@ -372,13 +372,13 @@ def kelpfloor(n):
         for q in range(4):       # a canopy of blades arching off the top of the stem
             a2 = (-1.9, -.7, 1.0, 2.2)[q] * .75 - math.pi / 2 + R.uniform(-.25, .25); L_ = R.uniform(1.5, 2.1); P = [e, e + pol(L_ * .28, a2, .42)]
             for f in (.6, .85, 1.05): p = e + pol(L_ * f, a2 + .4 * math.sin(f * 3 + i)); P.append(Vector((p.x, p.y, max(S_.down(p.x, p.y)[0].z + .10, e.z + .42 - 2.0 * (f - .28) ** 1.6))))
-            strap(b, P, [.10, .25, .29, .24, .10], grad((['#6E5A22', '#94862F', '#B9AB4A'], ['#7A5220', '#A97E2E', '#CFA94C'], ['#5C6426', '#849038', '#AFB650'])[(i + q) % 3], .6), per=2, ruff=.045, rf=2.4, flat=.14, under=.15)
+            strap(b, P, [.10, .25, .29, .24, .10], grad((['#6E5A22', '#94862F', '#B9AB4A'], ['#7A5220', '#A97E2E', '#CFA94C'], ['#5C6426', '#849038', '#AFB650'])[(i + q) % 3], .6), per=2, ruff=.02, rf=2.4, flat=.14, under=.15)
     sp = foot(R, rs, 3) + [S_.down(c.x, c.y) for c in sd if abs(c.x) > 2.0 and c.y > -6]; R.shuffle(sp); sg = [(p, q, w) for p, q in sp[:14] for w in [fit(S_, p, q, .45, .22)] if w][:4]; [sponge(b, S_, p, q, w, ('#E9812F', '#E3B34A')[i % 2], R) for i, (p, q, w) in enumerate(sg)]
     crusts(b, S_, R, [g for g in sp if all((g[0] - h_[0]).length > .6 for h_ in sg)], ['#E07F9A', '#C9587A', '#A77DB8', '#EFA0A8'], 8, (.32, .55))
     for x, y, r in ((-1.8, 3.75, .3), (-1.45, 3.95, .22), (2.2, 3.6, .28), (-3.4, .9, .26), (3.35, .7, .28), (-2.9, -2.6, .22)): b.ruffle(S_.down(x, y)[0] + Z * .05, (0, -.5, 1), r, grad(REDS[R.randrange(2)], .5), seg=11, wave=.26, lift=.45)
     for x, y, r in ((-2.35, 3.2, .26), (2.95, 1.6, .24)): bloom(b, *S_.down(x, y), r, '#C4567E', '#F2A7B4', '#FBE3DC')
     pebbles(b, S_, R, [(R.choice((-1, 1)) * R.uniform(2.4, 3.2), R.uniform(-5.5, 3)) for _ in range(12)], ['#8B8790', '#C9BBA2', '#6A5E58', '#B57A6A'])
-    rs = tidy(rs, [fl]); print('PARTS', n, 'floor', K._tris(fl), K._tris(pave), 'rocks', sum(K._tris(o) for o in rs), len(rs), 'bits', b.tris()); return A(n, [fl, pave] + rs + [b.obj()], ao=.07)
+    rs = tidy(rs, [fl]); return A(n, [fl, pave] + rs + [b.obj()], ao=.07)
 
 
 # ---------------------------------------------------------------- the drowned street
@@ -423,7 +423,7 @@ def streetfloor(n):
     barnacles_on(b, st, R, 6, (.07, .13), lambda p, q: p.z > .3 and p.z < 2.2 and q.y < .4 and 1.2 < abs(p.x) < 4.4, .2, seg=6)
     for x, y, c in ((-2.3, -4.5, '#F2E2C4'), (2.6, -4.1, '#F6D5C6')): shell_fan(b, S_.down(x, y)[0] + Z * .02, .22, c, '#C9785A', rot=R.uniform(0, 6), S=6)
     pebbles(b, S_, R, [(R.choice((-1, 1)) * R.uniform(2.5, 3.6), R.uniform(-5, 3)) for _ in range(10)], ['#C9BBA2', '#8B8790', '#B5705A', '#E9DCC4', '#5E8E7A'])
-    print('PARTS', n, 'cobbles', K._tris(cob), 'silt', K._tris(fl), 'stone', K._tris(st), 'bits', b.tris()); return A(n, [cob, fl, st] + rs + [b.obj()], ao=.06)
+    return A(n, [cob, fl, st] + rs + [b.obj()], ao=.06)
 
 
 # ---------------------------------------------------------------- over the jetty edge
@@ -438,6 +438,7 @@ def quayside(n):
     # the edge of the jetty: three boards seen from above, a beam under them
     WC = ['#93714E', '#846246', '#A07E58']
     for i, y in enumerate((-4.72, -5.28, -5.84, -6.40, -6.96, -7.52, -8.08)): x = -5.6 + (.0, 1.7, .6, 2.2, .3, 1.3, .8)[i]; xs_ = [-5.6, x + 2.0, x + 6.2, 5.6]; [plank(b, (p + .03, y, -.09 + R.uniform(-.015, .015)), (q - .03, y + R.uniform(-.03, .03), -.09), .53, .18, lambda t, c=mix(R.choice(WC), '#C9A97C', R.uniform(0, .2)): (mix(c, '#6E8A5A', .22 * (.5 + .5 * math.sin(t * 9))), .3), segs=2, wob=.012) for p, q in zip(xs_, xs_[1:])]
+    b.add([Vector((x, y, -.24)) for x, y in ((-5.6, -8.34), (5.6, -8.34), (5.6, -4.5), (-5.6, -4.5))], [(0, 1, 2, 3)], [('#2A221E', .2)] * 4)      # dark under the boards
     for x in (-4.4, -1.5, 1.4, 4.3):
         for y in (-4.72, -5.28, -5.84): b.dome((x + R.uniform(-.05, .05), y, .0), Z, .05, .035, ('#4A3A33', .5), seg=5, sink=.01)
     plank(b, (-5.6, -4.62, -.36), (5.6, -4.62, -.36), .24, .34, '#6A5140', segs=2)
@@ -459,7 +460,7 @@ def quayside(n):
     for i in range(5): c = A0 + d * (.45 + .09 * i) + wd * (i % 2) - Y * .1; strap(b, [c, c + Vector((.08, -.12, -.4)), c + Vector((-.05, -.08, -.85))], [.06, .11, .06], grad(GREEN[i % 3], .5), up=-Y)
     S_ = Skin(rs + [fl]); sp = foot(R, rs, 2, lo=-4, hi=-2.2, wx=5); crusts(b, S_, R, sp, ['#C9728A', '#E08A4A', '#A77DB8'], 7, (.3, .5)); hang(b, S_, R, [(-4.0, 3.4), (3.8, 3.7), (-1.2, 6.0), (1.9, 6.2), (-3.6, .9), (3.8, 1.2)], (0, -1), 1.3, OLIVE + GREEN[2:], k=6)
     pebbles(b, S_, R, [(R.choice((-1, 1)) * R.uniform(2.0, 3.6), R.uniform(-1, 5)) for _ in range(14)], ['#9AA496', '#6E7A78', '#B98A7A', '#C9C6AE'])
-    rs = tidy(rs, [fl]); print('PARTS', n, 'floor', K._tris(fl), 'rocks', sum(K._tris(o) for o in rs), 'bits', b.tris()); return A(n, [fl] + rs + [b.obj()], ao=.07)
+    rs = tidy(rs, [fl]); return A(n, [fl] + rs + [b.obj()], ao=.07)
 
 
 if __name__ == '__main__': shore.REG = REG; build('sets', 'xsets')

@@ -217,14 +217,14 @@ class Bag:
             if twist: A = Quaternion(T, twist / m) @ A
             B = T.cross(A); r = []
             if strap:
-                w = W[i]; k = ruff * math.sin(i * rf / per + ph), ruff * math.sin(i * rf / per + ph + 1.9); e0, e1 = p - B * w + A * k[0], p + B * w + A * k[1]; und.append(A * .016); rings.append((e0, p + A * w * flat, e1)); cols.append(cg(col, i, m)); continue
+                w = W[i]; k = ruff * math.sin(i * rf / per + ph), ruff * math.sin(i * rf / per + ph + 1.9); e0, e1 = p - B * w + A * k[0], p + B * w + A * k[1]; und.append(A * max(.016, w * .13)); rings.append((e0, p + A * (w * flat + (k[0] + k[1]) / 2), e1)); cols.append(cg(col, i, m)); continue
             for j in range(seg):
                 a = 2 * math.pi * j / seg + (0 if seg == 3 else math.pi / 2); q_ = gr[j] * (1 + grain * .6 * s.R.uniform(-1, 1)); x, y = math.cos(a) * q_, math.sin(a) * q_
                 r.append(p + A * (x * W[i] * flat + (ruff * abs(y) ** 3 * math.sin(i * rf / per + ph + (1.9 if y < 0 else 0)) if ruff else 0)) + B * y * W[i])
             c = cg(col, i, m); rings.append(r); cols.append([(mix(c[0], '#2A201A', .38 * (1 - gr[j]) / grain * .5 + .19), c[1]) for j in range(seg)] if grain else c)
         if strap:       # a ribbon: flat top with a soft rib, flat underside, crisp edges
             q0, q1 = P[0], P[-1] + T * W[-1] * tip * 1.4; dk = [(mix(c[0], '#1E1A10', under), c[1]) for c in cols]; rb = [[c, (mix(c[0], '#2A2410', .22), c[1]), c] for c in cols]
-            s.loft([list(r) for r in rings][::-1], rb[::-1], q1 if caps[1] else None, None, closed=False); s.loft([[r[2] - U_, r[0] - U_] for r, U_ in zip(rings, und)][::-1], dk[::-1], q1 - und[-1] if caps[1] else None, None, closed=False); return P
+            s.loft([list(r) for r in rings][::-1], rb[::-1], q1 if caps[1] else None, None, closed=False); s.loft([[r[2] - U_, r[1] - U_, r[0] - U_] if ruff > .02 else [r[2] - U_, r[0] - U_] for r, U_ in zip(rings, und)][::-1], dk[::-1], q1 - und[-1] if caps[1] else None, None, closed=False); return P
         s.loft(rings, cols, P[0] - (P[1] - P[0]).normalized() * W[0] * tip * .7 if caps[0] else None, P[-1] + T * W[-1] * tip if caps[1] else None)
         return P
 
@@ -338,7 +338,7 @@ STONES = {
     'stoneA': dict(size=(2.1, 1.35, .5), planes=7, k=18, zr=(-.12, .1), flat=.42, flatb=.5, strata=.10, sf=7, seed=4, base='#4F5B6B', alt='#66707C', cap='#8E97A0', tris=235),
     'stoneC': dict(size=(1.75, 1.45, .8), planes=8, k=11, flat=.75, flatb=.55, seed=12, base='#746F6C', tris=170),
     'stoneD': dict(size=(1.9, 1.4, .68), planes=8, k=10, flat=.6, flatb=.55, seed=17, base='#685E55', tris=130),
-    'stoneE': dict(size=(1.8, 1.45, .74), planes=7, k=13, flat=.7, flatb=.5, seed=23, base='#C98E84', alt='#DBAA9C', cap='#EBCBBB', tris=205),
+    'stoneE': dict(size=(1.8, 1.45, .74), planes=7, k=13, flat=.7, flatb=.5, seed=23, base='#C98E84', alt='#DBAA9C', cap='#EBCBBB', tris=200),
     'stoneF': dict(size=(1.7, 1.3, .7), planes=9, k=8, flat=.7, flatb=.55, seed=31, base='#DDD6C6', alt='#F0EADB', cap='#FBF7EC', tris=235, dent=.1),
     'stoneH': dict(size=(1.85, 1.5, .72), planes=8, k=9, flat=.65, flatb=.5, seed=40, base='#6C6A60', alt='#7D7560', tris=165),
 }
@@ -375,7 +375,7 @@ def stones(n):
 def stone_banded(n):
     """tilted bands of pale, rust and dark clay, cut crisp"""
     R = random.Random(5); cs = [('#CDB795', .3), ('#565259', .25), ('#E6D8BC', .1), ('#A9674C', .15), ('#EADFC8', .1), ('#6A6266', .1), ('#DCC7A6', .1)]
-    o = rock(n, (1.9, 1.45, .8), 9, 165, lambda p, q, i: cs[i], planes=8, k=10, flat=.7, flatb=.55, cut=0, open_=False, lump=.05, bands=((.42, -.25, 1), [(.07, 0), (.24, 0), (.36, 0), (.60, 0), (.70, 0), (.86, 0)]))
+    o = rock(n, (1.9, 1.45, .8), 9, 148, lambda p, q, i: cs[i], planes=8, k=10, flat=.7, flatb=.55, cut=0, open_=False, lump=.05, bands=((.42, -.25, 1), [(.07, 0), (.24, 0), (.36, 0), (.60, 0), (.70, 0), (.86, 0)]))
     c = Bag(n + 'b'); belly(c, Skin(o), R, at=((.2, .1),), pad='#E58F86')
     for p, q in pick(o, R, 2, lambda p, q: q.z > .5, .3): c.barnacle(p, q, .11)
     return A(n, [o, c.obj()])
@@ -412,7 +412,7 @@ def pools(n):
     parts = [b.obj()]; b = Bag(n + 'b'); a = lip + .95; end = lip + 2 * math.pi - .8; i = 0; rk = []
     while a < end:
         back = .5 - .5 * math.cos(a - lip); sz = R.uniform(.8, 1.35); H = d['hi'] * (.45 + .75 * back) * R.uniform(.75, 1.2); dp = R.uniform(.65, .95); aa = a + sz / 2 / (r * 1.25)
-        o = rock(f'{n}{i}', (sz * 1.08, dp, H), d['seed'] * 20 + i, 74, weathered(d['base'][i % 2], H, i + d['seed'], foot_to=.4), planes=7, k=d['k'], flat=d.get('flat', .7), strata=d.get('strata', 0), sf=6, lump=.05, dents=2)
+        o = rock(f'{n}{i}', (sz * 1.08, dp, H), d['seed'] * 20 + i, 70 if n == 'poolB' else 74, weathered(d['base'][i % 2], H, i + d['seed'], foot_to=.4), planes=7, k=d['k'], flat=d.get('flat', .7), strata=d.get('strata', 0), sf=6, lump=.05, dents=2)
         put(o, pol(r * 1.05 + dp * .5, aa), (R.uniform(-.1, .1), R.uniform(-.1, .1), aa + math.pi / 2)); rk.append(o); a = aa + sz / 2 / (r * 1.25) * .93; i += 1
         if len(rk) > 9: break
     k = Skin(rk + parts); inner = lambda p, q: p.length < r * 1.55 and q.z > .2
@@ -506,8 +506,8 @@ def dulse(n):
 @asset('coralline')
 def coralline(n):
     b = Bag(n); R = random.Random(3)
-    for i in range(11):
-        a = i * 2.4; r = .05 + .017 * i; q = pol(r, a); d = pol(r * 1.5, a + R.uniform(-.3, .3), .24 + .1 * R.random() - r * .3); m = q + d * .55; b.tube([q, m, q + d], [.035, .05, .035], grad(['#A8486A', '#DB7F9A', '#F7D3D6'], .15), seg=3, per=1)
+    for i in range(10):
+        a = i * 2.4; r = .05 + .019 * i; q = pol(r, a); d = pol(r * 1.5, a + R.uniform(-.3, .3), .24 + .1 * R.random() - r * .3); m = q + d * .55; b.tube([q, m, q + d], [.035, .05, .035], grad(['#A8486A', '#DB7F9A', '#F7D3D6'], .15), seg=3, per=1)
         s = R.choice((-1, 1)); b.tube([m, m + pol(.11, a + s, .09)], [.04, .032], grad(['#DB7F9A', '#F9DEDC'], .15), seg=3, per=1, caps=(0, 1))
     b.dome((0, 0, 0), (0, 0, 1), .2, .07, ('#B65A78', .2), seg=7)
     return A(n, [b.obj()])
@@ -541,7 +541,7 @@ def kelps(n):
         c = Bag(f'{n}{i}'); f = (i - 2) / 2; side = Vector((.25, 1, 0)) * f; w = 1 if A_ else (.55, 1.3, .6, 1.35, .5)[i]; l = (2.35, 2.05, 2.3, 1.9, 2.2)[i] if A_ else (1.7, 2.9, 1.9, 2.6, 1.6)[i]
         pts = [top, top + side * .28 + Vector((.05, 0, l * .22)), top + side * .62 + Vector((.22 + .1 * abs(f), .10 * math.sin(i * 2), l * .52)), top + side * .85 + Vector((.62, -.16 * math.sin(i * 2), l * .82)), top + side * 1.0 + Vector((1.15 + .12 * (i % 2), .1, l * .98)), top + side * 1.1 + Vector((1.62, .05 * i, l * (.92 - .12 * (i % 2))))]
         cs = (['#8A6426', '#B08C34', '#A5A23E', '#D3C056'], ['#7E6426', '#9C8A3A', '#8E9E42', '#BDBB50'], ['#96702F', '#C09A3A', '#ACA040', '#DDC55C'])[i % 3]
-        c.tube(pts, [.10, .19, .23, .20, .14, .05] if A_ else [.07 * w, .20 * w, .27 * w, .25 * w, .19 * w, .06], grad(cs, .5), strap=True, under=.08, per=4, flat=.18, up=(-1, .15, .35), ruff=.03 if A_ else .12, rf=4.6, tip=.8, twist=.5 * f + R.uniform(-.3, .3))
+        c.tube(pts, [.10, .19, .23, .20, .14, .05] if A_ else [.07 * w, .20 * w, .27 * w, .25 * w, .19 * w, .06], grad(cs, .5), strap=True, under=.08, per=3, flat=.18, up=(-1, .15, .35), ruff=.03 if A_ else .12, rf=4.6, tip=.8, twist=.5 * f + R.uniform(-.3, .3))
         parts[f'blade{i + 1}'] = (tuple(top * U), [c.obj()])
     return A(n, parts, ao=.02)
 
@@ -557,7 +557,7 @@ def anemones(n):
     b = Bag(n); t = Bag(n + 't'); R = random.Random(n); P = (0, 0, 0)
     if n == 'anemoneRed':
         column(b, P, .2, .27, '#A32A24', disc='#C4473A')
-        for j in range(8): b.dome(pol(.2, j * .785, .25), pol(1, j * .785, .5), .038, .03, ('#6FA6D8', .7), seg=4, sink=.01)
+        for j in range(7): b.dome(pol(.2, j * .8976, .25), pol(1, j * .8976, .5), .04, .03, ('#6FA6D8', .7), seg=4, sink=.01)
         for i in range(18): o = i % 2; a = i * 2 * math.pi / 18 + R.uniform(-.08, .08); l = R.uniform(.9, 1.1); t.tube([pol(.16 - .06 * o, a, .24), pol(.24 - .08 * o, a, .37 + .06 * o), pol((.33 - .1 * o) * l, a + .12, .42 + .1 * o), pol((.37 - .1 * o) * l, a + .25, .36 + .15 * o)], [.036, .038, .034, .02], grad(['#B5332B', '#D6524A', '#F0938A'], .55), seg=4, per=1, caps=(0, 1))
     if n == 'anemoneGreen':
         column(b, P, .16, .16, '#7A7F4A', disc='#8D9A58')
@@ -768,7 +768,7 @@ def groyne(n):
         x = -1.78 + i * .51; h = 1.15 - .06 * i + (.22, -.1, .12, -.32, .16, -.04, .1, -.22)[i]; r = R.uniform(.17, .215); dx, dy = R.uniform(-.09, .09), R.uniform(-.07, .07); S = 6; rings = []; cols = []
         for k, z, c in ((1.12, -.02, '#30362C'), (1.0, h * .42, '#5F6E3A'), (.98, h * .60, '#7E6A56'), (.93, h, '#A6937C')): rings.append([Vector((x + dx * z, dy * z, z)) + pol(r * k * (1.10 if j % 2 else .94), j * 2 * math.pi / S + i) for j in range(S)]); cols.append((mix(c, '#6E5B4B', R.uniform(0, .25)), .4 if z < h * .5 else .1))
         t = Vector((x + dx * h, dy * h, h + R.uniform(-.05, .03))); b.loft(rings, cols); b.loft([rings[-1]], [('#CDB898', .05)], None, t, cb=('#A58E72', .05))
-        if i % 2: b.barnacle((x, -r * 1.02, h * .5), (0, -1, .2), .07, seg=5)
+        if i % 2 and i < 7: b.barnacle((x, -r * 1.02, h * .5), (0, -1, .2), .07, seg=5)
         elif i < 7: strap(b, [(x, -r, h * .55), (x + .05, -r - .10, h * .3), (x - .04, -r - .14, .04)], [.06, .10, .04], grad(['#5E6A28', '#8A9238'], .5), per=2)
     return A(n, [b.obj()], ao=.05)
 
@@ -787,7 +787,7 @@ def wall_seg(n):
         z += h
     x = -2
     for w in (1.12, .86, 1.16, .86): cube(b, (x + w / 2, 0, 2.86), (w - .04, .98, .30), lambda p, c=R.choice(['#A79A86', '#9A9288', '#B3A48A']): (c, .08), jit=.035, bottom=False); x += w
-    for i, x in enumerate((-1.5, .1, 1.3)): strap(b, [(x, F - .16, .70 - .1 * (i % 2)), (x + .06, F - .26, .4), (x + .02, F - .24, .08)], [.05, .10, .04], grad(['#4F6A28', '#86A63C', '#A9BE50'], .5), per=2)
+    for i, x in enumerate((-1.5, 1.3)): strap(b, [(x, F - .16, .70 - .1 * (i % 2)), (x + .06, F - .26, .4), (x + .02, F - .24, .08)], [.05, .10, .04], grad(['#4F6A28', '#86A63C', '#A9BE50'], .5), per=2)
     for x, z in ((.7, .72),): b.barnacle((x, F - .16, z), -Y, .08, seg=5)
     return A(n, [b.obj()], ao=.05)
 
@@ -803,7 +803,7 @@ def wall_steps(n):
         P = [(-D / 2 + .1, -.02), (D / 2, -.02), (D / 2, 2.72), (D / 2 - .4, 2.72)]; V = [Vector((s * 1.44, y, z)) for y, z in P]; b.add(V, [(0, 1, 2, 3) if s > 0 else (3, 2, 1, 0)], [('#5E6448', .3), ('#6A6458', .1), ('#9C8E7C', .1), ('#9C8E7C', .1)])
         for y, z, w, h in ((1.15, .4, .9, .7), (.15, .35, .95, .62), (1.2, 1.2, .8, .7), (1.3, 2.0, .6, .6)): brick(b, (s * 1.44, y, z), Y * s, Z, X * s, w, h, .12, tide(WALLC, R, 1.0))
     b.add([Vector((-1.45, D / 2 + .08, -.02)), Vector((1.45, D / 2 + .08, -.02)), Vector((1.45, D / 2 + .08, 2.9)), Vector((-1.45, D / 2 + .08, 2.9))], [(3, 2, 1, 0)], [('#7A7468', .1)] * 4)
-    for i, x in enumerate((-1.1, .9)): strap(b, [(x, -1.25 + .42 * (i % 2), .74 * (1 - .45 * (1 - i % 2))), (x, -1.52 + .42 * (i % 2), .36 + .3 * (i % 2)), (x + .05, -1.75, .1 + .3 * (i % 2))], [.06, .11, .04], grad(['#4F6A28', '#86A63C', '#A9BE50'], .5), per=2)
+    for i, x in enumerate((-1.1, .9)): strap(b, [(x, -1.40 + .42 * (i % 2), .44 + .375 * (i % 2)), (x + .02, -1.74 + .42 * (i % 2), .40 + .375 * (i % 2)), (x + .05, -1.84 + .42 * (i % 2), .06 + .375 * (i % 2))], [.08, .13, .05], grad(['#4F6A28', '#86A63C', '#A9BE50'], .5), per=2)
     return A(n, [b.obj()], ao=.05)
 
 
@@ -828,7 +828,7 @@ def jetty(n):
 def street_tile(n):
     b = Bag(n); R = random.Random(14); b.add([Vector((x, y, .03)) for x, y in ((-2, -2), (2, -2), (2, 2), (-2, 2))], [(0, 1, 2, 3)], [('#A89272', .1)] * 4); N = 6; h = 4 / N
     for r in range(N):
-        ws = [R.uniform(.8, 1.2) for _ in range(5)]; t = sum(ws); x = -2 + (.0, .3, -.12, .38, .1, -.25)[r]
+        ws = [R.uniform(.8, 1.2) for _ in range(5 if r % 3 else 4)]; t = sum(ws); x = -2 + (.0, .3, -.12, .38, .1, -.25)[r]
         for w in ws: w = w * 4 / t; c = R.choice(['#8A8580', '#77787E', '#9A8C7A', '#6E6C70', '#A2907A', '#857A78']); brick(b, (x + w / 2, -2 + (r + .5) * h, .03), X, Y, Z, w - .055, h - .06, R.uniform(.09, .13), lambda p, c=c: (c, .2), jit=.06); x += w
     return A(n, [b.obj()], ao=.03)
 
@@ -869,7 +869,7 @@ def arches(n):
         x = -W / 2 + .02 + pw * (k + .5); t = top_(x - .5 * pw * (1 if x > 0 else -1)) + R.uniform(-.03, .0); c = mix(dc, '#C9B99A', R.uniform(.0, .22)); plank(d, (x, y0 + .10 - .02 * (k % 2), .06), (x, y0 + .10 - .02 * (k % 2), t), pw * .98, .10, lambda q, c=c: (mix('#3F4A34', c, sm(.05, .35, q)), .4 - .25 * q), up=(0, -1, 0), segs=3, wob=.02)
     for z in (.45, H - .35): d.tube([(hx, y0, z), (0, y0 - .03, z + .02), (W * .32, y0 - .01, z)], [.055, .06, .035], ('#4A3A34', .35), seg=4, per=1, up=(0, -1, 0), flat=.5)
     hz = H * .55; d.tube([Vector((W * .30, y0 - .07, hz)) + Vector((.09 * math.sin(a), -.02, .09 * math.cos(a))) for a in (0, 1.57, 3.14, 4.71, 6.28)], .022, ('#C79A45', .5), seg=4, per=1); d.dome((W * .30, y0 + .03, hz + .09), -Y, .05, .06, ('#C79A45', .5), seg=5)
-    for q in range(3): d.barnacle((W * (-.3 + .28 * q), y0 + .04, .25 + .13 * (q % 2)), -Y, .07, seg=5)
+    for q in range(3 - (n == 'archB')): d.barnacle((W * (-.3 + .28 * q), y0 + .04, .25 + .13 * (q % 2)), -Y, .07, seg=5)
     drapes(b, [(x * (W / 2 + .3), -.34, H + (.42, .3, .2)[i_]) for x in (-1, -.8, .9)] + [(sx * (W / 2 + .7), -.18, 1.2)], R, (.6, 1.2), .07)
     for q in range(5): s = R.choice((-1, 1)); b.barnacle((s * (W / 2 + R.uniform(.08, .3)), -.31, R.uniform(.15, .9)), -Y, R.uniform(.06, .1), seg=5)
     b.dome((-(W / 2 + .30), -.36, .05), pol(1, -1.6, 1), .16, .13, ('#C4506A', .5), seg=6); parts = {'body': (None, [b.obj()]), 'door': ((hx, y0 + .06, 0), [d.obj()])}
@@ -890,7 +890,7 @@ def drowned_wall(n):
             x += w
         z += h
     cube(b, (1.35, -.45, .12), (.6, .42, .34), tide(WALLC, R, .5), rot=(.2, .1, .5), bottom=False); cube(b, (-1.15, -.62, .10), (.48, .4, .3), tide(WALLC, R, .5), rot=(-.1, .2, -.4), bottom=False)
-    drapes(b, [(-.9, -.2, 1.6), (-.6, -.22, 1.75), (.1, -.22, 1.9), (.3, -.22, 1.8)], R, (.6, 1.1)); return A(n, [b.obj()], ao=.05)
+    drapes(b, [(-.9, -.2, 1.6), (.1, -.22, 1.9)], R, (.6, 1.1)); return A(n, [b.obj()], ao=.05)
 
 
 @asset('drownedLamp')
@@ -926,7 +926,7 @@ def drowned_cart(n):
     plank(b, q(.98, -.55, .16), q(.98, .55, .16), .26, .07, pc('#4F7F86'), up=ex, segs=1)
     for s in (-1, 1): plank(b, q(-.9, s * .42, -.08), q(-1.9, s * .36, -.02 + .1 * s), .09, .09, '#7A6856', up=ez, segs=1)
     wheel(b, q(.25, -.74, -.12), .60, ex, ez, R); u, v, w = frame((.25, -.3, 1)); wheel(b, (.95, -1.15, .14), .55, u, v, R, gap=(0, 1, 2))
-    b.dome(q(.3, .05, .02), ez, .52, .26, ('#C2A074', .1), seg=9, top=('#D8BA8C', .05)); [mussel(b, q(-.35 + .16 * i, -.15 + .1 * (i % 2), .10), pol(1, 1 + i, .5), Z, .28, R) for i in range(3)]
+    b.dome(q(.3, .05, .02), ez, .52, .26, ('#C2A074', .1), seg=5, top=('#D8BA8C', .05)); [mussel(b, q(-.35 + .16 * i, -.15 + .1 * (i % 2), .10), pol(1, 1 + i, .5), Z, .28, R) for i in range(3)]
     b.barnacle(q(.98, -.3, .3), ez, .075, seg=5)
     drapes(b, [q(-.3, -.62, .3), q(-.8, -.62, .28)], R, (.4, .7), .07); return A(n, [b.obj()], ao=.05)
 
@@ -936,14 +936,13 @@ def drowned_well(n):
     b = Bag(n); R = random.Random(24); N = 7
     for r in range(3):
         for i in range(N):
-            if r == 2 and i in (4, 5): continue
+            if r == 2 and i in (3, 4, 5): continue
             a = 2 * math.pi * (i + .5 * (r % 2)) / N; u = pol(1, a)
             if r < 2: brick(b, pol(.66, a, .17 + r * .32), pol(1, a + math.pi / 2), Z, u, .74, .31, .30, tide(WALLC, R, .55, fade=.3), jit=.07)
             else: cube(b, pol(.78, a, .80), (.70, .36, .32), tide(WALLC, R, .55, fade=.3), rot=(0, 0, a + math.pi / 2 + R.uniform(-.06, .06)), jit=.06, bottom=False)
-    S = 9; b.loft([[pol(r, 2 * math.pi * j / S, z) for j in range(S)] for r, z in ((.70, .88), (.62, .5))], [('#3F4A40', .4), ('#1E3436', .6)], None, Vector((0, 0, .48)), cb=('#173034', .7))
+    S = 7; b.loft([[pol(r, 2 * math.pi * j / S, z) for j in range(S)] for r, z in ((.70, .64), (.62, .46))], [('#3F4A40', .4), ('#1E3436', .6)], None, Vector((0, 0, .45)), cb=('#173034', .7))
     plank(b, (-.80, .05, .9), (-.92, .08, 2.1), .17, .16, seaworn(R), up=(0, -1, 0), segs=2); plank(b, (.80, .05, .9), (.86, .02, 1.55), .15, .14, seaworn(R), up=(0, -1, 0), segs=1); plank(b, (-1.0, .1, 2.06), (.3, .0, 1.55), .12, .12, '#8C7864', up=Z, segs=1)
     rope(b, [(-.45, .03, 1.84), (-.42, .0, 1.2), (-.35, .0, .5)], .035, seg=3, per=1); drapes(b, [(-.8, -.05, 1.95), (-.4, -.92, 1.0)], R, (.45, .8), .07)
-    b.dome((.62, -.78, .06), pol(1, -.9, 1), .17, .15, ('#D98A3C', .4), seg=6)
     return A(n, [b.obj()], ao=.05)
 
 
@@ -979,7 +978,7 @@ def silt(n):
 
 # ---------------------------------------------------------------- tools, seen close. Working end toward -Y, handle toward +Y
 STEEL, RUST, IRON, CANE = '#7F949C', '#A4603A', '#4E4742', '#B98A4E'
-def turned(b, prof, cols, S=14, p=(0, 0, 0), a=None, z=None, sq=1.0):
+def turned(b, prof, cols, S=13, p=(0, 0, 0), a=None, z=None, sq=1.0):
     """lathe around z: [(radius, height)] from the bottom up"""
     p = Vector(p); b.loft([[p + Vector((r * math.cos(2 * math.pi * j / S), r * math.sin(2 * math.pi * j / S) * sq, h)) for j in range(S)] for r, h in prof], cols, None if a is None else p + Vector((0, 0, a)), None if z is None else p + Vector((0, 0, z)))
 def grain(c1, c2, f=14, g=.2): return lambda t: (mix(c1, c2, .5 + .5 * math.sin(t * f)), g)
@@ -989,7 +988,7 @@ def grain(c1, c2, f=14, g=.2): return lambda t: (mix(c1, c2, .5 + .5 * math.sin(
 def net(n):
     b = Bag(n); c = Bag(n + 'c'); C = Vector((0, -.55, .82)); E = lambda a, k=1.0, z=0: C + Vector((.92 * k * math.sin(a), -.78 * k * math.cos(a), z + .10 * math.cos(a) * k))
     P = [E(-2.85 + 5.7 * i / 13) for i in range(14)]; b.tube([Vector((-.05, .42, .74))] + P + [Vector((.05, .42, .74))], .055, grain('#8E6A42', '#B58A56', 22), seg=5, per=1)
-    b.tube([(0, .22, .74), (.015, 1.0, .77), (-.01, 1.8, .83), (0, 2.35, .88)], [.075, .085, .08, .095], grain('#A87C4C', '#8A6238', 17), seg=6, per=1); rope(b, [Vector((.10 * math.sin(i * 1.57), .30 + .035 * i, .745 + .10 * math.cos(i * 1.57))) for i in range(13)], .035, '#E6D3A8', seg=3, per=1)
+    b.tube([(0, .22, .74), (.015, 1.0, .77), (-.01, 1.8, .83), (0, 2.35, .88)], [.075, .085, .08, .095], grain('#A87C4C', '#8A6238', 17), seg=6, per=1); rope(b, [Vector((.10 * math.sin(i * 1.57), .30 + .035 * i, .745 + .10 * math.cos(i * 1.57))) for i in range(9)], .035, '#E6D3A8', seg=3, per=1)
     b.tube([(0, 1.9, .84), (0, 2.38, .885)], [.105, .11], ('#3E7E78', .35), seg=7, per=1)
     K_ = 8; D = ((.0, 1), (-.32, .92), (-.66, .60), (-.82, .08))
     for i in range(K_):
@@ -1034,7 +1033,7 @@ def lantern(n):
 @asset('rod')
 def rod(n):
     b = Bag(n); R = random.Random(3); y = lambda t: -2.0 + 3.6 * t; z = lambda t: .30 + .25 * (1 - t) ** 2 * 1.2
-    b.tube([(0, y(t), z(t)) for t in (0, .2, .42, .66, .8)], [.022, .034, .046, .056, .062], grain('#C2924E', '#8E5F30', 34), seg=6, per=3)
+    b.tube([(0, y(t), z(t)) for t in (0, .2, .42, .66, .8)], [.022, .034, .046, .056, .062], grain('#C2924E', '#8E5F30', 34), seg=6, per=2)
     b.tube([(0, y(.72), z(.72)), (0, y(.76), z(.76)), (0, y(.86), z(.86)), (0, y(.96), z(.96)), (0, y(1.0), z(1))], [.06, .095, .085, .10, .085], lambda t: (mix('#D8B280', '#B98A58', .5 + .5 * math.sin(t * 40)), .1), seg=8, per=2)
     for t in (.12, .32, .54): b.tube([Vector((.0, y(t), z(t) - .075)) + Vector((.055 * math.sin(a), 0, .055 * math.cos(a))) for a in (0, 1.26, 2.51, 3.77, 5.03, 6.28)], .015, ('#D9A441', .6), seg=3, per=1); b.tube([(0, y(t) - .05, z(t)), (0, y(t) + .05, z(t))], .062, ('#A5402F', .5), seg=6, per=1, tip=.2)
     c = Vector((0, y(.70), z(.70) - .22)); u, v = Y, Z; b.loft([[c + X * x + (u * math.cos(2 * math.pi * j / 12) + v * math.sin(2 * math.pi * j / 12)) * r for j in range(12)] for x, r in ((-.12, .15), (-.11, .19), (-.06, .13), (.06, .13), (.11, .19), (.12, .15))], [('#B8863A', .6), ('#E3B34A', .6), ('#EADFC2', .2), ('#EADFC2', .2), ('#E3B34A', .6), ('#B8863A', .6)], c - X * .12, c + X * .12)
