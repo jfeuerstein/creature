@@ -2,7 +2,7 @@
 import type { Engine } from './engine';
 import { Rand, clamp, db, hash } from './dsp';
 /** Letters a second. If the text types out at another speed, change this one number. */
-export const VOICE_CPS = 32;
+export const VOICE_CPS = 38;
 interface Who { f: number; span: number; size: number; tilt: number; breath: number; duty: number; pace: number; tune: 'fall' | 'rise' | 'wave' | 'flat' | 'leap' | 'drift'; vib?: [number, number]; creak?: number; pops?: number; nose?: number; hall?: number; gain?: number }
 /** f: pitch in Hz. span: semitones of tune. size: mouth size, 1 = middling, larger number = smaller mouth. tilt: how fast the overtones fall. creak: rough half-pitch. */
 export const VOICES: Record<string, Who> = {

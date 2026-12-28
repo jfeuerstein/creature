@@ -4,7 +4,7 @@ export const FEEL = {
   fov: 30, dist: 27, pitch: .80, cam: 4.2, camX: 7.4, blur: .85,
   liftSafe: 150, liftFast: 330, liftSettle: 1.1, lookTime: 3.0, lookSize: 1.0,
   coaxReach: 5.2, coaxWarn: .55, digSpeed: 1.0, sweepWindow: .42, reelPull: 1, fishFight: 1,
-  textSpeed: 42,
+  textSpeed: 38,
 };
 export type Feel = typeof FEEL; const KEY = 'slackwater.feel';
 try { Object.assign(FEEL, JSON.parse(localStorage.getItem(KEY) ?? '{}')); } catch { /* private mode */ }
