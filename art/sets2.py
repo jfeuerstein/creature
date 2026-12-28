@@ -58,9 +58,9 @@ def floor_(name, old, xs, ys, paint, relief, more=None, k=1.0):
 def flakes(b, old, R, pts, cols, r=(.05, .13), g=.4, up=.012):
     """crushed shell pressed flat into the floor: thin, so nothing stands in the way of a hand"""
     for x, y in pts:
-        q = R.uniform(*r); m = R.choice((3, 4, 4, 5)); a = R.uniform(0, 6.28); s_ = R.uniform(.45, .95); tl = (R.uniform(-.10, .10), R.uniform(-.10, .10)); P = []
-        for j in range(m): d = pol(q * R.uniform(.75, 1.15), a + 2 * math.pi * j / m); d = Vector((d.x * math.cos(a) - d.y * s_ * math.sin(a), d.x * math.sin(a) + d.y * s_ * math.cos(a), 0)); P.append(Vector((x + d.x, y + d.y, old(x + d.x, y + d.y) + up + tl[0] * d.x + tl[1] * d.y)))
-        c = R.choice(cols); A_ = (P[1] - P[0]).cross(P[2] - P[0]).z; P = P if A_ > 0 else P[::-1]; b.add(P, [(0, j, j + 1) for j in range(1, m - 1)], [(mix(c, '#FFFFFF' if j % 2 else '#4A4450', .16), g) for j in range(m)])
+        q = R.uniform(*r) * .8; m = R.choice((5, 6, 6, 7)); a = R.uniform(0, 6.28); s_ = R.uniform(.55, .95); P = []
+        for j in range(m): d = pol(q * R.uniform(.86, 1.1), a + 2 * math.pi * j / m); d = Vector((d.x * math.cos(a) - d.y * s_ * math.sin(a), d.x * math.sin(a) + d.y * s_ * math.cos(a), 0)); P.append(Vector((x + d.x, y + d.y, old(x + d.x, y + d.y) - .004)))
+        A_ = (P[1] - P[0]).cross(P[2] - P[0]).z; P = P if A_ > 0 else P[::-1]; c = mix(R.choice(cols), '#E6D8C6', .42); top = Vector((x, y, old(x, y) + up + q * .30)); b.add([top] + P, [(0, j, j % m + 1) for j in range(1, m + 1)], [(mix(c, '#FFFFFF', .22), g)] + [(mix(c, '#6A5A52', .20), g) for _ in range(m)])
 
 
 def husk(b, p, d, n, l, hue, R, w=1.0, far=False):

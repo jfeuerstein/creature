@@ -2,7 +2,7 @@
 import * as T from 'three';
 import { CREATURE, kindOf, type Kind } from '../content/creatures';
 import { Actor, has } from '../render/models';
-import { creatureAct } from '../render/puppet';
+import { creatureAct, shutTo } from '../render/puppet';
 import { Rng } from '../sim/rng';
 import { FEEL } from '../feel';
 import { h } from '../ui/ui';
@@ -11,6 +11,8 @@ import type { Meeting as Set3 } from './close';
 const V = T.Vector3; const clamp = (x: number, a: number, b: number) => Math.max(a, Math.min(b, x)); const ease = (t: number) => t * t * (3 - 2 * t); const TAU = Math.PI * 2;
 export interface Area { x0: number; x1: number; z0: number; z1: number }
 /** what the top of the screen says: the feeling, and how, until you know */
+/** the ones that open and shut, each in its own words */
+export const SHUT: Record<string, string> = { acornBarnacle: 'Shut tight', sandMason: 'Down its own chimney', beadletAnemone: 'Closed, like a fist', starSeaSquirt: 'Every door shut', stalkedJellyfish: 'All its arms folded', lightBulbSeaSquirt: 'Lights on, doors shut', cupCoral: 'Drawn right in', deadMansFingers: 'Only fingers, so far', queenScallop: 'Shut, and listening' };
 export const SAY: Record<Kind, [string, string]> = {
   run: ['It runs from your thumb', 'Use that. Drive it into the ring of stones.'],
   open: ['Shut tight', 'Tap when the ring closes, and a drop will fall.'],
@@ -96,13 +98,13 @@ export class Run extends Manner {
 export class Open extends Manner {
   private ph = 0; private T = 1.25; private beat = 0; private open = 0; private need = 3; private tapped = false; private flash = 0; private bad = 0; private drop: T.Mesh; private dropT = 9; private k0: number; private lookAt = 0; override zoom = .44; override follow = 1; override rest = 3.6;
   constructor(...a: ConstructorParameters<typeof Manner>) { super(...a); this.r = 66; this.k0 = this.a.scale.x; this.drop = new T.Mesh(new T.SphereGeometry(.09, 14, 12).scale(1, 1.35, 1), new T.MeshStandardMaterial({ color: '#BDF0EA', roughness: .04, transparent: true, opacity: .85 })); this.drop.visible = false; this.s.scene.add(this.drop); this.lookAt = this.rnd.range(-.5, .5); }
-  override next() { this.need = 2 + this.stage; this.open = 0; this.ph = 0; this.beat = 0; } override again() { return this.stage === 3 ? 'Let the pale rings go by.' : 'It keeps better time than you do.'; }
+  override tidy() { shutTo(this.a, 1); } override next() { this.need = 2 + this.stage; this.open = 0; this.ph = 0; this.beat = 0; } override again() { return this.stage === 3 ? 'Let the pale rings go by.' : 'It keeps better time than you do.'; }
   private rests() { return this.stage === 3 && this.beat % 3 === 2; }
   private len() { return (this.stage === 1 ? 1.2 : [1.1, 1.1, .68, .68][this.beat % 4]) / this.slow; }
   tick(dt: number) {
     this.T = this.len(); this.ph += dt / this.T; this.flash = Math.max(0, this.flash - dt * 3); this.bad = Math.max(0, this.bad - dt * 2.4); if (this.ph > 1 + .17 / this.T) { this.ph -= 1; this.beat++; this.tapped = false; if (!this.rests()) this.s.g.sfx('tap', { gain: .12, pitch: .7 }); }
     this.dropT += dt; if (this.dropT < .16) { this.drop.visible = true; const p = this.a.position; this.drop.position.set(p.x, p.y + 2.6 - this.dropT / .16 * 1.9, p.z + .15); } else if (this.drop.visible) { this.drop.visible = false; this.s.ripple(this.a.position.x, this.a.position.z, .35); this.s.burst(this.a.position.clone().setY(this.a.position.y + .7), 6, '#CFF4EE', { up: 1.6, r: 1.1, s: .06, g: 5 }); }
-    this.prog += (this.open - this.prog) * (1 - Math.exp(-dt * 10)); if (this.open >= 1 && this.prog > .97) this.prog = 1; const o = this.prog, b = 1 + this.flash * .16 - this.bad * .12; this.a.scale.set(this.k0 * (1 + o * .10) * (2 - b), this.k0 * (.86 + o * .26) * b, this.k0 * (1 + o * .10) * (2 - b)); this.face(this.lookAt + Math.sin(this.time * .5) * .12, 2, dt); creatureAct(this.a, this.s.t * (1 + this.flash), { move: .15 + o * .5 + this.flash * .5, fear: this.bad * .6, seed: 1 }); this.fear = Math.max(0, this.fear - dt * .04);
+    this.prog += (this.open - this.prog) * (1 - Math.exp(-dt * 10)); if (this.open >= 1 && this.prog > .97) this.prog = 1; const o = this.prog, b = 1 + this.flash * .16 - this.bad * .12; this.a.scale.set(this.k0 * (1 + o * .10) * (2 - b), this.k0 * (.74 + o * .38) * b, this.k0 * (1 + o * .10) * (2 - b)); this.face(this.lookAt + Math.sin(this.time * .5) * .12, 2, dt); creatureAct(this.a, this.s.t * (1 + this.flash), { move: .15 + o * .5 + this.flash * .5, fear: this.bad * .6, seed: 1 }); shutTo(this.a, clamp(o * 1.1 + this.flash * .18 - this.bad * .3, 0, 1)); this.fear = Math.max(0, this.fear - dt * .04);
   }
   override press() {
     if (this.tapped) return; const off = Math.min(Math.abs(this.ph - 1), Math.abs(this.ph)) * this.T, good = off < .17 && !this.rests(); this.tapped = this.ph > .5; const q = this.s.scr(this.a.position);

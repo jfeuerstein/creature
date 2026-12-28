@@ -35,7 +35,7 @@ export class Clearing {
     const pts: T.Vector3[] = []; for (const o of who) { const p = o.position; for (const [x, y] of [[0, 1.5], [0, .85], [-.5, 1.1], [.5, 1.1], [0, .3]]) pts.push(new V(p.x + x, p.y + y, p.z)); } const ray = new T.Ray(), hit = new V(); const hide: T.Object3D[] = []; this.blocked = false;
     const inWay = (b: T.Box3) => pts.some((q) => { const d = q.clone().sub(cam), L = d.length(); ray.origin.copy(cam); ray.direction.copy(d.divideScalar(L)); const h = ray.intersectBox(b, hit); return !!h && h.distanceTo(cam) < L - .42; });
     for (const b of this.bodies) { if (this.gone.has(b.o)) continue; if (inWay(b.box)) { if (b.big) this.blocked = true; else hide.push(b.o); } }
-    for (const o of extra) if (!this.gone.has(o)) { const b = new T.Box3().setFromObject(o); if (inWay(b) || near && (Math.abs(o.position.x - near.x) < near.w && o.position.z > near.z - .7 && o.position.z < near.z + 9 || Math.abs(o.position.x - near.x) < near.w * .7 && o.position.z > near.z - 3 && o.position.z <= near.z - .7)) hide.push(o); }
+    for (const o of extra) if (!this.gone.has(o)) { const b = new T.Box3().setFromObject(o); if (inWay(b) || near && (Math.abs(o.position.x - near.x) < near.w && o.position.z > near.z - .7 && o.position.z < near.z + 9 || Math.abs(o.position.x - near.x) < near.w * .7 && o.position.z > near.z - 4.6 && o.position.z <= near.z - .7)) hide.push(o); }
     if (hide.length) this.out(hide);
   }
   /** is there a house between here and them? */
