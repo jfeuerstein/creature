@@ -51,7 +51,6 @@ quill: I hear her looking for it. She has a very distinct sort of rummage.
   quill [o]: You're asking for it? You've come about it? ... No. But do ask again.
 <
 quill [flat]: Eleven years I have been brushing past people. Not one knock at the door about a cork.
-quill [shut]: ...
 quill [flat]: You may come about the lid on Tuesday. I'm in on Tuesdays.
 note: The card on her door says IN. When you turn it over, the other side is blank.
 
@@ -89,7 +88,6 @@ note: It takes an hour. It has five legs down one side, and it looks as if it ha
 quill: It's very convincing at a distance.
 quill [flat]: At, say, the distance of the next bay.
 note: The whelk puts out a foot and walks the whole thing off the end of the table. It wasn't an empty whelk.
-quill [shut]: ...
 quill [flat]: Write to the Society. Say that the specimen had another engagement.
 
 == quill.6 | One size bigger
@@ -200,7 +198,6 @@ quill: One still answers one's letters.
   quill [flat]: They were in my book.
 <
 quill: Now, how does one end? "Yours faithfully" seems a bit rich.
-quill [shut]: ...
 quill [flat]: Just the name, I think. We'll leave the Doctor off.
 note: She licks the stamp. The letter sticks to her at once, and it takes you both some time to get it off.
 
@@ -233,11 +230,11 @@ quill: They'll have to come in to use it. That's the clever part.
 ~ quill | any | I have dined with three professors. Footnote: they were at another table.
 ~ quill | any | That's a heart urchin you have there. Do put her down. We're related.
 ~ quill | any | Hobb tells me my shutter is loose. My shutter is expressive.
-~ quill | any | Seventy-two plates, and people ask about the binding.
+~ quill | any before 10 | Seventy-two plates, and people ask about the binding.
 ~ quill | any | Everything has a Latin name. Yours would be long.
 ~ quill | any | I'll thank you not to say "slimy." The word is "prepared."
 ~ quill | any | Pell weighed my letters and called them heavy. I took it as a review.
-~ quill | morning | I've been up since four, being right about things.
+~ quill | before 10 morning | I've been up since four, being right about things.
 ~ quill | morning | Dew. Footnote: I sat in it.
 ~ quill | low | Low water! The page is turned! Do run along and read it.
 ~ quill | high | High water. Everything interesting is now somewhere I'm not.
@@ -247,7 +244,7 @@ quill: They'll have to come in to use it. That's the clever part.
 ~ quill | fog | One can't see one's own feet. Footnote: I have several hundred, and I worry.
 ~ quill | storm | Go nowhere. Tomorrow, go everywhere. A storm empties the sea's pockets.
 ~ quill | wind | This is Ines's tablecloth. I didn't seek it out.
-~ quill | clear | Excellent visibility. I can see four people avoiding me.
+~ quill | before 12 clear | Excellent visibility. I can see four people avoiding me.
 ~ quill | spring | Eggs! Eggs on everything! Look before you sit. Footnote: I didn't.
 ~ quill | summer | The jellies are in. Do not say they "do nothing." They're better at it than you are.
 ~ quill | autumn | Half my shore packs up and leaves. I never take it personally. I do note the date.
@@ -260,11 +257,11 @@ quill: They'll have to come in to use it. That's the clever part.
 ~ quill | pot | Your pot holds my pencils. The glaze has run on the left side. So have I. We get on.
 ~ quill | pot | I've cataloged your pot. "Vessel, local, upright." It's one of my warmer entries.
 ~ quill | away | You've been missed. Footnote: by the kettle lid. It asked twice.
-~ quill | away | There you are. I had a great deal to correct and nobody to have said it.
+~ quill | away | At last. I had a great deal to correct, and nobody to have said it.
 ~ quill | after 3 | It's Tuesday. Footnote: I don't care what day it is. Come in.
-~ quill | after 5 | The Society has written again. I've replied that the specimen is still walking.
 ~ quill | after 7 | I said good morning to the gravel. It was very civil about it.
 ~ quill | after 9 | I've been practicing. I told the coal scuttle. It took it well.
+~ quill | after 10 | I have written to Dot. It was one line, and then six pages of being sorry about the line.
 ~ quill | after 10 | Fen brings the notebook on Tuesdays. I hold the lamp. I'm told I hold it crooked.
 ~ quill | after 11 | It went north on the Monday boat. One needn't expect an answer. I've swept the step.
 ~ quill | after 12 | Three knocks today. Two were about mistakes. One was only about the weather.
@@ -274,7 +271,7 @@ quill: They'll have to come in to use it. That's the clever part.
 
 % quill.f1 | creature cushionStar | Bring me a cushion star. I wish to count the arms. I've had a disagreement about it. | Five. I said five. Footnote: I said it after counting.
 % quill.f2 | find inkwell | I lost an inkwell to the sea. It was a good one. It may even have ink. | It has a small crab in it. I'll write round him.
-% quill.f3 | look cave | Something's ticking in the sea cave. Go and listen. Don't tell me it's a clock. | Barnacles. Shutting. Yes, of course. I knew that. I'd simply never been told it.
+% quill.f3 | look wall | Something's ticking in the harbor wall. Go and listen. Don't tell me it's a clock. | Barnacles. Shutting. Yes, of course. I knew that. I'd simply never been told it.
 % quill.f4 | deliver sepple | Mr. Sepple's glove. Say it adhered. Don't say how long ago. | He sent back the other one? As a pair? But I haven't lost... Oh. Oh, I see.
 % quill.f5 | lift 3 | Three stones, turned and put back as you found them. No bolting. I shall want it in writing. | You put them back. You'd be amazed at how many professors don't.
 % quill.f6 | creature 5 | I need a witness for the weed flats. Anything at all. My own view is of the weed. | I had that down as a lettuce. We'll say no more about it.

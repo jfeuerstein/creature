@@ -18,7 +18,11 @@ async function boot() {
   if ('serviceWorker' in navigator && import.meta.env.PROD && location.protocol === 'https:') navigator.serviceWorker.register('./sw.js').catch(() => {});
 }
 function input(g: Game) {
-  const c = document.getElementById('c')!; const on = (f: 'down' | 'move' | 'up') => (e: PointerEvent) => { e.preventDefault(); if (!g.started || (f === 'down' && g.busy)) return; if (f === 'down') try { c.setPointerCapture(e.pointerId); } catch { /* synthetic */ } g.mode[f](e.clientX, e.clientY, e.pointerId); }; c.addEventListener('pointerdown', on('down')); c.addEventListener('pointermove', on('move')); c.addEventListener('pointerup', on('up')); c.addEventListener('pointercancel', on('up'));
+  const c = document.getElementById('c')!; let finger = -1, live = false; // a press that lands while a scene is still opening counts as soon as it has opened
+  const press = (e: PointerEvent) => { live = true; g.mode.down(e.clientX, e.clientY, e.pointerId); };
+  c.addEventListener('pointerdown', (e) => { e.preventDefault(); if (!g.started || finger >= 0) return; finger = e.pointerId; live = false; try { c.setPointerCapture(e.pointerId); } catch { /* synthetic */ } if (!g.busy) press(e); });
+  c.addEventListener('pointermove', (e) => { e.preventDefault(); if (e.pointerId !== finger) return; if (!live) { if (!g.busy) press(e); return; } g.mode.move(e.clientX, e.clientY, e.pointerId); });
+  const lift = (e: PointerEvent) => { e.preventDefault(); if (e.pointerId !== finger) return; finger = -1; if (live) { live = false; g.mode.up(e.clientX, e.clientY, e.pointerId); } }; c.addEventListener('pointerup', lift); c.addEventListener('pointercancel', lift); c.addEventListener('lostpointercapture', lift); g.dropFinger = () => { live = false; };
   for (const n of ['gesturestart', 'contextmenu', 'dblclick']) document.addEventListener(n, (e) => e.preventDefault()); document.addEventListener('touchmove', (e) => { if (!(e.target as HTMLElement).closest?.('.scroll,textarea,input')) e.preventDefault(); }, { passive: false });
 }
 boot().catch((e) => { console.error(e); const d = h('div', 'title', '<h1 class="d" style="font-size:34px">The tide did not turn</h1><p style="max-width:70vw;text-align:center">Something failed to load. Close Slackwater and open it again.</p>'); document.getElementById('ui')!.append(d); });

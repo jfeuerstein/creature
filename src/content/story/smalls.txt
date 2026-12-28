@@ -2,7 +2,7 @@
 // Dot leaves in scene 9. After that the gaps are left open, on purpose, until scene 12.
 
 == smalls.1 | Customs
-note: Three small fish are holding a rope across the lane, at about the height of your ankles.
+note: Three small fish are holding a rope across the lane. You could easily step over it.
 dot [flat]: Halt! This is a very serious
 tuck [flat]: rope,
 fen [smile]: and we're so pleased you've come.
@@ -69,7 +69,6 @@ tuck [flat]: That's not right. The door goes up as far as it goes.
 fen: Her feet come out of the end of the bed now. I put my hat on them.
 dot [flat]: It's only a door. There's bigger
 tuck [o]: doors?
-dot [shut]: ...
 dot [smile]: Yes. That's all I was going to say. Doors.
 
 == smalls.4 | The Unsinkable
@@ -170,7 +169,6 @@ dot: "One. Socks. Two. The other socks. Nine, sandwich, eat first."
 dot [flat]: "Fourteen. Ten envelopes, with the stamps on. Sent to the Tide House, as we are a boat."
 dot: "We do not have a letterbox."
 dot [o]: They know.
-dot [shut]: ...
 note: Under the socks there's a knitted hat, very small. It isn't on the list.
 dot [shut]: That's for my feet.
 
@@ -274,7 +272,7 @@ note: You've gone by before they start on who said it first.
 ~ dot | before 9 pot | We've got your pot! Fen's got a snail in it and Tuck's got it down as "pot, one."
 ~ dot | before 9 away | You went somewhere! Where? Was it far? Did it have a different smell?
 ~ dot | before 9 after 5 | I've made my bed. I've made it twice. I was up.
-~ tuck | any | I've counted the steps. There are forty-one, or forty and a big one.
+~ tuck | any | I've counted the steps. There are twenty-seven, or twenty-six and a big one.
 ~ tuck | any | Pell says "drop me a line." I dropped one. She said not like that.
 ~ tuck | any | My hat's too big. It isn't. My head's not finished.
 ~ tuck | any | Wick said "any minute now." It was six minutes. I told him which one.
@@ -309,7 +307,7 @@ note: You've gone by before they start on who said it first.
 
 // ---------- favors
 
-% smalls.f1 | look jetty | We can't go to the end by ourselves. You go, and tell us what's | It's just water? All of it? We'll put that down. "Just water. All of it."
+% smalls.f1 | look mussels | We're not allowed past the mussels by ourselves. You go, and tell us what's | It's just more mussels? All of them? We'll put that down. "Just more mussels. All of them."
 % smalls.f2 | creature 2 | We want to meet somebody who lives in the sand. Bring one, and we'll be very quiet, mostly. | It went straight back in! It didn't even say anything! Fen says it did.
 % smalls.f3 | find far | We're collecting proof of other places. It has to be from really, really far. | It smells of somewhere. We've put it on the shelf marked SOMEWHERE.
 % smalls.f4 | pot cup | We need a cup with room for three to hold on. Nobody's got enough handles. | There's room for everybody, if one of us does the bottom.

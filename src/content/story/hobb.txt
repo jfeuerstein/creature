@@ -64,7 +64,6 @@ hobb: I've got a pump at twenty-four. Is there a pump?
 hobb: Everyone's given me their bit. The Smalls say there's a lion. I've put it in small.
 hobb: All that was built after we came up. I made the doors. People fetched them.
 hobb: Thirty-one doors. I've never seen one shut.
-hobb [shut]: ...
 hobb [flat]: Here. You do it. Pump handle. Left or right?
 
 == hobb.5 | Between your hands
@@ -138,7 +137,6 @@ hobb: I was busy with trestles for a do. It was getting dark. I thought, morning
   hobb: No. I've done the sum. The sea was always having that door.
   hobb [flat]: It could have had it with three in, though.
 <
-hobb [shut]: ...
 hobb [flat]: So nothing stays up overnight. And I'm here when it gets dark. In case it's a door again.
 hobb: They never said who it was that held it. I've asked. People look at their feet.
 hobb: Whoever it was, they've got a door coming. I've had the wood by for years.
@@ -241,14 +239,14 @@ hobb [flat]: I'll do it in the morning.
 ~ hobb | spring-tide | Going out a long way tonight, that. I'll be staying in.
 ~ hobb | rain | Wood swells in this. Give it a day before you swear at your drawers.
 ~ hobb | rain | Roof's sound. You can stand under me if yours isn't.
-~ hobb | fog | Can't see past five. Suits me. There's not much I need past five.
-~ hobb | storm | Shutters are all three screws. I went round. Round as far as I go.
+~ hobb | before 12 fog | Can't see past five. Suits me. There's not much I need past five.
+~ hobb | before 12 storm | Shutters are all three screws. I went round. Round as far as I go.
 ~ hobb | wind | That's a loose slate. That's a loose slate landing. That's Dr. Quill.
 ~ hobb | clear | You can see the lighthouse from here. A hundred and ninety, by eye. Give or take a sea.
 ~ hobb | spring | Sap's up. Everything I made last winter's trying to grow.
-~ hobb | summer | Light till ten. I could get to fifteen and back twice, if I wanted fifteen.
-~ hobb | autumn | Dark's coming in earlier. I've moved lunch.
-~ hobb | winter | Half past three and I'm in. Come and talk to the shell if you like. I can hear.
+~ hobb | before 12 summer | Light till ten. I could get to fifteen and back twice, if I wanted fifteen.
+~ hobb | before 12 autumn | Dark's coming in earlier. I've moved lunch.
+~ hobb | before 10 winter | Half past three and I'm in. Come and talk to the shell if you like. I can hear.
 ~ hobb | winter | Ice on the plane this morning. Shaved it. Good ice. No knots.
 ~ hobb | market | Tell Marguerite I want brass screws. Tell her I'll count them.
 ~ hobb | music | I can hear the music from here. There's a pedal wants oiling.
@@ -258,7 +256,7 @@ hobb [flat]: I'll do it in the morning.
 ~ hobb | pot | I keep the good screws in your pot. Not the screws. The good screws.
 ~ hobb | away | Ah. Twenty-two's been quiet. I went and listened at eighteen.
 ~ hobb | away | You're back. Your gate swung in the wind, so I did it. No charge. It was bothering me.
-~ hobb | after 4 | Handle's on the right, you said. I've inked it.
+~ hobb | after 4 before 7 | I've inked the pump in. I've left the handle off. You didn't look sure.
 ~ hobb | after 5 | Eleven and a quarter. I've been over it. Your hands might be wrong. They look honest, though.
 ~ hobb | after 7 | Went to look at the pump again. It was still there. I don't know what I expected.
 ~ hobb | after 8 | There's a door leaning by the bench. It's not for sale. I'm waiting on a name.
@@ -276,4 +274,4 @@ hobb [flat]: I'll do it in the morning.
 % hobb.f5 | creature chiton | There's a thing in the mussel beds that sits tighter than I do, I'm told. Show me. | Eight plates. All jointed. ... I'd like to see who did his hinges.
 % hobb.f6 | find sea | Bring us a bit of driftwood or whatever the sea's been sanding. I like to see its work. | It does a lovely edge. No idea when to stop.
 % hobb.f7 | deliver june | Lamp hook for June. She's only about at high water. I don't go near high water. | Did it float off? No? Then it's the right weight. I guessed at her.
-% hobb.f8 | glass 10 | Lend me ten bits of sea glass. I'm letting a window into something. | It's for the shed door. About limpet height. So it's not dark in there straight away.
+% hobb.f8 | look hill | Top of the hill. I've only got it in pencil. Go and see if it comes to a point. | Flat on top? Flat. Well, that's a lot of rubbing out. You could put a table up there.

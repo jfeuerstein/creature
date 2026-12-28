@@ -5,13 +5,14 @@ import { FOLEY } from './foley';
 import { VOICES } from './voice';
 type Step = [number, 'music' | 'sea' | 'sfx' | 'hold' | 'voice' | 'setVolumes', ...unknown[]];
 const b64 = (f: Float32Array) => { const u = new Uint8Array(f.buffer, f.byteOffset, f.byteLength); let s = ''; for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode(...u.subarray(i, i + 32768)); return btoa(s); };
+const together = (v: { start: number; end: number }[]) => { const e = v.flatMap((x) => [[x.start, 1], [x.end, -1]]).sort((a, b) => a[0] - b[0] || a[1] - b[1]); let n = 0, m = 0; for (const [, d] of e) m = Math.max(m, (n += d)); return m; };
 const bench = {
   sfx: SFX, foley: Object.keys(FOLEY), voices: Object.keys(VOICES),
-  async render(sec: number, steps: Step[], seed = 5, sr = 44100) {
-    const ctx = new OfflineAudioContext(2, Math.round(sec * sr), sr), a = new AudioSystem(seed); a.log = []; const t0 = performance.now(); await a.init(ctx); const todo = steps.slice().sort((x, y) => x[0] - y[0]);
+  async render(sec: number, steps: Step[], seed = 5, sr = 44100, part?: 'lead' | 'rest') {
+    const ctx = new OfflineAudioContext(2, Math.round(sec * sr), sr), a = new AudioSystem(seed); a.log = []; const t0 = performance.now(); await a.init(ctx); const tr = (a.engine!.trace = []) as { start: number; end: number }[]; if (part) a.engine!.only = (p) => (p === 3) === (part === 'lead'); const todo = steps.slice().sort((x, y) => x[0] - y[0]);
     const go = (t: number) => { while (todo.length && todo[0][0] <= t + 1e-6) { const [, fn, ...args] = todo.shift()!; (a as unknown as Record<string, (...x: unknown[]) => void>)[fn](...args); } a.tick(0.42); }; go(0); let maxTick = 0;
     for (let t = 0.05; t < sec; t += 0.05) void ctx.suspend(t).then(() => { const q = performance.now(); go(t); maxTick = Math.max(maxTick, performance.now() - q); void ctx.resume(); });
-    const out = await ctx.startRendering(), e = a.engine!; return { sr, l: b64(out.getChannelData(0)), r: b64(out.getChannelData(1)), log: a.log, voices: e.peakVoices, dropped: e.dropped, bytes: e.bank.bytes, made: e.bank.made, ms: performance.now() - t0, maxTick };
+    const out = await ctx.startRendering(), e = a.engine!; return { sr, l: b64(out.getChannelData(0)), r: b64(out.getChannelData(1)), log: a.log, voices: together(tr), counted: e.peakVoices, dropped: e.dropped, bytes: e.bank.bytes, made: e.bank.made, ms: performance.now() - t0, maxTick };
   },
   key(k: string, sr = 44100) { const t = performance.now(), r = renderKey(k, sr); return { sr: r.sr, l: b64(r.ch[0]), r: b64(r.ch[1] ?? r.ch[0]), loop: r.loop, ms: performance.now() - t }; },
 };

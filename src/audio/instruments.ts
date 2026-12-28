@@ -12,7 +12,7 @@ const S = (gain: number, pan: number, send: number, cut: number, rel: number, at
 const D = (gain: number, pan: number, send: number, late = 0): Mix => ({ gain, pan, send, cut: 16000, rel: 0.1, late, pitched: false });
 export const MIX: Record<Inst, Mix> = {
   nylon: P(-3, -0.18, 0.2, 5200, 0.16), mando: P(-5, 0.3, 0.2, 7500, 0.12), bass: P(-1, 0, 0.07, 3000, 0.12, 0.012), pizz: P(-5, 0.42, 0.24, 6500, 0.1, -0.004), piano: P(-2, 0.05, 0.22, 5200, 0.14, 0.004),
-  kalimba: P(-3, -0.08, 0.26, 6500, 0.16), box: P(-7, 0.22, 0.4, 9000, 0.3), glass: P(-9, -0.35, 0.5, 9000, 0.45, 0.02),
+  kalimba: P(-3, -0.08, 0.26, 6500, 0.16), box: P(-7, 0.22, 0.4, 9000, 0.2), glass: P(-9, -0.35, 0.5, 9000, 0.45, 0.02),
   harmonium: S(-6, -0.28, 0.24, 3600, 0.22, 0.14, -0.03), accordion: S(-8, 0.26, 0.22, 4800, 0.12, 0.05, -0.01), concertina: S(-8, 0.46, 0.2, 5200, 0.07, 0.018), clarinet: S(-6, -0.4, 0.26, 4600, 0.1, 0.05, 0.01),
   whistle: S(-9, 0.36, 0.34, 8000, 0.08, 0.03), saw: S(-9, 0.12, 0.5, 6000, 0.35, 0.22), bottle: S(-8, -0.12, 0.34, 5000, 0.16, 0.07), bell: P(-4, 0, 0.5, 9000, 2),
   drum: D(-4, 0.02, 0.14, 0.006), heart: D(-3, 0, 0.1), stone: D(-13, -0.5, 0.3), wood: D(-14, 0.34, 0.24), swish: D(-15, 0.14, 0.12), snare: D(-14, 0.14, 0.18), clap: D(-12, 0.1, 0.32),
@@ -52,7 +52,7 @@ function maxAbs(x: Buf) { let p = 0; for (let i = 0; i < x.length; i++) p = Math
 function struck(inst: Inst, m: number, sr: number): Rendered {
   const f = hz(m), r = rng(hash(inst + m)); let x: Buf;
   if (inst === 'piano') {
-    x = mk(3.2, sr); const B = 0.00035 * Math.pow(f / 262, 1.2), T = 1.25 * Math.pow(262 / f, 0.55);
+    x = mk(2.8, sr); const B = 0.00035 * Math.pow(f / 262, 1.2), T = 1.25 * Math.pow(262 / f, 0.55);
     for (const [c, g] of [[-0.6, 0.55], [0.7, 0.45]]) for (let h = 1; h <= 18; h++) {
       const fh = f * Math.pow(2, c / 1200) * h * Math.sqrt(1 + B * h * h); if (fh > 5200) break;
       const a = g * Math.pow(h, -0.55) * Math.exp(-fh / (780 + f * 0.9)) * (0.25 + Math.abs(Math.sin(Math.PI * h * 0.121))) * 2; const t = T / (1 + 0.28 * (h - 1));
@@ -133,5 +133,7 @@ function kit(inst: Inst, v: number, sr: number): Rendered {
 
 export function renderInst(inst: Inst, m: number, sr: number): Rendered {
   if (KIT[inst]) return kit(inst, m, sr);
-  switch (inst) { case 'nylon': case 'mando': case 'bass': case 'pizz': return strings(inst, m, inst === 'bass' ? Math.min(sr, 32000) : sr); case 'piano': case 'kalimba': case 'box': case 'glass': case 'bell': return struck(inst, m, inst === 'piano' || inst === 'bell' ? Math.min(sr, 32000) : sr); default: return blown(inst, m, Math.min(sr, 32000)); }
+  // no more sample rate than the sound has treble: it saves memory and time
+  const r = Math.min(sr, inst === 'bass' ? 16000 : inst === 'mando' || inst === 'pizz' || inst === 'box' || inst === 'glass' || inst === 'kalimba' || inst === 'whistle' || inst === 'concertina' ? 32000 : 24000);
+  switch (inst) { case 'nylon': case 'mando': case 'bass': case 'pizz': return strings(inst, m, r); case 'piano': case 'kalimba': case 'box': case 'glass': case 'bell': return struck(inst, m, r); default: return blown(inst, m, r); }
 }

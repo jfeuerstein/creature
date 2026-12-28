@@ -8,7 +8,7 @@ interface Voice { src: AudioBufferSourceNode; g: GainNode; start: number; end: n
 export interface Shot { when?: number; gain?: number; rate?: number; pan?: number; send?: number; hall?: number; cut?: number; p?: number; to?: AudioNode }
 
 export class Engine {
-  bank: Bank; key = 0; voices: Voice[] = []; peakVoices = 0; dropped = 0;
+  bank: Bank; key = 0; voices: Voice[] = []; trace?: Voice[]; only?: (p: number) => boolean; peakVoices = 0; dropped = 0;
   readonly music: GainNode; readonly musicSend: GainNode; readonly musicHall: GainNode; readonly sfx: GainNode; readonly sfxRoom: GainNode; readonly sfxHall: GainNode; readonly sea: GainNode; private duckG: GainNode; private duckS: GainNode; private vm: GainNode; private vs: GainNode; private vmr: GainNode; private vmh: GainNode; private vsr: GainNode; private vsh: GainNode; private verbs: [string, ConvolverNode][];
   constructor(readonly ctx: BaseAudioContext, readonly offline: boolean) {
     this.bank = new Bank(ctx, offline); const G = (v = 1) => { const g = ctx.createGain(); g.gain.value = v; return g; };
@@ -23,12 +23,14 @@ export class Engine {
   /** The rooms are built in the worker and moved into when they are ready. */
   rooms(): void { for (const [k, c] of this.verbs) if (!c.buffer && (this.offline || this.bank.has(k))) c.buffer = this.bank.get(k)!.buf; }
   get now() { return this.ctx.currentTime; }
-  volumes(m: number, s: number): void { const f = (v: number) => Math.pow(Math.min(1, Math.max(0, v || 0)), 1.6), t = this.now; for (const g of [this.vm, this.vmr, this.vmh]) g.gain.setTargetAtTime(f(m), t, 0.04); for (const g of [this.vs, this.vsr, this.vsh]) g.gain.setTargetAtTime(f(s) * TOUCH, t, 0.04); }
+  /** Turned all the way down: do not work for nobody. */
+  noMusic = false; noTouch = false;
+  volumes(m: number, s: number): void { this.noMusic = !(m > 0); this.noTouch = !(s > 0); const f = (v: number) => Math.pow(Math.min(1, Math.max(0, v || 0)), 1.6), t = this.now; for (const g of [this.vm, this.vmr, this.vmh]) g.gain.setTargetAtTime(f(m), t, 0.04); for (const g of [this.vs, this.vsr, this.vsh]) g.gain.setTargetAtTime(f(s) * TOUCH, t, 0.04); }
   /** The band leans back while something more important speaks. */
   duck(d: number, sec: number): void { const t = this.now; for (const g of [this.duckG, this.duckS]) { const p = g.gain; p.cancelScheduledValues(t); p.setTargetAtTime(db(d), t, 0.05); p.setTargetAtTime(1, t + sec, 0.5); } }
   private room(when: number, end: number, p: number): boolean {
     const v = this.voices; for (let i = v.length - 1; i >= 0; i--) if (v[i].end < this.now - 0.05) v.splice(i, 1);
-    let n = 0, weak: Voice | null = null; for (const x of v) if (x.start <= when && x.end > when) { n++; if (!weak || x.p < weak.p || (x.p === weak.p && x.end < weak.end)) weak = x; }
+    let n = 0, weak: Voice | null = null; for (const x of v) if (x.start < when + 0.35 && x.end > when) { n++; if (!weak || x.p < weak.p || (x.p === weak.p && x.end < weak.end)) weak = x; }
     if (n >= MAX_VOICES) { if (!weak || weak.p > p) { this.dropped++; return false; } weak.g.gain.setTargetAtTime(0, when, 0.012); try { weak.src.stop(when + 0.07); } catch { /* already stopped */ } weak.end = when; this.dropped++; n--; }
     this.peakVoices = Math.max(this.peakVoices, n + 1); void end; return true;
   }
@@ -40,13 +42,13 @@ export class Engine {
     return this.go(src, g, t, end, o.p ?? 4, extra);
   }
   private tapTo(from: AudioNode, to: AudioNode, v: number, extra: AudioNode[]) { const s = this.ctx.createGain(); s.gain.value = v; from.connect(s); s.connect(to); extra.push(s); }
-  private go(src: AudioBufferSourceNode, g: GainNode, t: number, end: number, p: number, extra: AudioNode[]): Voice { const v = { src, g, start: t, end, p }; this.voices.push(v); src.onended = () => { src.disconnect(); g.disconnect(); for (const e of extra) e.disconnect(); }; src.start(t); return v; }
+  private go(src: AudioBufferSourceNode, g: GainNode, t: number, end: number, p: number, extra: AudioNode[]): Voice { const v = { src, g, start: t, end, p }; this.voices.push(v); this.trace?.push(v); src.onended = () => { src.disconnect(); g.disconnect(); for (const e of extra) e.disconnect(); }; src.start(t); return v; }
   /** One note of one instrument into a strip made by strip(). v: strength, d: seconds held. */
   note(inst: Inst, m: number, v: number, t: number, d: number, to: AudioNode, p: number, cents = 0, must = true): Voice | null {
-    const mx = MIX[inst], r = root(inst, m), s: Snd | null = this.bank.get(`i/${inst}/${r}`, must), c = this.ctx; if (!s) { this.dropped++; return null; } t = Math.max(t, this.now); const rate = Math.pow(2, ((mx.pitched ? m - r : 0) + cents / 100) / 12), full = s.buf.duration / rate, rel = mx.rel;
+    if (this.only && !this.only(p)) return null; const mx = MIX[inst], r = root(inst, m), s: Snd | null = this.bank.get(`i/${inst}/${r}`, must), c = this.ctx; if (!s) { this.dropped++; return null; } t = Math.max(t, this.now); const rate = Math.pow(2, ((mx.pitched ? m - r : 0) + cents / 100) / 12), full = s.buf.duration / rate, rel = mx.rel;
     const end = mx.hold ? t + d + rel * 2.5 : Math.min(t + full, mx.pitched ? t + d + rel * 4 : 1e9); if (!this.room(t, end, p)) return null;
     const src = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); src.buffer = s.buf; src.playbackRate.value = rate; f.type = 'lowpass'; f.Q.value = 0.4; const cut = Math.min(c.sampleRate * 0.45, mx.cut * (0.3 + 0.9 * v)); f.frequency.value = cut; const a = v * db(mx.gain) * (0.55 + 0.45 * v); src.connect(f); f.connect(g); g.connect(to);
-    if (mx.hold) { src.loop = true; src.loopStart = s.loop![0]; src.loopEnd = s.loop![1]; const at = Math.min(mx.att!, d * 0.5), q = g.gain; q.setValueAtTime(0, t); q.linearRampToValueAtTime(a * (d > 1 ? 0.8 : 1), t + at); if (d > 1) { q.linearRampToValueAtTime(a, t + d * 0.55); q.linearRampToValueAtTime(a * 0.72, t + d); } else q.linearRampToValueAtTime(a * 0.88, t + d); q.setTargetAtTime(0, t + d, rel / 2.2); }
+    if (mx.hold) { src.loop = true; src.loopStart = s.loop![0]; src.loopEnd = s.loop![1]; const at = Math.min(mx.att!, d * 0.5), q = g.gain; q.setValueAtTime(0, t); const long = d > 3; q.linearRampToValueAtTime(a * (long ? 0.5 : d > 1 ? 0.8 : 1), t + at); if (d > 1) { q.linearRampToValueAtTime(a, t + d * 0.55); q.linearRampToValueAtTime(a * (long ? 0.4 : 0.72), t + d); } /* the bellows */ else q.linearRampToValueAtTime(a * 0.88, t + d); q.setTargetAtTime(0, t + d, rel / 2.2); }
     else { g.gain.setValueAtTime(a, t); if (mx.pitched && t + d < t + full - 0.05) g.gain.setTargetAtTime(0, t + d, rel); }
     const vo = this.go(src, g, t, end, p, [f]); src.stop(end + 0.02); return vo;
   }

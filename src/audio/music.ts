@@ -4,8 +4,8 @@ import { Rand, clamp, db } from './dsp';
 import { Inst, MIX, root } from './instruments';
 import { Ev, Hour, Memory, PLACE, Place, Mood, Scene, Section, clock, formOf, section } from './arrange';
 export const LEVEL = 5; // dB, whole band
-const PART: Record<Mood, number> = { normal: 0, turn: 1, story: 0, ending: 0.5 };
-const HERE: Record<Place, number> = { title: 1, shore: -1, village: 0, quay: 0, house: 0, door: 0 };
+const PART: Record<Mood, number> = { normal: 0, turn: -2, story: 0, ending: 0.5 };
+const HERE: Record<Place, number> = { title: 1, shore: -1, village: 0, quay: 0, house: 0.5, door: -4 };
 interface Take { sec: Section; start: number; end: number; ev: (Ev & { at: number; dur: number; cents: number })[]; i: number; keys: Set<string> }
 export interface Logged { at: number; dur: number; inst: Inst; m: number; v: number; p: number; section: string }
 
@@ -30,11 +30,11 @@ class Player {
       const need = c.ev.filter((x) => x.at < c.start + 4).some((x) => !this.e.bank.has(`i/${x.inst}/${root(x.inst, x.m)}`)); if (need && now - this.born < 6) { const d = now + ahead + 0.05 - c.start; if (d > 0) { c.start += d; c.end += d; for (const x of c.ev) x.at += d; } return; }
     }
     if (now > c.end + 1.5) { const d = now + 0.3 - c.end; this.next = null; c.i = c.ev.length; c.end += d; } // the clock jumped: phone locked, app asleep
-    while (c.i < c.ev.length && c.ev[c.i].at < now + ahead) { const x = c.ev[c.i++]; if (x.at < now - 0.08) continue; const v = this.e.note(x.inst, x.m, x.v, x.at, x.dur, this.strip(x.inst), x.p, x.cents, false); if (v && this.log) this.log.push({ at: x.at, dur: x.dur, inst: x.inst, m: x.m, v: x.v, p: x.p, section: c.sec.name }); }
+    while (c.i < c.ev.length && c.ev[c.i].at < now + ahead) { const x = c.ev[c.i++]; if (x.at < now - 0.08 || this.e.noMusic) continue; const v = this.e.note(x.inst, x.m, x.v, x.at, x.dur, this.strip(x.inst), x.p, x.cents, false); if (v && this.log) this.log.push({ at: x.at, dur: x.dur, inst: x.inst, m: x.m, v: x.v, p: x.p, section: c.sec.name }); }
     if (!this.next && now + ahead > c.end - 5) this.next = this.take(c.end);
     if (c.i >= c.ev.length && this.next && now + ahead >= c.end) { this.cur = this.next; this.next = null; this.e.key = this.cur.sec.key; }
   }
-  stop(sec: number): void { if (this.dead) return; this.dead = true; const t = this.e.now, k = sec / 4; for (const g of [this.dry, this.wet, this.hall]) { g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(0, t, k); } if (!this.e.offline) setTimeout(() => { for (const g of [this.dry, this.wet, this.hall, ...this.strips.values()]) g.disconnect(); }, (sec + 2.5) * 1000); }
+  stop(sec: number): void { if (this.dead) return; this.dead = true; const t = this.e.now, k = sec / 4; for (const g of [this.dry, this.wet, this.hall]) { const v = g.gain.value; g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(v, t); g.gain.setTargetAtTime(0, t, k); } if (!this.e.offline) setTimeout(() => { for (const g of [this.dry, this.wet, this.hall, ...this.strips.values()]) g.disconnect(); }, (sec + 2.5) * 1000); }
 }
 
 export class Music {

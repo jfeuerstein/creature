@@ -28,14 +28,14 @@ export class AudioSystem implements GameAudio {
         const w = (typeof window === 'undefined' ? {} : window) as { AudioContext?: typeof AudioContext; webkitAudioContext?: typeof AudioContext }; const AC = w.AudioContext ?? w.webkitAudioContext; if (!injected && !AC) return; const offline = !!injected && 'startRendering' in injected;
         try { const s = (navigator as unknown as { audioSession?: { type: string } }).audioSession; if (s && !offline) s.type = 'ambient'; } catch { /* older Safari: the silent switch is already respected */ }
         const ctx = injected ?? new AC!({ latencyHint: 'interactive' }); if (!offline) { const live = ctx as AudioContext; void live.resume().catch(() => {}); const b = ctx.createBufferSource(); b.buffer = ctx.createBuffer(1, 1, 22050); b.connect(ctx.destination); b.start(); } // inside the tap, before anything slow
-        const e = new Engine(ctx, offline), r = rng(this.seed); this.engine = e; this.band = new Music(e, r); this.band.log = this.log; this.fx = new Effects(e, r); this.water = new Sea(e, r); this.speech = new Speech(e, r); e.volumes(this.vol.music, this.vol.sfx); if (this.tide) this.sea(...this.tide); if (!offline) { e.bank.want(['r/room', 'r/hall', 'l/pink', 'l/trickle', 'l/lap', 'l/shingle']); if (this.state) this.band.set(this.state); this.tick(); this.fx.warm(); this.listen(ctx as AudioContext); this.timer = window.setInterval(() => this.tick(), TICK); } else if (this.state) this.band.set(this.state);
+        const e = new Engine(ctx, offline), r = rng(this.seed); this.engine = e; this.band = new Music(e, r); this.band.log = this.log; this.fx = new Effects(e, r); this.water = new Sea(e, r); this.speech = new Speech(e, r); e.volumes(this.vol.music, this.vol.sfx); if (this.tide) this.sea(...this.tide); if (!offline) { e.bank.want(['r/room']); if (this.state) this.band.set(this.state); this.band.tick(AHEAD); e.bank.want(['r/hall', 'l/pink', 'l/lap', 'l/shingle', 'l/trickle']); /* the first bars first */ this.fx.warm(); this.listen(ctx as AudioContext); this.timer = window.setInterval(() => this.tick(), TICK); } else if (this.state) this.band.set(this.state);
       } catch (err) { console.warn('audio unavailable', err); }
     })(); return this.starting;
   }
   /** One look ahead. Runs from a timer when live. */
   tick(ahead = AHEAD): void {
     const e = this.engine; if (!e || !this.band) return; try {
-      if (!e.offline) { const c = e.ctx as AudioContext; if (c.state !== 'running') { this.stuck = 0; return; } if (c.currentTime === this.lastTime && ++this.stuck > 14) { this.stuck = 0; void c.suspend().then(() => this.wake()).catch(() => {}); } else if (c.currentTime !== this.lastTime) this.stuck = 0; this.lastTime = c.currentTime; e.bank.pump(); e.rooms(); if (!e.bank.has('l/lap') || !e.bank.has('l/shingle')) { this.band.tick(ahead); return; } }
+      if (!e.offline) { const c = e.ctx as AudioContext; if (c.state !== 'running') { this.stuck = 0; return; } if (c.currentTime === this.lastTime && ++this.stuck > 14) { this.stuck = 0; void c.suspend().then(() => this.wake()).catch(() => {}); } else if (c.currentTime !== this.lastTime) this.stuck = 0; this.lastTime = c.currentTime; e.bank.pump(); e.rooms(); if (!e.bank.has('l/trickle')) { this.band.tick(ahead); return; } }
       this.band.tick(ahead); if (this.tide) this.water!.tick(ahead); if (this.band.section) this.fx!.keys();
     } catch (err) { console.warn('audio tick', err); }
   }
@@ -52,7 +52,7 @@ export class AudioSystem implements GameAudio {
   sfx(name: Sfx, o?: { pitch?: number; gain?: number; pan?: number }): void { if (this.ready()) try { this.fx!.play(name, o); } catch (err) { console.warn('audio sfx', name, err); } }
   hold(name: 'reel' | 'drag' | 'spin' | 'lift', amount: number): void { if (this.ready() || amount === 0) try { this.fx?.hold(name, amount); } catch (err) { console.warn('audio hold', err); } }
   voice(who: string, text: string): void { if (this.ready()) try { this.speech!.say(who, text); } catch (err) { console.warn('audio voice', err); } }
-  private ready(): boolean { const e = this.engine; return !!e && (e.offline || e.ctx.state === 'running'); }
+  private ready(): boolean { const e = this.engine; return !!e && !e.noTouch && (e.offline || e.ctx.state === 'running'); }
   suspend(): void { this.wanted = false; const c = this.engine?.ctx as AudioContext | undefined; if (c && !this.engine!.offline) { this.fx?.quiet(); this.speech?.hush(); void c.suspend().catch(() => {}); } }
   resume(): void { this.wanted = true; this.wake(); }
 }

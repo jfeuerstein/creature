@@ -1,0 +1,326 @@
+// 40 letters for the post box. All notes; the last line is the signature.
+// "@ day N" (days in the log, see meets() in src/sim/state.ts) spreads them out and keeps each thread in order.
+// Threads, each in order by number:
+//   M. Tarrant, Far Stack Light: 1 4 8 12 16 31 34 40
+//   Farthing & Crumb, the very wrong catalog: 2 5 9 13 18 32 35 39 (39 is the left boot Fen has been missing, see smalls.2)
+//   People who used to live in the Tide House: 3 6 10 14 19 33 36
+//   Dot, in the ten envelopes Tuck packed (smalls.8): 21 to 30, addressed to the Tide House because the Smalls have no letterbox
+//   The letter that took nine years: 17, answered by 33
+//   One each: Nether Quay 7, a pot 11, Nance 15, the map man 20 (see marguerite.2), the north coast 37 (see quill.11), Tuck and Fen 38
+
+== letter.1 | Nineteen years of water
+@ day 2
+note: We haven't met. I keep the light at Far Stack, on the other coast.
+note: I've been going over my tables. I have the same tide as you, six hours later. It leaves you and comes to me.
+note: So I have been getting your water every night for nineteen years, and I never wrote to say thank you.
+note: There was a button in it this morning. Is anybody short of a button?
+note: M. Tarrant, Far Stack Light
+
+== letter.2 | Your camel
+@ day 3
+note: Dear Mr. T. House. Thank you for your order of one camel saddle, large.
+note: It is a wise choice, and will last you a lifetime, or the camel one.
+note: So that we may fit it properly, please send the camel.
+note: Farthing & Crumb, Everything by Post
+
+== letter.3 | The soup
+@ day 5
+note: Dear next one. The soup got done in the end. It took four years. Would you tell the postmistress?
+note: The bucket has a good side. You'll find it.
+note: I live in a town now. Everything stays where you leave it. I don't know how they stand it.
+note: The one before you
+
+== letter.4 | An answer
+@ day 8
+note: You wrote back! I hadn't allowed for that. I've had to ask the relief boat for more stamps.
+note: You say nobody has lost a button. Then I'll keep it. It's red. I have sewn it on, and I look like a robin.
+note: You ask what I can see. There's water, and then a line, and then all the rest of it. Sundays, a ship.
+note: You ask who else is here. There's a gull. We aren't close.
+note: M. Tarrant, Far Stack Light
+
+== letter.5 | Our sympathies
+@ day 11
+note: Dear Mr. House. We are sorry to hear that you have no camel. It happens more often than you'd think.
+note: We could do you a camel. He is secondhand, and quiet, and has been told all about you.
+note: Or you may exchange the saddle for anything else beginning with C.
+note: Farthing & Crumb, Everything by Post
+
+== letter.6 | Third stair
+@ day 14
+note: To whoever has the house now. The third stair isn't loose. It's company.
+note: When the wind's north, the round window hums. Hum back, a little lower. It only wants somebody to sing under.
+note: I was there two winters, and I have never slept so well since, or so damply.
+note: A. Pettifer (I had the bed by the chimney)
+
+== letter.7 | A noise complaint
+@ day 17
+note: To the person with the saucepan. We are straight across the bay. We've heard it every day for twelve years.
+note: On the fourth of last month it was six minutes late. Nobody here knew when to have supper.
+note: We have formed a committee, and the committee has voted.
+note: Kindly do not stop.
+note: The Committee, Nether Quay (fourteen signatures and a paw)
+
+== letter.8 | Something large
+@ day 21
+note: I put the kettle on at your high water now. I couldn't tell you why. It seemed polite.
+note: Did something large go past you on Tuesday, at about nine? It got here at three in the morning.
+note: I was on the steps in my nightgown. It came up, and it breathed out, and I said, "I know."
+note: M. Tarrant, Far Stack Light
+
+== letter.9 | The canoe
+@ day 25
+note: Dear Mr. House. Thank you for choosing the canoe.
+note: It has been sent on to your winter address. We do not have your winter address.
+note: If you should see a canoe, it is probably yours. If it is being paddled by a camel, write at once.
+note: Farthing & Crumb, Everything by Post
+
+== letter.10 | About the door
+@ day 29
+note: I hear the door's still blue. I did that. People used to stop and say what a brave choice it was.
+note: It was the only tin I had left.
+note: I have painted sixty-three doors since then, on purpose, and nobody has stopped for any of them.
+note: Lottie Marsh, painter (doors, mostly)
+
+== letter.11 | The leaning one
+@ day 33
+@ needs pot
+note: You don't know me. I bought your pot from a cormorant. It cost me one glass more to hear who made it.
+note: It leans. My husband put a daffodil in it, and it looked startled. So now I keep string in it, and it's happy.
+note: When I take some string I put my thumb where yours was. It's a bit bigger than mine.
+note: I thought somebody ought to tell you where it went.
+note: Mrs. Orme, Little Hythe, second window along from the pink wall
+
+== letter.12 | A man with a tape measure
+@ day 38
+note: They have sent a man to look at the light. There's a kind now that turns itself on.
+note: He was very nice about it. He asked me what I do here. I said, I turn it on. He wrote that down.
+note: Then he asked if I did anything else, and I couldn't think of a thing. I thought of seventeen after he'd gone.
+note: Telling you what the water's like was the fourth.
+note: M. Tarrant, Far Stack Light
+
+== letter.13 | Final reminder
+@ day 43
+note: Dear Mr. House. You owe us nothing. This has now been owing for ninety days.
+note: We are sure it is an oversight. With interest, it comes to nothing and a half.
+note: Mr. Crumb would like it known that he has always spoken up for you.
+note: Farthing & Crumb, Everything by Post
+
+== letter.14 | Under the windowsill
+@ day 48
+note: If you feel along under the kitchen windowsill, there are two names cut in it. That's us. We had a week there.
+note: We aren't us anymore. We are both quite well, and we've each got a very nice somebody.
+note: We only wanted to ask you to leave the names.
+note: Ivo (and Bett, in a different envelope, saying the same)
+
+== letter.15 | From inland
+@ day 53
+note: They tell me there's a new keeper at the Tide House. Good. I had eight years up at that light.
+note: I'm bored blind. There's nothing here that goes in or out except the neighbors.
+note: Is he still writing "Ordinary"? Is he eating? He used to log it instead.
+note: Go and stand at the wall for me, and when that blasted sea does something, tell it I heard.
+note: Nance (retired)
+
+== letter.16 | Eleven days of fog
+@ day 58
+note: Fog, eleven days. I've read your letters in order, and then I read them in the other order.
+note: The one about the stones is better first.
+note: I rang our bell every two minutes the whole time. I still hear it when I'm chewing.
+note: You have never mentioned yours. I did ask. You told me about the weather.
+note: M. Tarrant, Far Stack Light
+
+== letter.17 | Found behind a radiator
+@ day 64
+note: There's a slip pinned to it. "Found behind a radiator, Port Lorne sorting office. Nine years late. Sorry."
+note: Dear Amos. I'll be on the Friday boat, and it stops for ten minutes.
+note: If you still want me to get off, hang something yellow in the window of the Tide House. I'll be looking.
+note: If there isn't anything, then I'll know, and I won't make a fuss. I'll stay aboard as far as my sister's.
+note: Roz
+
+== letter.18 | Customer of the year
+@ day 70
+note: Dear Mr. House. Congratulations! You are our Customer of the Year. You have never once complained.
+note: You have also never once bought anything, and Mr. Farthing says that this is why.
+note: Your prize is a portrait of Mr. Crumb. It is life size. It has already been sent. Please be in.
+note: Farthing & Crumb, Everything by Post
+
+== letter.19 | One night
+@ day 76
+note: I had your house for one night. I'd paid for a year.
+note: The tide turned, and somebody began to hit a pan, and I thought it was at me. I was on the early boat.
+note: I've thought about it since. I believe it only means come in. And I was in. I was the only one who was.
+note: I left an egg. I hope that somebody had the egg.
+note: Mr. Lull (one night)
+
+== letter.20 | A correction to the map
+@ day 82
+note: Sir or madam. I am told, by a pen, that the Tide House is not vacant.
+note: I have now corrected three hundred and forty maps by hand. It says "Not vacant." It looks a little cold.
+note: There is room for one more word. What are you?
+note: O. Fenwick, maps and charts, Port Lorne
+
+== letter.21 | Do the voices
+@ after smalls 9
+note: This is for Tuck and Fen. Read it out loud, please, and do the voices. I'm the loud one.
+note: I'm not seasick. I was on the first day and the second day, but those are practice.
+note: My job is, I hold a rope. Tuck, it's a rope that's FOR something.
+note: Nobody here knows when it's their turn. I do my bit, and stop, and they all just look at me.
+note: Dot
+
+== letter.22 | Hammock
+@ after smalls 9
+note: You can't make a hammock. I've tried it. You do the corners and it hasn't got any, and it tips you out.
+note: So I just get up and leave it hanging there with nobody in it. I don't look at it.
+note: The captain's called Mrs. Brill. She has one eyebrow and she says "Hm." I've got it down to four kinds of Hm.
+note: There are bigger doors, though. I've hit my head on every one of them.
+note: Dot
+
+== letter.23 | It goes back
+@ after smalls 9
+note: Tuck. You know the line at the end of the sea? It goes back when you go at it.
+note: I've been going at it for nine days. I even tried not looking, and then looking quick.
+note: Don't write and tell me why.
+note: Do write and tell me why.
+note: Dot
+
+== letter.24 | Nine minutes
+@ after smalls 9
+note: It's Sunday here. It's Sunday there too, I asked.
+note: I woke up, and I lay there for nine minutes, because that's when Tuck starts, and then Fen.
+note: Then I had to get up and begin the day all by myself. It's very quiet at the front.
+note: Don't read that bit out. Say I saw a whale.
+note: I did see a whale.
+note: Dot
+
+== letter.25 | A bargain
+@ after smalls 10
+@ after smalls 9
+note: I got a real oilskin in Port Lorne for TWO GLASS. Marguerite wanted five. I said, what's wrong with it?
+note: She told me the café's gone up again, and that Bram still owes her for a rope.
+note: I had something in my eye the whole time. It was spray. We were indoors, but it was spray.
+note: I've put a crab claw in with this. Fen can have it. Tuck can say what it's from.
+note: Dot
+
+== letter.26 | What there is to it
+@ after smalls 10
+@ after smalls 9
+note: We had a real storm. I thought I'd be brave. I'd been looking forward to it.
+note: I wasn't. I just held on. I held on to one rope for six hours, and I shouted your names at it.
+note: Mrs. Brill said, "That's all there is to it." I said, "That's all?" She said, "Hm." It was a new one.
+note: I wore the hat. It was on my head.
+note: Dot
+
+== letter.27 | Item six
+@ after smalls 11
+note: I got Tuck's letter. It's a list. It has got nineteen things in it, and one is "a gull, twice."
+note: I got as far as "Item 6. Fen hit the lamp." I had to go and stand outside.
+note: So how tall is that? Write it down in thumbs. Do it on the door, and don't let Fen stand on toes.
+note: I read it to the cook. He said it sounds like a nice boat, for one that's upside down.
+note: Dot
+
+== letter.28 | A terrible boat
+@ after quill 10
+@ after smalls 9
+note: Dr. Quill wrote to me. It was one line, and then six pages. She never had my boat. She only said so.
+note: I knew that. I could see both her hands. One had a suitcase in it, and the other one had me.
+note: I said "all right" because she'd gone all flat.
+note: Tell her that it was a terrible boat. It had a spoon for a mast. It never floated once.
+note: Tell her, if you've only got one hand, I'd rather have been the one she'd got.
+note: Dot
+
+== letter.29 | Due east
+@ after smalls 11
+@ after smalls 9
+note: They let me steer! By myself! It was only for an hour, and it was flat, and Mrs. Brill was right behind me.
+note: I steered at you for a bit.
+note: She let me do it for ages. Then she said, "What's over there, then?" I said, "Nothing, it's just east."
+note: She said, "Hm." It was the good one.
+note: Dot
+
+== letter.30 | The last envelope
+@ after smalls 12
+@ after smalls 9
+note: This is number ten. Tuck only packed ten. I thought that was a mistake, and then I thought, it's Tuck.
+note: So now I've got to come home, or I'll have nothing to put things in.
+note: I'm not saying which Monday. Don't lower the rope. I want to do the stepping over.
+note: I know what you've done to my bed. Leave it like that. I'm looking forward to it.
+note: Dot
+
+== letter.31 | It's in
+@ day 88
+note: The new light is in. It came on by itself at dusk. It was very punctual. I stood there holding the matches.
+note: They say I may stop on in the cottage as long as I like, since nobody else would have it.
+note: So I'm not the keeper. I didn't know how to sign this. I've left what I had.
+note: The gull has started coming in when it rains.
+note: M. Tarrant, Far Stack
+
+== letter.32 | A change at the top
+@ day 94
+note: Dear Mr. House. Mr. Farthing and I are no longer on speaking terms. It was over the size of a hat.
+note: Each of us is now writing to all of the customers, to ask whose side they are on.
+note: You are all of the customers.
+note: Crumb, formerly Farthing &
+
+== letter.33 | Something yellow
+@ day 100
+note: The post office says that a letter of mine got to you, and that it was nine years late. I had to sit down.
+note: There was nothing in the window, so I stopped at the rail. The boat gave its whistle. And then I thought, no.
+note: I got off and knocked. He came to the door in his socks. I said, "Well?" He said, "Well, what?"
+note: We've three children. The front door's yellow. The curtains are yellow. He will never hear the end of it.
+note: Roz Pike (and Amos, who was your tenant before the painter)
+
+== letter.34 | Two in the morning
+@ day 106
+note: I still wake up at two, to see to the light. It doesn't need it. So last night I took my coat and went down.
+note: Twenty years I've been above that water, and I never once went to look at it in the dark.
+note: I put my hand in, and it lit up. Every finger. I expect you've known about that all along.
+note: I stayed until I couldn't feel my feet. The gull came as well. Neither of us said anything.
+note: M. Tarrant, Far Stack
+
+== letter.35 | Do not listen to Crumb
+@ day 112
+note: Mr. House! You will have had a letter from Crumb. Take no notice of it. He has never sent you a single thing.
+note: I was the one who chose you the canoe.
+note: I sit across the room from him all day. He hums. I had never noticed that it was a tune.
+note: If you are writing to him, you might ask him what it is.
+note: Farthing, currently without &
+
+== letter.36 | A quarter past four
+@ day 118
+note: Dear next one. At about a quarter past four I find that I've walked down to the bottom of my street.
+note: There's nothing there. It's a bank. I stand and look at it for a while, and then I come back up.
+note: They think that I've got money worries.
+note: What time is low water today? I don't need to know. What time is it, though?
+note: The one before you
+
+== letter.37 | Eleven nights
+@ after quill 11
+note: This is for Dr. Quill. I sent it to you, in case she doesn't open it. She'd left the "Doctor" off hers.
+note: It was eleven nights, not nine. I didn't like to say so at the time.
+note: I never saw a tidewife. I saw everything else. I'm paid to stand on beaches now, and count what comes.
+note: I've still got the mittens. Tell her that it was a very good thing to wait for.
+note: Wren Askew, Shore Survey, North Coast
+
+== letter.38 | From next door
+@ after smalls 12
+note: Dear Tide House. This is a letter. We live next door. If you look up now, we are waving.
+note: We've cut a letterbox in the boat. It's above the water, mostly.
+note: I did those lines. They're all whole ones.
+note: I did this one, and I was going to stop, but you've got a nice face when you're reading.
+note: Tuck, Fen, and a space, because it's hers
+
+== letter.39 | One left boot
+@ day 130
+note: Dear Mr. House. Farthing and Crumb are speaking. It was a waltz. We are both sorry about the hat.
+note: We have been through the books. You never ordered a camel saddle. We don't believe that you are a Mr. House.
+note: We looked for something to send you, to make it right. There's only one thing left on the shelf.
+note: It's a boot. It's very small, and it's a left. We never had the other one. We can't think who would want it.
+note: Farthing & Crumb, Everything by Post
+! give leftBoot
+
+== letter.40 | The same minute
+@ day 145
+note: I had it wrong. Twenty years, and I had it down as six hours' difference, and that was that.
+note: But I've been standing at the bottom of my steps, and I worked it out again on the back of your last letter.
+note: When yours stops coming in, mine stops going out. It isn't six hours. It's the same minute.
+note: So I'll be down there tonight, when it stops. You needn't do anything. I'll just know you're standing there.
+note: Maud

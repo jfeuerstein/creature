@@ -15,10 +15,10 @@ export interface Memory { step: number; lead?: Inst; fresh?: string; dir: number
 /** Dotted quarters a minute, the key as semitones from G, how many busy players at once, and how wet the room is. */
 export const PLACE: Record<Place, { bpm: Record<Hour, number>; key: number; room: number; form: string[]; leads: Record<Hour, Inst[]>; budget: number }> = {
   title: { bpm: { day: 55, dusk: 52, night: 49 }, key: 0, room: 1, budget: 1.6, form: ['A', 'A2', 'rest3', 'B', 'A2', 'gap10'], leads: { day: ['kalimba', 'piano', 'nylon'], dusk: ['piano', 'kalimba'], night: ['box', 'piano'] } },
-  shore: { bpm: { day: 57, dusk: 52, night: 46 }, key: 0, room: 1.25, budget: 2.4, form: ['in2', 'A', 'gap9', 'B', 'A2', 'gap18', 'A2', 'gap14'], leads: { day: ['nylon', 'bottle', 'kalimba'], dusk: ['piano', 'saw', 'nylon'], night: ['box', 'saw'] } },
-  village: { bpm: { day: 66, dusk: 60, night: 53 }, key: 0, room: 0.8, budget: 3.6, form: ['in2', 'A', 'A2', 'B', 'A2+', 'gap10', 'A', 'B', 'A2+', 'gap16'], leads: { day: ['mando', 'nylon'], dusk: ['mando', 'piano'], night: ['nylon', 'box'] } },
-  quay: { bpm: { day: 54, dusk: 51, night: 47 }, key: -2, room: 1.15, budget: 3.2, form: ['in3', 'A', 'gap6', 'A2', 'B', 'gap15'], leads: { day: ['bottle', 'nylon'], dusk: ['saw', 'nylon'], night: ['saw', 'box'] } },
-  house: { bpm: { day: 52, dusk: 49, night: 45 }, key: -5, room: 0.7, budget: 1.7, form: ['A', 'gap5', 'B', 'A2', 'gap15'], leads: { day: ['piano', 'kalimba'], dusk: ['piano', 'nylon'], night: ['piano', 'box'] } },
+  shore: { bpm: { day: 57, dusk: 52, night: 46 }, key: 0, room: 1.25, budget: 2.4, form: ['in2', 'A', 'gap9', 'B', 'A2', 'gap22', 'A2', 'gap16'], leads: { day: ['nylon', 'bottle', 'kalimba'], dusk: ['piano', 'saw', 'nylon'], night: ['box', 'saw'] } },
+  village: { bpm: { day: 66, dusk: 60, night: 53 }, key: 0, room: 0.8, budget: 3.6, form: ['in2', 'A', 'A2', 'B', 'A2+', 'gap14', 'A', 'B', 'A2+', 'gap24'], leads: { day: ['mando', 'nylon'], dusk: ['mando', 'piano'], night: ['nylon', 'box'] } },
+  quay: { bpm: { day: 54, dusk: 51, night: 47 }, key: -2, room: 1.15, budget: 3.2, form: ['in3', 'A', 'gap6', 'A2', 'B', 'gap20'], leads: { day: ['bottle', 'nylon'], dusk: ['saw', 'nylon'], night: ['saw', 'box'] } },
+  house: { bpm: { day: 52, dusk: 49, night: 45 }, key: -5, room: 0.7, budget: 1.7, form: ['A', 'gap5', 'B', 'A2', 'gap20'], leads: { day: ['piano', 'kalimba'], dusk: ['piano', 'nylon'], night: ['piano', 'box'] } },
   door: { bpm: { day: 36, dusk: 36, night: 34 }, key: -3, room: 2, budget: 0.9, form: ['gap2', 'A~', 'gap5', 'B~', 'gap7'], leads: { day: ['box', 'saw'], dusk: ['box', 'saw'], night: ['saw', 'box'] } },
 };
 const SOLO: Record<string, Inst> = { pell: 'harmonium', ines: 'accordion', sepple: 'clarinet', bram: 'concertina', june: 'box', smalls: 'whistle', quill: 'pizz' };
@@ -121,12 +121,12 @@ export function section(s: Scene, mem: Memory, r: Rand): Section {
   else if (s.place === 'title') lead = base[mem.step % f.length === 0 ? 0 : (mem.step % base.length)];
   else { const c: Inst[] = []; const n = Math.max(base.length, solo.length); for (let i = 0; i < n; i++) { c.push(base[i % base.length]); if (solo.length) c.push(SOLO[solo[(i + mem.turn) % solo.length]]); } const seq = c.filter((x) => x !== mem.lead); lead = (seq.length ? seq : c)[(mem.step + mem.turn) % (seq.length || c.length)]; }
   if (full && band.includes('smalls') && lead !== 'whistle' && r() < 0.3) lead = 'whistle'; out.lead = lead; mem.lead = lead;
-  const leadV = s.place === 'house' ? 0.62 : s.place === 'title' ? 0.7 : 0.74; ev.push(...leadLine(tune, lead, leadV, r)); if (full && lead !== 'mando' && s.place === 'village') ev.push(...play(tune, 'mando', 0.34, 2)); if (ending && k === 'A2') ev.push(...play(tune, 'piano', 0.4, 2, 12));
+  const leadV = s.place === 'house' ? 0.68 : s.place === 'title' ? 0.7 : band.length > 2 || ending ? 0.88 : 0.76; ev.push(...leadLine(tune, lead, leadV, r)); if (full && lead !== 'mando' && s.place === 'village') ev.push(...play(tune, 'mando', 0.34, 2)); if (ending && k === 'A2') ev.push(...play(tune, 'piano', 0.4, 2, 12));
   // who plays along
   let budget = full || ending ? (k === 'A' && !full ? 4 : 99) : s.place === 'title' ? (mem.step % f.length === 0 ? 0 : pl.budget) : k === 'A2' ? pl.budget * 1.35 : pl.budget; if (mem.fresh) budget += 0.6;
   const rot = band.length ? (mem.turn * 3 + mem.step) % band.length : 0, queue = [...band.slice(rot), ...band.slice(0, rot)].sort((a, b) => +(b === mem.fresh || b === 'wick') - +(a === mem.fresh || a === 'wick')); const chosen: string[] = [];
   for (const b of queue) { if (SOLO[b] === lead) continue; if (BUSY[b] <= budget) { budget -= BUSY[b]; chosen.push(b); } } out.who = chosen;
-  const many = chosen.length > 5, cv = (s.place === 'house' ? 0.5 : 0.62) * (many ? 0.82 : 1), bass = chosen.includes('wick');
+  const many = chosen.length > 5, cv = (s.place === 'house' ? 0.46 : 0.56) * (many ? 0.86 : 1), bass = chosen.includes('wick');
   for (const b of chosen) ev.push(...member(b, k, harm, cs, tune, cv, r, mem.step, lead === 'whistle' || lead === 'box'));
   // and what holds it up
   const comp: Inst = lead === 'nylon' ? (s.place === 'house' ? 'piano' : 'nylon') : s.place === 'house' ? 'piano' : 'nylon';

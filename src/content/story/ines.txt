@@ -76,8 +76,7 @@ ines [flat]: Not those. You have the jam jar.
   ines [flat]: The jar's a good jar. It had good jam in it. Don't hurt its feelings.
 <
 ines [smile]: And that's the Smalls'. One cup, three handles. They share, so we were ten at table.
-ines: Ten cups, ten chairs, ten hooks. In the other place.
-ines [shut]: ...
+ines [flat]: Ten cups, ten chairs, ten hooks. In the other place.
 ines [flat]: They came up the hill in my apron. You find out what you own when it has to fit an apron.
 ines: One chip. And that was there before.
 ines [smile]: Drink that. I wash them Sundays. No, nobody uses them. They still have Sundays.
@@ -143,7 +142,7 @@ ines: I'd got the cups in my apron. So up at the top I made something hot, and I
 ines: And I'd two left over.
 ? She turns the saucers so they sit straight.
 > Whose were they?
-  ines [flat]: The heavy one with the thumb-marks, and the thin one. I knew whose. I know my cups.
+  ines [flat]: The one with the thumb-marks, and the thin one. I knew whose. I know my cups.
 > You'd counted everybody.
   ines [flat]: I'd counted everybody past my step. I never counted them in at the top.
 <
@@ -171,7 +170,7 @@ note: CLANG. Up at the lighthouse, the tide has turned. Clang. Clang.
 > I might know where that lid is.
   ines [flat]: Don't you tell me. I've been cross with it for twelve years. It's most of my evenings.
 > Lids turn up.
-  ines [smile]: They do. That's why I've never bought another. You'd hurt its feelings.
+  ines [smile]: They do. That's why I've never bought another. It'd only walk in the next day.
 <
 ines: Listen to him. Every tide, whatever the weather.
 ines [flat]: I'd give a lot for a lid with a ring like that.
@@ -219,7 +218,7 @@ note: There are ten. Yours is the jam jar. Somebody has put a handle on it.
 ~ ines | any | Sit. Eat that. Now, what were you going to say?
 ~ ines | any | You've got a face like a Tuesday. Have a bun.
 ~ ines | any | I'm not fussing. If I was fussing you'd have a blanket.
-~ ines | any | That table's level. It's the rest of the beach that's off.
+~ ines | any before 12 | That table's level. It's the rest of the beach that's off.
 ~ ines | any | Somebody had nine sugars and I'm not saying who, Bram.
 ~ ines | any | Spoons in the jar. Not in the pocket. I know about the pocket.
 ~ ines | any | Pell takes her tea in four minutes exactly. I've seen her tell it to hurry up.
@@ -231,10 +230,10 @@ note: There are ten. Yours is the jam jar. Somebody has put a handle on it.
 ~ ines | any | You can't go out on an empty stomach. Nor a half. Let me see it.
 ~ ines | morning | You're early. It's still yesterday's soup. It's had longer to think.
 ~ ines | morning | First pot of the day. It's always a bit cross. Give it milk.
-~ ines | low | Plenty of time. Take your coat off. Water's miles away, the great sulk.
+~ ines | before 12 low | Plenty of time. Take your coat off. Water's miles away, the great sulk.
 ~ ines | low | It's when it goes out I watch it. Anyone can watch it come in.
-~ ines | high | First step's under. Eat faster and look like you're enjoying it.
-~ ines | spring-tide | It's gone a long way out tonight. You keep where I can see you.
+~ ines | before 12 high | First step's under. Eat faster and look like you're enjoying it.
+~ ines | spring-tide | Right out past the wreck tonight. You keep where I can hear you chewing.
 ~ ines | rain | Move your bowl. That's rain. You'll think I've watered it.
 ~ ines | rain | The awning leaks over the third chair. We put Bram there.
 ~ ines | fog | I bang the ladle so people can find me. Come toward the ladle.
@@ -254,8 +253,8 @@ note: There are ten. Yours is the jam jar. Somebody has put a handle on it.
 ~ ines | pot | That pot of yours doesn't leak. I shan't say what I was expecting.
 ~ ines | away | There you are! Sit, sit. I kept yours warm. I kept several warm.
 ~ ines | away | I said to Wick, that one'll be back, that one left a bun. And here you are.
-~ ines | after 3 | That log you spoke of came in very handy. For the draft.
-~ ines | after 6 | My back's lovely today. All that sweeping. How's yours?
+~ ines | after 3 | I've a nice new log under the front. You'd hardly know there was ever a draft.
+~ ines | after 6 before 12 | My back's lovely today. All that sweeping. How's yours?
 ~ ines | after 7 | He was in for lunch. I left the big pan out where he could see it. I said nothing.
 ~ ines | after 8 | The post had a parcel for me again. They get heavier, those buns.
 ~ ines | after 9 | That's twelve in and twelve out. I sleep better on twelve.
@@ -270,5 +269,5 @@ note: There are ten. Yours is the jam jar. Somebody has put a handle on it.
 % ines.f4 | weed | I'm out of greens. Fetch me an armful of weed, the flat sort, not the poppy sort. | That'll do two pots and a poultice. Sit, you've earned the first one.
 % ines.f5 | creature 3 | Something in the upper pools keeps nibbling my mop. Find out who, would you? | Well, bless it. It only wanted feeding. Doesn't everybody.
 % ines.f6 | pot jar | The jam's boiled and it won't wait. I need a jar. Now, love, it's climbing. | Just in time. There's a lick on the lid for you.
-% ines.f7 | look cafe | Go down to the old post and look at the café from there. Tell me it looks straight. | Straight as anything? Good. I didn't ask how far. You needn't say how far.
+% ines.f7 | look cafe | Go and stand out front and look at the café. Tell me it's where it should be. | Is it? Good. That's all I asked. You needn't say where that is.
 % ines.f8 | fish any | Bring me something off the quay to talk to. Talk to, I said. I'll put it back after. | It had very little to say. Lovely listener. I let it go with a crust.

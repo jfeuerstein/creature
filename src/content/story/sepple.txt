@@ -5,7 +5,7 @@
 note: The tailor looks up from his pins. He is a pleasant sandy pink.
 sepple [o]: Quite well, thank you!
 note: You had not asked. He goes mustard, starting at the collar.
-sepple [smile]: One likes to be ahead. You are the Tide House. Forty-one round, and you lean to the left.
+sepple [smile]: One likes to be ahead. You are the Tide House. Thirty-six round, and you lean to the left.
 ? He already has the tape round you.
 > That's from carrying the bucket.
   sepple: Then we shall cut it for the bucket. A coat should know one's habits.
@@ -170,7 +170,7 @@ sepple: What is it, in fact?
 > Oatmeal.
   sepple [flat]: Oatmeal. Well. Nobody was ever alarmed by oatmeal.
 <
-sepple: It's for an apron. I have ruined eleven coats with chalk for want of one.
+sepple: It's for an apron. I have ruined a good many coats with chalk for want of one.
 sepple [flat]: I noticed after I'd cut it that aprons don't have a collar.
 note: He holds it up against himself. It covers about a third.
 sepple [o]: There is a great deal of me left over.
@@ -190,7 +190,7 @@ sepple: I had the one sleeve. I have cut the rest again to go with it.
   sepple [flat]: You said that to the lapel. The sleeve's gone over, hasn't it? I read faces, you know.
   sepple [smile]: Leave it. It waited. One ought to be able to tell.
 <
-sepple: He's grown a new claw since I measured him. I've let the left out twice.
+sepple: He lost a claw that week, and grew another. I've let that sleeve out twice, as it came along.
 sepple: He goes by at six each evening. Yesterday he stopped. "Good stitching," he said. "Whose is it?"
 sepple [shut]: I said the client hadn't been in yet.
 ! flag wickCoat
@@ -215,7 +215,7 @@ note: He carries it down the street himself with the lid off, rose to the ends o
 
 // ---------- barks
 
-~ sepple | any | Quite well, thank you! Oh. You said good morning.
+~ sepple | any before 12 | Quite well, thank you! Oh. You said good morning.
 ~ sepple | any | A hem is a promise. That one was made by a liar. Give it here.
 ~ sepple | any | Do forgive the pins. Do also watch your feet.
 ~ sepple | any | I'm told this lining is scarlet. I asked for something quiet. I'm told it isn't.
@@ -235,22 +235,22 @@ note: He carries it down the street himself with the lid off, rose to the ends o
 ~ sepple | spring-tide | I don't care to look, on the very low ones. Tell me about it. Or don't.
 ~ sepple | rain | Rain is hard on velvet and good for trade.
 ~ sepple | rain | Come in, come in. Drip on the oilcloth. That's what I tell it it's for.
-~ sepple | fog | Such a restful day. Nobody can see across the street. I left the collar off.
-~ sepple | storm | Quite well! That was thunder. Quite well.
+~ sepple | before 12 fog | Such a restful day. Nobody can see across the street. I left the collar off.
+~ sepple | before 12 storm | Quite well! That was thunder. Quite well.
 ~ sepple | wind | A hat went by. I made that hat. It's never looked better.
 ~ sepple | clear | Strong light today. It's marvelous for stitching, and one can't hide a thing.
 ~ sepple | spring | Everyone wants yellow in the spring. I hand them the one marked yellow.
 ~ sepple | summer | Linen, linen, linen. It creases if you so much as remember something.
 ~ sepple | autumn | I'm told the hill has turned. I went up to see. It was a very fine gray.
-~ sepple | winter | Scarves. I've eleven orders. The Smalls want one between them, thirteen feet long.
-~ sepple | winter | The dark comes so early now. One hardly needs the blinds.
+~ sepple | winter | Scarves, scarves. The Smalls want one between them. I've made it thirteen feet long.
+~ sepple | before 12 winter | The dark comes so early now. One hardly needs the blinds.
 ~ sepple | market | Marguerite has silk. She says it's "loud." She knows precisely what she's doing.
 ~ sepple | music | I don't dance. I keep time with one arm. The others simply join in.
 ~ sepple | new | You've met something new. It's all over your face. I'm good with faces.
 ~ sepple | new | Did it have a pattern? Did it change? Did it seem to mind?
 ~ sepple | pot | I keep pins in your pot. I'm told it's a lovely shade. I like the weight.
 ~ sepple | pot | A customer offered to buy your pot. I went a color, and she withdrew.
-~ sepple | away | There you are! The coat's been missed. I mean, you have. You were in it.
+~ sepple | away | Ah! The coat has been missed. I mean, you have. You were in it.
 ~ sepple | away | How very good. I kept your measurements out on the table. For company.
 ~ sepple | after 2 | The Smalls have added a color. It's called "Hobb was right again."
 ~ sepple | after 4 | What am I today? ... Thank you. I'll write it down.
@@ -266,7 +266,7 @@ note: He carries it down the street himself with the lid off, rose to the ends o
 % sepple.f1 | find thimble | I had a silver thimble, before. The sea has it. If the sea's finished, I'd like it back. | It still fits. Forgive me. One doesn't expect a thing to still fit.
 % sepple.f2 | pot jar | My buttons have no home. Something with a lid, if you'd be so kind. | They sound so much happier. Listen. Listen to that.
 % sepple.f3 | deliver bram | Bram's coat. Kindly hand it to him before he looks at the bill. | He looked at the bill. I felt it from here. Thank you.
-% sepple.f4 | glaze copper | Everyone tells me there's a green that comes out of copper. I'd like to own some. | So this is it. No, don't describe it. I've got it in my hands.
+% sepple.f4 | glaze ash+copper | Everyone tells me there's a green that comes out of copper. I'd like to own some. | So this is it. No, don't describe it. I've got it in my hands.
 % sepple.f5 | creature seaHare | There's a slug in the weed flats that hides in a purple cloud. I should like to meet him. | He just lets it out and walks off? In front of people? Remarkable.
 % sepple.f6 | find any | I'm short of buttons. I'll sew on anything with character. What did the tide leave? | Good heavens. It clashes with everything. I'm told. It's perfect.
 % sepple.f7 | lift 3 | Slow hands make straight seams. Turn three stones without startling anyone, and tell me how. | Slowly, and then slower. Yes. It's the same with silk.

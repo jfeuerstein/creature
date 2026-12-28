@@ -2,9 +2,9 @@
 import type { Rendered } from './instruments';
 import { renderKey } from './render';
 export interface Snd { buf: AudioBuffer; loop?: [number, number]; used: number; bytes: number }
-const LIMIT = 44e6; // bytes of finished sound to keep
+const LIMIT = 40e6; // bytes of finished sound to keep
 export class Bank {
-  private have = new Map<string, Snd>(); private asked = new Set<string>(); private queue: string[] = []; private worker: Worker | null = null; bytes = 0; late = 0; made = 0;
+  private have = new Map<string, Snd>(); private asked = new Set<string>(); private queue: string[] = []; private worker: Worker | null = null; private pinned = new Set<string>(); bytes = 0; late = 0; made = 0;
   constructor(private ctx: BaseAudioContext, private offline: boolean) {
     if (offline || typeof Worker === 'undefined') return;
     try {
@@ -17,7 +17,9 @@ export class Bank {
     const buf = this.ctx.createBuffer(r.ch.length, r.ch[0].length, r.sr); r.ch.forEach((c, i) => buf.getChannelData(i).set(c)); const s: Snd = { buf, loop: r.loop, used: this.ctx.currentTime, bytes: r.ch.length * r.ch[0].length * 4 };
     this.have.set(key, s); this.bytes += s.bytes; this.made++; if (this.bytes > LIMIT) this.trim(); return s;
   }
-  private trim() { const now = this.ctx.currentTime; for (const [k, s] of [...this.have].filter(([k, s]) => k[0] === 'i' && now - s.used > 45).sort((a, b) => a[1].used - b[1].used)) { if (this.bytes < LIMIT * 0.8) break; this.have.delete(k); this.bytes -= s.bytes; } }
+  private trim() { const now = this.ctx.currentTime; for (const [k, s] of [...this.have].filter(([k, s]) => k[0] === 'i' && !this.pinned.has(k) && now - s.used > 45).sort((a, b) => a[1].used - b[1].used)) { if (this.bytes < LIMIT * 0.8) break; this.have.delete(k); this.bytes -= s.bytes; } }
+  /** Keep these for good: rewards must never be late. */
+  pin(keys: Iterable<string>): void { this.pinned = new Set(keys); this.want(this.pinned); }
   /** Ask for sounds that will be needed soon. */
   want(keys: Iterable<string>): void { for (const k of keys) { if (this.have.has(k) || this.asked.has(k)) continue; if (this.worker) { this.asked.add(k); this.worker.postMessage({ key: k, sr: this.ctx.sampleRate }); } else if (!this.queue.includes(k)) this.queue.push(k); } }
   has(k: string): boolean { return this.have.has(k); }

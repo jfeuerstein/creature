@@ -62,9 +62,9 @@ note: By her cabin door hangs a brass coat hook. Everything else aboard has a ti
 <
 marguerite [flat]: You've been in a hallway, I expect. Down where it's wet. Did you count them?
 marguerite: Ten. I was going to be eleven. Hobb had put a cross on the wall.
-marguerite: I said, next week. I'll bring my trunk. I'd sold the bed off this boat.
+marguerite: I said, next Wednesday. I'll bring my trunk. I'd sold the bed off this boat.
 marguerite [shut]: ...
-marguerite [flat]: I came round the point the next week, and there wasn't a street.
+marguerite [flat]: I came round the point next Wednesday, and there wasn't a street.
 marguerite: They were all up the hill, building. Ines came down to ask me if I'd eaten.
 marguerite [flat]: So I tie up with a slipknot. It saves a minute, each end.
 
@@ -131,10 +131,10 @@ note: When the green boat goes out on the tide it's still hanging there. It is h
 ~ marguerite | market summer | Mackerel are in from here to Port Lorne. You can't give one away. I've tried.
 ~ marguerite | market autumn | Good storms, good stock. The sea's been through somebody's attic.
 ~ marguerite | market winter | Lamp oil's up. Everyone's sitting up late, all down the coast, thinking.
-~ marguerite | market new | You've met something new. It's in the way you put your bag down. Out with it. No charge.
+~ marguerite | market new | There's something new in that bucket. You're carrying it like eggs. Out with it. No charge.
 ~ marguerite | market pot | I sold one of your pots at Little Hythe. She asked who made it. I said, it's extra to know.
 ~ marguerite | market pot | Your pots go first now. I hide one under the counter. I don't know why. It's bad business.
-~ marguerite | market away | There you are. I kept something back for you. No, it isn't cheaper. It's kept.
+~ marguerite | market away | I was told you'd gone off somewhere. I kept a thing back for you. No, it isn't cheaper. It's kept.
 ~ marguerite | market after 3 | I looked at the Tide House again. I've put it up. I shan't say how far, you'd raise the rent.
 ~ marguerite | market after 5 | A deckhand sent me a customer. "Tell her two glass," she said. To strangers! It's ruin.
 ~ marguerite | market after 6 | I'm in no rush. I've left a scarf somewhere, and I ought to go and see that it's all right.

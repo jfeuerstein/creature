@@ -41,7 +41,7 @@ export class Effects {
   constructor(private e: Engine, private r: Rand) {}
   /** Have the everyday sounds ready before the first touch. */
   warm(): void { const k: string[] = []; for (const [n, [v]] of Object.entries(FOLEY)) for (let i = 0; i < (n === 'thunder' || n === 'foghorn' ? 1 : v); i++) k.push(`s/${n}/${i}`); k.sort((a, b) => +/thunder|foghorn|gull|machine|kiln|pan/.test(a) - +/thunder|foghorn|gull|machine|kiln|pan/.test(b)); this.e.bank.want(k); this.e.bank.want(['reel', 'drag', 'spin', 'lift'].map((x) => 'l/' + x)); this.keys(); }
-  keys(): void { if (this.warmed === this.e.key) return; this.warmed = this.e.key; const s = new Set<string>(['i/bell/55']); for (const f of Object.values(PHRASES)) for (let n = 0; n < 9; n++) for (const [, i, m] of f(n)) s.add(`i/${i}/${root(i, m + (MIX[i].pitched ? this.e.key : 0))}`); this.e.bank.want(s); }
+  keys(): void { if (this.warmed === this.e.key) return; this.warmed = this.e.key; const s = new Set<string>(['i/bell/55']); for (const f of Object.values(PHRASES)) for (let n = 0; n < 9; n++) for (const [, i, m] of f(n)) s.add(`i/${i}/${root(i, m + (MIX[i].pitched ? this.e.key : 0))}`); this.e.bank.pin(s); }
   private strip(i: Inst): GainNode { let s = this.strips.get(i); if (!s) { s = this.e.strip(i, this.e.sfx, this.e.sfxRoom, 1.6); this.strips.set(i, s); } return s; }
   private phrase(name: string, n: number, g: number, bend: number): void { const t = this.e.now + 0.012, k = db(LOUD[name] ?? 0) * g; for (const [at, inst, m, v, d] of PHRASES[name](n)) this.e.note(inst, m + (MIX[inst].pitched ? this.e.key : 0), clamp(v * (1 + (this.r() - 0.5) * 0.08) * k, 0.02, 1.3), t + at + this.r() * 0.006, d, this.strip(inst), 5, bend); }
   play(name: Sfx, o: { pitch?: number; gain?: number; pan?: number } = {}): void {
@@ -55,7 +55,7 @@ export class Effects {
     const a = clamp(amount || 0, 0, 1), e = this.e, t = e.now; let h = this.holds.get(name);
     if (!h) { if (a <= 0) return; const c = e.ctx, b = e.bank.get('l/' + name)!, src = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(), s = c.createGain(); src.buffer = b.buf; src.loop = true; f.type = 'lowpass'; f.Q.value = name === 'lift' ? 2.2 : 0.7; g.gain.value = 0; s.gain.value = 0.12; src.connect(f); f.connect(g); g.connect(e.sfx); g.connect(s); s.connect(e.sfxRoom); src.start(t, this.r() * 0.8); src.onended = () => { for (const n of [src, f, g, s]) n.disconnect(); }; h = { src, f, g, amt: -1, at: -1, idle: 0 }; this.holds.set(name, h); }
     if (Math.abs(a - h.amt) < 0.012 && !(a === 0 && h.amt > 0)) return; if (t - h.at < 0.03 && a > 0 && h.at > 0) return; h.amt = a; h.at = t;
-    const [r0, r1, f0, f1, g0, g1] = { reel: [0.55, 1.25, 2600, 9000, -13, -7], drag: [0.72, 0.55, 700, 4200, -19, -6], spin: [0.62, 0.75, 700, 4200, -18, -9], lift: [0.62, 1.05, 480, 3000, -17, -6] }[name];
+    const [r0, r1, f0, f1, g0, g1] = { reel: [0.55, 1.25, 2600, 9000, -14, -9], drag: [0.72, 0.55, 700, 4200, -19, -7], spin: [0.62, 0.75, 700, 4200, -17, -8], lift: [0.62, 1.05, 480, 3000, -19, -9] }[name];
     h.src.playbackRate.setTargetAtTime(r0 + r1 * a, t, 0.05); h.f.frequency.setTargetAtTime(f0 * Math.pow(f1 / f0, a), t, 0.05); h.g.gain.setTargetAtTime(a > 0 ? db(g0 + (g1 - g0) * Math.sqrt(a)) : 0, t, a > 0 ? 0.035 : 0.05);
     if (a === 0) { h.src.stop(t + 0.5); this.holds.delete(name); }
   }
