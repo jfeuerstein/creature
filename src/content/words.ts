@@ -16,6 +16,11 @@ const hm = Object.values(import.meta.glob('./hometext.ts', { eager: true }))[0] 
 const dp = Object.values(import.meta.glob('./deeptext.ts', { eager: true }))[0] as Partial<{ DOWN: string[]; UPS: string[]; PASSING: string[]; THINGS: Record<string, { do: string; say: string[] }>; LIT: string[]; SHUT: string[]; TRUNK: { find: string[]; send: string[]; morning: string[] }; CALLS: { t: string; who: string }[]; TRAILS: { sign: string; end: string }[] }> ?? {};
 /** what is said in the old street, under the water */
 export const DEEP = dp;
+const lt = Object.values(import.meta.glob('./late.ts', { eager: true }))[0] as Partial<LateWords> ?? {}; const dy = Object.values(import.meta.glob('./daily.ts', { eager: true }))[0] as Partial<DailyWords> ?? {};
+export interface LateWords { SLIP: { offer: string[]; way: Record<string, { ask: string; where: string; w: string }>; take: string[]; found: string[]; page: string[]; marks: Record<number, string> }; HOMES: { leave: Record<number, string>; put: string[]; nobody: string[]; said: { n: number; who: string; t: string }[] }; TENANT: Record<string, { in: string; later: [string, string, string]; card: string }>; WINDOW: { want: Record<string, { c: string; ask: string; thanks: string }>; hobb: string[]; night: string[]; marks: Record<number, { who: string; t: string }> } }
+export interface DailyWords { PAST: { k: string; t: string }[]; CLEAN: string[]; DAWN: Record<string, string[]>; DISHES: { id: string; name: string; does: string; line: string }[]; PARCEL2: Record<string, string> }
+/** what is said in the second half of the year, and on ordinary days */
+export const LATE = lt, DAILY = dy;
 export const HOME = { ...hm, TRUNK: dp.TRUNK };
 export const WORDS = {
   piece: (id: string): [string, string] => hm.PIECE_TEXT?.[id] ?? [id.replace(/^(wall|panel|rug|chair|lamp|corn|curt|hang|sill)/, '').replace(/([A-Z])/g, ' $1').trim(), ''],

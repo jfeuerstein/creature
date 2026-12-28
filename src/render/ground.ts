@@ -1,7 +1,7 @@
 // Ground, sea and pools: shaders that share the height map, so foam and wet sand sit exactly on the tide line.
 import * as T from 'three';
 import map from '../content/map.json'; import hm from '../content/heights.json';
-import { LEAFY, U } from './clay';
+import { LEAFY, U, litOver } from './clay';
 const raw = Uint8Array.from(atob(hm.h), (c) => c.charCodeAt(0)); const H = new Int16Array(raw.buffer); const { nx, nz } = hm; const { x0, z0, x1, z1, step } = map;
 export function height(x: number, z: number) { const fx = Math.min(nx - 1.001, Math.max(0, (x - x0) / step)), fz = Math.min(nz - 1.001, Math.max(0, (z - z0) / step)); const i = fx | 0, j = fz | 0, u = fx - i, v = fz - j; const a = H[j * nx + i], b = H[j * nx + i + 1], c = H[(j + 1) * nx + i], d = H[(j + 1) * nx + i + 1]; return ((a * (1 - u) + b * u) * (1 - v) + (c * (1 - u) + d * u) * v) / 500; }
 let tex: T.DataTexture;
@@ -37,8 +37,9 @@ float drift(vec2 p){ p+=.5*vec2(vn(p*.6+7.),vn(p*.6+19.)); return vn(p*.36)*.6+v
 { vec3 sunV=normalize((viewMatrix*vec4(uSun,0.)).xyz); float nl=dot(normal,sunV); float wr=smoothstep(-.5,.15,nl)*(1.-smoothstep(.05,.6,nl)); outgoingLight+=pow(max(diffuseColor.rgb,vec3(1e-4)),vec3(.72))*vec3(1.,.5,.34)*uSunCol*wr*.09;
   float dp=clamp((uWaterY-vWP.y)*.9,0.,1.); if(dp>0.){ vec2 q=vWP.xz*.42; float t=uTime*.35; float c=abs(texture2D(uClay,q*.55+vec2(t*.05,t*.03)).z-texture2D(uClay,q*.5-vec2(t*.04,-t*.05)).z); float ca=smoothstep(.10,.0,c)*(1.-dp)*.5; outgoingLight=mix(outgoingLight,outgoingLight*vec3(.34,.90,1.12),dp*.85)+ca*uSunCol*.35*dp*4.*(1.-dp); } }
 #include <opaque_fragment>`);
+    litOver(s as any, 'ov*(diffuseColor.rgb*1.7+.10)');
   };
-  m.customProgramCacheKey = () => 'ground6'; return m;
+  m.customProgramCacheKey = () => 'ground7'; return m;
 }
 
 /** The sea: poured resin with a foam lip that moves in steps, like replacement pieces. */
@@ -73,8 +74,9 @@ float bed(vec2 p){ return (bed0(p+vec2(.42,.2))+bed0(p+vec2(-.2,.42))+bed0(p+vec
  diffuseColor.rgb=col; diffuseColor.a=mix(mix(.38,.93,smoothstep(.02,1.3,dep)),.98,foamA)*edge; if(edge<1.){ float sh2=lee*.34*(1.-edge); diffuseColor.rgb=mix(vec3(.16,.10,.07),diffuseColor.rgb,edge/(edge+sh2+1e-4)); diffuseColor.a=max(diffuseColor.a,sh2); }`)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=mix(mix(.16,.34,uNight),.85,foamA);')
       .replace('#include <normal_fragment_maps>', `{ vec2 a=texture2D(uClay,vWP.xz*.11+vec2(uT*.012,uT*.02)).xy*2.-1., b=texture2D(uClay,vWP.zx*.19-vec2(uT*.018,uT*.01)).xy*2.-1.; vec3 bn=normalize(vec3((a.x+b.y)*(.55+uStorm*.5),1.,(a.y+b.x)*(.55+uStorm*.5))+vec3(0.,foamA*1.2,0.)); normal=normalize((viewMatrix*vec4(bn,0.)).xyz); }`);
+    litOver(s as any, 'ov*.42');
   };
-  m.customProgramCacheKey = () => 'sea7'; const o = new T.Mesh(g, m); o.renderOrder = 3; o.receiveShadow = false; o.position.z = 24; o.frustumCulled = false; return o;
+  m.customProgramCacheKey = () => 'sea8'; const o = new T.Mesh(g, m); o.renderOrder = 3; o.receiveShadow = false; o.position.z = 24; o.frustumCulled = false; return o;
 }
 
 /** still water in a rock pool */

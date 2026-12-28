@@ -1,7 +1,7 @@
 // What keeps a year going once the first shore is known: Hobb's order book, Dr. Quill's question of the week, postcards that want pots,
 // ordinary days on the old street, and the twelve dates the village keeps. All of it waits for the player, and none of it runs out of time.
 import { FIRST_WEAR } from '../content/wear'; import { BOOK, CREATURE, CREATURES } from '../content/creatures'; import { ALL_FINDS, FINDS, GLAZES, ING, glazeKey, type Ing } from '../content/goods'; import { ORDERS } from '../content/more'; import { PADS, PAINTS, PAINT_GLASS, STAND_GLASS, WORK_GLASS } from '../content/works';
-import { dateOf } from './cal'; import { Rng, hash } from './rng'; import { blankHome } from './home'; import { GIANT, bandsToday, doorToday, earn, here, homePots, person, potPrice, unshelf, type Loot, type Pot, type Save } from './state'; import { canAppear, inSeason, zoneOpen } from './plan';
+import { dateOf } from './cal'; import { Rng, hash } from './rng'; import { blankHome } from './home'; import { GIANT, bandsToday, doorToday, earn, here, homePots, person, potPrice, unshelf, type Loot, type Pot, type Save } from './state'; import { canAppear, inSeason, zoneOpen } from './plan'; import { roomCall } from './late';
 
 export interface Study { id: string; day: number; small: number; large: number; calm: number }
 export interface Asked { i: number; glaze: string; day: number }
@@ -52,9 +52,10 @@ export const SHAPES = ['dish', 'bowl', 'cup', 'jar', 'vase', 'bottle'] as const;
 
 // ------------------------------------------------------------ the old street again
 /** A room already opened, on a very low tide with nothing new to open. Rooms not yet seen on an ordinary day come first. */
-export function roomToday(s: Save): number { if (s.today.room || s.tide !== 'day' || !s.doors || bandsToday(s) < 7 || doorToday(s) || s.today.door) return 0; return nextRoom(s); }
-export function nextRoom(s: Save) { let b = 0, k = 1e9; for (let n = 1; n <= s.doors; n++) { const v = s.rooms[n] ?? -1e6 + n; if (n === s.doors && s.doors > 1 && s.day - s.doorDay < 5) continue; if (v < k) { k = v; b = n; } } return b || 1; }
-export function backIn(s: Save, n: number): { first: boolean; loot: Loot[] } { const first = !s.rooms[n]; s.rooms[n] = s.day; s.today.room = true; if (first) s.today.news.push('room:' + n); const r = new Rng(hash(s.seed, 'room', s.day)); const fresh = ALL_FINDS.filter((f) => !s.finds[f] && !s.gave[f] && FINDS.street.includes(f)); const rare = [...ING].reverse().find((g) => s.ing[g] !== undefined) ?? 'ash'; const loot: Loot[] = [{ k: 'glass', id: 'glass', n: r.int(18, 34) }, { k: 'ing', id: rare, n: 2 }]; if (fresh.length && r.chance(.6)) loot.push({ k: 'find', id: r.pick(fresh), n: 1 }); return { first, loot }; }
+export function roomToday(s: Save): number { if ((s.today.roomsIn?.length ?? 0) >= 3 || s.tide !== 'day' || !s.doors || bandsToday(s) < 7 || doorToday(s) || s.today.door) return 0; const n = nextRoom(s), v = roomCall(s, n); return v < 0 || (s.today.roomsIn?.length && v < 40) ? 0 : n; }
+export function nextRoom(s: Save) { let b = 0, k = -2; for (let n = 1; n <= s.doors; n++) { if (n === s.doors && s.doors > 1 && s.day - s.doorDay < 5) continue; const v = roomCall(s, n); if (v > k) { k = v; b = n; } } return b || 1; }
+export const streetFinds = () => FINDS.street;
+export function backIn(s: Save, n: number): { first: boolean; loot: Loot[] } { const first = !s.rooms[n]; s.rooms[n] = s.day; s.today.room = true; (s.today.roomsIn ??= []).push(n); if (first) s.today.news.push('room:' + n); const r = new Rng(hash(s.seed, 'room', s.day)); const fresh = ALL_FINDS.filter((f) => !s.finds[f] && !s.gave[f] && FINDS.street.includes(f)); const rare = [...ING].reverse().find((g) => s.ing[g] !== undefined) ?? 'ash'; const loot: Loot[] = [{ k: 'glass', id: 'glass', n: r.int(18, 34) }, { k: 'ing', id: rare, n: 2 }]; if (fresh.length && r.chance(.6)) loot.push({ k: 'find', id: r.pick(fresh), n: 1 }); return { first, loot }; }
 
 // ------------------------------------------------------------ twelve dates
 export interface Occ { id: string; m: number; d: number; keep: string; at: [number, number]; lead: string; night?: boolean; low?: boolean }
@@ -71,7 +72,7 @@ export function keepDate(s: Save, o: Occ) { const again = !!s.occ[o.id]; s.occ[o
 
 // ------------------------------------------------------------ each morning
 /** old saves learn about new things */
-export function mend(s: Save) { s.wrote ??= {}; s.pals ??= {}; s.recent ??= []; s.works ??= []; s.pads ??= {}; s.paint ??= {}; s.stands ??= []; s.page ??= null; s.study ??= null; s.plates ??= {}; s.orders ??= []; s.sent ??= {}; s.reply ??= []; s.marks ??= {}; s.rooms ??= {}; s.sights ??= {}; s.occ ??= {}; s.jokes ??= []; s.wear ??= []; s.on ??= { ...FIRST_WEAR }; s.hung ??= []; s.rail ??= null; s.odd ??= {}; s.sea ??= {}; s.home ??= blankHome(); for (let i = 1; i <= s.doors; i++) s.flags['plate:' + i] ??= s.day || 1; if (!Object.keys(s.marks).length) for (const p of s.pots) s.marks[p.glaze + ':' + p.shape] = p.day; return s; }
+export function mend(s: Save) { s.slip ??= null; s.leaves ??= []; s.homes ??= {}; s.panes ??= {}; s.wrote ??= {}; s.pals ??= {}; s.recent ??= []; s.works ??= []; s.pads ??= {}; s.paint ??= {}; s.stands ??= []; s.page ??= null; s.study ??= null; s.plates ??= {}; s.orders ??= []; s.sent ??= {}; s.reply ??= []; s.marks ??= {}; s.rooms ??= {}; s.sights ??= {}; s.occ ??= {}; s.jokes ??= []; s.wear ??= []; s.on ??= { ...FIRST_WEAR }; s.hung ??= []; s.rail ??= null; s.odd ??= {}; s.sea ??= {}; s.home ??= blankHome(); for (let i = 1; i <= s.doors; i++) s.flags['plate:' + i] ??= s.day || 1; if (!Object.keys(s.marks).length) for (const p of s.pots) s.marks[p.glaze + ':' + p.shape] = p.day; return s; }
 export interface News { page: boolean; study: boolean; order: number | null; reply: number[] }
 export function weekly(s: Save, gap: number): News {
   const n: News = { page: false, study: false, order: null, reply: s.reply.splice(0) }; const past = (w: number) => Array.from({ length: Math.min(gap, 7) }, (_, i) => s.day - i).some((d) => dateOf(d).w === w);

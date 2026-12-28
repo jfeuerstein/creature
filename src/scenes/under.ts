@@ -1,5 +1,5 @@
 // The walk: down in the bell, a brass helmet, a lantern, a hose, and the street the sea took. Houses you have been inside have a light in them.
-import * as T from 'three';
+import { creatureAct } from '../render/puppet'; import * as T from 'three';
 import { Actor, has, sweep } from '../render/models'; import { clayMaterial, U } from '../render/clay'; import { Puppet } from '../render/puppet'; import { G } from '../render/ground'; import { housePlate } from '../render/odd'; import { dressKeeper } from './dress';
 import * as D from '../sim/deep'; import * as H from '../sim/home'; import * as Run from '../sim/long'; import * as Sim from '../sim/state'; import { DEEP, HOME } from '../content/words'; import { PIECE } from '../content/home'; import { FEEL } from '../feel'; import { ICON } from '../ui/icons'; import { h } from '../ui/ui'; import { Rng, hash } from '../sim/rng'; import type { Game, Mode } from '../game';
 const V = T.Vector3; const clamp = (x: number, a: number, b: number) => Math.max(a, Math.min(b, x)), ease = (t: number) => t * t * (3 - 2 * t);
@@ -33,15 +33,15 @@ export class Under implements Mode {
     const im = new T.InstancedMesh(cob, MATS.floor, ms.length); ms.forEach((m2, i) => { im.setMatrixAt(i, m2); im.setColorAt(i, cl[i]); }); im.receiveShadow = true; im.frustumCulled = false; this.scene.add(im);
   }
   private street() {
-    this.town.clear(); this.lits = []; this.things = this.things.filter((q) => !/^(door|room|h\d+)$/.test(q.id)); const s = this.g.save, first = this.doors < 0; this.doors = s.doors; this.far = this.far.filter((q) => !q.o.userData.town); const keep = (o: T.Object3D, z: number) => { o.userData.town = 1; this.town.add(o); this.far.push({ o, z }); }, put = (n: string, x: number, z: number, rot = 0, k = 1, sink = 0) => { const o = this.put(n, x, z, rot, k, sink); if (o) { o.userData.town = 1; this.town.add(o); } return o; }; const rm = Run.nextRoom(s), door = Sim.doorToday(s), r = new Rng(7);
+    this.town.clear(); this.lits = []; this.out = []; this.things = this.things.filter((q) => !/^(door|room\d+|h\d+)$/.test(q.id)); const s = this.g.save, first = this.doors < 0; this.doors = s.doors; this.far = this.far.filter((q) => !q.o.userData.town); const keep = (o: T.Object3D, z: number) => { o.userData.town = 1; this.town.add(o); this.far.push({ o, z }); }, put = (n: string, x: number, z: number, rot = 0, k = 1, sink = 0) => { const o = this.put(n, x, z, rot, k, sink); if (o) { o.userData.town = 1; this.town.add(o); } return o; }; const door = Sim.doorToday(s), r = new Rng(7);
     for (let n = 1; n <= 24; n++) {
       const [x, z, rot] = D.house(n), a = put(['archA', 'archB', 'archC'][(n * 5 + (n >> 2)) % 3], x, z, rot, 1.32, .25); if (a && n % 4 > 1) a.scale.x *= -1; if (first) for (const u of [-1.2, 0, 1.2]) this.solids.push({ x: x + u * Math.cos(rot), z: z - .2 - u * Math.sin(rot), r: .85 });
       const open = n <= s.doors, nx = Math.sin(rot), nz = Math.cos(rot), y = floor(x, z); const hole = new T.Mesh(new T.PlaneGeometry(1.7, 2.7), open ? GLOW : DARK); hole.position.set(x - nx * .42, y + 1.15, z - nz * .42); hole.rotation.y = rot; keep(hole, z);
       const pl = s.flags['plate:' + n] || open ? housePlate(n) : null; if (pl) { pl.position.set(x + nx * .72 + nz * 1.18, y + 2.05, z + nz * .72 - nx * 1.18); pl.rotation.y = rot; pl.scale.setScalar(.75); keep(pl, z); }
-      if (open) { this.lits.push(new V(x + nx * .7, y + 1.4, z + nz * .7)); const l = put('lantern', x + nx * 1.25 - nz * .75, z + nz * 1.25 + nx * .75, r.range(0, 6), .8); if (l) l.position.y += .02; } else { const k = put('siltHeap', x + nx * 1.0, z + nz * 1.0, r.range(0, 6), 1.05, .06); void k; }
+      if (open) { this.lits.push(new V(x + nx * .7, y + 1.4, z + nz * .7)); const l = put('lantern', x + nx * 1.25 - nz * .75, z + nz * 1.25 + nx * .75, r.range(0, 6), .8); if (l) l.position.y += .02; const hm = s.homes[n]; if (hm?.who && hm.saw) { const mt = put('seaMat', x + nx * 1.15, z + nz * 1.15, rot, 1); if (mt) mt.position.y += .03; const la = put('homeLamp', x + nx * .5 - nz * 1.05, z + nz * .5 + nx * 1.05, rot, 1.1); if (la) la.position.y += 1.55; if ((hash(s.day, n, 'out') % 3) === 0 && has(hm.who)) { const w = new Actor(hm.who), b = new T.Box3().setFromObject(w).getSize(new V()); w.scale.setScalar(.62 / Math.max(b.x, b.y, b.z, .01)); w.position.set(x + nx * 1.2, y + .09, z + nz * 1.2); w.rotation.y = rot + .3; keep(w, z); this.out.push(w); } } } else { const k = put('siltHeap', x + nx * 1.0, z + nz * 1.0, r.range(0, 6), 1.05, .06); void k; }
       const tx = x + nx * 1.55, tz = z + nz * 1.55; const lit = DEEP.LIT?.[n - 1], shut = pick(DEEP.SHUT, n * 5 + s.day);
       if (door && n === s.doors + 1) this.things.push({ id: 'door', x: tx, z: tz, r: 1.7, y: 2.6, label: 'Clear the doorway', icon: 'door', mark: 'story', act: () => this.leaveTo(() => void this.g.doorway()) });
-      else if (open && n === rm && !s.today.room && !s.today.door) this.things.push({ id: 'room', x: tx, z: tz, r: 1.6, y: 2.6, label: 'Go back in', icon: 'door', mark: 'talk', act: () => this.leaveTo(() => void this.g.long.room(n)) });
+      else if (open && !(!s.rooms[n] && (s.today.room || s.today.door)) && !(s.today.roomsIn ?? []).includes(n) && !(n === s.doors && s.day === s.doorDay)) { const q = this.g.late.door(n); this.things.push({ id: 'room' + n, x: tx, z: tz, r: 1.6, y: 2.6, label: q.label, icon: 'door', mark: q.mark ?? undefined, act: () => this.leaveTo(() => void this.g.late.room(n)) }); }
       else this.things.push({ id: 'h' + n, x: tx, z: tz, r: 1.35, y: 2.4, label: open ? 'Look in' : 'Look at the door', icon: 'eye', act: () => void this.line(open ? lit ?? 'There is a light in it now.' : shut ?? 'Shut. The silt is up to the latch.') });
     }
   }
@@ -62,7 +62,7 @@ export class Under implements Mode {
   // ---------------------------------------------------------------- coming and going
   enter() {
     const g = this.g; g.stage.addLights(this.scene); g.ui.play.innerHTML = ''; g.ui.play.append(h('button', 'leave clay', ICON.back + '<span>Go up</span>', () => { if (!this.locked) void this.rise(); })); g.ui.showHud(true); g.ui.hud.classList.add('deep');
-    if (this.doors !== g.save.doors || this.things.some((q) => q.id === 'room') && g.save.today.room) this.street(); if (!this.t) void this.land(); else this.locked = false; // back from looking at somebody
+    if (this.doors !== g.save.doors || this.been !== this.calls()) this.street(); this.been = this.calls(); if (!this.t) void this.land(); else this.locked = false; // back from looking at somebody
     this.things = this.things.filter((q) => !(q.once && g.save.today.done.includes(q.id)));
   }
   exit() { this.g.ui.play.innerHTML = ''; this.g.ui.hud.classList.remove('deep'); this.g.ui.marks([]); this.g.ui.prompt(null); this.g.ui.stick(null); }
@@ -77,6 +77,7 @@ export class Under implements Mode {
     const s = g.save; s.today.news.push('walk'); g.stamp('water'); const u = pick(DEEP.UPS, s.flags.dives ?? 0); await g.go(g.shore, () => { g.shore.jetty = false; g.shore.pos.set(12.2, 0, -1.9); g.shore.face = Math.PI; }); this.dispose(); if (u) g.ui.toast(u); g.touchSave(); g.back = null;
   }
   /** through a doorway, and afterwards back out into the street */
+  private out: Actor[] = []; private been = 0; private calls() { const s = this.g.save; return (s.today.roomsIn?.length ?? 0) * 100 + Object.keys(s.homes).length; }
   private leaveTo(f: () => void) { this.g.back = this; this.bubs.puff(this.pos.clone().setY(this.pos.y + .4), 12, 1); f(); }
   private async line(t: string) { this.locked = true; await this.g.ui.say(null, t); this.locked = false; this.nextSay = this.t + 14; }
   /** the way home, and a warm place to sit first */
@@ -115,6 +116,7 @@ export class Under implements Mode {
     // light: the lantern, and the three nearest houses with somebody's light in them
     const f = 1 + Math.sin(Math.floor(t * 12) * 1.7) * .05; this.lamp.position.set(p.x + Math.sin(a.rotation.y + .7) * .75, a.position.y + 1.25, p.z + Math.cos(a.rotation.y + .7) * .75); this.lamp.intensity = 30 * f; const near = [...this.lits].sort((q, r) => Math.abs(q.z - p.z) - Math.abs(r.z - p.z)); this.pools.forEach((l, i) => { const q = near[i]; if (q) { l.position.copy(q); l.intensity = 13 * (1 + Math.sin(tw * 7 + i * 2) * .06); } else l.intensity = 0; });
     this.hose.follow(new V(p.x - Math.sin(a.rotation.y) * .35, a.position.y + 1.55, p.z - Math.cos(a.rotation.y) * .35), t); this.bubs.update(dt, t); if (Math.floor(t / 2.7) !== Math.floor((t - dt) / 2.7) && this.hero.a.visible) this.bubs.puff(new V(p.x, a.position.y + 1.75, p.z), 4, .25);
+    for (const o of this.out) if (Math.abs(o.position.z - p.z) < 16) creatureAct(o, this.t + o.position.x, {});
     for (const q of this.sway) if (Math.abs(q.o.position.z - p.z) < 20) { q.o.rotation.z = Math.sin(tw * .7 + q.p) * q.k; q.o.rotation.x = Math.cos(tw * .53 + q.p) * q.k * .7; } for (const q of this.far) { const z = q.z - p.z; q.o.visible = z > -34 && z < 9.5; } for (const q of this.shoals) q.update(dt, tw, p, (s) => { g.sfx('sweep', { gain: .35 * s, pitch: 1.5 }); });
     { const q = this.motes.geometry.attributes.position as T.BufferAttribute, B = [7, 5, 12]; for (let i = 0; i < q.count; i++) { let x = q.getX(i) + dt * (.10 + .05 * Math.sin(i)), y = q.getY(i) - dt * .09, z = q.getZ(i) + dt * .03; const wr = (v: number, c: number, r: number) => v < c - r ? v + r * 2 : v > c + r ? v - r * 2 : v; x = wr(x, p.x, B[0]); y = y < 0 ? y + B[1] : y; z = wr(z, p.z - 3, B[2]); q.setXYZ(i, x, y, z); } q.needsUpdate = true; } this.rays.forEach((m, i) => { m.position.x = p.x + (i - 2) * 2.8 + Math.sin(t * .12 + i) * .8; m.position.z = p.z - 3 - i * 1.7; (m.material as T.ShaderMaterial).uniforms.t.value = t; });
     // what is about

@@ -1,5 +1,5 @@
 // What the sea brings today. A plan is fixed when the day starts and depends only on the save at that moment.
-import { CREATURES, CREATURE, kindOf, type Creature, type Verb } from '../content/creatures';
+import { slipComes } from './late'; import { CREATURES, CREATURE, kindOf, type Creature, type Verb } from '../content/creatures';
 import { ALL_FINDS, FINDS, ING, ING_DAY } from '../content/goods';
 import map from '../content/map.json';
 import { season, sky, dateOf } from './cal';
@@ -12,6 +12,8 @@ export interface Shadow { id: string; c: string; mm: number; junk?: Loot; odd?: 
 export interface Plan { spots: Spot[]; bundles: Bundle[]; glass: { x: number; z: number; c: number }[]; shadows: Shadow[]; boat: Shadow[]; dive: Spot[]; favors: string[]; special: string; storm: boolean; market: { k: string; id: string; cost: number; n: number }[]; sight?: SightSpot | null }
 export const SLOTS = map.slots as { id: string; zone: number; x: number; z: number; t: 'pool' | 'sand' | 'run' }[];
 const FITS: Record<string, Verb[]> = { pool: ['lift', 'coax', 'sweep'], sand: ['dig', 'follow'], run: ['sweep', 'follow'] };
+/** farther than a small boat likes to go */
+const OUT_THERE = new Set(['baskingShark', 'compassJellyfish', 'seaSparkle', 'harborPorpoise']);
 const MOODS = ['bold', 'shy', 'hungry', 'sleepy', 'cross'] as const;
 
 export function zoneOpen(s: Save, z: string) {
@@ -38,7 +40,7 @@ export const partsBy = (d: number) => (d < 30 ? 15 * Math.pow(d / 30, .85) : Mat
 export function makePlan(s: Save, tide: 'day' | 'night'): Plan {
   const r = new Rng(hash(s.seed, s.day, tide)); const w = s.days === 1 ? 'clear' : sky(s, s.day); const storm = w === 'storm' || (s.days > 2 && sky(s, s.day - 1) === 'storm');
   const bands = tide === 'night' ? Math.max(2, bandsOn(s) - 1) : bandsOn(s);
-  const open = SLOTS.filter((x) => x.zone <= bands && zoneOpen(s, String(x.zone))); const goal = Math.min(open.length, tide === 'night' ? 4 : 5 + (bands >= 5 ? 1 : 0) + (bands >= 7 ? 1 : 0)); const spots: Spot[] = []; const used = new Set<string>(); const verbs: Record<string, number> = {}, ways: Record<string, number> = {};
+  const open = SLOTS.filter((x) => x.zone <= bands && zoneOpen(s, String(x.zone))); const goal = Math.min(open.length, tide === 'night' ? (s.ups.includes('lantern') ? 5 : 4) : 5 + (bands >= 5 ? 1 : 0) + (bands >= 7 ? 1 : 0)); const spots: Spot[] = []; const used = new Set<string>(); const verbs: Record<string, number> = {}, ways: Record<string, number> = {};
   const pool = CREATURES.filter((c) => c.zone !== 'Q' && c.zone !== 'B' && canAppear(s, c, tide)); const dark = pool.filter((c) => c.need === 'dark');
   const place = (c: Creature | undefined, slot?: (typeof SLOTS)[number]) => {
     if (!c) return false; const ok = open.filter((x) => String(x.zone) === c.zone && FITS[x.t].includes(c.verb) && !spots.some((q) => q.slot === x.id)); const at = slot ?? (ok.length ? r.pick(ok) : undefined); if (!at) return false; used.add(c.id); verbs[c.verb] = (verbs[c.verb] ?? 0) + 1; ways[kindOf(c.id)] = (ways[kindOf(c.id)] ?? 0) + 1;
@@ -50,12 +52,14 @@ export function makePlan(s: Save, tide: 'day' | 'night'): Plan {
     p('shoreCrab', 'u2'); p('commonCockle', 'r2'); if (S === 'W') { p('cushionStar', 'u3'); p('acornBarnacle', 'w1'); p('razorClam', 'r3'); } else { p('rockGoby', 'u3'); p('glassPrawn', 'u1'); p('razorClam', 'r3'); }
   } else {
     const pal = palToday(s, pool.filter((c) => (tide === 'night' ? c.need === 'dark' : true)).map((c) => c.id), tide); if (pal && place(CREATURE[pal])) spots[spots.length - 1].pal = palKind(s, pal);
-    if (tide === 'night') for (const c of r.shuffle(dark.filter((c) => !used.has(c.id))).slice(0, 2)) place(c);
+    if (tide === 'night') for (const c of r.shuffle(dark.filter((c) => !used.has(c.id))).slice(0, s.ups.includes('lantern') ? 3 : 2)) place(c);
     // no two mornings alike, and no morning the same thing five times: a touch or a temper already on today's shore counts against a third
     const cap = tide === 'night' ? 1 : s.days > 24 ? 99 : s.days <= 3 ? 3 : 2; let news = 0; // first meetings are rationed, so the second week has some too
     const like = (c: Creature) => (used.has(c.id) ? 0 : want(s, c)) * (asked(s, c.id) ? 2 : 1) * (!s.cre[c.id] && news >= cap ? .02 : 1) * [1, .4, .03, .01][Math.min(3, verbs[c.verb] ?? 0)] * [1, .45, .06][Math.min(2, ways[kindOf(c.id)] ?? 0)] * (+c.zone >= bands - 1 ? 1.5 : 1);
     // Quill's animal every other day at least; and on a very low tide, two for the walk to the old street
     if (s.study && tide === 'day' && (s.cre[s.study.id]?.last ?? -9) < s.day - 1 && pool.some((c) => asked(s, c.id))) place(CREATURE[s.study.id]);
+    // what Dr. Quill asked for on her slip
+    { const q = slipComes(s, tide); if (q && pool.some((c) => c.id === q[0])) { const at = spots.find((x) => x.c === q[0]); if (at) { if (!at.pal) at.odd = q[1]; } else if (place(CREATURE[q[0]])) spots[spots.length - 1].odd = q[1]; } }
     if (bands >= 7) for (let i = 0; i < 2; i++) { const c = r.weighted(pool.filter((c) => c.zone === '7'), like); if (c) place(c); }
     const owed = tide === 'night' ? 0 : s.days <= 8 ? 2 : s.days <= 24 || pool.filter((c) => !s.cre[c.id]).length > 2 && s.day % 2 === 0 ? 1 : 0; let guard = 0; const fresh = pool.filter((c) => !s.cre[c.id]);
     while (spots.length < owed && guard++ < 40) { const c = r.weighted(fresh, like); if (!c) break; if (place(c)) news++; else used.add(c.id); }
@@ -78,7 +82,8 @@ export function makePlan(s: Save, tide: 'day' | 'night'): Plan {
   const glass = Array.from({ length: tide === 'night' ? 6 : 9 + r.int(0, 5) }, () => ({ x: r.range(-10, 7), z: r.range(2, Math.min(68, [0, 9, 20, 31, 41, 51, 61, 72][Math.min(bands, s.days < OPENS[4] ? 3 : s.days < OPENS[5] ? 4 : 7)] - 1)), c: r.weighted([0, 1, 2, 3, 4], (c) => [6, 5, 3, 1, .4][c])! }));
   // high water
   const fish = CREATURES.filter((c) => c.zone === 'Q' && canAppear(s, c, tide)); const shadows: Shadow[] = []; const fn = 5 + (r.chance(.4) ? 1 : 0); for (let i = 0; i < fn; i++) { const c = i === 0 && s.study && fish.some((c) => asked(s, c.id)) ? CREATURE[s.study.id] : r.weighted(fish, (c) => want(s, c) * (shadows.filter((q) => q.c === c.id).length ? .3 : 1)); if (!c) break; const junk = i === fn - 1 && r.chance(.5) ? ({ k: r.chance(.4) ? 'find' : 'glass', id: r.pick(FINDS.street), n: r.int(5, 12) } as Loot) : undefined; if (junk?.k === 'glass') junk.id = 'glass'; shadows.push({ id: `${tide[0]}f${i}`, c: c.id, mm: measure(s, c.id, r, 0), junk }); }
-  const far = CREATURES.filter((c) => c.zone === 'B' && canAppear(s, c, 'night')); const boat: Shadow[] = []; for (let i = 0; i < 2; i++) { const c = r.weighted(far, (c) => want(s, c) * (boat.some((q) => q.c === c.id) ? 0 : 1)); if (c) boat.push({ id: 'o' + i, c: c.id, mm: sizeOf(c.id, r) }); }
+  { const q = slipComes(s, tide); if (q && fish.some((c) => c.id === q[0]) && shadows.length) { const x = shadows.find((x) => x.c === q[0] && !x.junk) ?? shadows[Math.min(1, shadows.length - 1)]; x.c = q[0]; x.odd = q[1]; x.junk = undefined; x.mm = measure(s, q[0], r, 0); } }
+  const far = CREATURES.filter((c) => c.zone === 'B' && canAppear(s, c, 'night')); const boat: Shadow[] = []; for (let i = 0; i < 2; i++) { const c = r.weighted(far, (c) => want(s, c) * (OUT_THERE.has(c.id) && !s.ups.includes('slipway') ? .12 : 1) * (boat.some((q) => q.c === c.id) ? 0 : 1)); if (c) boat.push({ id: 'o' + i, c: c.id, mm: sizeOf(c.id, r) }); }
   oddities(s, shadows.filter((q) => !q.junk), tide, .3, IN_HAND); oddities(s, boat, tide, .45);
   const market: Plan['market'] = []; if (dateOf(s.day).w === 3) { for (const f of r.shuffle(newFinds.length > 4 ? newFinds : ALL_FINDS).slice(0, 2)) market.push({ k: 'find', id: f, cost: r.int(70, 140), n: 1 }); for (const g of r.shuffle(ING.filter((i) => s.days >= ING_DAY[i] - 14)).slice(0, 3)) market.push({ k: 'ing', id: g, cost: 8 + ING.indexOf(g) * 5, n: 2 }); if (part && s.days > 6 && r.chance(.4)) market.push({ k: 'part', id: part, cost: r.int(110, 190), n: 1 }); market.push({ k: 'bait', id: r.pick(['mussel', 'feather', 'bread']), cost: 6, n: 4 }); }
   return { spots, bundles, glass, shadows, boat, dive, favors: [], special: best?.c ?? '', storm, market, sight };
@@ -90,7 +95,7 @@ const IN_HAND: Odd[] = ['white', 'gold', 'blue', 'half', 'grown', 'rider', 'eggs
 /** Somebody you know, but not like this. One on nearly every shore once the first week is over, two on many later; what you have not seen comes first. */
 export function oddities(s: Save, l: { c: string; odd?: Odd; pal?: PalKind }[], tide: 'day' | 'night', p = 0, only?: Odd[]) {
   if (s.days < 6) return; const r = new Rng(hash(s.seed, s.day, tide, 'odd', p)), S = season(s.day), night = tide === 'night', seen = s.odd ?? {};
-  let n = p ? Number(s.days > 14 && r.chance(p)) : night ? Number(r.chance(.65)) : s.days < 9 ? Number(r.chance(.5)) : 1 + Number(s.days >= 28 && r.chance(.55)) + Number(s.days >= 90 && r.chance(.2)); const used = new Set<Odd>();
+  let n = p ? Number(s.days > 14 && r.chance(p)) : night ? Number(r.chance(.65)) + Number(s.ups.includes('lantern')) : s.days < 9 ? Number(r.chance(.5)) : 1 + Number(s.days >= 28 && r.chance(.55)) + Number(s.days >= 90 && r.chance(.2)); const used = new Set<Odd>();
   while (n-- > 0) { const c = l.filter((q) => !q.odd && !q.pal && s.cre[q.c]).flatMap((q) => oddsOf(q.c).filter((k) => !used.has(k) && (!only || only.includes(k)) && timely(q.c, k, S) && (!ODDS[k].night || night)).map((k) => ({ q, k }))); const x = r.weighted(c, ({ q, k }) => ODDS[k].w * (seen[`${q.c}:${k}`] ? .1 : 1) * (s.day - (s.flags['odd:' + k] ?? -99) < 5 ? .2 : 1)); if (!x) return; x.q.odd = x.k; used.add(x.k); }
 }
 function score(s: Save, x: Spot) { const c = CREATURE[x.c]; return (!s.cre[x.c] ? 4 : bits(s.cre[x.c].notes) < 3 ? 1 : 0) + { c: 0, u: 2, r: 5 }[c.rarity] + x.zone * .1; }

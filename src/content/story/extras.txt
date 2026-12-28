@@ -13,3 +13,134 @@ note: Fen puts it on anyway. The heel sticks out of the back like somebody waiti
 tuck [o]: Now you don't know which foot you're on.
 fen [smile]: Both.
 ! flag bootHome
+
+// Dr. Quill begins an Appendix. From about day 45. The words for her slips: late.ts
+== extra.slips | What they do
+! act quill near
+! prop bookPile quill .7
+quill: My book says what every animal is. Seventy-two plates. It is very firm about it.
+! act quill peer
+note: Your log has come open in front of her. It does that, when she stands near it.
+quill [flat]: You've put down what one of them was doing. At ten past four. On a Tuesday.
+quill [flat]: I have drawn that animal eleven times. I never asked it if it was busy.
+quill [shut]: ...
+! act quill turn
+quill: There is to be an Appendix. It's quite usual. All the great books have them.
+quill [smile]: I'll hold out three slips. You take one, and go down and see if it's so.
+quill: There's no hurry. They've been at it for a hundred million years. I've only just sat down.
+! act quill near
+note: It says "Appendix" at the top of the page, and then there's a lot of page. She holds the pencil out to you.
+? It has teeth marks in it.
+> What they do when nobody is looking.
+  ! act quill startle
+  quill [o]: But then somebody is looking. You are. ... Oh, that's very good. It's wrong, and it's very good.
+> Things I walked straight past.
+  quill [shut]: ...
+  quill [flat]: "I" being me. Yes. In ink, please, before I think of a footnote.
+> Some corrections.
+  ! act quill startle
+  quill [flat]: Additions! ... No. It's written now. It looks rather well, in somebody else's hand.
+<
+! act quill lift
+note: She blots it, and reads it over, and props it where you can both see it.
+quill: Well, don't stand there. ... Footnote: you may, for a bit.
+
+// The first tenant on the old street. At the harbor wall, by day
+== extra.homes | Somebody is in
+! look sea
+note: You only told Pell. When you get to the wall there are four of them along it, all looking at the water.
+hobb: Does the door stick?
+! act ines point
+ines: Never mind the door. Is it eating?
+! act pell near
+pell [flat]: I've a stamp for that street. NO SUCH, it says. I have used it for twelve years.
+pell: I shall want a name. Or what it looks like, if it hasn't got a name.
+? Now they're all looking at you.
+> It has moved the furniture.
+  ! act hobb nod
+  hobb: Then it's stopping.
+> It looked as if I should have knocked.
+  ! act ines laugh
+  ines [smile]: So you should have.
+<
+wick: When the light comes round, I lift it a little, over that part. I have not put that in the log.
+wick [flat]: There was nobody in.
+hobb: There is now.
+! act wick turn
+wick: Yes. I will let it down tonight. Somebody may be coming home late.
+
+// The window on the land side of the lighthouse. At the workshop, by day, from about day 110
+== extra.window | The side that is for here
+! act hobb peer
+hobb: Your lighthouse has a hole in it.
+wick: That is a window.
+hobb: It's got no glass in it.
+wick: No. There was a storm.
+! look light
+wick: The sea side is for the ships. That side was for here. Twenty-four panes, and after dark they went over the roofs.
+wick: I was told that it was very pretty, from the hill.
+! act hobb turn
+hobb: Didn't you ever look?
+wick: I was in behind it, with the lamp. Somebody has to be.
+! prop seaglassC hobb .8
+hobb: I can lead glass. Sea glass, it wants to be. The sea's had the edges off. It doesn't cut the light up.
+? They hold a piece up to the sky, and then look at you.
+> What was in it before?
+  wick: Ships. Twenty-four of them. ... They had one drawing.
+  hobb: You can see ships out of the other side.
+> What should go in it?
+  hobb: Something with legs. I'm not doing you twenty-four clouds.
+<
+! prop recipeBook keeper .7
+note: They both look at the log.
+hobb: One animal to a pane. You say who, and what color. I'll lead it here, and you carry it up.
+hobb: The first one's on me. I had the putty out. After that it'll take all the glass you can find.
+! act wick near
+wick: I can put them in. One does putty by feel.
+wick: I would begin with something large, keeper. For the people at the back.
+
+// All twenty-four panes are in. On the hill, at night. Overhead: every animal in the window, one after another, and last of all June
+== extra.windowDone | From the hill
+note: It's as dark as it ever gets. Everybody has come up the hill, and brought something to sit on.
+bram: Who's in with the lamp, if you're out here?
+wick: June. She asked the lamp if it minded.
+! look light
+pell: Hobb has the workshop doors open. They said to tell you that it's straight.
+! look street
+note: Then something comes up over the roofs. It's as big as the café, and it isn't in any hurry.
+! act bram duck
+bram [o]: Heads!
+! act ines laugh
+ines: It's only light, love. Sit up. You're on the sandwiches.
+! look sky
+note: Another one comes after it, and another. You know them all. You've held most of them in one hand.
+sepple: And that one, Miss Pell? What color would you call it?
+! act pell near
+pell [o]: That one is ... It's more of a ... I haven't got a form for that one.
+! act quill stretch
+quill [flat]: I have described every one of those. I had never been underneath.
+! look sea
+note: They go out over the harbor wall, one behind another, as far as the old street. They go slower there.
+ines: Twenty-two. Twenty-three. Twenty-four. ... That's everybody.
+? Wick has not said anything yet.
+> Can you see them?
+  wick [smile]: I can. They are very large, keeper. It is a great convenience.
+> Say nothing, and move up.
+  wick: Thirty-two years. ... So that is what it does.
+<
+! act fen turn
+! act tuck point
+tuck [flat]: Fen, you're facing the wrong way. That's only us.
+fen [smile]: You all keep going different colors.
+! act wick turn
+wick: Yes. That was the side I had.
+wick: I never liked to mention it. It was very pretty.
+! look sky
+note: Then there's one more. It's round, with a fringe on it, and it's waving.
+! act pell startle
+pell [o]: Twenty-five?
+! act bram laugh
+bram [smile]: That's June! She's got in front of the lamp!
+! act fen wave
+! act sepple wave
+note: You all wave. Behind her, the first one is coming round again over the roofs. Nobody gets up.

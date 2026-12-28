@@ -370,14 +370,19 @@ otto [smile]: I did wonder.
 
 // ---- favors
 
-% otto.f1 | deliver june | It's for her. When the water's in. It's only a stone. | What did she do? With her face? ... Right. Good.
-% otto.f2 | find sea | Want a little one. To hold two big ones apart. The sea does the best ones. | That's it. Look at that. Not a cross word between them now.
-% otto.f3 | pot dish | Soap keeps going on the floor. At home. Want a dish for it. | Put it on her side. She'll think it was always there.
-% otto.f4 | lift 3 | Three stones. Look under. Put them back how they were. I'll know. | Never felt a thing. Nor did they.
-% otto.f5 | creature 4 | Somebody's moved into my wall. Down by the mussels. See if they're all right in there. | Oh, them. They can stay. That gap was never any good for a stone.
-% otto.f6 | look steps | Third step. See if it rocks. Both feet. Jump, if you like. | Doesn't rock. Good. No reason.
-% otto.f7 | weed | Steps are slippy. Somebody might float into them. Come down on them, I mean. | Better. Safe for anybody, that is.
-% otto.f8 | find street | Bring me anything off the old street. Brick. Slate. I'll find it a wall. | I know that one. It was by Ines's door. It'll like it up here.
+% otto.f1 | deliver june | It's for her. When the water's in. It's only a stone. | What did she do? With her face? ... Right. Good. | Another stone. For her. It goes with the last one. | She put them together. The long one on top. That's the right way.
+% otto.f2 | find sea | Want a little one. To hold two big ones apart. The sea does the best ones. | That's it. Look at that. Not a cross word between them now. | Those two are getting on. Now it's the two next to them. Want another little one. | There. They only wanted a bit of room.
+% otto.f3 | pot dish | Soap keeps going on the floor. At home. Want a dish for it. | Put it on her side. She'll think it was always there. | Soap's not been on the floor since. The sponge has. Want another dish. | There. Everybody's got somewhere to sit down.
+% otto.f4 | lift 3 | Three stones. Look under. Put them back how they were. I'll know. | Never felt a thing. Nor did they. | Those stones you did. Went round after. Couldn't tell which. Do three more. | Had to ask them, in the end. They said, what keeper?
+% otto.f5 | creature 4 | Somebody's moved into my wall. Down by the mussels. See if they're all right in there. | Oh, them. They can stay. That gap was never any good for a stone. | There's another one in my wall. Down by the mussels. Been knocking. See what it wants. | Room. That's all anybody's after. I'll leave the next gap a bit wide.
+% otto.f6 | look steps | Third step. See if it rocks. Both feet. Jump, if you like. | Doesn't rock. Good. No reason. | Third step again. I've not touched it. See if it rocks. Somebody might be stood on it, one day. | Didn't think it would. I like being told, that's all.
+% otto.f7 | weed | Steps are slippy. Somebody might float into them. Come down on them, I mean. | Better. Safe for anybody, that is. | Weed's back on the steps. It's only doing its job. But people have to come down there. Float down. Walk. | Good. You could stop and talk on that, now. If there was somebody.
+% otto.f8 | find street | Bring me anything off the old street. Brick. Slate. I'll find it a wall. | I know that one. It was by Ines's door. It'll like it up here. | Those bits you brought me have settled in. They're asking after the others. Anything off the old street. | That'll be from Sepple's end. Put it next to them. They'll want to catch up.
+% otto.f9 | look bell | There's a flat stone of mine. Up on the wall, left of the steps. See if anybody's been standing on it. | No. They go round. It's a good stone. | That flat stone, left of the steps. Go and stand on it a minute. You don't have to do anything. | Good. It'll remember that. They do, if you stop.
+% otto.f10 | creature lugworm | There's a cousin of mine down in the ribbed sand. See if he's dug in all right. | Said nothing. That's him, then. | That cousin. Not heard from him. Never have, but still. Go and look. | Same place? Good. He always said he'd stop there.
+% otto.f11 | glass 10 | Want ten bits of glass. For between the stones. Where a bit of light could get in. | Round the back, that's going. The sun'll find it. | That glass in the wall. It comes out green on the sand, about four o'clock. Want ten more. | That's for the other side. So it gets a morning as well.
+% otto.f12 | deliver sepple | Apron. For Sepple. The pocket's gone. Tell him it was the stones. It wasn't his stitching. | He'd put the stones out in a row. By size. Good man. | Apron again. Same pocket. Tell him I was careful. Tell him that it was a very good stone. | He's lined it. With silk. For stones. They'll want asking in, now.
+% otto.f13 | fish any | Something taps on the wall. When the water's in, and I'm in bed. Off the jetty, it'll be. Find out who. | Only having its breakfast. Put it back. I sleep better with it. | The tapping's stopped. Go and see if there's still somebody there. | So it's not gone. Just gone quiet. I do that.
 
 // ---- more daily lines
 

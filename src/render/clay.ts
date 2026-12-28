@@ -33,6 +33,11 @@ float green(vec3 c){ float m=max(c.r,c.b)+1e-4; return smoothstep(1.02,1.24,c.g/
 vec3 turned(vec3 c){ return uLeaf*clamp(dot(c,vec3(.27,.62,.11))/.30,.16,1.9); }`;
 export interface ClayOpts { /** animals and stones: water tints them less than the ground they lie on */ clear?: boolean;  leaf?: 0 | 1 | 2; frost?: boolean; see?: boolean; scale?: number; print?: number; boil?: boolean; side?: T.Side; under?: boolean }
 
+/** the pane that is passing overhead: its picture, where it falls (x, z, 1 / size, strength) and how it leans */
+export const OVER = { tex: { value: null as T.Texture | null }, m: { value: new T.Vector4(0, 0, 1, 0) }, r: { value: new T.Vector2(1, 0) } };
+const OVER_HEAD = `uniform sampler2D uOverT; uniform vec4 uOverM; uniform vec2 uOverR; vec3 overhead(vec3 w){ if(uOverM.w<.01) return vec3(0.); vec2 q=(w.xz-uOverM.xy)*uOverM.z; q=vec2(q.x*uOverR.x-q.y*uOverR.y,q.x*uOverR.y+q.y*uOverR.x); if(abs(q.x)>.5||abs(q.y)>.5) return vec3(0.); return textureGrad(uOverT,vec2(q.x+.5,.5-q.y),dFdx(w.xz)*uOverM.z,dFdy(w.xz)*uOverM.z).rgb*uOverM.w; }`;
+/** lets a material (one that has vWP) be lit by it */
+export function litOver(s: { uniforms: Record<string, unknown>; fragmentShader: string }, k: string) { Object.assign(s.uniforms, { uOverT: OVER.tex, uOverM: OVER.m, uOverR: OVER.r }); s.fragmentShader = s.fragmentShader.replace('void main() {', OVER_HEAD + '\nvoid main() {').replace('#include <opaque_fragment>', `{ vec3 ov=overhead(vWP); outgoingLight+=${k}; }\n#include <opaque_fragment>`); }
 export function clayMaterial(o: ClayOpts = {}) {
   const m = new T.MeshStandardMaterial({ vertexColors: true, roughness: .8, metalness: 0, side: o.side ?? T.FrontSide });
   const loc = { uScale: { value: o.scale ?? .5 }, uPrint: { value: o.print ?? 1 }, uBoil: o.boil === false ? { value: new T.Vector3() } : U.boil, uFade: { value: 1 }, uSee: o.see === false ? { value: new T.Vector4(0, 0, 0, 0) } : U.see };
@@ -77,9 +82,9 @@ ${o.frost ? `  if(uFrost>.01){ vec3 wn=normalize(inverseTransformDirection(norma
   if (dp > .01) { vec3 up = normalize((viewMatrix*vec4(0.,1.,0.,0.)).xyz); float face = clamp(dot(normal,up)*1.2,0.,1.); float ca = min(caustic(vWP.xz*.17+vWP.y*.05),1.3); outgoingLight = mix(outgoingLight, outgoingLight*${o.clear ? 'vec3(.80,1.02,1.16)' : 'vec3(.40,1.03,1.68)'}, dp*${o.clear ? '.35' : '.78'}); outgoingLight += diffuseColor.rgb*(uSunCol*.75+vec3(.05,.12,.14))*ca*face*dp*${o.clear ? '1.3' : '1.5'};
  ${o.clear ? 'outgoingLight = mix(vec3(dot(outgoingLight,vec3(.3,.55,.15))), outgoingLight, 1.+.22*dp)*(1.+.12*dp); outgoingLight += uRim*fr*dp*.35;' : 'outgoingLight = mix(vec3(dot(outgoingLight,vec3(.3,.55,.15))), outgoingLight, 1.+.16*dp)*(1.+.24*dp);'} }
 }
-#include <opaque_fragment>`);
+#include <opaque_fragment>`); if (!o.clear) litOver(s as any, 'ov*(diffuseColor.rgb*1.5+.10)');
   };
-  m.customProgramCacheKey = () => 'clay12' + (o.clear ? 'c' : '') + (o.leaf ?? 0) + (o.frost ? 'f' : '');
+  m.customProgramCacheKey = () => 'clay13' + (o.clear ? 'c' : '') + (o.leaf ?? 0) + (o.frost ? 'f' : '');
   return m;
 }
 

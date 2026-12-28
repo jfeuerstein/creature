@@ -26,9 +26,9 @@ export const UPGRADES: Upgrade[] = [
   { id: 'loft', name: 'Loft shelves', note: 'A dormer, and room for twelve more things: along the beam, and over the bed.', glass: 220, days: 3 },
   { id: 'tankroom', name: 'Tank room', note: 'Four more tanks behind a big window on the street.', glass: 650, days: 10 },
   { id: 'kiln2', name: 'Second kiln', note: 'Two pots a night instead of one.', glass: 1300, days: 22 },
-  { id: 'terrace', name: 'Roof garden', note: 'Beds for your planters. Visitors linger.', glass: 2400, days: 45 },
-  { id: 'lantern', name: 'Lantern room', note: 'Four dark tanks for animals that dislike the day.', glass: 4200, days: 80 },
-  { id: 'slipway', name: 'Slipway', note: 'A boat of your own colors, and a second trip each tide.', glass: 6500, days: 130 },
+  { id: 'terrace', name: 'Roof garden', note: 'Beds for your planters. Visitors linger.', glass: 1500, days: 40 },
+  { id: 'lantern', name: 'Lantern room', note: 'Four dark tanks, and a lamp over the shore that brings more out after dark.', glass: 2600, days: 70 },
+  { id: 'slipway', name: 'Slipway', note: 'A second trip each tide, and far enough out for the big things.', glass: 3600, days: 105 },
 ];
 export interface Project { id: string; name: string; glass: number; days: number }
 /** Small works for the street. Each is visible the next morning. */
