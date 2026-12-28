@@ -2,6 +2,8 @@
 //   first tap:   audio.init()
 //   every frame: audio.music({...}); audio.sea(...)      both are cheap and only act on change
 //   touches:     audio.sfx('pop'); audio.hold('drag', 0.4) ... audio.hold('drag', 0); audio.voice('pell', line)
+// sfx pitch is a speed: 1 as made, 2 an octave up. Leave it out and glass, coin, pick, pop, star and fit climb by themselves when repeated quickly.
+// sfx gain is 1 as balanced, up to 2. pan is -1 to 1. When one neighbor joins `band`, that instrument takes the next statement of the tune.
 import { rng } from './dsp';
 import { Engine } from './engine';
 import { Logged, Music } from './music';

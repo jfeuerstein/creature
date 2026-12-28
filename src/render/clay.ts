@@ -26,12 +26,14 @@ export function clayMaterial(o: ClayOpts = {}) {
   const loc = { uScale: { value: o.scale ?? .5 }, uPrint: { value: o.print ?? 1 }, uBoil: o.boil === false ? { value: new T.Vector3() } : U.boil };
   (m as any).loc = loc;
   m.onBeforeCompile = (s) => {
-    Object.assign(s.uniforms, loc, { uClay: U.clayTex, uSun: U.sunDir, uSunCol: U.sunCol, uRim: U.rimCol, uWaterY: U.waterY });
+    Object.assign(s.uniforms, loc, { uClay: U.clayTex, uSun: U.sunDir, uSunCol: U.sunCol, uRim: U.rimCol, uWaterY: U.waterY, uTime: U.time });
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\nvarying vec3 vOP; varying vec3 vON; varying vec3 vWP;`)
       .replace('#include <begin_vertex>', `#include <begin_vertex>\n vOP = position; vON = normal; { vec4 q = vec4(position,1.);\n#ifdef USE_INSTANCING\n q = instanceMatrix*q;\n#endif\n vWP = (modelMatrix*q).xyz; }`);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
 varying vec3 vOP; varying vec3 vON; varying vec3 vWP;
-uniform sampler2D uClay; uniform float uScale, uPrint, uWaterY; uniform vec3 uBoil, uSun, uSunCol, uRim;
+uniform sampler2D uClay; uniform float uScale, uPrint, uWaterY, uTime;
+// light bent by the surface, sliding over everything below it
+float caustic(vec2 q){ vec2 p = mod(q*6.2832,6.2832)-250., i = p; float c = 1., t = uTime*.55+23.; for(int n=0;n<3;n++){ float a = t*(1.-(3.5/float(n+1))); i = p+vec2(cos(a-i.x)+sin(a+i.y),sin(a-i.y)+cos(a+i.x)); c += 1./length(vec2(p.x/(sin(i.x+a)/.005),p.y/(cos(i.y+a)/.005))); } c = 1.17-pow(c/3.,1.4); return pow(abs(c),8.); } uniform vec3 uBoil, uSun, uSunCol, uRim;
 uniform mat3 normalMatrix;`)
       .replace('#include <roughnessmap_fragment>', `
 float gloss = vColor.a; float bead = smoothstep(.82,.95,gloss);
@@ -53,11 +55,12 @@ float roughnessFactor = mix(.86,.20,gloss);`)
   vec3 warm = pow(max(diffuseColor.rgb,vec3(1e-4)),vec3(.72))*vec3(1.,.50,.34);
   outgoingLight += warm*uSunCol*wrap*.115*(1.-bead);
   float fr = pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),3.); outgoingLight += uRim*fr*.16*(1.-bead)*(diffuseColor.rgb*.7+.3);
-  float dp = clamp((uWaterY-vWP.y)*1.1,0.,1.); outgoingLight = mix(outgoingLight, outgoingLight*vec3(.42,.86,.88), dp*.85);
+  float dp = clamp((uWaterY-vWP.y)*1.1,0.,1.);
+  if (dp > .01) { vec3 up = normalize((viewMatrix*vec4(0.,1.,0.,0.)).xyz); float face = clamp(dot(normal,up)*1.2,0.,1.); float ca = min(caustic(vWP.xz*.17+vWP.y*.05),1.3); outgoingLight = mix(outgoingLight, outgoingLight*vec3(.58,.96,1.), dp*.75); outgoingLight += diffuseColor.rgb*(uSunCol*.75+vec3(.05,.12,.14))*ca*face*dp*1.15; }
 }
 #include <opaque_fragment>`);
   };
-  m.customProgramCacheKey = () => 'clay3';
+  m.customProgramCacheKey = () => 'clay4';
   return m;
 }
 

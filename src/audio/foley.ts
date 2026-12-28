@@ -82,7 +82,7 @@ export const LOOPS: Record<string, (sr: number, r: Rand) => Buf[]> = {
 
 /** Rooms: a few early walls, then a tail whose top dies first. A send of 1 is about as loud as the sound itself. */
 export function impulse(kind: 'room' | 'hall', sr: number): Buf[] {
-  const r = rng(kind === 'room' ? 11 : 23), sec = kind === 'room' ? 1.15 : 3.2, bands: [number, number, number][] = kind === 'room' ? [[320, 0.75, 0.9], [1300, 0.62, 1], [4200, 0.34, 0.55]] : [[300, 2.7, 1], [1200, 2.2, 0.9], [3600, 0.95, 0.4]];
+  const r = rng(kind === 'room' ? 11 : 23), sec = kind === 'room' ? 1.1 : 2.6, bands: [number, number, number][] = kind === 'room' ? [[320, 0.75, 0.9], [1300, 0.62, 1], [4200, 0.34, 0.55]] : [[300, 2.3, 1], [1200, 1.9, 0.9], [3600, 0.9, 0.4]];
   return [0, 1].map(() => {
     const x = mk(sec, sr); for (const [f, t60, g] of bands) { const n = filt(N(sec, sr, r), sr, 'bp', f, 0.6); const k = 6.9 / t60; for (let i = 0; i < n.length; i++) x[i] += n[i] * g * Math.exp((-k * i) / sr); }
     const pre = Math.round((kind === 'room' ? 0.007 : 0.022) * sr), y = new Float32Array(x.length + pre); y.set(x, pre); const ramp = Math.round((kind === 'room' ? 0.012 : 0.05) * sr); for (let i = 0; i < ramp; i++) y[pre + i] *= i / ramp;

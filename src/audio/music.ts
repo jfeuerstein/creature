@@ -44,10 +44,10 @@ export class Music {
   set(s: { place: Place; time: number; band: string[]; mood?: Mood }): void {
     const w = this.want, hour = this.hour(s.time, w?.hour), mood = s.mood ?? 'normal'; if (w && w.place === s.place && w.mood === mood && w.hour === hour && w.band.length === s.band.length && w.band.every((b, i) => b === s.band[i])) return;
     const n: Scene = { place: s.place, hour, band: s.band.slice(), mood }; this.want = n; const same = w && this.p && w.mood === mood && (w.place === s.place || mood === 'turn' || mood === 'ending');
-    if (same) { const joined = n.band.filter((b) => !w!.band.includes(b)); this.p!.update(n, joined.length === 1 ? joined[0] : undefined); return; }
+    const joined = w ? n.band.filter((b) => !w.band.includes(b)) : [], fresh = joined.length === 1 ? joined[0] : undefined; if (same) { this.p!.update(n, fresh); return; }
     const id = mood === 'normal' ? s.place : mood, now = this.e.now; if (w && this.p) { const lm = this.mem.get(w.mood === 'normal' ? w.place : w.mood); if (lm) lm.left = now; } if (this.old) this.old.stop(0.15); if (this.p) this.p.stop(mood === 'turn' ? 3 : 1.8); this.old = this.p;
     let m = this.mem.get(id); if (!m) { m = { step: 0, dir: this.dir, turn: s.place === 'title' ? 0 : Math.floor(this.r() * 4), left: -999 }; this.mem.set(id, m); } else if (now - m.left > 25) { const f = formOf(n); for (let i = 0; i < f.length && /^(gap|rest)/.test(f[m.step % f.length]); i++) m.step++; } // coming back after a while: do not walk in on a silence
-    m.dir = this.dir; this.p = new Player(this.e, n, m, this.r, now + (this.old ? (mood === 'turn' ? 1.6 : 1.1) : 0.12), this.log);
+    m.dir = this.dir; if (fresh) m.fresh = fresh; this.p = new Player(this.e, n, m, this.r, now + (this.old ? (mood === 'turn' ? 1.6 : 1.1) : 0.12), this.log);
   }
   tick(ahead: number): void { for (const m of this.mem.values()) m.dir = this.dir; this.p?.tick(ahead); }
   get section(): string { return this.p?.cur?.sec.name ?? ''; }
