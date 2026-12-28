@@ -3,7 +3,7 @@ import { Game } from './game'; import { audio } from './audio'; import { loadTex
 const PACKS = ['player', 'ground', 'shore', 'village', 'people', 'c1', 'c2', 'c3', 'sets', 'finds', 'house', 'machines', 'rooms'];
 const q = new URLSearchParams(location.search);
 /** while sculptors are still at work, look at their drafts */
-const DRAFT: Record<string, string[]> = import.meta.env.MODE !== "production" ? { people: ['people_wip'], village: ['village_wip'], c1: ['c1_wip'], c2: ['c2_wip'], c3: ['c3_wip'], finds: ['finds_tmp'], house: ['_house'], sets: ['xsets'], rooms: ['rooms_tmp'] } : {};
+const DRAFT: Record<string, string[]> = import.meta.env.MODE !== "production" ? { people: ['people_wip'], village: ['village_wip'], c1: ['c1_wip'], c2: ['c2_wip'], c3: ['c3_wip'], finds: ['finds_tmp'], house: ['_house'], sets: ['xsets'], shore: ['xshore'], rooms: ['rooms_tmp'] } : {};
 async function boot() {
   const g = new Game(document.getElementById('c') as HTMLCanvasElement); (window as any).SW = g; g.stage.fade = 0; try { g.offset = +(localStorage.getItem('slackwater.offset') ?? 0) || 0; } catch { /* private */ } if (q.has('at')) g.offset = new Date(q.get('at')!).getTime() - Date.now(); if (q.has('speed')) g.speed = +q.get('speed')!;
   const t = h('div', 'title', `<h1 class="d">Slackwater</h1><p>${WORDS.loading()}</p><div class="load"><i></i></div><div class="go d" style="display:none">Tap to begin</div>`); t.style.background = '#1B2A33'; t.style.transition = 'background .8s'; g.ui.root.append(t); const bar = t.querySelector('.load i') as HTMLElement;
