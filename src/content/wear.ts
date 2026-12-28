@@ -66,3 +66,8 @@ export const COATS: Record<string, [string, string?, ('stripe' | 'spot' | 'check
   breton: ['#EADFC8', '#2F4A66', 'stripe'], spots: ['#C65D3C', '#F1E4CB', 'spot'], checks: ['#6F7F3E', '#D9A441', 'check'], bespoke: ['#3C6E96', '#E3B34A', 'hem'],
 };
 export const RAIL = { first: ['A crate came off the post boat with HATS on the lid, and nothing else. No name.', 'Ines has put up a rail for them. There is a biscuit tin for the glass.'], name: 'The hat rail' };
+/** what each of them says the first time they come and sit on the bench beside you */
+export const SIT: Record<string, string> = {
+  pell: "I've got four minutes. I've put you down as a delivery.", wick: 'I used to sit here with the pan lid on my knee, waiting to be needed.', ines: "Shove up. I've brought you a bun. Half a bun. It was a bun when I set out.", sepple: "One sits. One looks at it. I'm told it's mostly gray. How restful for everybody.", bram: 'I could look at that all day. From here. From exactly here.',
+  june: "You're not waiting for anything. I can tell. It's a different shape.", hobb: "Forty-one steps. I'll stop till I've counted them again.", quill: 'That is a herring gull. That is another. I shall stop now. ...That is a third.', smalls: "We're being quiet. This is us being quiet. Fen's breathing loud.",
+};

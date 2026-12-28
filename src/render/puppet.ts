@@ -4,7 +4,7 @@ import { Actor } from './models';
 export const FPS = 12; export const twos = (t: number) => Math.floor(t * FPS) / FPS;
 const S = Math.sin; const rnd = (n: number) => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };
 export class Puppet {
-  t = rnd(performance.now()) * 9; phase = 0; speed = 0; talking = 0; mood = 'smile'; blink = 2; private last = -1; hop = 0; look = 0; lookX = 0; seed = Math.random() * 100; pose = ''; sad = 0; carry = false; wave = 0;
+  t = rnd(performance.now()) * 9; phase = 0; speed = 0; talking = 0; mood = 'smile'; blink = 2; private last = -1; hop = 0; look = 0; lookX = 0; seed = Math.random() * 100; pose = ''; sad = 0; carry = false; wave = 0; /** on a bench, legs out in front */ sat = false;
   root: T.Object3D;
   constructor(public a: Actor, public gait: 'walk' | 'hop' | 'glide' | 'shuffle' = 'walk') { this.root = a.children[0]; a.show('mouth', 'smile'); a.show('eyes', 'open'); }
   private doing: { n: string; t: number; d: number } | null = null;
@@ -21,6 +21,7 @@ export class Puppet {
     else if (this.gait === 'hop') { const s = Math.abs(S(ph * .8)); y = s * .34 * w; sy *= 1 + (s - .4) * .13 * w; this.rot('armL', 0, 0, -.1 - s * .8 * w - br * .05); this.rot('armR', 0, 0, .1 + s * .8 * w + br * .05); this.rot('legL', s * .5 * w); this.rot('legR', s * .4 * w); }
     else if (this.gait === 'glide') { y = .22 + S(t * 1.3 + this.seed) * .13; rz = S(t * .8) * .05; this.rot('armL', S(t * 1.1) * .12, 0, -.1 - br * .1); this.rot('armR', S(t * 1.1 + 1) * .12, 0, .1 + br * .1); }
     else { rz = S(ph * 1.6) * .045 * w; y = Math.abs(S(ph * 1.6)) * .04 * w; this.rot('armL', .06 * br, 0, -.03 - br * .05); this.rot('armR', .06 * br, 0, .03 + br * .05); this.rot('legsL', 0, S(ph * 2) * .2 * w); this.rot('legsR', 0, -S(ph * 2) * .2 * w); }
+    if (this.sat) { this.rot('legL', -1.35 + S(t * 1.7) * .16, 0, .1); this.rot('legR', -1.35 - S(t * 1.7) * .16, 0, -.1); this.rot('armL', -.45, 0, -.06); if (!this.carry) this.rot('armR', -.45, 0, .06); rx = -.05; }
     if (this.talking > 0) { const g = S(t * 7 + this.seed); y += Math.abs(g) * .025; this.rot('armR', this.carry ? -1.05 : -.25 - Math.max(0, S(t * 2.3 + this.seed)) * .55, 0, .12); this.rot('armL', -.15 - Math.max(0, S(t * 1.9 + 2 + this.seed)) * .4, 0, -.12); }
     if (this.wave > 0) this.rot('armR', 0, 0, 2.3 + S(t * 11) * .35);
     if (this.hop > 0) { const h = S(this.hop * Math.PI); y += h * .5; sy *= 1 + h * .10; }
