@@ -157,3 +157,26 @@ note: When the red boat goes out on the tide it's still hanging there. It is her
 ~ marguerite | market after 3 | I looked at the Tide House again. I've put it up. I shan't say how far, you'd raise the rent.
 ~ marguerite | market after 5 | A deckhand sent me a customer. "Tell her two glass," she said. To strangers! It's ruin.
 ~ marguerite | market after 6 | I'm in no rush. I've left a scarf somewhere, and I ought to go and see that it's all right.
+
+// ---- more daily lines
+
+~ marguerite | market | That isn't a stain. That's history. A stain's one glass. History's three.
+~ marguerite | market | A man in Port Lorne tried to pay me in advice. I gave him change.
+~ marguerite | market | Pick it up. Go on. You can't want a thing until you know how heavy it is.
+~ marguerite | market | If you ask, it's four. If you don't ask, it's five, and I'll worry about you.
+~ marguerite | market | Don't thank me. I'll think I've got the price wrong.
+~ marguerite | market morning | You're my first. The first one gets a good price or a good story. I've sold the price.
+~ marguerite | market rain | Four umbrellas since nine. I just have Bram stand there. No, farther out.
+~ marguerite | market snow | It's got into the thimbles. I'm selling them as full.
+~ marguerite | market spring | They've done the sea wall again at Little Hythe. Pink. I sold them the pink. I couldn't shift it.
+~ marguerite | market summer | Visitors don't haggle. They just pay. It's like kicking a cushion.
+~ marguerite | market summer clear | A lady asked if the sea was included. I said, as far as that rock.
+~ marguerite | market autumn | I was next to a man selling last year's almanacs. He did well. People like to know how it came out.
+~ marguerite | market winter | They buy two of things, in the cold. Two cups. Two spoons. I don't ask. I wrap.
+~ marguerite | market winter wind | Forty harbors, and I've been cold in all of them. This is the one that hands you a bun.
+~ marguerite | market high | Water's up. I've ten minutes until this stall's a boat. I've sold from it. You just talk faster.
+~ marguerite | market low | You've sand to the knees. Turn out your pockets. Let's see what I'm buying.
+~ marguerite | market after 4 | I'm not stopping. I've been not stopping since ten o'clock.
+~ marguerite | market after 6 | A deckhand's written to me. "Got nine for it!" No name. I've pinned it up. It's good for trade.
+~ marguerite | market pot | I stood your pot next to a better one. The better one's still here.
+~ marguerite | market away | They said that you were away. I sold nothing all morning. I'm not saying it's connected.

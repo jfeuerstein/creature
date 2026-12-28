@@ -355,3 +355,36 @@ bram: Well. It's only water. People keep it in jugs.
 % bram.f6 | glass 10 | Lend me ten glass. You'll get eleven. Not today. But just think of the eleven. | You're a fool to yourself. I'll write it down. I've a list.
 % bram.f7 | creature 3 | I've bet Marguerite there's nothing in those pools. Go and look. Take your time. | Oh. Well, that's not nothing. Does it have to come over here? I can see it from there.
 % bram.f8 | look jetty | Go and see if my post's leaning. The one I stand next to. It gave a sort of sigh. | Straight as ever? Then that was me.
+
+// ---- more daily lines
+
+~ bram | any | I've had an offer for this jetty. I told them it isn't mine. They went up.
+~ bram | any | A fellow asked me the way to the sea. I said, "Don't encourage it."
+~ bram | any | I've never lost a passenger. I've put one or two down and not remembered where.
+~ bram | any | Herons haven't any more leg than me. They just leave theirs out.
+~ bram | any | I've a chart for sale. It isn't of here. It says so, in small writing.
+~ bram | any | Somebody said the island's not where I told them. I said, well, not now.
+~ bram | before 12 rain | Up on the shoulders with them. They don't like it, boots. I'm only thinking of them.
+~ bram | before 9 storm | I've seen worse than this. I'd my eyes shut, but you could tell.
+~ bram | before 6 winter | They're all in by four. I have a walk round and look. It's only to see who's wasting oil.
+~ bram | after 6 winter | They all light up at once, this time of year, near enough. It saves me standing about.
+~ bram | after 8 winter | I'm just making a stick smaller. If it turns out to be a spoon, that's its own business.
+~ bram | after 9 | They wanted the one about the wave. I gave them the one about the biscuit. It's short, but I was there.
+~ bram | after 10 | Ines asked me how I was. I said, "Splendid." She waited. I said, "Dry." She got me a chair.
+~ bram | after 11 before 12 | I've done another page. There's more crossing out than there is page. I think I'm getting warm.
+~ bram | after 12 low | I put one foot on the wet bit this morning. One. You can tell people that it was two.
+~ bram | after 12 rain | You feel every bit of the ground with nothing on. It's all different. Nobody said.
+~ bram | morning winter | Ice on the jetty. That's the sea getting its elbows on the table.
+~ bram | morning fog | I said good morning to that post, and it said nothing. So I knew where I was.
+~ bram | wind | Good drying wind. I've had my arms out since breakfast, and I've not even been in.
+~ bram | autumn rain | This is only practice. It's getting its arm in for November.
+~ bram | spring low | There's young herons out there up to the knees, and their mothers just looking on. Knitting!
+~ bram | summer | Ice cream. That's what I want to be selling. It's wet, but it knows how to sit still.
+~ bram | summer clear | They wanted a trip round the bay. I said I'd describe it. Two glass. They were very taken.
+~ bram | snow | An hour I've been out in it. Fell over twice. Not a drop on me!
+~ bram | high | A wave came right up to the second plank. I gave it a look. It's gone back for its friends.
+~ bram | market | I sold Marguerite a rope, bought it back, and sold it her. We're both up. I can't work it out.
+~ bram | music | They clapped, last Friday. I was only getting the chair out from under me.
+~ bram | pot | A visitor asked who made that pot. I said, "I was there at the time."
+~ bram | new | If it's friendly, I've met it. If it isn't, I saw it off.
+~ bram | away | It got that quiet I had to ferry myself. I was very good company. I tipped.

@@ -358,3 +358,36 @@ note: You've gone by before they start on who said it first.
 % smalls.f6 | find rubberDuck | We've lost a duck. It wasn't ours. It was going past, and we liked it. | That's him! He's been round the world. You can tell by his expression.
 % smalls.f7 | fish mackerel | Is it true a mackerel can't stop? We need to ask one. You'll have to be quick. | It didn't stop. We ran along the jetty with it as far as the jetty went.
 % smalls.f8 | glass 10 | Ten bits of sea glass, please. It's for a window. The ones we've got are all yellow. | Now it's green in here in the mornings. We all look seasick. We love it.
+
+// ---- more daily lines
+
+~ dot | before 9 | I've done a map of everywhere I've been. It's quite big. The map is, I mean.
+~ dot | before 9 high | The post boat lets you hold the rope if you ask enough. It's about eleven.
+~ dot | before 9 wind | I let go of Tuck, and Tuck went nearly a YARD!
+~ dot | before 9 fog | You can't see ANYTHING! I'm going to go and find where it stops.
+~ dot | before 9 winter | There's one scarf, and I'm the end. The end's the bit that goes places.
+~ dot | before 9 summer | We slept on the jetty. I had my feet over the edge, so I'd be first.
+~ tuck | any | Hobb said I'd grow into it. I've been standing in it all day.
+~ tuck | any | Ines says don't run with a spoon. So I walked. It took ages. It was soup.
+~ tuck | any | I found the end of the string. It was the other end.
+~ tuck | rain | Pell said to save it for a rainy day. So I did. It's a biscuit.
+~ tuck | clear | Bram says there's not a cloud in the sky. There's one. I told him, and he charged me.
+~ tuck | summer | A visitor asked if we were lost. We said no, we're here. He was, though.
+~ tuck | autumn | Ines says the nights are drawing in. I went and looked. There wasn't any drawing.
+~ tuck | music | Wick's claps get here after everybody's. So I do some in the middle, so there isn't a gap.
+~ tuck | market | I asked Marguerite what's the most anybody's ever had. She said, "Enough." I've put "enough."
+~ tuck | after 9 winter | There's more scarf now. I go round twice, and there's still some over.
+~ tuck | after 9 | Pell gave me a calendar. I don't cross the days off. I tick them. It's nicer for them.
+~ tuck | after 9 storm | I've checked our rope. Then I checked it again, for her. She only ever does it once.
+~ tuck | after 12 | You have to do the whole sentence now. It's all right. You get to pick where it stops.
+~ fen | any | If you're quiet next to something it gets used to you. It works on Bram.
+~ fen | any | Dr. Quill talks to the gravel when nobody's there. It's all right. I was there.
+~ fen | rain | It sounds like somebody's looking for something on the roof.
+~ fen | storm | It's only cross because it can't come in.
+~ fen | spring | Everything's very small this week. You have to walk like you're carrying it.
+~ fen | autumn | The swallows went. One came back and had a look, and then it went.
+~ fen | snow | You can hear it not making a noise.
+~ fen | after 9 low | I found three good stones. I keep finding three.
+~ fen | after 9 fog | If I stand still in this, there could be anybody next to me.
+~ fen | after 11 | It's my turn in the bed by the door. It's cold, but you get the boats first.
+~ fen | away | We did you, while you were gone. Tuck was your coat.

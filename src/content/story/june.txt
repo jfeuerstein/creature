@@ -355,3 +355,36 @@ june [smile]: I've thought what to call that lamp. Don't tell him. No. Tell him.
 % june.f6 | glass 10 | I need ten bits of sea glass. One of my lamps has got a dull side. | There. Now it's got a green side.
 % june.f7 | lift 3 | Hold still for three things, and then come and tell me what still is like. | Like that? With your breath in? I've been doing it wrong.
 % june.f8 | creature 3 | I'm over those pools every night, and I've never met anybody. Bring me somebody to meet. | Hello. I'm the light. No, I'm only near it.
+
+// ---- more daily lines
+
+~ june | any | I said your name to a lamp. It went brighter. It might have been the oil.
+~ june | any | When you turn round, does the front come with you?
+~ june | any | You've walked all the way here, and you've still got both your feet. That's very good.
+~ june | any | Mrs. Hale has a moth. She's pretending that she hasn't noticed.
+~ june | any | I went to light one, and it was lit already. It was the moon. I said sorry.
+~ june | any | Wick's light came round and touched the end of my pole. We do it every night. We've never met.
+~ june | after 3 spring-tide | The water's so high that I did Mrs. Hale from above. She's got a dent. I shan't tell her.
+~ june | after 4 music | That long note. I went all the way up on it, and then I had to wait to come down.
+~ june | after 5 before 12 | There's a warm place on the chair when I get in. I sit round the edge of it.
+~ june | after 8 before 12 | He leaves his goggles on the hook. I looked through them. Everything's very near.
+~ june | after 10 before 12 | I stayed so late that my edges dried. I heard one tap. Then he must have seen the time.
+~ june | after 12 | Six minutes is quite big, if you don't put too much in it.
+~ june | after 12 | We didn't say anything last night. We did it together. It took the whole six.
+~ june | after 12 rain | He says that rain's loud. I'd only ever heard it from inside.
+~ june | after 12 winter | That's the sock off his mallet. He's put it on my pole, for the winter.
+~ june | morning | I've come in at the wrong end of the day. Is it always this shiny?
+~ june | rain | It goes all the way in to the middle of me, and has a look round.
+~ june | fog | I lit every one, and then I couldn't find any. I had to wait for them to find me.
+~ june | storm | Gerald's gone out twice. I told him, once is enough, we all saw.
+~ june | wind | They're all leaning the same way tonight. It's the first time they've ever agreed.
+~ june | clear | That star's very low. I was wondering if it wanted a hook.
+~ june | spring | There were forty tiny fish round Gerald. I told them that he isn't anybody. They stayed.
+~ june | summer | It's hardly worth lighting them. I do it anyway. They'd only think they'd done something.
+~ june | summer clear | Somebody laughed, right at the far end of the beach, and it came along to me still warm.
+~ june | autumn | There was a leaf going by on the water. I lit it as far as the wall.
+~ june | winter | Everybody's windows come on before I do. I go round anyway. I don't like the outside to feel left out.
+~ june | snow | It goes out when it lands on me. Every one. I said sorry for a while, and then I just watched.
+~ june | market | Marguerite says that she'd give me two glass for my shadow. I didn't know that it came off.
+~ june | pot | It's still dark, right at the bottom of your pot. I've been saving that bit.
+~ june | away | There was nobody in your window. I lit the step, to give it something to do.

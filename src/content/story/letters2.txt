@@ -1,0 +1,760 @@
+// 90 more letters for the post box, from day 44 to about day 400. Same rules as letters.txt: all notes, the last line is the signature.
+// The first letter drawn each morning is the first one in this file whose needs are met, so the order here is the order they come in.
+// Threads, each in order by number:
+//   The Board of Lengths, how long is the coast: 42 57 69 77 85 91 100 106
+//   Harbottle & Daughter, Bells, one page that won't close: 48 63 73 80 87 97 108 114 119
+//   Two landladies in Cold Harbor: 53 65 75 82 89 98 105 112
+//   M. Tarrant, Far Stack, after letter.40: 84 88 94 99 104 109 113 118 129
+//   Farthing & Crumb, after letter.39: 79 86 93 101 107 115 121, and a winter sale, 83
+//   The one who had the house before you, after letter.36: 81 95 110 123
+//   Others who used to live in the Tide House: 45 54 (see 6) 68 (see 10) 71 (see 14) 126 (see 33) 130 (see 19)
+//   Forty steps away: Hobb 41 76 103, June 44 70 111, Dr. Quill 60 90 127, Wick 67, Bram 78, Otto 96
+//   Pots: 52 72 124 117 and 122. Tanks: 43 49 128 120 116 125
+//   Dates (they wait until the player has kept that date): 46 47 50 51 55 56 58 59 61 68. Seasons: 49 52 54 70 83
+//   Something the player found: 62 64 66. Nance, once Wick has stopped writing: 102. Map man 74 (see 20)
+//   Nether Quay, once there is something new to hear: 92
+
+== letter.41 | Measurements
+@ day 44
+note: Tide House. Front step, 7 inches. A step's 6. You've been lifting your foot an inch higher than you need to.
+note: Gate, 41. Gatepost, 41 and a quarter. That's the noise.
+note: Mine to yours, 22 steps. Yours to mine, 22. I'd only ever done it the one way.
+note: Hobb (Tuck held the rule)
+
+== letter.42 | The Board of Lengths
+@ day 47
+note: Sir or madam. The Board of Lengths wishes to know how long the coast is. It turns out that nobody has looked.
+note: I have been given a wheel that clicks, and a year. I've done thirty-one miles, and I'm told that it goes on.
+note: I'll have to get past your harbor at some point. When I come to the wall, do I go along it, or round it?
+note: H. Padgett, Lengths
+
+== letter.43 | Eleven minutes
+@ day 50
+note: I came in to your tanks on Saturday because it was raining. I've no interest in the sea. I'm in carpets.
+note: Somebody in the left-hand tank looked at me for eleven minutes. I'm not used to it.
+note: I've put a chair by our front window since. I couldn't tell you what I'm waiting for. It's mostly carts.
+note: D. Hollis, Hollis Carpets, Little Hythe
+
+== letter.44 | Ten past two
+@ day 52
+note: It's ten past two. This is the back of an oil label. Paper goes soft at our house.
+note: Your window's dark. I don't mind. It's a very good dark. You can tell that it's got a person in it.
+note: Something went by under the jetty just now with a light on. It didn't say who it was.
+note: I'll put this under your door, and then I'll have been.
+note: June
+
+== letter.45 | Three stairs up
+@ day 55
+note: I was born in your front room. My mother said that the tide came three stairs up to have a look, and went away again.
+note: We moved inland when I was six days old. That was eighty-one years ago. Nobody asked me.
+note: At night I can hear something going in and out. The doctor says that it's me.
+note: Winifred Cobb
+
+== letter.46 | Ten to one
+@ needs find:keepCandle
+@ day 58
+note: I bring the night boat past you at ten to one. I steer by your lighthouse. There isn't generally much else on.
+note: On the second of February there was a candle in every window in the place. There was one by the big lamp. It was tiny.
+note: I slowed down. I'm not supposed to. When I looked round, the passengers were all out on deck in their coats.
+note: Whose job is the tiny one?
+note: The master, night boat
+
+== letter.47 | Noon on the twentieth
+@ needs find:keepKite
+@ day 58
+note: We're a lightship. We don't go anywhere. It's what we're for. So we do notice what goes past.
+note: At noon on the twentieth of March it was a kite. It was made out of aprons, and there was nobody on the end of it.
+note: It had a look at us, and then it went on east. The cook waved. We've talked about little else.
+note: Did it have far to go?
+note: The crew (five), Long Shoal Lightship
+
+== letter.48 | No such street
+@ day 60
+note: I'm the new clerk at a bellfounder's. They've given me the old ledgers, so that I can rule a line under everybody.
+note: There's one I can't rule. "One bell. The Harbor, Lower Street. Guaranteed a hundred years." It has sixty still to go.
+note: I wrote to ask if it was giving satisfaction. It came back stamped NO SUCH STREET. It was a very neat stamp.
+note: Yours is the only other address that I could find. How does a person lose a street?
+note: Cora Vane, clerk (temporary), Harbottle & Daughter, Bells
+
+== letter.49 | The other side of the glass
+@ season summer
+@ day 60
+note: It was ninety on the front, and I'd been carrying my sister's deck chair since the station.
+note: I only came in to your tanks to stand in the dark. I put my forehead on the glass. I meant to do it for a second.
+note: Somebody came up and put theirs on the other side.
+note: I haven't told my sister. I said that you were closed.
+note: Miss E. Wray
+
+== letter.50 | Occupants
+@ needs find:keepTally
+@ day 62
+note: The Bureau of Numbers has had your harbor's return. We asked how many people live there. It says, "The usual."
+note: We have a machine that adds up towns. It has been going round since Tuesday, and now there's a smell.
+note: We don't wish to seem particular. Is it at least a whole number?
+note: The Bureau of Numbers
+
+== letter.51 | What we passed
+@ needs find:keepSpoon
+@ day 62
+note: On the longest day, at about ten in the evening, we sailed past a supper. It was in the sea.
+note: There was a cloth on it, and candles. People were up to their knees. Somebody was asking for the salt.
+note: We thought it best not to say anything. We took our hats off.
+note: None of us has mentioned it since. But my wife has had our table carried down to the pond.
+note: Cdr. J. Fairlie, yacht Prudence
+
+== letter.52 | Nine more days
+@ season spring
+@ needs pot
+@ day 64
+note: I got a pot of yours off the cormorant, for the mantelpiece. One of my bantams has gone broody in it.
+note: I've fourteen nest boxes, with straw. She walked past the lot of them, and through my kitchen, and up.
+note: She has nine more days to sit. We're having our dinners very quietly.
+note: Do they come any larger? It isn't me that's asking.
+note: Mrs. B. Tull, Low Farm
+
+== letter.53 | One question
+@ day 66
+note: Dear Madam. I'm told that you are a cousin of Mrs. Tolley's, at Sea View. I don't hold it against you.
+note: I have Bella Vista, across the road from her. We haven't spoken for twenty-six years, and I've enjoyed all of them.
+note: I've only the one question, and then you won't hear from me again. What does she do to her kippers?
+note: Mrs. A. Grice, Bella Vista, Cold Harbor
+
+== letter.54 | A hole, to order
+@ season autumn
+@ day 70
+note: Has the wind gone round to the north yet? I've a brick house now. Not a breath gets in. I've been round it with a candle.
+note: I couldn't sleep. So I've had a man in to make a hole. He wanted to know how big. I sang it to him.
+note: It isn't the same note. It's a bit above. But I can just get under it.
+note: How's the third stair?
+note: A. Pettifer (I had the bed by the chimney)
+
+== letter.55 | To whoever is in charge of it
+@ needs find:keepGlow
+@ day 70
+note: On the ninth of August I fell off the back of a pleasure boat, not far from you. It was dark, and I don't swim.
+note: I lit up. It was all round the edges, and down to the feet. They found me at once.
+note: My wife says that I looked like a saint, only crosser.
+note: I'd like to thank somebody. Who does one write to?
+note: R. Cope, Port Lorne
+
+== letter.56 | The tenth part
+@ needs find:keepTin
+@ day 72
+note: We've been left a jar of soup to test. The label says, "What's IN it?" There's an apron string shut in the lid.
+note: We find onion, barley, a dowel, some seawater, and something that has been ironed. That comes to nine parts in ten.
+note: The tenth part doesn't answer to anything we've got.
+note: We would do it again to make certain, but I'm sorry to say that we had it for lunch.
+note: The Public Analyst, Port Lorne
+
+== letter.57 | More of it
+@ day 74
+note: You say that it depends on the tide. The Board hadn't mentioned a tide.
+note: I measured a beach on Tuesday, and signed for it. On Wednesday there was a good deal more of it.
+note: I wrote to ask which one they wanted. They have replied, "The coast."
+note: You must get this all the time. Which one do you count?
+note: H. Padgett, Lengths
+
+== letter.58 | How you are
+@ needs find:keepLetter
+@ day 76
+note: Dear Father Christmas, care of the Tide House. You wrote back. I haven't shown anyone. They'd ask what I wanted.
+note: I'm glad you're well. You didn't say about your feet. I think you should sit down more, with a job like that.
+note: I still don't want anything. You don't have to answer this. I just didn't want you to be the last one that wrote.
+note: Edie Marl (nine and a bit)
+
+== letter.59 | It stopped at mine
+@ needs find:keepLantern
+@ day 78
+note: A paper lantern came up our creek, the first night of November, still lit. It leaned. It went by fourteen houses.
+note: It stopped at mine. I'm not somebody that things stop at.
+note: I have it in the window. It burned down, so I put a candle end in it every night, and then I have to sit up with it.
+note: Is there something that I'm supposed to do next?
+note: T. Gill, Mud Lane
+
+== letter.60 | Not an invitation
+@ day 80
+note: To the Tide House. I am in.(1) I shall be in all afternoon.(2) There is cake.(3)
+note: (1) This is not an invitation. (2) It is a statement of fact, and you may do as you like with it.
+note: (3) It is the café's. I brushed past. (4) I did call this across the lane, twice. I was calling it to your coat.
+note: Dr. Quill (4)
+
+== letter.61 | From across the bay
+@ needs find:keepStar
+@ day 80
+note: To the person with the saucepan. On the longest night we could see your fire from here.
+note: We had one of our own. At about nine somebody said that yours looked warmer. So we put ours out, to see it better.
+note: It was bitterly cold. We stayed until eleven.
+note: The committee has voted to do the same next year.
+note: The Committee, Nether Quay (fifteen signatures and a paw)
+
+== letter.62 | Fifty-two years
+@ needs find:messageBottle
+@ day 84
+note: I put a bottle in the sea when I was eleven. It had a letter in it. I'm sixty-three. I'd stopped looking at the mat.
+note: Yesterday I had a card from your postmistress. "One bottle, received. Sender owes for one stamp."
+note: I've sent the stamp. I sent a sheet of them.
+note: What did I say? I can't remember what I said.
+note: Clement Rowe
+
+== letter.63 | Under guarantee
+@ day 87
+note: Thank you for yours. I asked how you lose a street, and you told me about the wind. You were very kind about it.
+note: So I asked old Mr. Harbottle. He's eighty-four. He said, "Weather, as a rule," and went out to look at his beans.
+note: But a hundred years is a hundred years, street or no street. If it sounds wrong, then we have to put it right.
+note: Could you tell me what it sounds like?
+note: Cora Vane, clerk (temporary)
+
+== letter.64 | Nine back
+@ needs find:rubberDuck
+@ day 90
+note: We're the company that lost the ducks. It was twenty-eight thousand, eight hundred. We hear that you've got one.
+note: That makes nine. We don't want him back. But I have to fill in the form, and there are only two boxes.
+note: One says "damaged," and the other one says "lost." I've had it on my desk since Monday.
+note: You've met him. Would you call him lost?
+note: V. Moss, Claims, Meridian Bath & Toy
+
+== letter.65 | A view of her
+@ day 93
+note: Dear Madam. So Ada Grice has been writing to you, and you her own cousin. You have my sympathy.
+note: She calls it Bella Vista. What she has a vista of is me. I've a sea view, if you take her chimneys away.
+note: Whatever she has told you about my kippers is a lie.
+note: What has she told you about my kippers?
+note: Mrs. D. Tolley, Sea View, Cold Harbor
+
+== letter.66 | Your seahorse, my move
+@ needs find:playingPiece
+@ day 96
+note: I was second mate of the Persis. The first mate and I had a game going, and then there was some weather.
+note: I hear that a knight has come ashore with you. A seahorse, on a red foot. It's mine. It was about to do something clever.
+note: He's in Cold Harbor these days. We've carried on by post, but I'm using a pepper pot, and he isn't afraid of it.
+note: Would you write and tell him that you've seen it?
+note: J. Strand, second mate (retired)
+
+== letter.67 | 7:06
+@ day 97
+note: 6:10. Began a letter to the keeper. 6:11. Considered what to put. 6:40. Considered it further.
+note: 6:52. Wind west. It generally is, if one waits.
+note: 7:05. Everything that I can think of is in the log, and the keeper has read the log.
+note: 7:06. Keeper's lamp came on. Stopped there.
+note: Wick
+
+== letter.68 | Boat day
+@ needs find:keepBrush
+@ day 100
+note: I hear that it was boat day, and that everybody got some on them. What color did he do the "The"?
+note: I painted that boat for him once. I did it dark blue, in an afternoon, with nobody in the way.
+note: He said that it was very smart. He had it all off again by the Friday.
+note: It's taken me until now to see what I'd left out.
+note: Lottie Marsh, painter (doors, mostly)
+
+== letter.69 | A mile and three-quarters
+@ day 101
+note: The wheel jumps over things. I hadn't noticed, until I looked at what it was jumping over.
+note: So I've been back, and done the first mile again on foot, with a yardstick. It's a mile and three-quarters.
+note: Nobody has moved it. I asked.
+note: The wheel belongs to the Board. The yardstick was my mother's. Which should I believe?
+note: H. Padgett, Lengths
+
+== letter.70 | Since four
+@ season winter
+@ after june 4
+@ day 105
+note: It's the middle of the night. But it has been since four o'clock, so I don't know what to put at the top.
+note: I got to the end, and there was still some oil, so I went round and did them all again. They like to be asked twice.
+note: There's frost on your window. I drew a lamp in it, on the outside. It'll be gone before you're up.
+note: I thought that I'd write and say so. Then there'll have been one.
+note: June
+
+== letter.71 | In a different envelope
+@ day 108
+note: I said the same as Ivo, last time. I've been thinking about it, and there was a bit more.
+note: He cut both of those names. He took an hour over mine. Then he did his own in about a minute, because the kettle was on.
+note: You'll have felt it with your thumb. Mine's the deep one. I didn't like you to think that I'd done it myself.
+note: Bett
+
+== letter.72 | The end of the string
+@ needs pot
+@ day 111
+note: It's me again, with the leaning pot. I've come to the end of the string.
+note: I was going to buy some more. Then I looked in, and you can see right down. There's a line that goes round and round.
+note: My husband says that it's only where your finger was. We've each had a turn at going round it.
+note: So the string's in the drawer now. It doesn't seem to mind.
+note: Mrs. Orme, Little Hythe
+
+== letter.73 | A little flat
+@ day 115
+note: I asked you about a bell, and you've told me about a saucepan. I'm new here, but I do know a saucepan.
+note: Every bell has a sheet, to say what its voice is. I got yours out. It says, "A little flat. As ordered."
+note: Mr. Harbottle says that he spoiled two, getting it wrong enough. He hit the table with a spoon, to show me.
+note: Who would want a bell to be flat?
+note: Cora Vane, clerk (temporary)
+
+== letter.74 | Room for one word
+@ day 118
+note: Sir or madam. I had room on the map for one word. I asked you for one word. You have sent me four sides.
+note: I read them out to the office. Miss Pruett, in Estuaries, has asked if there is any more about the urchin.
+note: I've put "Damp." It fits, and I gather that nobody would dispute it.
+note: There wasn't any rule about the dot. So I have made your dot a little bigger.
+note: O. Fenwick, maps and charts, Port Lorne
+
+== letter.75 | A gentleman with a bag
+@ day 121
+note: Dear Madam. You write that you're nobody's cousin. That is exactly what a Tolley would say.
+note: On Thursday a gentleman came across the road to me from her, with his bag. He'd heard well of my eggs.
+note: On Friday he went back. On Saturday I saw him halfway over, in his slippers, with a napkin in his collar.
+note: What is she offering him?
+note: Mrs. A. Grice, Bella Vista
+
+== letter.76 | Correction
+@ after hobb 7
+@ day 126
+note: CORRECTION. The pump's at 23. I've had it on my wall at 24 for years. It was hearsay.
+note: I've had to rub out the lane and move everything down one. Your house has come eight inches nearer.
+note: It'll have happened at about four o'clock. Did you feel anything?
+note: Hobb
+
+== letter.77 | In the right direction
+@ day 129
+note: I've gone down to a foot rule. It gets into places that the yardstick never knew were there.
+note: The first mile is two and a half now. I've worn out my boots, and I'm farther from the end than when I started.
+note: The Board has written to ask if I'm walking in the right direction. I held up the letter, and looked along the beach.
+note: What would you tell them?
+note: H. Padgett, Lengths
+
+== letter.78 | Account rendered
+@ after bram 4
+@ day 135
+note: ACCOUNT. To one fine evening, arranged: two glass. To one that wasn't so fine, but we got through it: three.
+note: To advice about a puddle: one. To being seen standing next to me, daily: no charge. It does me good as well.
+note: Less what you've carried me over, which I make about the same. So that's nobody owes anybody.
+note: You needn't say that you got this. I'm on the jetty. I'll look at your face.
+note: Bram, Ferries
+
+== letter.79 | A space for the name
+@ day 140
+note: Dear Not Mr. House. We have opened a fresh account for you, so as to begin again properly.
+note: We had to put something in the space for the name. It's only until you tell us.
+note: Your first order has already gone out. We are sorry to say that it went to Mr. House.
+note: Farthing & Crumb, Everything by Post
+
+== letter.80 | Nothing pretty
+@ day 143
+note: I've found who. The order's still pinned in. It's in very large writing, and I couldn't send you all of it by post.
+note: "Nothing pretty. If it's pretty they'll stand about and listen. I want them to put things down and COME IN."
+note: Then, "Words on it: none. It'll be busy." There's only an N at the bottom, and a ring where somebody stood a cup.
+note: Who's N.?
+note: Cora Vane, clerk (temporary)
+
+== letter.81 | Only the one way
+@ day 147
+note: Dear next one. There's a river on the other side of this town. I hadn't gone to look. I'd heard that it only goes one way.
+note: It does. I gave it two hours, to be fair to it.
+note: There was another man there, waiting. He's from Little Hythe, and he came for the work. We didn't say what we were doing.
+note: When it goes out, and it leaves that line along the wall, what color is it? I've lost the color.
+note: The one before you
+
+== letter.82 | At eight
+@ day 150
+note: Dear Madam. I expect you know this already. Mr. Umber has his breakfast with me, at eight.
+note: Then he crosses the road, and has it with her, at eight. I go by the church, and she's town hall. It's five minutes.
+note: He has done it for a month. I'd thought that he was looking well.
+note: I can't put him out. He folds his napkin into a boat. What does he say about her eggs?
+note: Mrs. D. Tolley, Sea View
+
+== letter.83 | Everything must go
+@ season winter
+@ day 150
+note: Dear Not Mr. House. Our Grand Winter Sale begins on Monday. Everything must go.
+note: Everything went on Saturday. We came in, and there were the two of us, and some nails.
+note: So we can offer you the nails. There's also a very good echo. It's half price, if you take both halves.
+note: Farthing & Crumb, Everything by Post
+
+== letter.84 | A second saucer
+@ day 155
+note: I've put a second saucer out. It's only for scraps. It has a blue rim, the same as mine, because that's what there was.
+note: The gull doesn't come in. It stands on the step with its back to me. I have my tea, and we look at the water.
+note: I told it about you. It went straight off, and it wasn't back until supper.
+note: Did it get as far as you? It's gray, and it looks as if it's about to complain.
+note: Maud
+
+== letter.85 | Sunday to Friday
+@ day 158
+note: A bad week. On Sunday the coast was four hundred and twelve miles long. By Friday it was six hundred and ninety.
+note: I hadn't left the cove. I'm down to a piece of string.
+note: There's a periwinkle here that goes all the way round everything. I followed it for an afternoon. It didn't skip once.
+note: If you could ask one, how long would it say that it was?
+note: H. Padgett
+
+== letter.86 | One lighthouse
+@ day 165
+note: Dear Not Mr. House. Thank you for your order of one lighthouse. We are sorry to say that it's out of stock.
+note: We do have the stairs. There are a hundred and twelve of them, and they go round. Mr. Crumb went up on Monday, to check.
+note: He's at the top. He would like to know what to do now.
+note: Farthing & Crumb, Everything by Post
+
+== letter.87 | Wanted, an N.
+@ day 173
+note: I put a card in the shop window. "Wanted, an N. who was rude about a bell." She came in next day, with the card.
+note: I showed her the page, and asked her what had become of the street. She told me about the weather. It took all afternoon.
+note: Then she put her hand flat on the place where it says sixty years to go, and wanted to know if there was any tea.
+note: You all do it. What is it that I keep asking?
+note: Cora Vane, clerk (temporary)
+
+== letter.88 | The wire
+@ day 176
+note: There's a wire round the new light, to keep the birds off. Nobody had told the birds.
+note: I found the gull underneath it on Tuesday, with a wing all wrong. It looked at me as if I'd been late.
+note: It's in the coal box, on my good cardigan. It has bitten me twice.
+note: Do you know anything about wings?
+note: Maud
+
+== letter.89 | Nine kippers
+@ day 181
+note: Dear Madam. My kitchen chimney came down on Tuesday. I had nine for breakfast, and no stove.
+note: At eight, by the church, there was a tray on my step. Nine kippers, under a cloth. There was nothing wrong with them.
+note: I've been over it and over it. I have had that cloth up to the light.
+note: What is she after?
+note: Mrs. A. Grice, Bella Vista
+
+== letter.90 | Plain
+@ after quill 10
+@ day 185
+note: To the Tide House. This letter has no footnotes. I've had to start it four times.
+note: One reaches for them. It's like going downstairs and finding that somebody has had the rail.
+note: Your drawing of the whelk was a good drawing. I said otherwise at the time. I was being tall.
+note: That's all. It looks very bare from here. Does it look bare from there?
+note: Dr. Quill
+
+== letter.91 | In the fog
+@ day 189
+note: I came by you in the fog. I'm sorry not to have knocked. I was on my hands and knees, and I'd lost count once already.
+note: I did your wall by feel. I ran into your carpenter, and we sat down and compared figures until it began to get dark.
+note: I've never met anybody so sure. I asked how it was done. They said, "I start from the same place."
+note: I've been at this for months. Where do I start from?
+note: H. Padgett
+
+== letter.92 | The other evening
+@ flag bell
+note: To the person with the saucepan. The other evening it wasn't a saucepan.
+note: It was a bell, and a bit flat. The whole of Nether Quay had put things down and gone in, before anybody thought.
+note: Then we all came out again, to ask each other. Mr. Ormerod still had his napkin on.
+note: The committee has one question. We'd got fond of that lid. Is somebody looking after it?
+note: The Committee, Nether Quay (sixteen signatures and a paw)
+
+== letter.93 | The canoe is back
+@ day 193
+note: Dear Not Mr. House. Your canoe has come back to us. It has been to eleven addresses, and none of them was you.
+note: It's been very well looked after. There's a cushion in it. There are hoofprints, all down the one side.
+note: We don't want to alarm you. Has anybody been in touch?
+note: Farthing & Crumb, Everything by Post
+
+== letter.94 | In his hat
+@ day 197
+note: The man with the tape measure came to look at his light. He asked if anybody had been interfering with the wire.
+note: I said that the gull had. I said that he could make himself useful. He held it in his hat while I did the splint.
+note: The relief boat went without him. He saw it go. He just kept hold of the hat.
+note: His name is Mr. Lovell. I'd had him down as "man."
+note: Maud
+
+== letter.95 | A room for boats
+@ day 201
+note: Dear next one. There's a lock on that river. It's a sort of room for boats. You let the water in, and up they go.
+note: The keeper has a bad hip, and I'd been standing there every day for a month. He said, "Hold this." It was a wheel.
+note: I let it down, and I let it up. I did it nine times. There was only the one boat, and they were very patient.
+note: Does it still count, if it's me that's doing it?
+note: The one before you
+
+== letter.96 | One slate
+@ after otto 9
+@ day 205
+note: Pell has tied a label to it. "One slate, four pounds. Postage due by weight. He looked so worried that I let it off."
+note: The slate says, WALLS FINE. HOPE YOU ARE.
+note: On the back, where he practiced, it says WALLS FINE thirteen times. One of them had a comma. He's taken it out again.
+note: Otto
+
+== letter.97 | The ruler
+@ door 6
+@ day 208
+note: Nance comes in on Thursdays now. She sits by the stove, and she's rude about our coal. I'd given up asking.
+note: Last week she put down her cup and said, "Nobody was hurt." I hadn't opened my mouth. I said, "That's good."
+note: She said, "It's what we all say," and had a biscuit. I've written it down. I don't know which column it goes in.
+note: I've got the ruler out. Should I just rule the line?
+note: Cora Vane, clerk (temporary)
+
+== letter.98 | Over the sink
+@ day 213
+note: Dear Madam. My tray came back washed, with a kipper on it. One of hers. I ate it over the sink, so as not to be seen.
+note: It's my mother's. The brown sugar, the tea leaves, the one bay leaf. She only ever told me. She shut the door first.
+note: I stood there for some time with the tap running.
+note: Where did Ada Grice get my mother's kipper?
+note: Mrs. D. Tolley, Sea View
+
+== letter.99 | Views about butter
+@ day 219
+note: The splint's off. It eats at the table now. It has views about butter.
+note: At night I hear it walk about. It comes as far as my door, and stands there, and goes back. It has very flat feet.
+note: I've left the front door open since Monday. It goes and looks out. Then it comes in for its supper.
+note: I haven't said anything, one way or the other. Would you?
+note: Maud
+
+== letter.100 | On one line
+@ day 222
+note: The Board wants it by the thirtieth. One number, on one line. There's a line for it on the form.
+note: I have seven. There's one for a cart, and one for a boot, and one for string. There's one for a periwinkle.
+note: The periwinkle's is the longest. I think it's the best. It's the only one of us that went and looked.
+note: I've written back to ask who it's for. What do you suppose they'll say?
+note: H. Padgett
+
+== letter.101 | An order
+@ day 226
+note: Dear Not Mr. House. We've had an order. It's from a stranger. She has filled in the form, and everything.
+note: It's for one ball of string. We've both had to sit down.
+note: We have no string. We've a harp, and a left-handed ladder, and a crate that hums if you say good morning to it.
+note: You're the only customer that we can ask. What do people generally do next?
+note: Farthing & Crumb, Everything by Post
+
+== letter.102 | In your writing
+@ after wick 12
+@ day 229
+note: I've had a page from the light. "The ink is running heavy, so the keeper has obliged." It was your writing.
+note: Thirty-two years, and he never let a soul hold the pencil. The girl at the bellfounder's says I went quiet. I did not.
+note: He'll have told you to keep it short. I told him that, blast it, and I was right.
+note: But if there's a seal, put the seal.
+note: Nance (retired)
+
+== letter.103 | Written at 412
+@ after hobb 12
+@ day 236
+note: Top of the hill. 412 steps. It's flat. I'd been told that, and I'd argued.
+note: I can see your roof. There's a slate slipped, left side, third row. You wouldn't know. You only see it from under.
+note: I can see my old mark. I'd thought it'd look like something. It's a small round place, with a broom leaning on it.
+note: I'd have shouted all this down to you, but there are lamps on, and people are having their supper.
+note: Hobb
+
+== letter.104 | Thursday, about ten
+@ day 241
+note: It went on Thursday, at about ten. It walked off the edge of the step as if there'd been another step there.
+note: It didn't look round. I'd have thought less of it.
+note: I've washed the saucer. It's back on the shelf, on top of the other one, where it always was.
+note: Everything's where I left it.
+note: Maud
+
+== letter.105 | Stuck with paste
+@ day 246
+note: Dear Madam. I've had the family Bible down. There are two pages at the front that somebody has stuck together with paste.
+note: I steamed them over the kettle. My grandmother had a sister. I'm sixty-eight, and this is the first that I've heard of it.
+note: It says, "Jane's wedding. I was there AT ELEVEN. They had started." After that there's nothing but christenings.
+note: What was your grandmother's name?
+note: Mrs. A. Grice, Bella Vista
+
+== letter.106 | How long it is
+@ day 256
+note: Nobody had ever asked who it was for. It went to four desks. It's for a man called Dennis, on the second floor.
+note: He's drawing a blue line round a map. He wanted to know how much blue to get. I said, one bottle. He's delighted.
+note: The Board says that I can come in now. But there's a pool here that I hadn't been round. It's about as big as a hat.
+note: I make it a mile and a half so far.
+note: H. Padgett (still going)
+
+== letter.107 | As delivered
+@ day 259
+note: Dear Not Mr. House. We've been through your account again. We have sent you a good deal more than we thought.
+note: "One house, with draft. One lighthouse, leaning. Ten neighbors, assorted. One sea (returns daily)." It's all ticked.
+note: Neither of us remembers packing it. It must have taken the two of us, and a rope.
+note: Kindly look it over, and let us know if anything was broken when it came.
+note: Farthing & Crumb, Everything by Post
+
+== letter.108 | The back of the page
+@ door 19
+@ day 262
+note: I didn't rule it. I turned the page over first, and there's one more entry, on the back.
+note: It's twelve years old. "One tin of polish, large. Send express." After that there isn't anything at all.
+note: Nobody sends express for polish for a thing they've stopped caring about. I read it to Nance. She took her glasses off.
+note: Did it come up nicely?
+note: Cora Vane, clerk (temporary)
+
+== letter.109 | Two words
+@ after smalls 10
+@ day 266
+note: It blew on Monday, the worst I've known. At ten to two something hit my window. It was the gull, and it was swearing.
+note: I looked up, and there wasn't any light. So I got my coat, and the old lamp, and the matches. I was up there until seven.
+note: There was a ship right under me, much too close in. She turned. Somebody on her was shouting two words, over and over.
+note: It sounded like "tuck," and "fen." I expect it's a thing that sailors say. What does it mean?
+note: Maud
+
+== letter.110 | One chair and a kettle
+@ day 270
+note: Dear next one. He's gone to live with his daughter, and they've given me the hut. It has one chair and a kettle.
+note: Twice a day I let it all out, boat or no boat. The walls go dark, and everything drips. For ten minutes it smells right.
+note: There was a snail on the bottom gate this morning. I said good morning, and then I looked to see if anybody had heard.
+note: I've got myself a bucket. Which side was the good side? I never told you, did I?
+note: The one before you
+
+== letter.111 | You, by the wall
+@ after june 12
+@ after otto 7
+@ day 275
+note: It's nearly three. I'm supposed to be doing Mrs. Hale.
+note: He told me that one of the stones on the end is you. So I went to see. You're leaning a bit. You've got a very good edge.
+note: I held the pole up, to find out what you're like when you're lit. I stayed for about a lamp and a half.
+note: There isn't anything you have to do. It's only that you were in bed, and you were out there as well.
+note: June
+
+== letter.112 | No relation
+@ day 280
+note: Dear Madam. You're not her cousin. I am. Jane was her grandmother. We put the two Bibles side by side in the road.
+note: It was five minutes. One of them went by the church, and the other one went by the town hall. Nobody had thought to say.
+note: There's one breakfast now, at two and a half minutes past eight. Mr. Umber still comes to it twice, from habit.
+note: That leaves you. We've been through everybody, and you're no relation at all. We're both very sorry. We'd got used to it.
+note: Ada Grice, and (five minutes later) Dora Tolley
+
+== letter.113 | All seventeen
+@ after smalls 10
+@ day 286
+note: The Board sent Mr. Lovell to find out how a light that was broken came to be lit. I showed him the matches.
+note: He got out his notebook, and asked me what I do here. He'd asked me that before. I'd kept the list.
+note: I told him all seventeen. It took until dusk, and then we had to stop, because it was time to go and do one of them.
+note: He wants to know if he can put the gull.
+note: Maud
+
+== letter.114 | A penny a letter
+@ door 20
+@ day 293
+note: There's a charge here that I can't make sense of. "To lettering. 27 letters, at a penny." But N. had put, "Words: none."
+note: I asked Mr. Harbottle. He went as red as a brick. He said that a man gets bored, waiting for a thing to cool.
+note: He won't tell me what they say. Nance never knew that there were any. She's been in twice this week to be furious.
+note: Is there any writing on it? Has nobody ever looked?
+note: Cora Vane, clerk (temporary)
+
+== letter.115 | The nearest thing
+@ day 299
+note: Dear Not Mr. House. We sent the lady the harp. It was the nearest thing to string that we had.
+note: She has written back. "Thank you. I've only needed the one so far."
+note: She paid. We've put the money in the window, so that people can see it. Mr. Farthing has bought a second pencil.
+note: What do you do when a thing goes right? We've nobody to write to about it.
+note: Farthing & Crumb, Everything by Post
+
+== letter.116 | Down as a Saturday
+@ day 304
+note: We were both at your third tank, on a Sunday, and neither of us would move over. We each thought the other one was rude.
+note: It came out in the end. It looked at him, and then it looked at me, and it went back in.
+note: He said, "It was you that it wanted." I said, "It was not." That was months ago, and we haven't settled it yet.
+note: The vicar has us down for a Saturday. We'd like to know what it was.
+note: Pearl Dacey and Tom Rudd
+
+== letter.117 | Sundays
+@ needs pot
+@ day 311
+note: I'm sorry to say that I dropped your pot. It's in three pieces. I'd only had it since the Wednesday.
+note: My brother-in-law has glued it. We hadn't spoken since the wedding, but it wanted three hands, and I've only the two.
+note: It leaks. He comes over on Sundays to have another try at it. He brings a cake.
+note: If you know how it ought to be done, I'd be obliged if you kept it to yourself.
+note: S. Dowd, Cold Harbor
+
+== letter.118 | How to sign this one
+@ after smalls 10
+@ day 318
+note: It came on the relief boat, with a seal on. "There shall be at Far Stack one person, to see that the light comes on."
+note: That's all of it. They sent a hat. It's too big. I've put Mr. Lovell's last letter in the band.
+note: I read it out to the gull. It's gone back to standing on the step with its back to me. We've got things how we like them.
+note: I know how to sign this one.
+note: M. Tarrant, Far Stack Light
+
+== letter.119 | Twenty-seven letters
+@ door 21
+@ day 326
+note: They're on the inside, right up at the top. You'd have to put your head in to see them. In forty years nobody has.
+note: He wrote it out for me in the end, and Nance read it. "I DO NOT TURN THE TIDE. I ONLY SAY SO."
+note: She went and stood in our yard for a while. Then she came back in and said, "Well, send it to them."
+note: So I have. I've ruled the line under you. I did it in pencil. There are still sixty years to go.
+note: Cora Vane, clerk
+
+== letter.120 | A complaint
+@ day 331
+note: I wish to complain. I came a long way to see your tanks, and I was shown a stone. I looked at it for a quarter of an hour.
+note: I went home and told everybody. I said, "It was a stone." I did the color for them, and how it sat.
+note: My daughter says that I've told it every night for two weeks. She says that I've started doing the stone.
+note: I should like to know if it has moved.
+note: L. Pym, Port Lorne
+
+== letter.121 | Large
+@ day 338
+note: Dear Not Mr. House. A gentleman came in today about the saddle. We asked him, as we always do, to send the camel.
+note: He said, "He's outside."
+note: It's a perfect fit. Mr. Crumb held the door. On the way out they asked us if we had happened to find a cushion.
+note: That was the last thing that we had down to you. We've kept your page in. Is there anything else you'd care to not order?
+note: Farthing & Crumb, Everything by Post
+
+== letter.122 | Purpose unknown
+@ needs pot
+@ day 345
+note: I have the museum at Port Lorne. We put your pot in a glass case. The label said, "Vessel. Purpose unknown."
+note: On Monday there were some keys in it. The case was locked. On Tuesday there was a tram ticket, and half a peppermint.
+note: So I've taken it out, and stood it by the door. Everybody uses it. Not one of them has asked me what it's for.
+note: I've done a new label. It says, "Vessel."
+note: H. Oakes, curator
+
+== letter.123 | Who I was telling
+@ day 352
+note: Dear next one. A girl on a barge asked me today why I was hitting a bucket. I said, it means that the water's turned.
+note: She said, "Who are you telling?" I looked round. There was only a cow. But it had started to walk home.
+note: I've had some soup on since Thursday. I should think it'll be about four years. The next lock down has asked after it.
+note: I don't go and stand at the bottom of my street now. I thought you might have been wondering.
+note: The lockkeeper, Ludd Cut (I was the one before you)
+
+== letter.124 | Four times
+@ needs pot
+@ day 357
+note: I sort the parcels at Port Lorne. Your postmistress writes FRAGILE on yours four times. Underneath, she puts, "I mean it."
+note: There's a man here called Stubbs, who has dropped things for nineteen years. He brings yours in with both arms, sideways.
+note: He won't let anybody else. He wants to know what's in them. He's hoping that it's a very small horse.
+note: I've seen the label. It says "One bowl." Ought I to tell him?
+note: P. Rudge, Sorting
+
+== letter.125 | With my hat off
+@ day 361
+note: I was a diver for thirty years. I had lead boots, and a brass hat with a window in it. I saw that lot every day.
+note: I went round your tanks on Thursday. I'd never once seen them with my hat off.
+note: One of them came over to the glass and looked me up and down. I think it was wondering where the rest of me had gone.
+note: Geo. Tranter, diver (dry)
+
+== letter.126 | The other sock
+@ day 365
+note: Roz says that I've got to write to you as well. I'm the one who came to the door in his socks.
+note: She does me saying, "Well, what?" It always gets a laugh. I've never put her right.
+note: I'd been down and looked at that boat every Friday for a year. That was the one Friday I couldn't find my boots.
+note: Don't tell her. It's better how she does it.
+note: Amos Pike
+
+== letter.127 | Errata
+@ after quill 12
+@ day 370
+note: ERRATA.(1) Page 9, for "invariably," read "once." Page 14, for "I discovered," read "I was shown."
+note: Page 31, for "barren," read "I had my eyes shut." Page 44 is upside down. It's better.
+note: Page 72, for "The End," read "Tuesdays, from two."
+note: (1) There are sixty-one more. Tuck has brought his own chair.
+note: Dr. Quill
+
+== letter.128 | One thing each
+@ day 377
+note: Class Three were asked to write down one thing each that they had seen at your tanks. I thought you might like them.
+note: "A crab being cross." "Another crab being cross at that crab." "My face." "Nothing. Then it moved."
+note: Harold Binney has put, "It was looking after something." He won't say what. He's generally a boy who throws things.
+note: He's asked me if it'll be all right over the weekend. What shall I say?
+note: Miss Amberley, Little Hythe School
+
+== letter.129 | String, mostly
+@ after smalls 10
+@ day 384
+note: There are two gulls. I don't know when that happened. The other one's smaller, and it doesn't think much of me.
+note: They've a place up on the gallery, against the glass, where it's warm. It's string, mostly. My red button's in it.
+note: I've written to the next light round. We've never met. I said that I've got his water, and I ought to have said so before.
+note: I told him that he needn't answer. I put a stamp in.
+note: Maud
+
+== letter.130 | Three hundred and sixty-four
+@ day 392
+note: I paid for a year in your house, and I stayed for one night. I'm told that I have three hundred and sixty-four left.
+note: I shan't be using them. I've gone into it with the bank, and they can be left to somebody. I should like it to be you.
+note: You needn't have them all at once. There'll be a good one in October, if it blows, and you've got a fire in.
+note: Did anybody have the egg?
+note: Mr. Lull (one night)

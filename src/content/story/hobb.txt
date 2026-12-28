@@ -304,3 +304,36 @@ hobb [flat]: I'll do it in the morning.
 % hobb.f6 | find sea | Bring us a bit of driftwood or whatever the sea's been sanding. I like to see its work. | It does a lovely edge. No idea when to stop.
 % hobb.f7 | deliver june | Lamp hook for June. She's only about at high water. I don't go near high water. | Did it float off? No? Then it's the right weight. I guessed at her.
 % hobb.f8 | look hill | Top of the hill. I've only got it in pencil. Go and see if it comes to a point. | Flat on top? Flat. Well, that's a lot of rubbing out. You could put a table up there.
+
+// ---- more daily lines
+
+~ hobb | any | Never met a door I couldn't hang. Met two I couldn't like.
+~ hobb | any | Tuck asked me how long a piece of string is. Nineteen inches. They'd got it with them.
+~ hobb | any | Dr. Quill wants a shelf that follows her wall. The wall doesn't know where it's going.
+~ hobb | any | Three legs won't rock. People will keep adding legs.
+~ hobb | any | I've a drawer for things that might come in. Nothing has. It's a good drawer.
+~ hobb | any | Otto's wall has a bow in it. Quarter inch. He put it there. He says it's so it can breathe.
+~ hobb | before 12 rain | There's a puddle at seventeen. So that's the post office gone, till it dries.
+~ hobb | before 12 winter | Dark at four. So I've to be done being anywhere by half past three. I've been to the bench.
+~ hobb | before 12 wind | That's the shed door banging. It's at three. I could get to it. I'm choosing my moment.
+~ hobb | after 5 before 12 clear | Went to eighteen for the view. It's the same view. There's just more of you behind you.
+~ hobb | after 7 | On the right. I say it going off to sleep. The handle's on the right.
+~ hobb | after 10 | I know the shelf's holding. I'm asking what's on it.
+~ hobb | after 12 fog | Can't see past five. So I went to forty. You can't see past five there, either.
+~ hobb | after 12 storm | Sat it out at Ines's, under a table. Nice joints on it. They were mine.
+~ hobb | after 12 winter | Came home in the dark. Fell over my step. Seven inches. I've put it in the book.
+~ hobb | after 12 summer | I've had my lunch at a different number all week. Ines just sends it out and hopes.
+~ hobb | after 12 market | Went and counted the screws myself. At her stall. Sixty-one. She gave me a look and a peppermint.
+~ hobb | after 12 music | I've oiled that pedal. It still squeaks. So it was never the pedal. It was Bram.
+~ hobb | morning autumn | Door's stuck, drawer's stuck, lid's stuck. That's autumn. It isn't you.
+~ hobb | autumn | They all want a draft seen to now. It's been there since May. They were calling it a breeze.
+~ hobb | spring rain | Planed a door on Monday. It's grown back.
+~ hobb | spring | Bird's had the shavings from under the bench. All the oak. Left the pine. That's a bird that knows.
+~ hobb | summer | Everything's shrunk. You could post a Small under that door. They've tried it.
+~ hobb | winter | Good month for chairs. Everybody's in one. I can hear which ones want me.
+~ hobb | snow | Snow's level. First time that lane's ever been level. I went and stood in the doorway.
+~ hobb | storm | Nail it, screw it, or bring it in. I've brought it in. I've brought next door's in.
+~ hobb | low | Wreck's got good ribs. I can see them from here. Whoever did those had somebody to hold the other end.
+~ hobb | pot rain | I stood your pot under a drip. It filled up level. I put the level on it.
+~ hobb | new | How's it joined? Front to back, or all the way round?
+~ hobb | away | Didn't hear your gate for a bit, so I oiled it. Then I took some of the oil off again.

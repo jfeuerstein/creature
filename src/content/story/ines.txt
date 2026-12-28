@@ -315,3 +315,36 @@ note: There are ten. Yours is the jam jar. Somebody has put a handle on it.
 % ines.f6 | pot jar | The jam's boiled and it won't wait. I need a jar. Now, love, it's climbing. | Just in time. There's a lick on the lid for you.
 % ines.f7 | look cafe | Go and stand out front and look at the café. Tell me it's where it should be. | Is it? Good. That's all I asked. You needn't say where that is.
 % ines.f8 | fish any | Bring me something off the quay to talk to. Talk to, I said. I'll put it back after. | It had very little to say. Lovely listener. I let it go with a crust.
+
+// ---- more daily lines
+
+~ ines | any | Sit. Not that one, that one's got a draft. Not that one, that one's Bram.
+~ ines | any | I've put a bit extra in yours. Extra what? Never you mind. Barley.
+~ ines | any | Dr. Quill sent the soup back with notes. I've put them in. It's better. Don't tell her.
+~ ines | any | Nobody's ever full, love. They've only stopped.
+~ ines | any | The knack with a dumpling is to be thinking about something else.
+~ ines | any | Hobb eats left to right. It takes a while. You'd not want to rush a person at the peas.
+~ ines | before 12 | That doorstep's never moved. It's always been in front of the door. You look.
+~ ines | before 12 high winter | If your feet are wet, put them up. If your chair's wet, eat faster.
+~ ines | before 9 fog | That's nine in. There's a shape out there. If it's a person it's having broth.
+~ ines | after 3 wind | Feel that? No. You don't. That's a very good log, that is.
+~ ines | after 9 storm | That's twelve in. Nobody's to be brave. I want to see a hand on every spoon.
+~ ines | after 10 | Somebody says to me, "It's only a pan." I gave him his dinner. I gave it him cold.
+~ ines | after 12 | It's very quiet, a wall. I do miss the slosh. Don't you tell the wall.
+~ ines | after 12 morning | I bang on the bricks at seven, and he bangs back. So that's the both of us up.
+~ ines | after 12 rain | It doesn't drip over the third chair now. Bram still sits as if it did.
+~ ines | after 12 storm | Listen to it out there. And not one cup's walked. I keep putting my hand out for them.
+~ ines | after 12 winter | He's got his irons on, the other side of that wall. I've put the dough where it's warm.
+~ ines | morning | The bread was up before me. I didn't care for its attitude.
+~ ines | morning winter | Stove's lit, step's swept, loaf's in. I've had a whole day and you've had a stretch.
+~ ines | autumn | The Smalls brought me a bucket of blackberries. I could tell by their faces there'd been two.
+~ ines | autumn rain | Dumpling weather, this. You don't need it written down. Ask your knees.
+~ ines | spring clear | I've put the chairs out in the sun. They've been very good. They've been in since October.
+~ ines | summer low | They've all gone paddling and left me with forty buns. I've had to have a word with the gulls.
+~ ines | winter | Dark at four, and they all come in saying they were just passing. Passing what? There's only sea.
+~ ines | winter snow | Snow! And nobody's come in to tell me, because they're all out in it. Go and get them. Soup.
+~ ines | market | I gave Marguerite a pan to mend. She's sold it back to me. I will say it's a very good pan.
+~ ines | music | On Fridays I put the breakables up. It's not the dancing. It's Bram's high bit.
+~ ines | pot | Marguerite says your pot's worth nine. I said, "Who to?" and I put the eggs back in it.
+~ ines | new | How many legs? And are they all getting enough?
+~ ines | away | Look at those wrists. Who's been feeding you? You have? Well, there we are, then.

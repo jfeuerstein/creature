@@ -346,3 +346,36 @@ wick: I must see to that first.
 % wick.f6 | deliver bram | Harbor dues, for Bram. It says "Paid." If he argues, simply walk away. | Did he argue? ... No. No, he wouldn't, with me.
 % wick.f7 | fish any | Nance's log says there is nothing by the jetty worth having. I have always wondered. | I shall put a note in her margin. In pencil. She may still come back.
 % wick.f8 | find sea | The wind had my papers again. I want something heavy that the sea has finished with. | That will hold down a whole week.
+
+// ---- more daily lines
+
+~ wick | any | I have been asked for a forecast. I said that there would be some.
+~ wick | any | A ship's master waved this morning. I waved. That is the whole of the entry.
+~ wick | any | The small log is for things that are not weather. It is getting to be the larger one.
+~ wick | any | Otto asked if the sea was late on Thursday. I looked it up. It was, a little. He nodded.
+~ wick | any | It is a new wick on the first of the month. I try not to take it personally.
+~ wick | any | The stairs were the same going up as they were coming down. I do check, keeper.
+~ wick | before 12 | They are printing the almanac smaller. I have written to tell them so. In large letters.
+~ wick | before 12 clear | You can see a long way today, I expect. ... Go on, then, keeper. What have you got?
+~ wick | before 11 wind | I have tied the hat on, and put a second string over the first. One gets used to a hat.
+~ wick | after 3 rain | It rained on this day last year as well. It was a different sort. It was more from the side.
+~ wick | after 5 | Ines says that a lid always turns up. I said that I was glad to hear it. I was standing in front of it.
+~ wick | after 7 winter | The spoon has a sharper note in the cold. I remarked on it, near the jetty. Quite loudly.
+~ wick | after 9 | Miss Pell stops at my door to get her breath. There is nothing wrong with her breath. I put the kettle on.
+~ wick | after 11 | I said "I don't know" to Dr. Quill. It was very refreshing. She had to put something down.
+~ wick | after 12 clear | Tell me what the horizon is doing, keeper. ... Straight? Good. One likes to be sure of something.
+~ wick | after 12 winter | Your pencil is louder in the cold. I can tell a seven from a one.
+~ wick | after 12 rain | Put "rain." No. Put that it tried the left-hand window first. I like to know who called.
+~ wick | after 12 morning | I knew you at the second landing. You have a spoon in your pocket.
+~ wick | autumn | Geese, at ten past five. Forty-one, going south. One of them was arguing.
+~ wick | autumn storm | I numbered the waves over the wall last night. I did not care for the forties.
+~ wick | spring | The first paint of the year went by at nine. There was a boat under it. I entered the paint.
+~ wick | summer | Visitors, for the view. They looked at it for a minute. They looked at my sandwich for ten.
+~ wick | summer clear | A child asked where the light goes in the daytime. I have put it down for the winter, when there is time.
+~ wick | winter | Sixteen hours of dark. It is our busy season.
+~ wick | winter snow | It is snowing upward on the west side, keeper. I went round twice, to be fair to it.
+~ wick | low | One line of prints goes out along the sand, and comes back deeper. I expect they had found something.
+~ wick | high spring-tide | Twelve foot one. It is on the fifth step. I have brought my slippers up.
+~ wick | market | Marguerite asked what I would take for the lens. I said that it was looking at something.
+~ wick | music winter | On Fridays I open the window on that side. It is only for an hour, and I have a scarf.
+~ wick | away | It has been ordinary while you were gone, keeper. I marked the day that you would have liked.

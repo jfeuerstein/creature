@@ -370,3 +370,36 @@ otto [smile]: I did wonder.
 % otto.f6 | look steps | Third step. See if it rocks. Both feet. Jump, if you like. | Doesn't rock. Good. No reason.
 % otto.f7 | weed | Steps are slippy. Somebody might float into them. Come down on them, I mean. | Better. Safe for anybody, that is.
 % otto.f8 | find street | Bring me anything off the old street. Brick. Slate. I'll find it a wall. | I know that one. It was by Ines's door. It'll like it up here.
+
+// ---- more daily lines
+
+~ otto | any | That's a good gap. Leave that.
+~ otto | any | Round ones roll. It's not bad manners.
+~ otto | any | I was going to say something. It'll keep.
+~ otto | any | Bram asked was I busy. I said I'd a wall on. He's still working it out.
+~ otto | any | Pell's been by. You can hear her counting.
+~ otto | any | Heavy's all right. You know where you are with heavy.
+~ otto | storm after 3 | Wall's shouting. It's all right. It's shouting back.
+~ otto | after 4 before 12 | Took her step up again. She's not said the café's moved. So I've not said the step has.
+~ otto | after 5 music | My foot's going. It isn't me. It's the floor.
+~ otto | after 6 before 12 | There's a wet ring on the table, from her cup. I put mine down in it.
+~ otto | after 8 spring-tide | I've stood a stick in the sand. If it leans, I'll shout. I've been practicing. Not now.
+~ otto | after 9 before 12 | She's folded the blanket on the chair. I've been sat on the floor.
+~ otto | after 10 before 12 | Stayed up for the lamps. Saw two. Woke up with a coat over me. Not my coat.
+~ otto | after 12 | I say one thing a night. I've all day to pick it.
+~ otto | after 12 | Put both chairs at the table. They used to take turns.
+~ otto | after 12 rain | She asked what rain's like on stone. I said, loud. She said on water it's round.
+~ otto | after 12 winter | She says there's ice on the lamps. She says it like it's good. Went and looked. It is.
+~ otto | morning winter | Cold hands. Good. Stone can't tell which bit's me.
+~ otto | rain autumn | Wall's having a drink. Don't talk to it.
+~ otto | fog | Laid eleven this morning. Never saw one. Found them after. Not bad.
+~ otto | wind | Whistles, that gap. Bram said to fill it. I've made it a bit bigger.
+~ otto | clear summer | That slab's warm. Don't tell Ines. She'll put dough on it.
+~ otto | spring | Wagtail's moved into the top course. So that bit's finished.
+~ otto | summer | Visitors keep sitting on it. Good. It likes the weight.
+~ otto | autumn | Put the big ones in now. They like to be settled before the dark.
+~ otto | winter | Can't lay in a frost. I just go and stand by it.
+~ otto | snow | Every stone's got a hat. I'm not taking those off them.
+~ otto | market | Marguerite weighed a pebble. Wrote it down. Nodded at me.
+~ otto | pot | Frost got my bucket, last hard one. Didn't get your pot.
+~ otto | new | Good. No, don't say where. It'll want a bit of time.

@@ -316,3 +316,36 @@ quill: They'll have to come in to use it. That's the clever part.
 % quill.f6 | creature 5 | I need a witness for the weed flats. Anything at all. My own view is of the weed. | I had that down as a lettuce. We'll say no more about it.
 % quill.f7 | pot vase | A vessel, please, tall, for quills. The pens. Not me. I've had that joke already. | Quite handsome. I shall say I found it. Footnote: I'll say you made it.
 % quill.f8 | find sea | I want one natural curiosity, unlabeled. I'd like to try naming it with somebody there. | You were right. It was the other one. ... That was almost pleasant.
+
+// ---- more daily lines
+
+~ quill | any | I am asked why I collect. I don't. Things arrive on me, and I'm polite about it.
+~ quill | any | My last lecture was full. Footnote: it was in a cupboard.
+~ quill | any | Somebody has left a very small hat on my step. I have cataloged it under Tuck.
+~ quill | any | A limpet goes home to the same place every night. I had that down as stubborn. I may revise it.
+~ quill | any | I respect Wick's records enormously. Footnote: he has spelled "gull" three ways.
+~ quill | any | I described a rock today, in some detail. It thanked me. Footnote: Otto.
+~ quill | before 10 rain | Do wipe your feet. Not on that. That's a specimen. ... That was a specimen.
+~ quill | before 10 winter | My correspondence is very large. Footnote: I count it in both directions.
+~ quill | after 5 storm | There are two chairs by the stove. I only mention the number.
+~ quill | after 8 music | I tapped a foot on Friday. Several hundred, in fact. It was mistaken for hail.
+~ quill | after 10 | Fen has drawn the whelk from underneath. I had never asked what was underneath. Thirty years.
+~ quill | after 10 low | If you're going down, take Fen. I would go myself. ... I might go myself.
+~ quill | after 12 | The new edition has a chapter called "Things I Was Told." It's much the longest.
+~ quill | after 12 | The sign has said IN since yesterday. I keep going past it, and not turning it round.
+~ quill | after 12 clear | Four people in plain sight, and one of them is waving. Footnote: at me.
+~ quill | after 12 winter | Page ten was corrected at the café, over soup. There were five opinions. I kept two.
+~ quill | morning | Three new species before breakfast. Footnote: one of them was breakfast.
+~ quill | low autumn | A good clear ebb. If you see a professor out there, it's a heron.
+~ quill | high | The shore is closed for corrections. It will reopen at the usual time.
+~ quill | wind | I went out in a shawl, and I've come home in a fence.
+~ quill | autumn | The brittle stars have gone down deep. One does begin to feel like that about October.
+~ quill | spring | The sea slugs are laying ribbon. Yards of it. Nobody has got married. I did ask.
+~ quill | summer | Children bring me things in buckets, and then they wait. I find that I've begun waiting, too.
+~ quill | clear summer | A gentleman asked me if they sting. I asked him which of us he meant.
+~ quill | winter | I'm asked to Ines's for supper. Footnote: everybody is. Further footnote: she used my name.
+~ quill | snow | No two alike, they say. Who checked? I should like to see the notes.
+~ quill | market | Marguerite asked what I'd take for the footnotes. I said that they were holding up the page.
+~ quill | pot | A visitor picked up your pot, and I came with it. We were both very dignified.
+~ quill | new | Don't be in a hurry to name it. It hasn't asked what you're called.
+~ quill | away | I wrote you a note while you were gone, and a note on the note. It comes to "Well?"

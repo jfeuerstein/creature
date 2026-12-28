@@ -50,7 +50,7 @@ export function dressOdd(a: Actor, id: string, kind: Odd, seed: number) {
   else if (kind === 'claw') a.userData.claw = 'clawR';
   else if (kind === 'regrow') a.userData.stump = 'arm' + (2 + (seed % 3));
   else if (kind === 'holding') { const o = stick(a, TOYS.find((t, i) => i >= seed % 3 && has(t)) ?? TOYS[0], wide * .24, new V(0, m.h * .42, m.b.max.z * .98), 0); if (o) a.userData.toy = o; }
-  else if (kind === 'cup') { const h = homeOf(seed); if (h) { const o = new Actor(h), seat = o.part('seat')?.position ?? new V(0, .1, 0), inner = { oddCup: .9, oddJar: .8, oddTin: 1.1, oddBoot: .72 }[h] ?? .9, k = (wide * .92) / inner; o.scale.setScalar(k); o.position.copy(seat).multiplyScalar(-k); a.add(o); a.children[0].position.y += .001; a.userData.home = o; } }
+  else if (kind === 'cup') { const h = homeOf(seed); if (h) { const o = new Actor(h), seat = o.part('seat')?.position ?? new V(0, .1, 0), inner = { oddCup: .95, oddJar: .92, oddTin: 1.21, oddBoot: .76 }[h] ?? .9, k = (wide * .92) / inner; o.scale.setScalar(k); o.position.copy(seat).multiplyScalar(-k); a.add(o); a.children[0].position.y += .001; a.userData.home = o; } }
   pose(a); return m;
 }
 /** the parts that the everyday animation would put back */

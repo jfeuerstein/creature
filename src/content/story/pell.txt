@@ -314,3 +314,36 @@ pell [smile]: Put that away. It isn't post. It's from me.
 % pell.f6 | creature 2 | There's a parcel here marked LIVE, FROM THE SAND. What lives in sand? Show me one. | That's a face, is it? All right. I'll carry it level.
 % pell.f7 | weed | I need packing. The weed with the bubbles in. Nothing breaks in it. I've fallen on it. | Lovely. Pop one. Just one. That's quite enough.
 % pell.f8 | deliver hobb | Hobb's catalog. They'll say they didn't send for it. Let them say it. | And they read it standing up, on the doorstep? All of it? Good.
+
+// ---- more daily lines
+
+~ pell | any | I know everybody's handwriting. I don't mention it. Yours leans when you're tired.
+~ pell | any | Registered means that I look at it twice. People pay extra for the second look.
+~ pell | any | I had a form for lost property. I'm filling in another form.
+~ pell | any | Dr. Quill had a stamp on her this morning. Second class. I walked her home.
+~ pell | any | Ines addresses everything "You know who." The trouble is, I do.
+~ pell | any | There's a proper way to fold a letter, and there's Bram's. I've had his ironed.
+~ pell | before 6 | The Smalls asked what it costs to post a Small. It depends which. I've weighed all three.
+~ pell | after 3 | Somebody's been leaving the gate on the latch for me. I've said nothing. I shut it loudly.
+~ pell | after 4 fog | I counted my way round today. Two thousand and something. The something was your step.
+~ pell | after 7 before 11 | This spout used to be farther away.
+~ pell | after 10 | Wick wished me good morning. It was a quarter past two. I let it stand.
+~ pell | after 11 | There's an echo in here. I said, "Next!" and something said, "Next." So I went.
+~ pell | after 11 winter | It holds the heat, this one. I woke up at four, and I'd spread out. In every direction.
+~ pell | after 11 storm | There's room for two in here, in a blow. I'm not asking. I'm giving you the measurements.
+~ pell | after 12 morning | I knock on the teapot before I empty it. It's only manners. I know what it's like in there.
+~ pell | after 12 | I got a chair, for people who are waiting. Now they wait. I've got two chairs.
+~ pell | after 12 spring | I've a plant on the sill. It came addressed to me. I delivered it twice, to be sure.
+~ pell | morning rain | Wet post goes on the line at seven. I don't read it. It faces me.
+~ pell | morning winter | Dark when I set out, and dark when I get in. Yours is the gate that squeaks. I steer by it.
+~ pell | autumn | Catalog season. Forty pages of stoves. Everybody's only looking. I've seen how they look.
+~ pell | autumn wind | Same leaf, four times this week. I'm beginning to think that it's for me.
+~ pell | winter | Somebody's posted a hot brick, in a sock, marked URGENT. I took it the long way round.
+~ pell | winter snow | First prints up the lane this morning. All mine. I didn't like the look of them, so I did it again.
+~ pell | spring | Seeds rattle. I don't shake them. I just walk with a bit of a swing.
+~ pell | summer | The visitors write "Wish you were here," and then they post it here. I've started stamping it YES.
+~ pell | summer clear | My stamps are curling. I've put a stone on them. It's one of Otto's. He's asked after it.
+~ pell | low summer | Somebody's written a letter in the sand. No address. I've an hour to find out who it's for.
+~ pell | market winter | Marguerite's posted herself a parcel, care of here. She wants to see if we'd shake it.
+~ pell | music | On Fridays I stand at the café door and tear the tickets. There aren't any tickets.
+~ pell | new | If it wants to write to anybody, I do a very small envelope.

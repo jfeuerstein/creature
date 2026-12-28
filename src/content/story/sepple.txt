@@ -313,3 +313,36 @@ note: He carries it down the street himself with the lid off, rose to the ends o
 % sepple.f6 | find any | I'm short of buttons. I'll sew on anything with character. What did the tide leave? | Good heavens. It clashes with everything. I'm told. It's perfect.
 % sepple.f7 | lift 3 | Slow hands make straight seams. Turn three stones without startling anyone, and tell me how. | Slowly, and then slower. Yes. It's the same with silk.
 % sepple.f8 | deliver ines | A tablecloth for Ines. Leave it on the step. If she asks how I am, I'm quite well. | She asked? What did you say? What did she say? What color am I?
+
+// ---- more daily lines
+
+~ sepple | any | The trick with sleeves is to do only the two. I have to concentrate.
+~ sepple | any | She wanted a blue to match her eyes. I said, "Which is the blue?" She was charmed. I was asking.
+~ sepple | any | Dr. Quill's shawl wanted letting out. It had begun without me. I merely followed.
+~ sepple | any | Otto's apron came in for mending. There was a stone in every pocket. I've washed the stones.
+~ sepple | any | Never trust a straight line, my dear. Somebody is holding it at both ends.
+~ sepple | any | I have sewn Bram's button on four times. He gives it such a lot to live up to.
+~ sepple | before 12 | The sheet's to keep the dust off the glass. And look. It's covered in dust. You see? It works.
+~ sepple | before 12 clear | So bright today. I've moved my chair to the back. The light's better there. There's less of it.
+~ sepple | before 12 rain | The window's all steamed over. What a pity. One can hardly be seen working.
+~ sepple | after 2 spring | I'm told that I went the color of the bride's mother's hat. It was not a success, as a hat.
+~ sepple | after 4 autumn | The Smalls have me down for yesterday as "a bit like soup." I did ask which soup.
+~ sepple | after 8 music | I took one turn on Friday, with the coat stand. It was very good about it.
+~ sepple | after 10 before 12 | I had it on right through breakfast. Then there was a knock, and I hadn't. It was only the wind.
+~ sepple | after 12 fog | Nobody could see me for hours. I got quite tired of it. I went out and found somebody.
+~ sepple | after 12 storm | Not at all well, thank you! It's extremely loud! Do come in!
+~ sepple | after 12 music | I danced. There was some confusion about whose arm was whose. They were all mine.
+~ sepple | after 12 winter | I'm told I was four colors at supper. Nobody put down a spoon. Bram asked me for the salt.
+~ sepple | morning | I laid out the week's threads before I'd had my tea. I'm told that I have made a sunset.
+~ sepple | wind | A coat is only a kite that somebody has spoken to. Do up your buttons.
+~ sepple | autumn | They bring me last winter's coats. There's always something in the pocket. I sew it back in.
+~ sepple | autumn rain | That's an umbrella you're admiring. It was. It's a skirt now. She's delighted, and quite dry.
+~ sepple | spring | Four weddings and a christening. I have pins in places that I had not been introduced to.
+~ sepple | summer | Nobody wants a coat in this heat. I'm making them anyway. They'll be so civil to me in October.
+~ sepple | summer clear | A visitor asked me who did the window display. I was standing in it.
+~ sepple | winter | Hobb wants a muffler for a hinge. I took its measurements. It stood beautifully.
+~ sepple | winter snow | At last, the whole street looks the way it does to me. I've been pointing things out to people.
+~ sepple | low | The sea has put down a great deal of lace out there. It never does finish the edges.
+~ sepple | market | Marguerite sold me a reel, and said, "You'll hate it." I'm told it's mustard. I don't hate it at all.
+~ sepple | pot | Your pot and I have matched again. A lady asked which of us was for sale.
+~ sepple | new | Do tell me all about it. Begin with the edges.

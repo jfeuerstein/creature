@@ -11,7 +11,7 @@ export const SEAS: SeaDef[] = [
 /** the first row out is always the village; after that, one trip in three or so holds something new until there is nothing new left */
 export function seaToday(s: Save): string | null {
   if (!s.sea.village) return 'village'; const last = Math.max(...Object.values(s.sea)), left = SEAS.filter((x) => !s.sea[x.id] && x.seasons.includes(season(s.day)) && (!x.ok || x.ok(s))); const r = new Rng(hash(s.seed, s.day, 'sea'));
-  if (!left.length || s.day - last < 2 || !r.chance(s.day - last > 6 ? .75 : .42)) return null; const short = left.filter((x) => x.seasons.length < 4); return r.pick(short.length && r.chance(.7) ? short : left).id;
+  if (!left.length || s.day - last < 4 || !r.chance(s.day - last > 9 ? .7 : .38)) return null; const short = left.filter((x) => x.seasons.length < 4); return r.pick(short.length && r.chance(.7) ? short : left).id;
 }
 export function sawSea(s: Save, id: string) { const first = !s.sea[id]; if (first) { s.sea[id] = s.day || 1; s.today.news.push('sea:' + id); } return first; }
 /** photographs share a store with the diary, which counts in days */

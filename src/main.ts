@@ -1,6 +1,6 @@
 import * as T from 'three';
 import { Game } from './game'; import { audio } from './audio'; import { loadTextures, initMaterials } from './render/clay'; import { loadPack } from './render/models'; import { G } from './render/ground'; import { newSave } from './sim/state'; import * as Store from './store'; import { mend } from './sim/long'; import { h } from './ui/ui'; import { WORDS } from './content/words'; import { dayOf } from './sim/cal';
-const PACKS = ['player', 'ground', 'shore', 'village', 'people', 'c1', 'c2', 'c3', 'sets', 'finds', 'house', 'machines', 'rooms', 'works', 'works2', 'year', 'wear', 'seasons', 'sets2', 'rooms2', 'newcomers', 'sights', 'wardrobe'];
+const PACKS = ['player', 'ground', 'shore', 'village', 'people', 'c1', 'c2', 'c3', 'sets', 'finds', 'house', 'machines', 'rooms', 'works', 'works2', 'year', 'wear', 'seasons', 'sets2', 'rooms2', 'newcomers', 'sights', 'wardrobe', 'odds'];
 const q = new URLSearchParams(location.search);
 /** while sculptors are still at work, look at their drafts */
 const DRAFT: Record<string, string[]> = import.meta.env.MODE !== "production" ? { people: ['people_wip'], village: ['village_wip'], c1: ['c1_wip'], c2: ['c2_wip'], c3: ['c3_wip'], finds: ['finds_tmp'], house: ['_house'], sets: ['xsets'], shore: ['xshore'], rooms: ['rooms_tmp'] } : {};
@@ -25,4 +25,4 @@ function input(g: Game) {
   const lift = (e: PointerEvent) => { e.preventDefault(); if (e.pointerId !== finger) return; finger = -1; if (live) { live = false; g.mode.up(e.clientX, e.clientY, e.pointerId); } }; c.addEventListener('pointerup', lift); c.addEventListener('pointercancel', lift); c.addEventListener('lostpointercapture', lift); g.dropFinger = () => { live = false; };
   for (const n of ['gesturestart', 'contextmenu', 'dblclick']) document.addEventListener(n, (e) => e.preventDefault()); document.addEventListener('touchmove', (e) => { if (!(e.target as HTMLElement).closest?.('.scroll,textarea,input')) e.preventDefault(); }, { passive: false });
 }
-boot().catch((e) => { console.error(e); const d = h('div', 'title', '<h1 class="d" style="font-size:34px">The tide did not turn</h1><p style="max-width:70vw;text-align:center">Something failed to load. Close Slackwater and open it again.</p>'); document.getElementById('ui')!.append(d); });
+boot().catch((e) => { console.error(e); document.querySelectorAll('.title').forEach((x) => x.remove()); const d = h('div', 'title', '<h1 class="d" style="font-size:34px">The tide did not turn</h1><p style="max-width:70vw;text-align:center">Something failed to load. Close Slackwater and open it again.</p>'); document.getElementById('ui')!.append(d); });
