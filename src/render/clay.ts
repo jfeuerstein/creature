@@ -1,0 +1,87 @@
+// The clay surface: thumbprints from one shared tile, gloss from vertex alpha, warm light bleeding into shadow edges.
+import * as T from 'three';
+
+export const U = {
+  clayTex: { value: null as T.Texture | null },
+  boil: { value: new T.Vector3() },             // the surface shifts a little every few frames, as if just handled
+  sunDir: { value: new T.Vector3(-.5, .7, .5) },
+  sunCol: { value: new T.Color('#ffd2a8') },
+  rimCol: { value: new T.Color('#9fc6d2') },
+  night: { value: 0 },                           // 0 day, 1 night: lamps and windows
+  time: { value: 0 },
+  waterY: { value: -99 },                        // things under the water line are tinted
+};
+
+export function loadTextures(base = './tex/') {
+  const l = new T.TextureLoader();
+  const t = (n: string) => { const x = l.load(base + n + '.webp'); x.wrapS = x.wrapT = T.RepeatWrapping; x.anisotropy = 4; return x; };
+  U.clayTex.value = t('clay');
+  return { clay: U.clayTex.value, sand: t('sand') };
+}
+
+export interface ClayOpts { scale?: number; print?: number; boil?: boolean; side?: T.Side; under?: boolean }
+
+export function clayMaterial(o: ClayOpts = {}) {
+  const m = new T.MeshStandardMaterial({ vertexColors: true, roughness: .8, metalness: 0, side: o.side ?? T.FrontSide });
+  const loc = { uScale: { value: o.scale ?? .5 }, uPrint: { value: o.print ?? 1 }, uBoil: o.boil === false ? { value: new T.Vector3() } : U.boil };
+  (m as any).loc = loc;
+  m.onBeforeCompile = (s) => {
+    Object.assign(s.uniforms, loc, { uClay: U.clayTex, uSun: U.sunDir, uSunCol: U.sunCol, uRim: U.rimCol, uWaterY: U.waterY });
+    s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\nvarying vec3 vOP; varying vec3 vON; varying vec3 vWP;`)
+      .replace('#include <begin_vertex>', `#include <begin_vertex>\n vOP = position; vON = normal; { vec4 q = vec4(position,1.);\n#ifdef USE_INSTANCING\n q = instanceMatrix*q;\n#endif\n vWP = (modelMatrix*q).xyz; }`);
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
+varying vec3 vOP; varying vec3 vON; varying vec3 vWP;
+uniform sampler2D uClay; uniform float uScale, uPrint, uWaterY; uniform vec3 uBoil, uSun, uSunCol, uRim;
+uniform mat3 normalMatrix;`)
+      .replace('#include <roughnessmap_fragment>', `
+float gloss = vColor.a; float bead = smoothstep(.82,.95,gloss);
+float roughnessFactor = mix(.86,.20,gloss);`)
+      .replace('#include <normal_fragment_maps>', `
+{ vec3 p = (vOP+uBoil)*uScale; vec3 on = normalize(vON); vec3 w = pow(abs(on),vec3(5.)); w /= w.x+w.y+w.z;
+  vec3 tx = texture2D(uClay,p.zy).xyz, ty = texture2D(uClay,p.xz+.37).xyz, tz = texture2D(uClay,p.xy+.71).xyz;
+  vec2 nx=tx.xy*2.-1., ny=ty.xy*2.-1., nz=tz.xy*2.-1.;
+  vec3 d = vec3(0.,nx.y,nx.x)*w.x + vec3(ny.x,0.,ny.y)*w.y + vec3(nz.x,nz.y,0.)*w.z;
+  float hgt = tx.z*w.x+ty.z*w.y+tz.z*w.z;
+  float k = uPrint*(1.-bead)*mix(1.,.55,gloss);
+  vec3 bn = normalize(on + d*.8*k);
+  float fl = gl_FrontFacing ? 1. : -1.;
+  normal = normalize(normal + (normalMatrix*(bn-on))*fl);
+  diffuseColor.rgb *= mix(1., .9+.2*hgt, k);
+}`)
+      .replace('#include <opaque_fragment>', `
+{ vec3 sunV = normalize((viewMatrix*vec4(uSun,0.)).xyz); float nl = dot(normal,sunV); float wrap = smoothstep(-.55,.15,nl)*(1.-smoothstep(.05,.6,nl));
+  vec3 warm = pow(max(diffuseColor.rgb,vec3(1e-4)),vec3(.72))*vec3(1.,.50,.34);
+  outgoingLight += warm*uSunCol*wrap*.115*(1.-bead);
+  float fr = pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),3.); outgoingLight += uRim*fr*.16*(1.-bead)*(diffuseColor.rgb*.7+.3);
+  float dp = clamp((uWaterY-vWP.y)*1.1,0.,1.); outgoingLight = mix(outgoingLight, outgoingLight*vec3(.42,.86,.88), dp*.85);
+}
+#include <opaque_fragment>`);
+  };
+  m.customProgramCacheKey = () => 'clay3';
+  return m;
+}
+
+export function glowMaterial(hexFromVertex = true) {
+  const m = new T.MeshBasicMaterial({ vertexColors: hexFromVertex, toneMapped: true });
+  m.onBeforeCompile = (s) => {
+    s.uniforms.uNight = U.night;
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uNight;')
+      .replace('#include <opaque_fragment>', 'outgoingLight *= mix(.95, 2.1, uNight);\n#include <opaque_fragment>');
+  };
+  m.customProgramCacheKey = () => 'glow1';
+  return m;
+}
+
+export function glassMaterial() {
+  const m = new T.MeshStandardMaterial({ vertexColors: true, transparent: true, opacity: .38, roughness: .06, metalness: 0, depthWrite: false });
+  m.onBeforeCompile = (s) => {
+    s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', `float fr = pow(1.-abs(dot(normal,normalize(vViewPosition))),2.); diffuseColor.a = mix(.20,.85,fr);\n#include <opaque_fragment>`);
+  };
+  m.customProgramCacheKey = () => 'glass1';
+  return m;
+}
+
+export const MAT: { clay: T.Material; still: T.Material; glow: T.Material; glass: T.Material } = {} as any;
+export function initMaterials() {
+  MAT.clay = clayMaterial(); MAT.still = clayMaterial({ boil: false }); MAT.glow = glowMaterial(); MAT.glass = glassMaterial();
+}

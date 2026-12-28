@@ -1,0 +1,17 @@
+from common import *
+bk.world('#33505C',.45)
+P=[(-.13,-.10,.17,.10,.050),(.17,-.36,.13,.080,.035)]
+S,H=sand(1.9,-.75,.62,P,slope=.16,wetline=-.14,ny=520)
+at=lambda x,y:(x,y,H(x,y)-.002)
+w=resin('poolwater','#C4F0E8',rough=.03,trans=1.0,bump=.0003)
+for px,py,rx,ry,d in P: pool(px,py,rx,ry,.16*py-.004,w)
+moved(build(),at(.150,-.02),rz=-.38); moved(explorer(),at(-.050,.115),rz=.18,s=1.12)
+moved(star(seed=1),(-.20,-.10,H(-.20,-.10))); moved(star('#7A4E8C',.030,2),(-.06,-.145,H(-.06,-.145)),rz=.5); moved(star('#D9782F',.026,9),(.17,-.35,H(.17,-.35)))
+moved(anemone(seed=3),(-.115,-.065,H(-.115,-.065))); moved(anemone('#5C9A7A','#D8EFC2',.026,.015,4),(-.165,-.050,H(-.165,-.050)))
+moved(stone(seed=5),at(-.31,-.20)); moved(stone('#6C7378',(.075,.055,.045),6,9),at(.31,-.17)); moved(stone('#8B8478',(.03,.026,.018),7,2),at(.035,-.22)); moved(stone('#8B8478',(.05,.04,.03),8,4),at(-.30,.10)); moved(stone('#6C7378',(.04,.03,.022),11,3),at(-.13,-.42)); moved(kelp(1),at(-.04,-.36),rz=.6); moved(kelp(2),at(-.24,-.34),rz=.2); moved(kelp(5),at(.05,.30),rz=.2)
+top=H(0,.60)+.135; village(top,H(0,.60))
+sea=sheet('sea',-1.6,-.36,-.8,.60,lambda x,y:-.012,resin('sea','#4F9BA0',rough=.10,trans=.45),amp=.012,freq=7)
+backdrop(2.2,5,2.2,[(0,'#FBCB93'),(.22,'#F5B391'),(.42,'#9DB0AA'),(1,'#33606F')],z0=.05)
+area((-1.0,-.45,1.0),(0,.05,.0),.55,28,'#FFCBA0'); area((1.1,-.7,.9),(0,0,0),.9,8,'#8FC4D6'); area((.2,.45,1.2),(0,.95,.1),.5,9,'#FFC09A')
+spot((.027,.083,H(0,.1)+.036),.22,'#FFB765',.012)
+cam((.015,-1.27,.77),(.0,.12,.108),44,fstop=3.2,focus=(.0,.03,.04)); go('s1')

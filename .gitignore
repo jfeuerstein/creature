@@ -1,0 +1,6 @@
+node_modules
+dist
+art/build
+__pycache__
+*.log
+.shots

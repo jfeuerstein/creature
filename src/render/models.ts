@@ -1,0 +1,61 @@
+// Loads model packs and hands out actors with named parts.
+import * as T from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { MAT } from './clay';
+
+const packs = new Map<string, Promise<void>>();
+const assets = new Map<string, T.Object3D>();
+export const assetNames = () => [...assets.keys()];
+
+export function loadPack(file: string, base = './models/') {
+  if (!packs.has(file)) packs.set(file, (async () => {
+    const l = new GLTFLoader(); l.setMeshoptDecoder(MeshoptDecoder);
+    const g = await l.loadAsync(base + file + '.glb');
+    for (const c of [...g.scene.children]) { prepare(c); assets.set(c.name, c); (c as any).pack = file; }
+  })());
+  return packs.get(file)!;
+}
+export const packAssets = (file: string) => [...assets.values()].filter((a) => (a as any).pack === file).map((a) => a.name);
+
+function prepare(o: T.Object3D) {
+  o.traverse((n) => {
+    const m = n as T.Mesh; if (!m.isMesh) return;
+    const k = (m.material as T.Material).name.split('.')[0]; m.userData.kind = k;
+    m.material = k === 'glow' ? MAT.glow : k === 'glass' ? MAT.glass : MAT.clay;
+    m.castShadow = k === 'clay'; m.receiveShadow = k === 'clay';
+    if (k === 'glass') m.renderOrder = 5;
+  });
+}
+
+/** A placed model. part('head') is a node you can turn; show('mouth','o') swaps a replacement piece. */
+export class Actor extends T.Group {
+  parts = new Map<string, T.Object3D>(); fam = new Map<string, Map<string, T.Object3D>>(); rest = new Map<string, { p: T.Vector3; q: T.Quaternion }>();
+  constructor(public asset: string, still = false) {
+    super(); this.name = asset;
+    const src = assets.get(asset); if (!src) throw new Error('no model called ' + asset);
+    const c = src.clone(true); c.position.set(0, 0, 0); this.add(c);
+    c.traverse((n) => {
+      if (still && (n as T.Mesh).isMesh && n.userData.kind === 'clay') (n as T.Mesh).material = MAT.still;
+      const m = /^[^.]+\.?([A-Za-z0-9]+(?:_[A-Za-z0-9]+)?)$/.exec(n.name); if (!m || (n as T.Mesh).isMesh) return;
+      const raw = (n.userData.name as string) ?? n.name; const p = raw.includes('.') ? raw.split('.')[1] : raw.slice(asset.length); if (!p) return;
+      this.parts.set(p, n); this.rest.set(p, { p: n.position.clone(), q: n.quaternion.clone() });
+      if (p.includes('_')) { const [f, v] = p.split('_'); if (!this.fam.has(f)) this.fam.set(f, new Map()); this.fam.get(f)!.set(v, n); n.visible = this.fam.get(f)!.size === 1 && f !== 'held'; }
+    });
+  }
+  part(n: string) { return this.parts.get(n); }
+  show(f: string, v: string | null) { const m = this.fam.get(f); if (m) for (const [k, n] of m) n.visible = k === v; }
+  reset() { for (const [k, r] of this.rest) { const n = this.parts.get(k)!; n.position.copy(r.p); n.quaternion.copy(r.q); n.scale.set(1, 1, 1); } }
+}
+export const has = (a: string) => assets.has(a);
+
+/** Merge many still copies of one model into instanced draws. */
+export function scatter(asset: string, mats: T.Matrix4[], still = true) {
+  const g = new T.Group(); const src = assets.get(asset); if (!src || !mats.length) return g; src.updateMatrixWorld(true); const inv = new T.Matrix4().copy(src.matrixWorld).invert();
+  src.traverse((n) => {
+    const m = n as T.Mesh; if (!m.isMesh) return; const local = new T.Matrix4().multiplyMatrices(inv, m.matrixWorld);
+    const im = new T.InstancedMesh(m.geometry, still && m.userData.kind === 'clay' ? MAT.still : (m.material as T.Material), mats.length);
+    mats.forEach((x, i) => im.setMatrixAt(i, new T.Matrix4().multiplyMatrices(x, local))); im.castShadow = m.castShadow; im.receiveShadow = m.receiveShadow; im.frustumCulled = false; g.add(im);
+  });
+  return g;
+}

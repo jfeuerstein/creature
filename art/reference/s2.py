@@ -1,0 +1,17 @@
+from common import *
+bk.world('#33505C',.5)
+P=[(0,.02,.150,.175,.052)]
+S,H=sand(1.1,-.45,.95,P,slope=.05,wetline=.9,ny=420)
+w=resin('poolwater','#C4F0E8',rough=.03,trans=1.0,bump=.0003); pool(0,.02,.150,.175,-.003,w)
+at=lambda x,y,dz=0:(x,y,H(x,y)-.002+dz)
+moved(anemone(seed=3),at(-.085,.095)); moved(anemone('#5C9A7A','#D8EFC2',.026,.015,4),at(-.045,.130)); moved(anemone('#C46A8E','#F3C9C0',.024,.014,8),at(.10,.10))
+moved(star(seed=1),at(-.075,-.045)); moved(star('#7A4E8C',.024,2),at(.095,-.085),rz=.5)
+moved(fish(L=.05,seed=1),at(.030,.095,.030),rz=.5); moved(fish('#D9A441','#F1E3C4',.034,2),at(-.015,.060,.028),rz=2.6)
+moved(crab(),at(.022,-.052,.003),rz=.25,s=1.12)
+st=stone('#7C7F82',(.055,.043,.026),5,7); moved(st,at(.052,.022,.034),rx=.75,rz=.35)
+bd=plain('bubble','#EAF6F4',.05,Transmission_Weight=.9); R=random.Random(4)
+for i in range(16): ell(f'bub{i}',(.02+R.uniform(-.03,.04),-.012+R.uniform(-.02,.03),-.002+R.uniform(0,.003)),(R.uniform(.0016,.0036),)*3,bd,sub=3,dents=0,lump=0)
+for i,(x,y,r) in enumerate(((-.19,.16,(.05,.04,.03)),(.19,.17,(.06,.05,.04)),(-.20,-.13,(.045,.05,.026)),(.20,-.12,(.05,.04,.03)),(.0,.27,(.07,.045,.035)),(-.06,-.23,(.04,.03,.02)))): moved(stone('#6C7378' if i%2 else '#8B8478',r,20+i,6),at(x,y))
+moved(kelp(1,.13),at(.13,-.21),rz=.5); moved(kelp(3,.12),at(-.20,.03),rz=1.2)
+area((-.55,.35,.75),(0,0,0),.35,9,'#FFD9B4'); area((.6,-.5,.6),(0,0,0),.6,5,'#9CCBDA'); area((0,.9,.5),(0,.1,0),.6,4,'#FFC09A')
+cam((.0,-.50,.66),(.0,.025,0),44,fstop=3.5,focus=(.03,-.02,.0)); go('s2')
