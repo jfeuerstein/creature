@@ -2,7 +2,7 @@
 // Cormorant feathers really do soak through, which is why she is always drying.
 
 == marguerite.1 | Drying
-! act marguerite stretch
+! act marguerite wings
 note: A red boat has tied up at the jetty. Beside it a cormorant holds out both wings, like washing.
 marguerite [flat]: I'm not greeting you. I'm drying.
 marguerite: Forty harbors, and I've never met a duck I didn't envy.

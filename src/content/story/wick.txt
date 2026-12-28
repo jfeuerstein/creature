@@ -2,6 +2,8 @@
 // He does not know there was a party. Nobody has told him. Keep it that way until ending.2.
 
 == wick.1 | In case you are tidal
+note: A very old lobster has brought a tall board with him, to meet you with.
+! behind tideBoard keeper 1.5
 wick: Stand against the tide board, keeper. Heels in. Thank you.
 ! act wick stretch
 note: He draws a chalk line over your head. There are other lines on the board, with dates by them.

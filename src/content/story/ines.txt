@@ -1,6 +1,7 @@
 // Ines: anemone, café on the rock. She never once admits the café has moved. Not even at the end.
 
 == ines.1 | You'll have the soup
+! look cafe
 note: A rock, two tables, an awning, an urn. That is the whole café.
 ! act ines point
 ines [o]: You're thin. Stand there. Not there, that's on a slope.
@@ -22,6 +23,7 @@ ines: Bring the spoon back. I don't mind about bowls. I mind about spoons.
 ines [smile]: That's your spot now. If anyone says they had it first, they did.
 
 == ines.2 | Exactly where it was
+! look cafe
 note: Yesterday the café was level with the barnacled post. Today the post is behind it.
 ! act ines wave
 ines [smile]: There you are. You found us all right, then.

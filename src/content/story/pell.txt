@@ -2,7 +2,7 @@
 
 == pell.1 | The occupant
 ! act keeper startle
-note: Somebody knocks on your boot, at about the height of the ankle.
+note: Somebody knocks on your boot, politely, as if there might be stairs.
 pell: Parcel for the occupant. Are you the occupant?
 > I live here.
   pell: Anyone can live somewhere. I need it in writing.

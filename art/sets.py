@@ -206,9 +206,9 @@ def flat_sand(d, p, t, v, wet=0.0):
 BASIN = {
     'basinA': dict(kind='pillow', sand=('#F4DEB4', '#D2AC7C', '#A98660'), rock=['#EBDCC2', '#DCC6A6', '#D8B79E', '#EFE4CE', '#CDB79C'], dark='#7C6152', pale='#FFF6E2', foot='#A98C78', crust='#D98C98', k=.15, warp=.09, seed=1, weeds=(['green', 'olive'], ['ox', 'mustard']), pads=['#E58799', '#D9647F', '#F0A7A8', '#B99ACB', '#F2B36A'],
                    peb=['#F4EBDA', '#DDA59C', '#A9A7A8', '#E9DCC2', '#8E8F96', '#C97F6E'], bloom=[('#C4567E', '#F2A7B4', '#FBE3DC'), ('#7E9A54', '#A9D07A', '#C487D0')], wl=.72),
-    'basinB': dict(kind='plate', sand=('#C9AC88', '#937860', '#5F5048'), rock=['#53627F', '#6B7B95', '#434F6A', '#7A7688', '#5A6E86', '#846A66'], dark='#1E222E', pale='#A9B6C6', foot='#343C50', crust='#8E5262', k=.13, warp=.08, seed=2, weeds=(['olive', 'mustard'], ['ox', 'brown']), pads=['#EE8A34', '#F2A848', '#DB6432', '#C9504C', '#B36A86'],
+    'basinB': dict(kind='plate', sand=('#EAD3AE', '#BFA382', '#85705E'), rock=['#53627F', '#6B7B95', '#434F6A', '#7A7688', '#5A6E86', '#846A66'], dark='#1E222E', pale='#A9B6C6', foot='#343C50', crust='#8E5262', k=.13, warp=.08, seed=2, weeds=(['olive', 'mustard'], ['ox', 'brown']), pads=['#EE8A34', '#F2A848', '#DB6432', '#C9504C', '#B36A86'],
                    peb=['#4E5A6C', '#6C7886', '#39424F', '#A9765A', '#D8CDB8', '#8A94A0'], bloom=[('#A8302C', '#E0503F', '#F8B09A')], wl=.66),
-    'basinC': dict(kind='lump', sand=('#E2CD92', '#A89A62', '#6E6E44'), rock=['#8C8468', '#73755A', '#9C8C6A', '#7D7A72', '#66705A'], dark='#2E3022', pale='#D6CFA6', foot='#4A5038', crust='#B98288', k=.17, warp=.10, seed=3, moss='#7C9A3E', weeds=(['green', 'bottle'], ['bottle', 'olive', 'green']), pads=['#E2A0AA', '#93B650', '#E3B94A', '#F0C862'],
+    'basinC': dict(kind='lump', sand=('#F3E0B6', '#D0B482', '#9C8964'), rock=['#A3957A', '#8B8570', '#B39C7C', '#8F8A86', '#7A8070'], dark='#2E3022', pale='#D6CFA6', foot='#4A5038', crust='#B98288', k=.17, warp=.10, seed=3, moss='#7C9A3E', weeds=(['ox', 'mustard'], ['bottle', 'mustard', 'green']), pads=['#E2A0AA', '#93B650', '#E3B94A', '#F0C862'],
                    peb=['#6E7060', '#8C8A72', '#B5A684', '#D9CDB0', '#55604A', '#B5705A'], bloom=[('#8A8F4A', '#A5CE6A', '#C487D0'), ('#B8402E', '#EE6E50', '#F6B39A')], wl=.80),
 }
 def an(sk, x, y): return sk.down(x, y)

@@ -40,6 +40,7 @@ export class Clearing {
   }
   /** is there a house between here and them? */
   walled(cam: T.Vector3, who: T.Object3D[]) { const ray = new T.Ray(), hit = new V(); return who.some((o) => [.5, 1.5].some((y) => { const d = new V(o.position.x, o.position.y + y, o.position.z).sub(cam), L = d.length(); ray.origin.copy(cam); ray.direction.copy(d.divideScalar(L)); return this.bodies.some((b) => { if (!b.big) return false; const h = ray.intersectBox(b.box, hit); return !!h && h.distanceTo(cam) < L - .42; }); })); }
+  away(o: T.Object3D) { return this.gone.has(o); }
   private settle() { for (const f of this.fade) f.m.material = f.was; this.fade = []; if (this.to === 0) for (const o of this.gone) o.visible = false; }
   private swap(l: T.Object3D[]) { for (const o of l) o.traverse((n) => { const m = n as T.Mesh; if (m.isMesh && (m.material === MAT.clay || m.material === MAT.still || m.material === MAT.folk || m.material === MAT.leaf || m.material === MAT.ever)) { this.fade.push({ m, was: m.material as T.Material }); m.material = MAT.fade; } }); }
   private out(l: T.Object3D[]) { this.settle(); for (const o of l) this.gone.add(o); this.swap(l); this.k = 1; this.to = 0; }

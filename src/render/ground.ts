@@ -30,10 +30,10 @@ float h21(vec2 p){ p=fract(p*vec2(123.34,345.45)); p+=dot(p,p+34.345); return fr
   diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.86,.90,.95),uSnow*smoothstep(.55,.8,gn.y+c1.z*.2-.15)*(1.-wet)*step(uWaterY+1.2,vWP.y)); }`)
       .replace('#include <opaque_fragment>', `
 { vec3 sunV=normalize((viewMatrix*vec4(uSun,0.)).xyz); float nl=dot(normal,sunV); float wr=smoothstep(-.5,.15,nl)*(1.-smoothstep(.05,.6,nl)); outgoingLight+=pow(max(diffuseColor.rgb,vec3(1e-4)),vec3(.72))*vec3(1.,.5,.34)*uSunCol*wr*.09;
-  float dp=clamp((uWaterY-vWP.y)*.9,0.,1.); if(dp>0.){ vec2 q=vWP.xz*.42; float t=uTime*.35; float c=abs(texture2D(uClay,q*.55+vec2(t*.05,t*.03)).z-texture2D(uClay,q*.5-vec2(t*.04,-t*.05)).z); float ca=smoothstep(.10,.0,c)*(1.-dp)*.5; outgoingLight=mix(outgoingLight,outgoingLight*vec3(.38,.84,.86),dp*.85)+ca*uSunCol*.35*dp*4.*(1.-dp); } }
+  float dp=clamp((uWaterY-vWP.y)*.9,0.,1.); if(dp>0.){ vec2 q=vWP.xz*.42; float t=uTime*.35; float c=abs(texture2D(uClay,q*.55+vec2(t*.05,t*.03)).z-texture2D(uClay,q*.5-vec2(t*.04,-t*.05)).z); float ca=smoothstep(.10,.0,c)*(1.-dp)*.5; outgoingLight=mix(outgoingLight,outgoingLight*vec3(.34,.90,1.12),dp*.85)+ca*uSunCol*.35*dp*4.*(1.-dp); } }
 #include <opaque_fragment>`);
   };
-  m.customProgramCacheKey = () => 'ground4'; return m;
+  m.customProgramCacheKey = () => 'ground5'; return m;
 }
 
 /** The sea: poured resin with a foam lip that moves in steps, like replacement pieces. */

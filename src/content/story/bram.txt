@@ -2,6 +2,7 @@
 
 == bram.1 | Never wet a foot
 note: Somebody is standing on the driest plank of the jetty, with a pair of boots round his neck.
+! prop puddle bram
 ! act bram peer
 bram [smile]: New keeper! How deep is that?
 note: It is a puddle.
