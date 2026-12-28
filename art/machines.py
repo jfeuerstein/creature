@@ -338,6 +338,8 @@ def divingBell():
     def dome(u, v): i = min(len(Pz) - 2, int(v * (len(Pz) - 1))); t = v * (len(Pz) - 1) - i; q = Pz[i][0] + (Pz[i + 1][0] - Pz[i][0]) * t; z = Pz[i][1] + (Pz[i + 1][1] - Pz[i][1]) * t; a = turn(u); return (q * math.cos(a), q * math.sin(a), z)
     q = skin(dome, 30, 9, br, closed=True, keep=lambda u, v: not arch(away(u), dome(u, v)[2], .108), fin=dict(lump=.0008, dents=5, dent=.0016, dr=.014)); face_away(q, (0, 0, .1)); q['keep'] = 1; D.append(q)
     q = skin(lambda u, v: V(dome(u, v * .62)) * .955, 20, 3, clay('#7A4E2C', .2), closed=True, keep=lambda u, v: not arch(away(u), dome(u, v * .62)[2], .120), fin=dict(lump=0)); face_away(q, (0, 0, .1), inward=True); q['keep'] = 1; D.append(q); D.append(coin((0, 0, .124), (0, 0, -1), .083, clay('#5A3A24'), seg=20)); D.append(spun([(.0885, -.001), (.0955, .001), (.0965, .0150), (.0890, .0235)], clay('#3E7E78', .5), seg=26, lump=.0004, dents=0))
+    def lintel(u, v): a = (u - .5) * 2 * GA * 1.02; z0 = .076 + .034 * math.sqrt(max(0, 1 - ((u - .5) * 2) ** 2)); q = .0893 + .0012 * v; return (q * math.cos(F + a), q * math.sin(F + a), z0 + (.130 - z0) * v)
+    q = skin(lintel, 12, 2, br, fin=dict(lump=.0004)); face_away(q, (0, 0, .11)); q['keep'] = 1; D.append(q)
     door = [V((.0905 * math.cos(F + a), .0905 * math.sin(F + a), z)) for a, z in [(-GA, .018), (-GA, .048), (-GA, .076)] + [(-GA * math.cos(b), .076 + .034 * math.sin(b)) for b in (.45, .9, 1.35, 1.79, 2.24, 2.69)] + [(GA, .076), (GA, .048), (GA, .018)]]; D.append(line(door, .0066, clay('#C4492E', .5), seg=7, per=1, cap=True))
     D.append(spun([(.0860, .126), (.0945, .1275), (.0945, .1385), (.0855, .1400)], clay('#3E7E78', .5), seg=30, lump=.0004, dents=0)); D.append(studs([((.0945 * math.cos(a), .0945 * math.sin(a), .133), (math.cos(a), math.sin(a), 0)) for a in [i * 2 * PI / 16 + .1 for i in range(16)]], .0046, clay('#F0DDB4', .5), seg=7))
     D.append(spun([(.0345, .2290), (.0370, .2330), (.0300, .2370), (.0140, .2400), (.0100, .2400)], bd, seg=18, lump=.0003, dents=0)); D.append(line([(-.016, 0, .236), (-.017, 0, .254), (0, 0, .268), (.017, 0, .254), (.016, 0, .236)], .0064, clay('#C4492E', .5), seg=8, per=3, cap=True))
@@ -385,9 +387,9 @@ def harmonium():
         def cheek(u, v, s=s): y = -.062 + .122 * u; top = .122 + .044 * (1 / (1 + math.exp(-(u - .45) * 14))); return (s * (W + .012), y, .004 + (top - .004) * v)
         q = lean(skin(cheek, 8, 3, red, thick=.0140 * s, fin=dict(lump=.0008))); C.append(q); C.append(line([V(cheek(u / 6, 1)) + V((-s * .006, 0, .002)) for u in range(7)], .0070, gd, seg=6, per=1, cap=True)); C.append(knob((s * (W + .006), -.064, .124), (.0110, .0085, .0110), gd, seg=10, rows=5)); C.append(star((s * (W + .0135), .010, .070), (s, 0, 0), .0170, .0050, 5, gd, spin=PI / 2)); C.append(box((s * (W + .006), -.004, -.001), (.026, .134, .012), clay('#8E3722', .3), cuts=2))
     C.append(slab((0, .018, .164), (.214, .070, .010), red, nx=4, bevel=.004, under=True)); C.append(slab((0, .0385, .100), (.204, .005, .066), clay('#4E9A92', .35), nx=2, bevel=.002)); C.append(slab((0, -.026, .115), (.212, .006, .010), gd, nx=2, bevel=.002)); 
-    C.append(slab((0, -.0195, .117), (.208, .044, .010), tl, rot=(PI / 2 - .12, 0, 0), nx=4, bevel=.003)); C.append(slab((0, .058, .010), (.210, .008, .156), tl, nx=2, ny=1, bevel=.002)); C.append(slab((0, -.0275, .1285), (.120, .024, .004), gd, rot=(PI / 2 - .28, 0, 0), nx=3, bevel=.002)); C.append(slab((0, -.0335, .1155), (.124, .010, .005), gd, bevel=.002, nx=3))
-    pg = clay('#F6EBCF'); C.append(slab((-.0205, -.0308, .1400), (.038, .034, .0024), pg, rot=(PI / 2 - .28, 0, .05), bevel=.001)); C.append(slab((.0200, -.0308, .1400), (.038, .034, .0024), pg, rot=(PI / 2 - .28, 0, -.05), bevel=.001))
-    for i, (x, z) in enumerate(((-.032, .142), (-.022, .147), (-.012, .139), (.009, .145), (.019, .138), (.030, .148))): C.append(knob((x, -.0338 + (z - .1400) * .287, z), (.0032, .0016, .0026), clay('#3A3234'), seg=6, rows=3))
+    C.append(slab((0, -.0195, .117), (.208, .044, .010), tl, rot=(PI / 2 - .12, 0, 0), nx=4, bevel=.003)); C.append(slab((0, .058, .010), (.210, .008, .156), tl, nx=2, ny=1, bevel=.002)); C.append(slab((0, -.0335, .1285), (.120, .024, .004), gd, rot=(PI / 2 - .28, 0, 0), nx=3, bevel=.002)); C.append(slab((0, -.0385, .1145), (.124, .012, .005), gd, bevel=.002, nx=3))
+    pg = clay('#F6EBCF'); C.append(slab((-.0205, -.0368, .1400), (.038, .034, .0024), pg, rot=(PI / 2 - .28, 0, .05), bevel=.001)); C.append(slab((.0200, -.0368, .1400), (.038, .034, .0024), pg, rot=(PI / 2 - .28, 0, -.05), bevel=.001))
+    for i, (x, z) in enumerate(((-.032, .142), (-.022, .147), (-.012, .139), (.009, .145), (.019, .138), (.030, .148))): C.append(knob((x, -.0398 + (z - .1400) * .287, z), (.0032, .0016, .0026), clay('#3A3234'), seg=6, rows=3))
     C.append(slab((0, -.050, .044), (.200, .008, .040), tl, rot=0, nx=4, bevel=.003)); 
     for s in (-1, 1): C.append(slab((s * .080, -.046, .004), (.044, .010, .052), tl, bevel=.003))
     # p2 the keys
@@ -603,8 +605,11 @@ def harborClock():
     C.append(slab((0, .000, .189), (.128, .094, .008), br, nx=2, bevel=.0025, under=True)); C.append(slab((0, .0405, .050), (.106, .006, .230), tl, bevel=.002)); li = clay('#24475A', .3); C.append(slab((0, .0225, .052), (.080, .004, .136), li, nx=2, bevel=.001))
     for q in (-1, 1): C.append(slab((q * .0385, -.004, .052), (.0045, .054, .136), li, bevel=.001))
     arc = lambda u: PI * u
-    C.append(lean(skin(lambda u, v: V((0, FY + .001, Zc)) + V((-math.cos(arc(u)), 0, math.sin(arc(u)))) * (.0500 + v * .5 * (math.hypot(min(.063, .0445 / max(.02, math.sin(arc(u)))), 0) - .0500) * 0 + v * .0058), 14, 1, cr, thick=.0060, fin=dict(lump=.0004)))); 
-    for s in (-1, 1): C.append(slab((s * .0575, FY + .003, .197), (.0110, .0070, .046), cr, bevel=.002)); C.append(slab((s * .0510, FY + .0035, .268), (.0250, .0060, .013), cr, bevel=.002))
+    bx0, bx1, bz0, bz1 = -.0600, .0600, .1955 - Zc, .2820 - Zc; ang = sorted([math.atan2(z, x) for x in (bx0, bx1) for z in (bz0, bz1)] + [-PI + 2 * PI * i / 24 + .01 for i in range(24)])
+    def plate(u, v):
+        a = ang[round(u * len(ang)) % len(ang)]; c_, s_ = math.cos(a), math.sin(a); L = min((bx1 if c_ > 0 else bx0) / c_ if abs(c_) > 1e-6 else 9, (bz1 if s_ > 0 else bz0) / s_ if abs(s_) > 1e-6 else 9); q = max(.0480, L) if v else .0480; return (c_ * q, FY + .0030, Zc + s_ * q)
+    q = skin(plate, len(ang), 1, cr, closed=True, fin=dict(lump=.0003)); face_away(q, (0, 5, Zc)); q['keep'] = 1; C.append(q)
+    for x in (-.0520, .0520): C.append(knob((x, FY + .0020, .2735), (.0052, .0030, .0052), br, seg=8, rows=4))
     C.append(slab((0, -.001, .280), (.140, .100, .0080), re2, nx=3, bevel=.003, under=True)); C.append(slab((0, -.001, .2875), (.128, .090, .0055), br, nx=2, bevel=.002))
     for s in (-1, 1): C.append(knob((s * .062, FY - .002, .2965), (.0072, .0072, .0085), br, seg=9, rows=5))
     # p5 the chime: three bells in a little belfry, and the hammer that finds them
