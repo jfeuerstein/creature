@@ -103,6 +103,12 @@ pell: Off you go. The post doesn't walk itself. Well. It does. I walk it.
 ```
 Tags: `any`, `rain fog storm clear wind`, `spring summer autumn winter`, `low high`, `morning`, `spring-tide` (very low tide today), `market` (Wednesday), `music` (Friday), `after N`, `before N`, `pot`, `new` (you caught something new today), `away` (you were gone three days or more: glad, never scolding). Combine with a space: `after 6 rain`.
 
+### Animals doing something (`src/content/oddtext.ts`)
+One tag for the card, one title, and lines of one or two sentences that notice something. The animal is `{it}`; `a {it}` becomes `an` when it has to. A line written for one animal (`shoreCrab:cup`) is always used before a general one, once. Hints (`soon`) are heard on the shore before the animal is found, and never say what it is.
+
+### Seen from the boat, and house numbers (`src/content/sea.ts`, `src/content/plates.ts`)
+Three short lines while you keep still, in order, then a card. The lines say what is there; the card says the thing nobody would think of. A plate gets one or two sentences about the house and its people that the doorway has not told yet, and contradicts nothing in the table above.
+
 ### Favors
 
 ```

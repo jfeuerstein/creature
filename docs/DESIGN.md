@@ -115,13 +115,12 @@ Each stretch of time has its own reason to come back: a week runs on surprises, 
 
 | Day | What opens | What it leaves you wanting |
 | --- | --- | --- |
-| 1 | Arrive at low water. First stone, first creature, first pot in the kiln | What will the pot look like? |
-| 2 | Break open the kiln. Ines’s café, if the tide lets you in | There are eight glaze ingredients, and you have two |
-| 3 | Meet Mr. Sepple, who makes you a first coat | He said he was fine. He was not that color |
-| 4 | The first creature moves into your tank | It hides by day. What does it do at night? |
-| 5 | The creel: bait it, choose a spot, leave it | What will be in it tomorrow? |
-| 4 and 8 | The mussel beds, then the weed flats | Wick would not say why he had been stalling |
-| 7 | Wick reads your first week aloud from the log | Something square is showing under the lowest sand |
+| 1 | Low water. A stone, a crab under it, then Wick and Pell, and the first pot goes in the kiln | What will the pot look like? |
+| 2 | The kiln is cooled. Ines opens her door, the pegs outside the tailor’s get their first hat | There are eight glaze ingredients, and you have two |
+| 3 | On some days the sea now goes out a second time, after dark | Who comes out then? |
+| 4 | The mussel beds. Hobb, who turns out to be next door, and his boat with a crab living in it | Four pieces of the boat are still in the sea |
+| 6 | The Smalls, three of them in one coat | They have buried something, and lost the map |
+| 8 | The weed flats, Dr. Quill and her Book of 365 | The first house number washes up from a street nobody mentions |
 
 In the simulation, a new player meets three to five new things a visit that week.
 
@@ -162,7 +161,7 @@ The story follows doorway numbers, not months, so you can start on any date.
 
 ## How no two days match
 
-Variety comes from seven layers that change at different speeds, so tomorrow feels familiar and next week feels different.
+Variety comes from nine layers that change at different speeds, so tomorrow feels familiar and next week feels different.
 
 | Layer | Changes | What it decides |
 | --- | --- | --- |
@@ -173,6 +172,8 @@ Variety comes from seven layers that change at different speeds, so tomorrow fee
 | Creature moods | Every meeting | Which touch works, and how patient you must be |
 | Season | Four a year, blending over two weeks | Who is here: 14 animals stay all year, 58 come and go |
 | The village | Slowly, for good | New tools, new people, what the street looks like |
+| What an animal is up to | About one meeting in four | Eggs, a new shell, a passenger, a teacup: 320 ways to see animals you already know |
+| Something that happens once | Most visits | 24 small events on the shore and 12 from the boat, each with its own touch |
 
 The layers that decide which animals are out (tide, weather and season) were tested in the simulated year, visiting at 9 PM with every part of the shore open:
 

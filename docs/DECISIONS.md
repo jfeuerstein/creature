@@ -2,6 +2,14 @@
 
 Why things are the way they are, newest first. The design doc says what the game is; this says where the build chose differently, or had to choose at all.
 
+- **The same crab is not the same twice** (`src/content/odd.ts`, `src/render/odd.ts`). A player had met most of the animals they were going to meet that month by week five, and the shore started to repeat. Seventeen things can be going on with an animal (carrying eggs, just out of its old shell, half blue, asleep, living in a teacup), 320 pairs in all, each with its own line. They sit on the rules of the close-up instead of replacing them, they pay a little, and the log keeps an album per animal. They are never needed for the Book.
+- **Rowing out is for looking** (`src/scenes/voyage.ts`, `src/sim/sea.ts`). The boat used to be fishing with a different camera. Now one trip in three or so has something out there once: a few strokes, and then you keep still and it goes on. The first trip is always the village, seen whole and lit, because that is the moment the five pieces of a boat were for. Finishing the boat offers it on the spot.
+- **A house number comes ashore before its door does.** There were up to three weeks between one doorway and the next with nothing to say that another was coming. The number, one line about who polished it, and the number of days left do that. They hang on the harbor wall in order.
+- **The second low water of the day opens for everybody by the end of the third week.** It was behind a machine most players finish in the third month, and nobody was told about it.
+- **Weed heaps are dressed, not modeled**: dye, stretch and two to four things sticking out, from the day's seed. Three heaps in a row looked copied.
+- **Photographs are taken at the best moment, not at the end.** A whale's tail is up for two seconds.
+- **The month is laid out in pictures** on the first of the next, and the year at the end of it, from the photographs the player took.
+
 - **Something small is always for sale** (`src/sim/wear.ts`). Players had 278 glass and nothing to spend it on by day six, because everything in the game was a building. One hat and one other thing hang on a rail each day, from day two. They change nothing but how you look, and what people say to you.
 - **Six hats cannot be bought.** They turn up on the rail after something you did, with your name on the slip. A shop where everything has a price stops being looked at.
 - **The hats are Mr. Sepple's**, sent ahead of him in a crate with no name. He is color-blind and his slips say so ("I am told it is yellow") sixteen days before anybody meets him.
