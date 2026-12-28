@@ -11,6 +11,12 @@ export const U = {
   time: { value: 0 },
   see: { value: new T.Vector4() },               // where the keeper's chest is; w > 0 opens a soft window in what hides them
   rain: { value: 0 },                            // how wet the weather has made everything
+  leaf: { value: new T.Color('#7E9A42') },        // what color growing things are this week
+  leaf2: { value: new T.Color('#93A04C') },       // and the other green it is mixed with, in patches
+  bloom: { value: 1 },                           // how much is in flower
+  frost: { value: 0 },                           // white on everything that faces up, in the village only
+  speck: { value: new T.Vector4() },             // what lies about on the grass: how much, how big, everywhere or only on grass
+  speckA: { value: new T.Color() }, speckB: { value: new T.Color() },
   waterY: { value: -99 },                        // things under the water line are tinted
 };
 
@@ -21,19 +27,24 @@ export function loadTextures(base = './tex/') {
   return { clay: U.clayTex.value, sand: t('sand') };
 }
 
-export interface ClayOpts { see?: boolean; scale?: number; print?: number; boil?: boolean; side?: T.Side; under?: boolean }
+/** growing things and cold ones: shared by plants, roofs and the ground */
+export const LEAFY = `uniform vec3 uLeaf; uniform float uBloom,uFrost;
+float green(vec3 c){ float m=max(c.r,c.b)+1e-4; return smoothstep(1.02,1.24,c.g/m)*smoothstep(.80,.55,c.b/(c.g+1e-4)); }
+vec3 turned(vec3 c){ return uLeaf*clamp(dot(c,vec3(.27,.62,.11))/.30,.16,1.9); }`;
+export interface ClayOpts { leaf?: 0 | 1 | 2; frost?: boolean; see?: boolean; scale?: number; print?: number; boil?: boolean; side?: T.Side; under?: boolean }
 
 export function clayMaterial(o: ClayOpts = {}) {
   const m = new T.MeshStandardMaterial({ vertexColors: true, roughness: .8, metalness: 0, side: o.side ?? T.FrontSide });
   const loc = { uScale: { value: o.scale ?? .5 }, uPrint: { value: o.print ?? 1 }, uBoil: o.boil === false ? { value: new T.Vector3() } : U.boil, uFade: { value: 1 }, uSee: o.see === false ? { value: new T.Vector4() } : U.see };
   (m as any).loc = loc;
   m.onBeforeCompile = (s) => {
-    Object.assign(s.uniforms, loc, { uClay: U.clayTex, uSun: U.sunDir, uSunCol: U.sunCol, uRim: U.rimCol, uWaterY: U.waterY, uTime: U.time, uRain: U.rain });
+    Object.assign(s.uniforms, loc, { uClay: U.clayTex, uSun: U.sunDir, uSunCol: U.sunCol, uRim: U.rimCol, uWaterY: U.waterY, uTime: U.time, uRain: U.rain, uLeaf: U.leaf, uBloom: U.bloom, uFrost: o.frost ? U.frost : { value: 0 } });
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\nvarying vec3 vOP; varying vec3 vON; varying vec3 vWP;`)
       .replace('#include <begin_vertex>', `#include <begin_vertex>\n vOP = position; vON = normal; { vec4 q = vec4(position,1.);\n#ifdef USE_INSTANCING\n q = instanceMatrix*q;\n#endif\n vWP = (modelMatrix*q).xyz; }`);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
 varying vec3 vOP; varying vec3 vON; varying vec3 vWP;
-uniform sampler2D uClay; uniform vec4 uSee; uniform float uFade, uRain, uScale, uPrint, uWaterY, uTime;
+uniform sampler2D uClay; uniform vec4 uSee; ${LEAFY}
+uniform float uFade, uRain, uScale, uPrint, uWaterY, uTime;
 // light bent by the surface, sliding over everything below it
 float caustic(vec2 q){ vec2 p = mod(q*6.2832,6.2832)-250., i = p; float c = 1., t = uTime*.55+23.; for(int n=0;n<3;n++){ float a = t*(1.-(3.5/float(n+1))); i = p+vec2(cos(a-i.x)+sin(a+i.y),sin(a-i.y)+cos(a+i.x)); c += 1./length(vec2(p.x/(sin(i.x+a)/.005),p.y/(cos(i.y+a)/.005))); } c = 1.17-pow(c/3.,1.4); return pow(abs(c),8.); } uniform vec3 uBoil, uSun, uSunCol, uRim;
 uniform mat3 normalMatrix;`)
@@ -49,6 +60,8 @@ float roughnessFactor = mix(.86,.20,max(gloss,uRain*.52*clamp(vWP.y+3.5,0.,1.)))
   vec2 nx=tx.xy*2.-1., ny=ty.xy*2.-1., nz=tz.xy*2.-1.;
   vec3 d = vec3(0.,nx.y,nx.x)*w.x + vec3(ny.x,0.,ny.y)*w.y + vec3(nz.x,nz.y,0.)*w.z;
   float hgt = tx.z*w.x+ty.z*w.y+tz.z*w.z;
+${o.leaf ? `  { float gr=green(diffuseColor.rgb); vec3 b0=diffuseColor.rgb; diffuseColor.rgb=mix(b0,turned(b0),gr*${o.leaf === 1 ? '.92' : '.30'}); ${o.leaf === 1 ? 'float sat=max(max(b0.r,b0.g),b0.b)-min(min(b0.r,b0.g),b0.b); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.30,.20,.11)*(.6+.8*b0.g),(1.-gr)*smoothstep(.12,.3,sat)*(1.-uBloom)*.85);' : ''} }` : ''}
+${o.frost ? `  if(uFrost>.01){ vec3 wn=normalize(inverseTransformDirection(normal,viewMatrix)); float up=smoothstep(.62-uFrost*.28,.95-uFrost*.2,wn.y+(hgt-.5)*.5)*smoothstep(-.6,-1.2,vWP.z); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.80,.86,.93),up*min(1.,uFrost*1.25)); }` : ''}
   float k = uPrint*(1.-bead)*mix(1.,.55,gloss);
   vec3 bn = normalize(on + d*.8*k);
   float fl = gl_FrontFacing ? 1. : -1.;
@@ -65,7 +78,7 @@ float roughnessFactor = mix(.86,.20,max(gloss,uRain*.52*clamp(vWP.y+3.5,0.,1.)))
 }
 #include <opaque_fragment>`);
   };
-  m.customProgramCacheKey = () => 'clay7';
+  m.customProgramCacheKey = () => 'clay8' + (o.leaf ?? 0) + (o.frost ? 'f' : '');
   return m;
 }
 
@@ -97,7 +110,7 @@ export function glassMaterial() {
   return m;
 }
 
-export const MAT: { clay: T.Material; still: T.Material; glow: T.Material; glass: T.Material; folk: T.Material; fade: T.Material } = {} as any;
+export const MAT: { clay: T.Material; still: T.Material; glow: T.Material; glass: T.Material; folk: T.Material; fade: T.Material; leaf: T.Material; ever: T.Material } = {} as any;
 export function initMaterials() {
-  MAT.clay = clayMaterial(); MAT.still = clayMaterial({ boil: false }); MAT.glow = glowMaterial(); MAT.glass = glassMaterial(); MAT.folk = clayMaterial({ see: false }); MAT.fade = clayMaterial({ see: false });
+  MAT.clay = clayMaterial(); MAT.still = clayMaterial({ boil: false, frost: true }); MAT.leaf = clayMaterial({ boil: false, leaf: 1, frost: true }); MAT.ever = clayMaterial({ boil: false, leaf: 2, frost: true }); MAT.glow = glowMaterial(); MAT.glass = glassMaterial(); MAT.folk = clayMaterial({ see: false }); MAT.fade = clayMaterial({ see: false });
 }

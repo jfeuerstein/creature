@@ -1,7 +1,7 @@
 // Ground, sea and pools: shaders that share the height map, so foam and wet sand sit exactly on the tide line.
 import * as T from 'three';
 import map from '../content/map.json'; import hm from '../content/heights.json';
-import { U } from './clay';
+import { LEAFY, U } from './clay';
 const raw = Uint8Array.from(atob(hm.h), (c) => c.charCodeAt(0)); const H = new Int16Array(raw.buffer); const { nx, nz } = hm; const { x0, z0, x1, z1, step } = map;
 export function height(x: number, z: number) { const fx = Math.min(nx - 1.001, Math.max(0, (x - x0) / step)), fz = Math.min(nz - 1.001, Math.max(0, (z - z0) / step)); const i = fx | 0, j = fz | 0, u = fx - i, v = fz - j; const a = H[j * nx + i], b = H[j * nx + i + 1], c = H[(j + 1) * nx + i], d = H[(j + 1) * nx + i + 1]; return ((a * (1 - u) + b * u) * (1 - v) + (c * (1 - u) + d * u) * v) / 500; }
 let tex: T.DataTexture;
@@ -11,10 +11,12 @@ export const G = { wet: { value: -3 }, sand: { value: null as T.Texture | null }
 export function groundMaterial() {
   const m = new T.MeshStandardMaterial({ vertexColors: true, roughness: .9 });
   m.onBeforeCompile = (s) => {
-    Object.assign(s.uniforms, { uClay: U.clayTex, uSand: G.sand, uWaterY: U.waterY, uWet: G.wet, uSun: U.sunDir, uSunCol: U.sunCol, uTime: G.foamT, uSnow: G.snow, uRain: U.rain });
+    Object.assign(s.uniforms, { uClay: U.clayTex, uSand: G.sand, uWaterY: U.waterY, uWet: G.wet, uSun: U.sunDir, uSunCol: U.sunCol, uTime: G.foamT, uSnow: G.snow, uRain: U.rain, uLeaf: U.leaf, uLeaf2: U.leaf2, uBloom: U.bloom, uFrost: U.frost, uSpeck: U.speck, uSpA: U.speckA, uSpB: U.speckB });
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP;').replace('#include <begin_vertex>', '#include <begin_vertex>\n vWP=(modelMatrix*vec4(position,1.)).xyz;');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
-varying vec3 vWP; uniform sampler2D uClay,uSand; uniform float uWaterY,uWet,uTime,uSnow, uRain; uniform vec3 uSun,uSunCol; uniform mat3 normalMatrix;`)
+varying vec3 vWP; uniform sampler2D uClay,uSand; uniform float uWaterY,uWet,uTime,uSnow, uRain; uniform vec3 uSun,uSunCol,uSpA,uSpB,uLeaf2; uniform vec4 uSpeck; uniform mat3 normalMatrix;
+${LEAFY}
+float h21(vec2 p){ p=fract(p*vec2(123.34,345.45)); p+=dot(p,p+34.345); return fract(p.x*p.y); }`)
       .replace('#include <roughnessmap_fragment>', `float beach=smoothstep(-.8,.4,vWP.z); float wet=beach*(1.-smoothstep(uWaterY+.05,uWaterY+1.25,vWP.y))*.85+beach*.12; wet=max(wet,uRain*mix(.45,.72,beach)); float roughnessFactor=mix(.92,.30,wet);`)
       .replace('#include <normal_fragment_maps>', `
 { vec3 on=normalize(vec3(vWP.x,0.,0.)); vec3 gn=inverseTransformDirection(normal,viewMatrix); float flatn=smoothstep(.86,.97,gn.y);
@@ -22,19 +24,22 @@ varying vec3 vWP; uniform sampler2D uClay,uSand; uniform float uWaterY,uWet,uTim
   float sat=max(diffuseColor.r-diffuseColor.b,0.); float isSand=beach*flatn*smoothstep(.10,.24,sat);
   vec2 d=(c1.xy*2.-1.)*.55 + isSand*((s1.xy*2.-1.)*1.05+(s2.xy*2.-1.)*.16); vec3 bn=normalize(gn+vec3(d.x,0.,d.y)*mix(1.,.55,wet));
   normal=normalize((viewMatrix*vec4(bn,0.)).xyz); float hh=mix(c1.z,s1.z,isSand); diffuseColor.rgb*=.84+.30*hh; diffuseColor.rgb*=mix(1.,.70,wet*.9);
+  float land=smoothstep(-.7,-1.3,vWP.z); if(land>.01){ vec3 b0=diffuseColor.rgb; float gr=green(b0)*land; vec3 tn=turned(b0); tn*=mix(vec3(1.),uLeaf2/max(uLeaf,vec3(.02)),smoothstep(.40,.62,texture2D(uClay,vWP.xz*.019+.13).z*.7+texture2D(uClay,vWP.xz*.09+.4).z*.3)); diffuseColor.rgb=mix(b0,tn*(.86+.28*texture2D(uClay,vWP.xz*.047+.2).z*1.1),gr*.92);
+   if(uSpeck.x>.001){ for(int k=0;k<2;k++){ float fk=float(k); vec2 g=vWP.xz*(1.35+fk*.55)+fk*3.7, id=floor(g); float h1=h21(id+fk*17.), patchy=smoothstep(.36,.66,texture2D(uClay,vWP.xz*.035+fk*.3).z); if(h1<uSpeck.x*(.35+1.1*patchy)){ vec2 o=fract(g)-.5-(vec2(h21(id+3.1),h21(id+7.7))-.5)*.5; float an=h1*77.; o=mat2(cos(an),-sin(an),sin(an),cos(an))*o; float d=length(o*vec2(1.,uSpeck.z)); float m=smoothstep(uSpeck.y,uSpeck.y*.72,d)*mix(gr,land,uSpeck.w); diffuseColor.rgb=mix(diffuseColor.rgb,mix(uSpA,uSpB,h21(id+1.3))*(.8+.4*smoothstep(uSpeck.y,0.,d)),m); } } }
+   if(uFrost>.01){ float n0=texture2D(uClay,vWP.xz*.028+.55).z*.65+texture2D(uClay,vWP.xz*.11).z*.35; float cover=smoothstep(.74-uFrost*.52,.80-uFrost*.44,n0+gr*.05); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.80,.86,.93),land*(cover*.95+.22*uFrost*(1.-cover))); wet*=1.-cover*land; } }
   diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.86,.90,.95),uSnow*smoothstep(.55,.8,gn.y+c1.z*.2-.15)*(1.-wet)*step(uWaterY+1.2,vWP.y)); }`)
       .replace('#include <opaque_fragment>', `
 { vec3 sunV=normalize((viewMatrix*vec4(uSun,0.)).xyz); float nl=dot(normal,sunV); float wr=smoothstep(-.5,.15,nl)*(1.-smoothstep(.05,.6,nl)); outgoingLight+=pow(max(diffuseColor.rgb,vec3(1e-4)),vec3(.72))*vec3(1.,.5,.34)*uSunCol*wr*.09;
   float dp=clamp((uWaterY-vWP.y)*.9,0.,1.); if(dp>0.){ vec2 q=vWP.xz*.42; float t=uTime*.35; float c=abs(texture2D(uClay,q*.55+vec2(t*.05,t*.03)).z-texture2D(uClay,q*.5-vec2(t*.04,-t*.05)).z); float ca=smoothstep(.10,.0,c)*(1.-dp)*.5; outgoingLight=mix(outgoingLight,outgoingLight*vec3(.38,.84,.86),dp*.85)+ca*uSunCol*.35*dp*4.*(1.-dp); } }
 #include <opaque_fragment>`);
   };
-  m.customProgramCacheKey = () => 'ground2'; return m;
+  m.customProgramCacheKey = () => 'ground4'; return m;
 }
 
 /** The sea: poured resin with a foam lip that moves in steps, like replacement pieces. */
 export function seaMesh() {
   const g = new T.PlaneGeometry(76, 130, 76, 130).rotateX(-Math.PI / 2);
-  const m = new T.MeshPhysicalMaterial({ color: '#ffffff', roughness: .13, transparent: true, depthWrite: false, clearcoat: 0 });
+  const m = new T.MeshPhysicalMaterial({ color: '#ffffff', roughness: .13, transparent: true, depthWrite: false, clearcoat: 0, polygonOffset: true, polygonOffsetFactor: 0, polygonOffsetUnits: -1400 }); // the edge is drawn from the height map, a little in front of the coarser sand, so it never breaks into facets
   const u = { uH: { value: heightTex() }, uBox: { value: new T.Vector4(x0, z0, x1 - x0, z1 - z0) }, uT: G.foamT, uClay: U.clayTex, uStorm: G.storm, uNight: U.night, uSunCol: U.sunCol };
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, u);
@@ -43,20 +48,21 @@ export function seaMesh() {
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
 varying vec3 vWP; uniform sampler2D uH,uClay; uniform vec4 uBox; uniform float uT,uStorm,uNight; uniform vec3 uSunCol; float foamA=0., dep=0.;
 float bed0(vec2 p){ vec2 q=(p-uBox.xy)/uBox.zw; return texture2D(uH,clamp(q,.002,.998)).r; }
-float bed(vec2 p){ return (bed0(p+vec2(.25,.12))+bed0(p+vec2(-.12,.25))+bed0(p+vec2(-.25,-.12))+bed0(p+vec2(.12,-.25)))*.25; }`)
+float bed(vec2 p){ return (bed0(p+vec2(.42,.2))+bed0(p+vec2(-.2,.42))+bed0(p+vec2(-.42,-.2))+bed0(p+vec2(.2,-.42))+bed0(p))*.2; }`)
       .replace('#include <color_fragment>', `#include <color_fragment>
- dep=vWP.y-bed(vWP.xz); if(abs(vWP.x)>21.) dep=max(dep,.6); if(dep<-.02) discard; float st=floor(uT*7.)/7.;
+ dep=vWP.y-bed(vWP.xz); if(abs(vWP.x)>21.) dep=max(dep,.6); if(dep<-.12) discard; float st=floor(uT*7.)/7.;
  float n=texture2D(uClay,vWP.xz*.16+vec2(st*.02,-st*.015)).z, n2=texture2D(uClay,vWP.xz*.37-vec2(st*.03,st*.02)).z;
+ dep+=(n-.5)*.16+(n2-.5)*.07; float edge=smoothstep(-.012,.022,dep); if(edge<.01) discard;
  vec3 sh=mix(vec3(.36,.78,.74),vec3(.10,.24,.34),uNight), mdl=mix(vec3(.075,.42,.46),vec3(.03,.10,.19),uNight), dp=mix(vec3(.018,.20,.28),vec3(.012,.045,.10),uNight);
  vec3 col=mix(sh,mdl,smoothstep(.05,1.1,dep)); col=mix(col,dp,smoothstep(1.,4.2,dep)); 
  vec2 P=vWP.xz; float slope=length(vec2(bed0(P+vec2(.7,0.))-bed0(P-vec2(.7,0.)),bed0(P+vec2(0.,.7))-bed0(P-vec2(0.,.7))))/1.4; float far=max(dep,0.)/clamp(slope,.035,1.2);
  float wob=sin(P.x*1.3+st*.8)*.10+sin(P.x*2.9-P.y*1.7-st*.6)*.06; float lip=smoothstep(.50+wob+.2*n,.16,far); float ring=smoothstep(.16,.07,abs(far-1.25-.35*sin(st*.9)-wob*2.-.3*n))*smoothstep(.42,.50,n2)*.62; ring=max(ring,smoothstep(.15,.06,abs(far-2.5-.4*sin(st*.8+2.)-wob*3.))*smoothstep(.48,.56,n2)*.38);
  float cw=sin(vWP.z*.95+sin(vWP.x*.31+st*.5)*1.5+sin(vWP.x*.83-st*.3)*.5-st*1.3)*.5+.5; float n3=texture2D(uClay,vWP.xz*vec2(.10,.34)+vec2(st*.015,-st*.03)).z; float crest=smoothstep(.955,.988,cw-(n-.5)*.05)*smoothstep(.46,.60,n3+uStorm*.08)*smoothstep(.1,.5,uStorm)*smoothstep(.7,2.,dep)*.6; foamA=clamp(max(max(lip,ring),crest),0.,1.); col=mix(col,mix(vec3(.96,.95,.90),vec3(.30,.40,.54),uNight),foamA);
- diffuseColor.rgb=col; diffuseColor.a=mix(mix(.38,.93,smoothstep(.02,1.3,dep)),.96,foamA);`)
+ diffuseColor.rgb=col; diffuseColor.a=mix(mix(.38,.93,smoothstep(.02,1.3,dep)),.96,foamA)*edge;`)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=mix(mix(.16,.34,uNight),.85,foamA);')
       .replace('#include <normal_fragment_maps>', `{ vec2 a=texture2D(uClay,vWP.xz*.11+vec2(uT*.012,uT*.02)).xy*2.-1., b=texture2D(uClay,vWP.zx*.19-vec2(uT*.018,uT*.01)).xy*2.-1.; vec3 bn=normalize(vec3((a.x+b.y)*(.55+uStorm*.5),1.,(a.y+b.x)*(.55+uStorm*.5))+vec3(0.,foamA*.3,0.)); normal=normalize((viewMatrix*vec4(bn,0.)).xyz); }`);
   };
-  m.customProgramCacheKey = () => 'sea5'; const o = new T.Mesh(g, m); o.renderOrder = 3; o.receiveShadow = false; o.position.z = 24; o.frustumCulled = false; return o;
+  m.customProgramCacheKey = () => 'sea6'; const o = new T.Mesh(g, m); o.renderOrder = 3; o.receiveShadow = false; o.position.z = 24; o.frustumCulled = false; return o;
 }
 
 /** still water in a rock pool */

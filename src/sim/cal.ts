@@ -9,6 +9,8 @@ export function dateOf(day: number) { const d = new Date(EPOCH + day * DAY); ret
 export const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 export const WEEK = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 export function dateText(day: number) { const x = dateOf(day); return `${WEEK[x.w]}, ${MONTHS[x.m]} ${x.d}`; }
+/** how much of each season there is: spring, summer, autumn, winter. The year turns over about two weeks, not overnight */
+export function seasonMix(day: number): [number, number, number, number] { const o: [number, number, number, number] = [0, 0, 0, 0], k = ['P', 'S', 'A', 'W']; for (let i = -7; i <= 7; i++) o[k.indexOf(season(day + i))] += 1 / 15; return o; }
 export function season(day: number): Season { const { m, d } = dateOf(day); const k = m * 100 + d; return k >= 220 && k < 521 ? 'P' : k >= 521 && k < 823 ? 'S' : k >= 823 && k < 1122 ? 'A' : 'W'; }
 export const SEASON_NAME: Record<Season, string> = { P: 'Spring', S: 'Summer', A: 'Autumn', W: 'Winter' };
 const SYN = 29.530588853;

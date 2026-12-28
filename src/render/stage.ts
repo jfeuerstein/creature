@@ -11,15 +11,36 @@ const KEYS = [
   K(.34, '#FFD39A', 3.2, [-.8, .72, .45], '#C6E0E8', '#DDA777', .85, .32, '#B9DBDD', '#F8DDB0', '#D9E3DC', 0, 1),
   K(.5, '#FFAE66', 3.3, [-.95, .46, .42], '#B9CBDD', '#D98F63', .75, .28, '#F0C49A', '#F6A978', '#FFD0A0', .15, 1),
   K(.66, '#F58A6A', 1.7, [-1, .36, .30], '#8FA3CF', '#8C5F70', .75, .22, '#8E86AE', '#E98F7C', '#D7A7C0', .65, 1.04),
-  K(.82, '#8FA8E8', .95, [-.5, .8, .5], '#5C78B0', '#3A4766', .7, .16, '#39507C', '#7A7AA6', '#8FB0E0', .95, 1.1),
-  K(1, '#9DB8F0', .9, [-.45, .85, .5], '#4A6AA6', '#2B3A58', .7, .15, '#22355A', '#46608C', '#86A8DC', 1, 1.14),
+  K(.82, '#86A0E6', .72, [-.5, .8, .5], '#4C68A6', '#2B3656', .52, .11, '#263A66', '#5E6298', '#8FB0E0', .95, 1.08),
+  K(1, '#93B0F0', .68, [-.45, .85, .5], '#3A579A', '#1E2A48', .50, .10, '#142443', '#324A78', '#86A8DC', 1, 1.12),
 ];
 /** what weather does to the light: sun, sky light, tint, how close the mist stands, how much color is left, how wet things are */
 const WXM: Record<string, { si: number; hi: number; tint: string; near: number; far: number; sat: number; wet: number }> = {
   clear: { si: 1, hi: 1, tint: '#ffffff', near: 62, far: 160, sat: 1.04, wet: 0 }, cloud: { si: .7, hi: 1.2, tint: '#E3EBEF', near: 44, far: 130, sat: .97, wet: 0 }, wind: { si: .95, hi: 1.02, tint: '#EEF7F8', near: 54, far: 150, sat: 1.03, wet: 0 },
-  rain: { si: .34, hi: 1.25, tint: '#A9BDC8', near: 25, far: 78, sat: .88, wet: 1 }, fog: { si: .30, hi: 1.45, tint: '#E2EAEA', near: 24.5, far: 41, sat: .84, wet: .35 }, storm: { si: .22, hi: 1.05, tint: '#7E929F', near: 22, far: 66, sat: .84, wet: 1 }, snow: { si: .62, hi: 1.3, tint: '#DCE8F2', near: 26, far: 80, sat: .95, wet: 0 } };
+  rain: { si: .34, hi: 1.25, tint: '#A9BDC8', near: 25, far: 78, sat: .88, wet: 1 }, fog: { si: .30, hi: 1.45, tint: '#E2EAEA', near: 26.5, far: 46, sat: .84, wet: .35 }, storm: { si: .22, hi: 1.05, tint: '#7E929F', near: 22, far: 66, sat: .84, wet: 1 }, snow: { si: .62, hi: 1.3, tint: '#DCE8F2', near: 26, far: 80, sat: .95, wet: 0 } };
 
+/** the light of each season, laid over the light of the hour: sun, sky, backdrop high and low, how strong, how low the sun stands, color left in things */
+const YEAR = [
+  { sun: C('#FFF1D8'), sky: C('#CFEFEA'), bg: C('#C2E8DC'), bg2: C('#F7EBCB'), k: .45, si: 1.02, low: 1, sat: 1.04 },
+  { sun: C('#FFE6B4'), sky: C('#C2E9F6'), bg: C('#A9DDE6'), bg2: C('#FBEFC8'), k: .4, si: 1.08, low: 1.1, sat: 1.1 },
+  { sun: C('#FFB873'), sky: C('#D9D3D6'), bg: C('#E9CDA4'), bg2: C('#F6CF9A'), k: .5, si: 1.0, low: .72, sat: 1.02 },
+  { sun: C('#FFE3D6'), sky: C('#BFD6F2'), bg: C('#C9DBEA'), bg2: C('#F2DEDC'), k: .7, si: .9, low: .66, sat: .95 },
+];
+/** what the ground and the leaves are doing: grass, how much flowers, frost, and what lies about */
+const GROW = [
+  { leaf: '#8DA953', leaf2: '#A9B563', bloom: 1, frost: 0, speck: [.26, .13, 1.0, 0], a: '#F7C9D2', b: '#FBF4E6' },
+  { leaf: '#75914A', leaf2: '#94A052', bloom: 1, frost: 0, speck: [.15, .10, 1.0, 0], a: '#FBF6E8', b: '#F2D35A' },
+  { leaf: '#B3943F', leaf2: '#7F8E4A', bloom: .55, frost: 0, speck: [.42, .23, 1.8, 1], a: '#C4562A', b: '#E0A238' },
+  { leaf: '#98A583', leaf2: '#8C8C6C', bloom: .0, frost: .5, speck: [0, .1, 1, 0], a: '#ffffff', b: '#ffffff' },
+];
 export class Stage {
+  private yr = [0, 1, 0, 0];
+  /** the year turns: called once a day with how much of each season there is, and how much snow is lying */
+  year(mix: number[], snow = 0) {
+    this.yr = mix; const c = new T.Color(), S = (f: (g: typeof GROW[0]) => number) => GROW.reduce((n, g, i) => n + f(g) * mix[i], 0), col = (o: T.Color, f: (g: typeof GROW[0]) => string) => { o.setRGB(0, 0, 0); GROW.forEach((g, i) => { c.set(f(g)); o.r += c.r * mix[i]; o.g += c.g * mix[i]; o.b += c.b * mix[i]; }); };
+    col(U.leaf.value, (g) => g.leaf); col(U.leaf2.value, (g) => g.leaf2); U.bloom.value = S((g) => g.bloom); this.cold = Math.min(1, S((g) => g.frost) + snow); const top = mix.indexOf(Math.max(...mix)), g = GROW[top]; U.speck.value.set(g.speck[0] * Math.min(1, mix[top] * 1.3), g.speck[1], g.speck[2], g.speck[3]); U.speckA.value.set(g.a); U.speckB.value.set(g.b);
+  }
+  cold = 0;
   r: T.WebGLRenderer; cam = new T.PerspectiveCamera(30, .46, .5, 220); sun = new T.DirectionalLight(); hemi = new T.HemisphereLight(); env: T.Texture; bg = C('#BFE0E0'); bg2 = C('#F2E3C6'); near = 62; far = 160; sat = 1;
   W = 1; H = 1; dpr = 1; focus = .5; blur = 1; vign = 1; fade = 1; fadeCol = C('#1B2A33'); wx = 'clear'; stormFlash = 0;
   private rt!: T.WebGLRenderTarget; private a!: T.WebGLRenderTarget; private b!: T.WebGLRenderTarget; private q: T.Mesh; private qs = new T.Scene(); private qc = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1);
@@ -47,7 +68,8 @@ gl_FragColor.rgb+=(h(v*913.+tm)-.5)*.018; gl_FragColor.rgb=mix(fc,gl_FragColor.r
     let i = 0; while (i < KEYS.length - 2 && KEYS[i + 1].t < L) i++; const a = KEYS[i], b = KEYS[i + 1], t = Math.min(1, Math.max(0, (L - a.t) / (b.t - a.t))); const w = WXM[this.wx] ?? WXM.clear, m = (x: number, y: number) => x + (y - x) * t; const tint = C(w.tint);
     this.sun.color.lerpColors(a.sun, b.sun, t).lerp(tint, (1 - w.si) * .6); this.sun.intensity = m(a.si, b.si) * w.si; const d = U.sunDir.value.lerpVectors(a.dir, b.dir, t).normalize(); this.sun.position.copy(center).addScaledVector(d, 46); this.sun.target.position.copy(center); this.sun.target.updateMatrixWorld();
     const c = this.sun.shadow.camera; if (c.right !== span) { c.left = c.bottom = -span; c.right = c.top = span; c.near = 1; c.far = 110; c.updateProjectionMatrix(); }
-    this.hemi.color.lerpColors(a.sky, b.sky, t).multiply(tint); this.hemi.groundColor.lerpColors(a.gnd, b.gnd, t).lerp(tint, (1 - w.si) * .45 * (1 - m(a.night, b.night))); this.hemi.intensity = m(a.hi, b.hi) * w.hi; this.bg.lerpColors(a.bg, b.bg, t).multiply(tint); this.bg2.lerpColors(a.bg2, b.bg2, t).multiply(tint); U.rimCol.value.lerpColors(a.rim, b.rim, t); U.sunCol.value.copy(this.sun.color).multiplyScalar(w.si * m(a.si, b.si) / 3); U.night.value = m(a.night, b.night); this.r.toneMappingExposure = m(a.exp, b.exp); this.near = w.near; this.far = w.far; this.sat = w.sat; U.rain.value = w.wet; return m(a.env, b.env);
+    this.hemi.color.lerpColors(a.sky, b.sky, t).multiply(tint); this.hemi.groundColor.lerpColors(a.gnd, b.gnd, t).lerp(tint, (1 - w.si) * .45 * (1 - m(a.night, b.night))); this.hemi.intensity = m(a.hi, b.hi) * w.hi; this.bg.lerpColors(a.bg, b.bg, t).multiply(tint); this.bg2.lerpColors(a.bg2, b.bg2, t).multiply(tint); U.rimCol.value.lerpColors(a.rim, b.rim, t); U.sunCol.value.copy(this.sun.color).multiplyScalar(w.si * m(a.si, b.si) / 3); U.night.value = m(a.night, b.night); this.r.toneMappingExposure = m(a.exp, b.exp); this.near = w.near; this.far = w.far; this.sat = w.sat; U.rain.value = w.wet; const day = 1 - m(a.night, b.night); for (let j = 0; j < 4; j++) { const q = this.yr[j], y = YEAR[j], z = q * y.k * day; if (q < .01) continue; this.sun.color.lerp(y.sun, z); this.hemi.color.lerp(y.sky, z); this.bg.lerp(y.bg, z); this.bg2.lerp(y.bg2, z * .8); this.sun.intensity *= 1 + (y.si - 1) * q; d.y *= 1 + (y.low - 1) * q * day; this.sat *= 1 + (y.sat - 1) * q; } d.normalize(); this.sun.position.copy(center).addScaledVector(d, 46);
+    return m(a.env, b.env);
   }
   addLights(s: T.Scene) { s.add(this.sun, this.sun.target, this.hemi); s.environment = this.env; }
   render(s: T.Scene, dt: number) {

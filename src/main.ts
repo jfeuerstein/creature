@@ -1,6 +1,6 @@
 import * as T from 'three';
 import { Game } from './game'; import { audio } from './audio'; import { loadTextures, initMaterials } from './render/clay'; import { loadPack } from './render/models'; import { G } from './render/ground'; import { newSave } from './sim/state'; import * as Store from './store'; import { mend } from './sim/long'; import { h } from './ui/ui'; import { WORDS } from './content/words'; import { dayOf } from './sim/cal';
-const PACKS = ['player', 'ground', 'shore', 'village', 'people', 'c1', 'c2', 'c3', 'sets', 'finds', 'house', 'machines', 'rooms', 'works', 'works2', 'year'];
+const PACKS = ['player', 'ground', 'shore', 'village', 'people', 'c1', 'c2', 'c3', 'sets', 'finds', 'house', 'machines', 'rooms', 'works', 'works2', 'year', 'wear', 'seasons'];
 const q = new URLSearchParams(location.search);
 /** while sculptors are still at work, look at their drafts */
 const DRAFT: Record<string, string[]> = import.meta.env.MODE !== "production" ? { people: ['people_wip'], village: ['village_wip'], c1: ['c1_wip'], c2: ['c2_wip'], c3: ['c3_wip'], finds: ['finds_tmp'], house: ['_house'], sets: ['xsets'], shore: ['xshore'], rooms: ['rooms_tmp'] } : {};

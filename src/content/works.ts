@@ -4,8 +4,8 @@ export interface Pad { id: string; name: string; x: number; z: number; rot: numb
 export const PADS: Pad[] = [
   { id: 'green', name: 'The green', x: -3.1, z: -14.7, rot: 0, r: .95, at: ['fountain', 'sundial', 'maypole'] },
   { id: 'gate', name: 'The way up', x: .4, z: -11.4, rot: 0, r: 0, at: ['roseArch', 'jawArch', 'lanternArch'] },
-  { id: 'seat', name: 'Where the café was', x: 9.3, z: -4.4, rot: -.15, r: .9, at: ['swingSeat', 'driftTable', 'barrelSeats'] },
-  { id: 'wall', name: 'The harbor wall', x: 10.0, z: -1.9, rot: 0, r: .6, at: ['flagMast', 'figurehead', 'barometer'] },
+  { id: 'seat', name: 'Where the café was', x: 10.6, z: -5.3, rot: -.15, r: .9, at: ['swingSeat', 'driftTable', 'barrelSeats'] },
+  { id: 'wall', name: 'The harbor wall', x: -8.6, z: -1.75, rot: 0, r: .6, at: ['flagMast', 'figurehead', 'barometer'] },
   { id: 'jetty', name: 'The jetty', x: 8.25, z: 17.5, rot: 1.2, r: 0, at: ['fishChair', 'potTree', 'lampPerch'] },
   { id: 'orchard', name: 'Behind the Smalls', x: -12.0, z: -11.2, rot: .5, r: .9, at: ['beehives', 'henhouse', 'appleTree'] },
   { id: 'play', name: "By Hobb's yard", x: -12.2, z: -14.8, rot: .5, r: 1, at: ['slide', 'seesaw', 'sandBoat'] },

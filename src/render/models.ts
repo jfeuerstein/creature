@@ -24,11 +24,14 @@ function unpack(m: T.Mesh) {
   m.position.set(0, 0, 0); m.quaternion.identity(); m.scale.set(1, 1, 1); m.updateMatrix();
 }
 
+/** what grows: turns with the year. The second list keeps its leaves */
+const LEAF = new Set(['grassA', 'grassB', 'thrift', 'bushB', 'flowerBox', 'gardenBed', 'flowerPot', 'hillA', 'hillB', 'hillC', 'roseArch', 'vegPatch']), EVER = new Set(['pineA', 'pineB', 'gorse', 'bushA']);
+const solid = (n: string, still: boolean) => LEAF.has(n) ? MAT.leaf : EVER.has(n) ? MAT.ever : still ? MAT.still : MAT.clay;
 function prepare(o: T.Object3D) {
   o.traverse((n) => {
     const m = n as T.Mesh; if (!m.isMesh) return; unpack(m);
     const k = (m.material as T.Material).name.split('.')[0]; m.userData.kind = k;
-    m.material = k === 'glow' ? MAT.glow : k === 'glass' ? MAT.glass : MAT.clay;
+    m.material = k === 'glow' ? MAT.glow : k === 'glass' ? MAT.glass : solid(o.name, false);
     m.castShadow = k === 'clay'; m.receiveShadow = k === 'clay';
     if (k === 'glass') m.renderOrder = 5;
   });
@@ -42,7 +45,7 @@ export class Actor extends T.Group {
     const src = assets.get(asset); if (!src) throw new Error('no model called ' + asset);
     const c = src.clone(true); c.position.set(0, 0, 0); this.add(c);
     c.traverse((n) => {
-      if (still && (n as T.Mesh).isMesh && n.userData.kind === 'clay') (n as T.Mesh).material = MAT.still;
+      if (still && (n as T.Mesh).isMesh && n.userData.kind === 'clay') (n as T.Mesh).material = solid(asset, true);
       const m = /^[^.]+\.?([A-Za-z0-9]+(?:_[A-Za-z0-9]+)?)$/.exec(n.name); if (!m || (n as T.Mesh).isMesh) return;
       const raw = (n.userData.name as string) ?? n.name; const p = raw.includes('.') ? raw.split('.')[1] : raw.slice(asset.length); if (!p) return;
       this.parts.set(p, n); this.rest.set(p, { p: n.position.clone(), q: n.quaternion.clone() });
@@ -64,7 +67,7 @@ export function scatter(asset: string, mats: T.Matrix4[], still = true) {
   const g = new T.Group(); const src = assets.get(asset); if (!src || !mats.length) return g; src.updateMatrixWorld(true); const inv = new T.Matrix4().copy(src.matrixWorld).invert();
   src.traverse((n) => {
     const m = n as T.Mesh; if (!m.isMesh) return; const local = new T.Matrix4().multiplyMatrices(inv, m.matrixWorld);
-    const im = new T.InstancedMesh(m.geometry, still && m.userData.kind === 'clay' ? MAT.still : (m.material as T.Material), mats.length);
+    const im = new T.InstancedMesh(m.geometry, still && m.userData.kind === 'clay' ? solid(asset, true) : (m.material as T.Material), mats.length);
     mats.forEach((x, i) => im.setMatrixAt(i, new T.Matrix4().multiplyMatrices(x, local))); im.castShadow = m.castShadow; im.receiveShadow = m.receiveShadow; im.frustumCulled = false; g.add(im);
   });
   return g;

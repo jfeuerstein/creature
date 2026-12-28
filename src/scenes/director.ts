@@ -22,12 +22,14 @@ export function seats(at: { x: number; z: number }, who: string[], ok: (x: numbe
   return out;
 }
 
-interface Body { o: T.Object3D; box: T.Box3; big: boolean }
+interface Body { o: T.Object3D; box: T.Box3; big: boolean; litter: boolean }
 /** Whole things step out of the light. Nothing is ever sliced open to see past it. */
 export class Clearing {
   private bodies: Body[] = []; private gone = new Set<T.Object3D>(); private fade: { m: T.Mesh; was: T.Material }[] = []; private k = 1; private to = 1; blocked = false;
   /** everything that could be in the way, measured once per conversation */
-  start(roots: T.Object3D[], keep: Set<T.Object3D>) { this.bodies = []; for (const r of roots) for (const o of r.children) { if (keep.has(o) || !o.visible || !(o as Actor).asset || (o as Actor).asset === 'ground' || (o as Actor).asset.startsWith('hill') || (o as Actor).asset.startsWith('cloud')) continue; const box = new T.Box3().setFromObject(o), s = box.getSize(new V()); if (s.x < .01) continue; this.bodies.push({ o, box, big: Math.max(s.x, s.y, s.z) > 4.6 }); } }
+  start(roots: T.Object3D[], keep: Set<T.Object3D>, litter?: T.Object3D) { this.bodies = []; for (const r of roots) for (const o of r.children) { if (keep.has(o) || !o.visible || !(o as Actor).asset || (o as Actor).asset === 'ground' || (o as Actor).asset.startsWith('hill') || (o as Actor).asset.startsWith('cloud')) continue; const box = new T.Box3().setFromObject(o), s = box.getSize(new V()); if (s.x < .01) continue; this.bodies.push({ o, box, big: Math.max(s.x, s.y, s.z) > 4.6, litter: r === litter }); } }
+  /** what the tide left lying about goes too, where a crowd is standing */
+  sweep(at: { x: number; z: number }) { const l = this.bodies.filter((b) => b.litter && !this.gone.has(b.o) && Math.abs(b.o.position.x - at.x) < 3.4 && b.o.position.z > at.z - 5 && b.o.position.z < at.z + 2.2).map((b) => b.o); if (l.length) this.out(l); }
   /** make room between the camera and these people */
   room(cam: T.Vector3, who: T.Object3D[], near: { x: number; z: number; w: number } | null, extra: T.Object3D[] = []) {
     const pts: T.Vector3[] = []; for (const o of who) { const p = o.position; for (const [x, y] of [[0, 1.5], [0, .85], [-.5, 1.1], [.5, 1.1], [0, .3]]) pts.push(new V(p.x + x, p.y + y, p.z)); } const ray = new T.Ray(), hit = new V(); const hide: T.Object3D[] = []; this.blocked = false;
@@ -39,7 +41,7 @@ export class Clearing {
   /** is there a house between here and them? */
   walled(cam: T.Vector3, who: T.Object3D[]) { const ray = new T.Ray(), hit = new V(); return who.some((o) => [.5, 1.5].some((y) => { const d = new V(o.position.x, o.position.y + y, o.position.z).sub(cam), L = d.length(); ray.origin.copy(cam); ray.direction.copy(d.divideScalar(L)); return this.bodies.some((b) => { if (!b.big) return false; const h = ray.intersectBox(b.box, hit); return !!h && h.distanceTo(cam) < L - .42; }); })); }
   private settle() { for (const f of this.fade) f.m.material = f.was; this.fade = []; if (this.to === 0) for (const o of this.gone) o.visible = false; }
-  private swap(l: T.Object3D[]) { for (const o of l) o.traverse((n) => { const m = n as T.Mesh; if (m.isMesh && (m.material === MAT.clay || m.material === MAT.still || m.material === MAT.folk)) { this.fade.push({ m, was: m.material as T.Material }); m.material = MAT.fade; } }); }
+  private swap(l: T.Object3D[]) { for (const o of l) o.traverse((n) => { const m = n as T.Mesh; if (m.isMesh && (m.material === MAT.clay || m.material === MAT.still || m.material === MAT.folk || m.material === MAT.leaf || m.material === MAT.ever)) { this.fade.push({ m, was: m.material as T.Material }); m.material = MAT.fade; } }); }
   private out(l: T.Object3D[]) { this.settle(); for (const o of l) this.gone.add(o); this.swap(l); this.k = 1; this.to = 0; }
   /** put these back at once: they have something to say */
   back(l: T.Object3D[]) { for (const o of l) if (this.gone.delete(o)) { o.visible = true; o.traverse((n) => { const i = this.fade.findIndex((f) => f.m === n); if (i >= 0) { this.fade[i].m.material = this.fade[i].was; this.fade.splice(i, 1); } }); } }

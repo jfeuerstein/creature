@@ -15,7 +15,7 @@ export function wear(a: Actor, id: string, s: Save): (dt: number) => void {
     hide(a, 'lid'); home.children.forEach((c) => (c.visible = false)); const wide = Math.max(...mine.r), k = Math.min(.74 / wide, 1.5 / mine.h), m = potMesh(mine, k); m.rotation.x = TILT; m.position.set(0, -.52, 0).applyAxisAngle(new V(1, 0, 0), TILT); home.add(m); } }
   if (id === 'bram' && scene('bram') >= 12) hide(a, 'boots');
   if (id === 'wick' && (f.coatOn || f.page)) hang(a, 'wickCoat');
-  if (id === 'sepple' && f.seppleApron) { hide(a, 'coat', 'sleeveL', 'sleeveR', 'frill'); hang(a, 'seppleApron'); tick = blush(a); }
+  if (id === 'sepple' && f.seppleApron) { hide(a, 'coat', 'sleeveL', 'sleeveR', 'frill', 'tape'); hang(a, 'seppleApron'); tick = blush(a); }
   return tick;
 }
 
