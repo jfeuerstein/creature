@@ -80,7 +80,7 @@ export function meet(s: Save, id: string, mm: number, calm: number, stay = 1): M
 export const trust = (c: Cre) => c.met >= 4 && c.clean >= 1;
 export const isNew = (s: Save, id: string) => !s.cre[id];
 export const bits = (n: number) => (n & 1) + ((n >> 1) & 1) + ((n >> 2) & 1);
-export function earn(s: Save, n: number) { s.glass += n; s.earned += Math.max(0, n); }
+export function earn(s: Save, n: number) { n = Math.round(n); s.glass = Math.round(s.glass) + n; s.earned += Math.max(0, n); }
 export function spend(s: Save, n: number) { if (s.glass < n) return false; s.glass -= n; return true; }
 export function stamp(s: Save, k: string) { if (!s.today.stamps.includes(k)) { s.today.stamps.push(k); return true; } return false; }
 export const STAMPS = ['shore', 'strand', 'water', 'favor', 'clay'];
