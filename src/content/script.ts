@@ -7,7 +7,7 @@ export type Line =
   | { k: 'do'; what: string; arg: string };
 export interface Scene { id: string; who: string; n: number; title: string; needs: string[]; lines: Line[] }
 export interface Bark { who: string; tags: string[]; t: string }
-export interface FavorT { id: string; who: string; kind: string; arg: string; ask: string; thanks: string }
+export interface FavorT { id: string; who: string; kind: string; arg: string; ask: string; thanks: string; /** the second time and after */ ask2?: string; thanks2?: string }
 export interface Story { scenes: Scene[]; barks: Bark[]; favors: FavorT[]; errors: string[] }
 export const PEOPLE = ['pell', 'wick', 'ines', 'sepple', 'bram', 'otto', 'june', 'hobb', 'quill', 'dot', 'tuck', 'fen', 'smalls', 'marguerite'];
 const MOODS = ['smile', 'flat', 'o', 'grin', 'shut'];
@@ -27,7 +27,7 @@ export function parseStory(src: string, file = ''): Story {
       sc = { id: `${m[1]}.${m[2]}`, who: m[1], n: parseInt(m[2]) || 0, title: m[3], needs: [], lines: [] }; ask = opt = null; out.scenes.push(sc); return;
     }
     if (l.startsWith('~ ')) { const p = l.slice(2).split('|').map((x) => x.trim()); if (p.length < 3) return err(n, 'bark needs who | tags | text'); if (!PEOPLE.includes(p[0])) err(n, 'unknown person ' + p[0]); const t = p.slice(2).join('|'); if (t.length > MAX) err(n, `line is ${t.length} characters, limit ${MAX}`); const tags: string[] = []; const w = p[1].split(/\s+/); for (let i = 0; i < w.length; i++) if (w[i] === 'after' || w[i] === 'before') tags.push(w[i] + ' ' + w[++i]); else tags.push(w[i]); out.barks.push({ who: p[0], tags, t }); return; }
-    if (l.startsWith('% ')) { const p = l.slice(2).split('|').map((x) => x.trim()); if (p.length !== 4) return err(n, 'favor needs id | kind | ask | thanks'); const [kind, ...a] = p[1].split(/\s+/); out.favors.push({ id: p[0], who: p[0].split('.')[0], kind, arg: a.join(' '), ask: p[2], thanks: p[3] }); return; }
+    if (l.startsWith('% ')) { const p = l.slice(2).split('|').map((x) => x.trim()); if (p.length !== 4 && p.length !== 6) return err(n, 'favor needs id | kind | ask | thanks, and perhaps ask again | thanks again'); const [kind, ...a] = p[1].split(/\s+/); out.favors.push({ id: p[0], who: p[0].split('.')[0], kind, arg: a.join(' '), ask: p[2], thanks: p[3], ask2: p[4], thanks2: p[5] }); return; }
     if (!sc) return err(n, 'text outside a scene: ' + l.slice(0, 40));
     if (l.startsWith('@ ')) { sc.needs.push(l.slice(2).trim()); return; }
     const put = (x: Line) => (opt ?? sc!.lines).push(x);
