@@ -8,7 +8,7 @@ const SEAS = (s: string) => (s.length === 4 ? 'All year' : [...s].map((x) => Cal
 export const STAMP: Record<string, [string, string]> = { shore: ['lift', 'Shore'], strand: ['strand', 'Strandline'], water: ['line', 'Jetty'], favor: ['heart', 'Neighbor'], clay: ['wheel', 'Clay'] };
 const DUO = (s: string) => s.replace(/stroke="#F6ECD8"/g, 'stroke="#2F2924"').replace(/fill="#F6ECD8"\/><path d="M20 17/, 'fill="#8CD0C6"/><path d="M20 17');
 export const stampRow = (got: string[]) => `<div class="stampr">${Sim.STAMPS.map((k) => `<div class="${got.includes(k) ? '' : 'no'}">${DUO(ICON[STAMP[k][0]])}${STAMP[k][1]}</div>`).join('')}</div>`;
-export const mmText = (mm: number) => (mm >= 1000 ? (mm / 1000).toFixed(2) + ' m' : mm >= 100 ? (mm / 10).toFixed(1) + ' cm' : mm + ' mm');
+export const mmText = (mm: number) => (mm >= 1000 ? (mm / 1000).toFixed(2) + '\u00a0m' : mm >= 100 ? (mm / 10).toFixed(1) + '\u00a0cm' : mm + '\u00a0mm');
 
 export function openLog(g: Game, tab = 'animals') {
   const s = g.save, t = Sim.tally(s); g.seenLog(); g.ui.sheet('The log', `${t.total} of 365 things written down`, (box, close) => {

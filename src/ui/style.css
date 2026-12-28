@@ -112,3 +112,13 @@ h2 small.odd { display:block; font-size:.62em; line-height:1.15; margin-top:4px;
 .leaf { display:grid; grid-template-columns:104px 1fr; gap:12px; align-items:center; padding:10px 12px 12px 10px; margin:0 0 10px; background:var(--cream2); border-radius:16px 19px 15px 18px; box-shadow:0 -4px 0 #C9B48C99 inset; } .leaf > img { width:104px; height:104px; object-fit:cover; border-radius:10px 12px 9px 13px; background:#BFD9D2; } .leaf > img.as { object-fit:contain; padding:8px; } .leaf b { display:block; font-size:calc(18px*var(--ts)); line-height:1.12; } .leaf i { font-style:normal; font-weight:800; color:#7A5AA8; font-size:calc(14px*var(--ts)); } .leaf p { margin:3px 0 4px; font-size:calc(15px*var(--ts)); line-height:1.32; } .leaf span { font-size:calc(12.5px*var(--ts)); font-weight:700; color:var(--soft); }
 .slips .sl { display:grid; gap:10px; margin-top:10px; } .slips .sl button { display:grid; grid-template-columns:66px 1fr; grid-template-rows:auto auto; column-gap:12px; align-items:center; text-align:left; padding:9px 14px 11px 10px; background:#fffaf0; border-radius:4px 6px 3px 7px; box-shadow:0 3px 7px #0003; } .slips .sl button:nth-child(1) { rotate:-1deg; } .slips .sl button:nth-child(3) { rotate:.8deg; } .slips .sl img { grid-row:1/3; width:66px; height:66px; object-fit:contain; } .slips .sl b { align-self:end; font-size:calc(17px*var(--ts)); line-height:1.15; } .slips .sl span { align-self:start; color:#7A5AA8; font-weight:800; font-size:calc(15px*var(--ts)); line-height:1.2; }
 .cell .n.heart svg { width:15px; height:15px; }
+
+/* what goes on the hook */
+.baits { position:absolute; left:0; right:0; bottom:calc(var(--sab) + 20px); display:flex; justify-content:center; gap:8px; padding:0 14px; pointer-events:none; }
+.baits .bait { pointer-events:auto; flex:0 1 82px; min-width:0; display:flex; flex-direction:column; align-items:center; gap:0; padding:5px 4px 9px; border-radius:20px; }
+.baits .bait img { width:50px; height:42px; object-fit:contain; margin:-4px 0 -3px; }
+.baits .bait b { font-family:'Bagel Fat One',Nunito,sans-serif; font-weight:400; font-size:14px; line-height:1.15; }
+.baits .bait small { display:flex; align-items:center; gap:3px; font-size:12px; font-weight:800; opacity:.72; line-height:1.3; }
+.baits .bait small svg { width:13px; height:13px; }
+.baits .bait.on { background:var(--red); color:#fff; transform:translateY(-6px); }
+.baits .bait.on small { opacity:.9; }

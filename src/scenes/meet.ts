@@ -28,7 +28,7 @@ export abstract class Manner {
   /** how close the camera leans, and whether it goes along with the animal */
   zoom = .72; follow = 0; rest = 2.2; protected idle = 0; protected rnd: Rng; protected facing: number; protected r = 78; protected dash = false; private last = ''; private note = 0; private seen = false;
   constructor(public s: Set3, public a: Actor, public id: string, public max: number, public quick: boolean, seed: number, public area: Area) { this.rnd = new Rng(seed); this.facing = a.rotation.y; s.g.ui.play.append(this.el); s.g.sfx('calm'); }
-  get c() { return this.id === this.s.spot?.c ? this.s.c : CREATURE[this.id]; } get slow() { return this.s.g.save.set.slow ? .7 : 1; } get hard() { return [1, 1.18, 1.36][this.stage - 1]; }
+  get c() { return this.id === this.s.spot?.c ? this.s.c : CREATURE[this.id]; } get slow() { const g = this.s.g; return (g.save.set.slow ? .7 : 1) * (g.ate('night') && g.save.tide === 'night' ? .72 : 1) * (g.ate('light') ? .86 : 1); } get hard() { return [1, 1.18, 1.36][this.stage - 1]; }
   protected settled() {} abstract tick(dt: number): void; press(_x: number, _y: number) {} drag(_dx: number, _dy: number) {} lift() {}
   /** where a patient finger would be now; null means lifted */
   abstract aim(): { x: number; y: number } | null;

@@ -5,14 +5,15 @@ import { bandsOpen, dayOf, season, sky, strength, type Weather } from './cal';
 import { Rng, hash } from './rng';
 import { oddsOf, type Odd } from '../content/odd'; import { inSeason, makePlan, planDive, type Plan, type Spot } from './plan'; import { comfort, type Home } from './home'; import { look, mend, putUp, weekly, type Asked, type News, type Study } from './long';
 
-export interface Cre { met: number; clean: number; best: number; first: number; notes: number; last: number }
+export interface Cre { met: number; clean: number; best: number; first: number; notes: number; last: number; /** its size and the day, last time */ mm?: number; at?: number }
 export interface Pot { id: number; r: number[]; h: number; glaze: string; finish: string; name: string; day: number; to?: string; sold?: boolean; shape: string; score: number }
 export interface Person { met: number; heart: number; scene: number; sday: number; talk: number; said: string[]; pot?: number }
 export interface Page { day: number; pic: string; lines: string[]; stamps: string[]; best?: string; weather: string; bands: number }
 export interface Loot { k: 'glass' | 'ing' | 'find' | 'part' | 'joke' | 'bait' | 'plate' | 'bottle'; id: string; n: number }
 export interface Today {
-  sight?: boolean; sightN?: boolean; /** how rare the day's picture is */ shot?: number; /** what you have touched in the old street */ deep?: string[]; /** rooms stood in, and the one where you left something */ roomsIn?: number[]; leftIn?: number; plan: Plan; plan2?: Plan; done: string[]; clean: number; news: string[]; bundles: string[]; picked: number[]; fished: string[]; boat: number; casts: number; threw: number; favors: Record<string, 'asked' | 'ready' | 'done'>; talked: string[]; scenes: string[]; stamps: string[]; signed: boolean; night: boolean; door?: boolean; market: string[]; sat?: boolean; creelDone?: boolean; gift?: boolean; met: string[]; glassN: number; dives?: number; lit?: number[]; been: string[]; best?: string; fedTank?: boolean; room?: boolean; turn?: number; spoke?: string[]; guest?: boolean;
+  sight?: boolean; sightN?: boolean; /** how rare the day's picture is */ shot?: number; /** what you have touched in the old street */ deep?: string[]; /** rooms stood in, and the one where you left something */ roomsIn?: number[]; leftIn?: number; plan: Plan; plan2?: Plan; done: string[]; clean: number; news: string[]; bundles: string[]; picked: number[]; fished: string[]; boat: number; casts: number; threw: number; favors: Record<string, 'asked' | 'ready' | 'done'>; talked: string[]; scenes: string[]; stamps: string[]; signed: boolean; night: boolean; door?: boolean; market: string[]; sat?: boolean; creelDone?: boolean; gift?: boolean; met: string[]; glassN: number; dives?: number; lit?: number[]; been: string[]; best?: string; fedTank?: boolean; room?: boolean; turn?: number; spoke?: string[]; /** scenes played out today, for the diary */ told?: string[]; /** what lunch is good for, until tomorrow */ ate?: Does; guest?: boolean;
 }
+import type { Does } from './usual'; import { pace } from './usual';
 import type { Lodging, Leaf, Pane, Slip } from './late';
 export interface Save {
   /** the second half of the year: Quill's slip and her Appendix, tenants on the old street, panes in the window */ slip: Slip | null; leaves: Leaf[]; homes: Record<number, Lodging>; panes: Record<number, Pane>;
@@ -72,16 +73,16 @@ export const planNow = (s: Save) => (s.tide === 'night' && s.today.plan2 ? s.tod
 
 // ------------------------------------------------------------ meeting animals
 export function sizeOf(id: string, r: Rng, boost = 0) { const c = CREATURE[id]; const t = Math.min(1, Math.max(0, .42 + r.gauss() * .19 + boost)); const mm = c.min + (c.max - c.min) * t; return mm < 20 ? Math.round(mm * 10) / 10 : Math.round(mm); }
-export interface Met { part: 'small' | 'large' | 'calm' | null; first: boolean; note: 0 | 1 | 2 | 4; record: boolean; notes: number; stars: number; glass: number; prev: number; near: number }
+export interface Met { part: 'small' | 'large' | 'calm' | null; first: boolean; note: 0 | 1 | 2 | 4; record: boolean; notes: number; stars: number; glass: number; prev: number; near: number; was?: { mm: number; at: number } }
 /** Log a meeting. calm: 0 to 1, how undisturbed it was. stay: how far the player kept watching (1 to 3). */
 export function meet(s: Save, id: string, mm: number, calm: number, stay = 1): Met {
-  const c = (s.cre[id] ??= { met: 0, clean: 0, best: 0, first: s.day, notes: 0, last: -1 }); const first = c.met === 0; const prev = c.best; const record = !first && mm > c.best;
+  const c = (s.cre[id] ??= { met: 0, clean: 0, best: 0, first: s.day, notes: 0, last: -1 }); const first = c.met === 0; const prev = c.best, was = { mm: c.mm ?? 0, at: c.at ?? c.last }; c.mm = mm; c.at = s.day; const record = !first && mm > c.best;
   c.met++; if (calm > .999) { c.clean++; s.today.clean++; } c.best = Math.max(c.best, mm); if (record) s.recent?.push({ d: s.day, k: `record:${id}:${mm}` }); const part = look(s, id, mm, calm); let note: Met['note'] = 0;
   if (!(c.notes & 1)) note = 1; else if (c.last < s.day || stay >= 3) { if (!(c.notes & 2) && stay >= 2) note = 2; else if (!(c.notes & 4) && c.notes & 2 && stay >= 3 && trust(c)) note = 4; }
   const near = !note && !first && stay >= 3 && c.notes & 2 && !(c.notes & 4) ? Math.max(1, TRUST - c.met) : 0;
   if (note) { c.notes |= note; c.last = s.day; s.today.news.push(`${id}:${note}`); }
   const rare = { c: 0, u: 2, r: 5 }[CREATURE[id].rarity]; const glass = (first ? 6 : 2) + rare + (record ? 3 : 0) + (note === 4 ? 6 : 0); earn(s, glass); s.today.met.push(id);
-  return { part, first, note, record, notes: c.notes, stars: Math.min(3, Math.floor(c.clean / 2) + (c.notes === 7 ? 1 : 0)), glass, prev, near };
+  return { part, first, note, record, notes: c.notes, stars: Math.min(3, Math.floor(c.clean / 2) + (c.notes === 7 ? 1 : 0)), glass, prev, near, was };
 }
 /** Seen like this for the first time? Remembered apart from the notes: a year of these is never owed, only met. */
 export function meetOdd(s: Save, id: string, k: Odd): { first: boolean; glass: number; n: number; of: number; all: number } {
@@ -157,7 +158,7 @@ export function sceneFor<X extends { id: string; who: string; n: number; needs: 
   if (n > 1) { if (s.day - (p?.sday ?? -99) < (GAP[n] ?? 24) || (p?.heart ?? 0) < (HEART[n] ?? 48)) return null; } const late = s.day - (p?.sday ?? -99) > (GAP[n] ?? 24) + 9; return sc.needs.every((x) => meets(s, x) || (late && x.startsWith('weekday'))) ? sc : null; // somebody who never plays on a Monday still gets there
 }
 export function sawScene(s: Save, who: string, id: string, n: number) { const p = person(s, who); p.scene = Math.max(p.scene, n); p.sday = s.day; p.heart += 1; s.today.scenes.push(id); if (n > 2) s.today.news.push('scene:' + id); }
-export function talk(s: Save, who: string) { const p = person(s, who); const first = p.talk !== s.day; if (first) { p.heart += 1; p.talk = s.day; } if (!s.today.talked.includes(who)) s.today.talked.push(who); return first; }
+export function talk(s: Save, who: string) { const p = person(s, who); const first = p.talk !== s.day; if (first) { p.heart += s.today.ate === 'glad' ? 3 : 1; p.talk = s.day; } if (!s.today.talked.includes(who)) s.today.talked.push(who); return first; }
 
 // ------------------------------------------------------------ doorways
 export function doorToday(s: Save) { return s.doors < 24 && !s.today.door && s.tide === 'day' && s.days >= 5 && ((bandsToday(s) >= 7 && s.day - s.doorDay >= 9) || (built(s, 'divingBell') && s.day - s.doorDay >= 14)); }
@@ -174,7 +175,7 @@ export const metCount = (s: Save) => BOOK.filter((c) => s.cre[c.id]).length;
 export const LOW_END = .5, HIGH = .66;
 const LOW_SEC = 9 * 60, TURN_SEC = 100, HIGH_SEC = 5 * 60;
 /** Move the visit along by real seconds. Low water, the turn, then high water that stays until the player leaves. */
-export function tick(s: Save, dt: number, rate = 1) { const c = s.clock; if (c < LOW_END) s.clock = Math.min(LOW_END, c + (dt * rate * LOW_END) / LOW_SEC); else if (c < HIGH) s.clock = Math.min(HIGH, c + (dt * (HIGH - LOW_END)) / TURN_SEC); else s.clock = Math.min(1, c + (dt * (1 - HIGH)) / HIGH_SEC); }
+export function tick(s: Save, dt: number, rate = 1) { const c = s.clock; if (c < LOW_END) s.clock = Math.min(LOW_END, c + (dt * rate * pace(s) * LOW_END) / LOW_SEC); else if (c < HIGH) s.clock = Math.min(HIGH, c + (dt * (HIGH - LOW_END)) / TURN_SEC); else s.clock = Math.min(1, c + (dt * (1 - HIGH)) / HIGH_SEC); }
 /** 0 at low water, 1 at high water */
 export function level(clock: number) { const t = Math.min(1, Math.max(0, (clock - LOW_END) / (HIGH - LOW_END))); return t * t * (3 - 2 * t); }
 /** Light of the visit: 0 late morning, .5 golden hour, .66 dusk, 1 night. */

@@ -6,7 +6,7 @@ import { U } from '../render/clay'; import { SEA_TEXT } from '../content/sea';
 import { h } from '../ui/ui';
 import type { Game } from '../game';
 import { Set3 } from './close'; import { light } from '../sim/state';
-import { seaFloorless } from './quay';
+import { seaFloorless } from './quay'; import { dressKeeper } from './dress';
 
 const V = T.Vector3; const clamp = (x: number, a: number, b: number) => Math.max(a, Math.min(b, x)), ease = (t: number) => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
 /** where each one is, how far off you stop, how low the camera comes, and how much of it to take in */
@@ -23,7 +23,7 @@ export class Voyage extends Set3 {
     super(g, ''); this.set.clear(); this.sh = SHOT[id]; this.r = new Rng(hash(id, 'sea')); this.width = 7.2; this.minH = 13; this.pitch = this.p0 = .86; this.look.set(0, .2, 3.2); this.look0 = this.look.clone(); this.eye.copy(this.look);
     const night = this.sh.night || g.save.clock > .75, w = seaFloorless(this.lamp); w.scale.set(6, 1, 6); w.position.z = -20; this.scene.add(w); const bed = new T.Mesh(new T.PlaneGeometry(140, 140).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ color: night ? '#071d2b' : '#0d3f49' })); bed.position.y = -4; this.scene.add(bed);
     const top = new T.Color(night ? '#0B1A33' : '#5C8FA8'), low = new T.Color(night ? '#2E4A5E' : '#F0D9B4'); this.scene.background = low.clone(); this.scene.fog = new T.Fog(low.clone(), 38, 78); this.sky = new T.ShaderMaterial({ uniforms: { a: { value: low }, b: { value: top }, k: { value: 0 }, t: { value: 0 }, m: { value: night ? 1 : 0 }, sun: { value: this.sh.night ? 0 : 1 } }, vertexShader: 'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: SKY.frag }); const s = new T.Mesh(new T.PlaneGeometry(90, 46), this.sky); s.position.set(0, 21, -48); s.renderOrder = -5; this.scene.add(s);
-    this.boat = has('rowBoat') ? new Actor('rowBoat') : new T.Group(); this.boat.scale.setScalar(.62); this.scene.add(this.boat); if (has('keeper')) { const k = new Actor('keeper').folk(); k.scale.setScalar(.95); k.position.y = .15; k.show('held', 'lantern'); this.boat.add(k); this.keeper = k; }
+    this.boat = has('rowBoat') ? new Actor('rowBoat') : new T.Group(); this.boat.scale.setScalar(.62); this.scene.add(this.boat); if (has('keeper')) { const k = new Actor('keeper').folk(); k.scale.setScalar(.95); k.position.y = .15; k.show('held', 'lantern'); dressKeeper(k, g.save.on); this.boat.add(k); this.keeper = k; }
     if (!this.sh.night) this.streak(4.7, -47.5, '#FFB36B', 1.7, 47, .26, .2); this.lights = this.extra.length; this.cast(); this.goal(SEA_TEXT[id].hello, 'Tap ahead of the boat for a stroke. Then let her glide.'); this.ring.style.opacity = '0'; g.ui.play.append(this.ring);
   }
   private put(m: string, x: number, y: number, z: number, k = 1, ry = 0) { if (!has(m)) return null; const o = new Actor(m); o.position.set(x, y, z); o.scale.setScalar(k); o.rotation.y = ry; this.scene.add(o); this.a.push(o); this.l.push({ v: 0, t: -1, x, z }); return o; }
