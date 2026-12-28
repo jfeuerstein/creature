@@ -120,14 +120,14 @@ Each stretch of time has its own reason to come back: a week runs on surprises, 
 | 3 | Meet Mr. Sepple, who makes you a first coat | He said he was fine. He was not that color |
 | 4 | The first creature moves into your tank | It hides by day. What does it do at night? |
 | 5 | The creel: bait it, choose a spot, leave it | What will be in it tomorrow? |
-| 6 | Wick lets you walk as far as the mussel beds | He would not say why he had been stalling |
+| 4 and 8 | The mussel beds, then the weed flats | Wick would not say why he had been stalling |
 | 7 | Wick reads your first week aloud from the log | Something square is showing under the lowest sand |
 
 In the simulation, a new player meets three to five new things a visit that week.
 
 ### The first month: the moon turns
 
-Two low-water weeks and two high-water weeks pass, so you see both faces of the village twice. The first two doorways open. The weed flats open around day 21. You choose which of nearly thirty animals live in your first four tanks, and five of the ten neighbors have moved into your routine. By then the rowing boat is nearly mended, and early in the second month you leave the shore for the first time.
+Two low-water weeks and two high-water weeks pass, so you see both faces of the village twice. The first two doorways open. You choose which of nearly thirty animals live in your first four tanks, and five of the ten neighbors have moved into your routine. By then the rowing boat is nearly mended, and early in the second month you leave the shore for the first time.
 
 ### The year: the village changes because of you
 
@@ -154,7 +154,7 @@ With those rules, and the neighbors’ stories counted in, 82% of visits in the 
 
 The story follows doorway numbers, not months, so you can start on any date.
 
-**If you play less, you still get there.** Of the 364 things, the simulated daily player finds 313 in a year, someone who plays five days a week finds 292, and three days a week finds 242. People who come less often get a denser visit, because bundles pile up and wait.
+**If you play less, you still get there.** Of 364 things, the simulated daily player finds about 360 in a year, and someone who plays five days a week for eight minutes about 320. People who come less often get a denser visit, because bundles pile up and wait.
 
 **If you stop for a month,** Pell hands you one short letter about what you missed, up to twelve bundles are waiting, and nobody is hurt or cross. Your tanks have been fed.
 
@@ -261,16 +261,18 @@ Pots are used everywhere: lamps, planters, tank hideouts, café cups, gifts. Nei
 
 ### Money is sea glass
 
-A normal visit earns about 60 glass: around 10 from the strandline, 15 for a pot, and the rest from spare finds and favors. All prices together come to 22,200, about a year of ordinary play. As in New Leaf, each step also needs some days in the log, so no one can buy the year in a weekend.
+A normal visit earns 60 to 130 glass, more as the year goes on: from the strandline, pots, favors, orders and the minute when the tide turns. There is always something in the order book that costs about a week. As in New Leaf, each step also needs some days in the log, so no one can buy the year in a weekend.
 
 | House upgrade | Glass | Days in the log | What it adds |
 | --- | --- | --- | --- |
-| Loft bed and shelves | 600 | 5 | Display space, and the view of the tide |
-| Tank room | 1,200 | 14 | Four more tanks |
-| Second kiln | 2,400 | 30 | Two pots a night |
-| Garden terrace | 4,000 | 60 | Planting, bees, dye flowers |
-| Lantern room | 6,000 | 100 | Four more tanks for animals that like the dark |
-| Slipway | 8,000 | 150 | Your own boat, in your own colors |
+| Loft shelves | 220 | 3 | Display space, and a better view of the weather |
+| Tank room | 650 | 10 | Four more tanks |
+| Second kiln | 1,300 | 22 | Two pots a night |
+| Roof garden | 2,400 | 45 | Beds for planters, and visitors who linger |
+| Lantern room | 4,200 | 80 | Four dark tanks for animals that dislike the day |
+| Slipway | 6,500 | 130 | A boat in your own colors, and a second trip each tide |
+
+**Hobb’s order book** is where most glass goes. From day 16 he draws a new page every Monday: three pieces for the street, chosen from 60. There are 36 pieces for twelve spots, so each spot can be changed again and again, plus painted roofs and stands for your own pots. A daily player owns all 60 in about a year, somebody who comes five days a week about 50.
 
 There is no second currency, no shop with real money and nothing to buy outside the game.
 
@@ -359,6 +361,41 @@ Everything on screen is sculpted in Blender by scripts kept in the project. A de
 ![Pell twice: the full Blender sculpt on the left, the phone-sized model in a browser on the right](concept/pell-sculpt-vs-browser.jpg)
 
 **One exception to “modeled in Blender”:** the pots you throw on the wheel. The clay starts as a Blender shape, and your thumb does the rest.
+
+## What keeps a player after the first month
+
+Collecting carries about six weeks. These carry the rest, and all of them are in the build.
+
+| What | How often | Why it pulls |
+| --- | --- | --- |
+| Hobb’s order book | A new page every Monday | You change what the village looks like, and you can change your mind |
+| Orders for a particular pot | One or two a week | The wheel gets a question to answer |
+| Dr. Quill’s question | Most days from the second week | You go and look at an animal you already know |
+| Twelve village dates | One a month | Something to do that exists on no other day, and a keepsake with the year on it |
+| Turn of the tide | Every day | A minute and a half of glass on the sand, as much as you dare before the water takes you |
+| Rooms you know | Now and then, once doorways are open | The old street changes after you have been in it |
+| Neighbors’ stories | A scene every five to twenty days each | They end in things you can see: Pell moves out of her teapot and into the pot you made |
+
+| Date | Day | What you do |
+| --- | --- | --- |
+| First Tide | January 1 | One foot each |
+| Candle Night | February 2 | Light the candles that are not yours, by walking up to them |
+| Kite Day | March 20 | Kites over the green |
+| The Count | April 12 | Everybody names one thing they noticed |
+| Boat Painting | May 3 | Paint, and somebody leaning on it |
+| The Long Table | June 21 | Supper on the sand, which moves up to the street when the sea wants it |
+| The Tub Race | July 18 | Shout at a tub. Too often, and it sticks |
+| The Glow | August 9 | The sea is lit |
+| One-Pot Day | September 22 | Everybody brings one thing |
+| Paper Lanterns | October 31 | Lanterns on the water |
+| Returned Post | November 14 | Pell reads the letters nobody could deliver |
+| The Longest Night | December 21 | A fire, and one thing you have finished with |
+
+Miss one and it comes again next year. The board in the street says what is next.
+
+## How animals are met
+
+Every close-up ends with the animal in front of you, and it behaves like what it is. Six manners share the seventy-two animals: some **run** and have to be headed off, some **open** if your shadow stays away, some **pull** back when you pull, some are **shy** and come out when your thumb has stopped being interesting, some **hide** under one of three mounds of sand, and some **swim** past and have to be followed. A second meeting is harder and shorter.
 
 ## Sound, technology and budgets
 

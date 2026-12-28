@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build && node tools/sw.mjs",
     "preview": "vite preview",
-    "test": "vitest run",
+    "test": "vitest run --reporter=verbose",
     "check": "tsc --noEmit"
   },
   "dependencies": {
