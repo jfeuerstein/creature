@@ -2,24 +2,24 @@
 // She packed two suitcases before the flood: stockings (left behind, doorway 10) and the printing plates (carried out, doorway 15).
 
 == quill.1 | It is a hat
-note: A round purple person is standing in the lane, wearing your kettle lid.
+note: A round purple person is standing in the lane, wearing the lid of your jam jar.
 quill [flat]: You're staring. It is a hat.
-? It has your kettle's knob on it.
-> That's my kettle lid.
+? It has your jam on it.
+> That's my jam lid.
   quill: It was on a wall. A thing on a wall is a specimen. Footnote: so was I, once.
 > It suits you.
   quill [smile]: I'm aware of that.
-> Good morning.
+> Good day.
   quill: Is it? ... Yes. You're quite right. I've checked.
 <
 quill: Dr. Quill. You'll have read my book. "The Shores of the World, Chiefly This One."
 quill: Seventy-two plates. In all these years it has not been corrected once.
 quill [flat]: You are to keep the log, I hear. You'll be drawing animals. You'll be drawing them wrong.
 quill [smile]: Bring them to me first. That's the part I enjoy.
-note: She sweeps off up the lane. A teaspoon that was on your windowsill goes with her.
+note: She turns, so that you can admire the hat. A teaspoon that was in your pocket turns with her.
 
 == quill.2 | Not a whelk
-note: You have brought her a page from the log. She corrects the date before you've sat down.
+note: You have brought her a page from the log. She corrects the date before you've said hello.
 quill [flat]: This is not a whelk.
 ? It is a whelk.
 > It is a whelk.
@@ -55,7 +55,7 @@ quill [flat]: You may come about the lid on Tuesday. I'm in on Tuesdays.
 note: The card on her door says IN. When you turn it over, the other side is blank.
 
 == quill.4 | A jar with a label on it
-note: Fen is at the edge of the water with a jar. The jar already has a label. TIDEWIFE.
+note: Fen has come up the hill with a jar. The jar already has a label. TIDEWIFE.
 fen [smile]: She walks out when the sea goes out, and walks back in when it comes back. That's all she does.
 fen: She's on plate forty-one. Dr. Quill's the only person who's ever seen one.
 quill [flat]: That jar's too small.
@@ -87,7 +87,7 @@ quill: I have a whelk, a gull's feather and a pot of fish glue. Pass me the whel
 note: It takes an hour. It has five legs down one side, and it looks as if it has had bad news.
 quill: It's very convincing at a distance.
 quill [flat]: At, say, the distance of the next bay.
-note: The whelk puts out a foot and walks the whole thing off the end of the table. It wasn't an empty whelk.
+note: The whelk puts out a foot and walks the whole thing off the end of the step. It wasn't an empty whelk.
 quill [flat]: Write to the Society. Say that the specimen had another engagement.
 
 == quill.6 | One size bigger
@@ -118,7 +118,7 @@ quill [flat]: Where did you get this?
   quill: I know perfectly well what's on my doorstep. Footnote: I do not.
 <
 quill: Lives above the sea, breathes air, bears its young alive. With their shells on. That is absurd.
-note: She takes down the book and puts her glass to the corner of plate twelve. There are some dots.
+note: She opens the book and puts her glass to the corner of plate twelve. There are some dots.
 quill [o]: I drew them. There. There are forty of them. I even labeled them. Read it to me.
 note: It says "gravel."
 quill [shut]: ...
@@ -143,13 +143,13 @@ quill [flat]: It comes in every spring to be mended. I say I'm far too busy.
 quill [shut]: I have the thread out by February.
 
 == quill.9 | Eleven pages
-note: Dr. Quill is standing on your log basket, reading a speech to your stove.
+note: Dr. Quill is standing as tall as she can, reading a speech to a wheelbarrow.
 quill: "Whereas, in the matter of plate forty-one, and allowing for the hour, the author..." How is that?
 ? There are eleven pages. Nine of them are footnotes.
 > Which part is the part?
   quill [o]: The part? ... It's in there. I put it somewhere safe.
-> The stove liked it.
-  quill [flat]: The stove isn't a Fellow of anything.
+> The wheelbarrow liked it.
+  quill [flat]: The wheelbarrow isn't a Fellow of anything.
 <
 note: She gives you the pencil. You cross out page one, and then you don't stop until nearly the end.
 quill: What have you left me?
@@ -160,12 +160,12 @@ quill: What have you left me?
   quill [flat]: It was noon. I was at my desk. ... Cross that out too.
 <
 quill [shut]: I made it up.
-note: The stove ticks.
+note: The wheelbarrow says nothing.
 quill [o]: I had expected some sort of noise.
 quill [flat]: Again, please. This time you be Fen.
 
 == quill.10 | A correction
-note: The café is full. Dr. Quill is standing on a stool with the book open at the page that sticks.
+note: Everybody has come up to the study. Dr. Quill is standing on a stool with the book open at the page that sticks.
 quill [flat]: I have a correction.
 bram [o]: You do?
 quill: Plate forty-one. The tidewife. I made it up.
@@ -174,11 +174,11 @@ quill [flat]: The legs as well.
 note: She draws a line through it from corner to corner. Everyone can hear the nib.
 quill [shut]: Fen. I ought to have...
 fen [smile]: I know. I've been every low water there is. I'd have seen her.
-? Nobody touches their soup.
+? Nobody looks at anybody.
 > Then why did you keep going?
   fen: If you just stand there, people ask what's wrong. If you've got a jar, they don't.
 > Give Dr. Quill a hand down.
-  quill [flat]: Thank you. It's higher than it looked from the floor.
+  quill [flat]: Thank you. It's higher than it looked from the ground.
 <
 fen: I saw lots of things. When I was looking for her. I put them in here.
 note: Fen's notebook is as thick as a loaf.
@@ -202,7 +202,7 @@ quill [flat]: Just the name, I think. We'll leave the Doctor off.
 note: She licks the stamp. The letter sticks to her at once, and it takes you both some time to get it off.
 
 == quill.12 | Second edition
-note: The new edition is on her desk. Under the title it says "Corrected, and open to it."
+note: She has the new edition in her arms. Under the title it says "Corrected, and open to it."
 note: Plate forty-one is a rough periwinkle, in crayon, signed F. The shadow is on the wrong side.
 tuck [flat]: There's a mistake on page nine.
 quill [flat]: Where?
@@ -210,9 +210,9 @@ quill [shut]: ...
 quill [smile]: So there is. Thank you, Tuck.
 tuck [smile]: There's one on page ten, too.
 quill [flat]: One a day, please. I'm new at it.
-? She is still wearing your kettle lid.
+? She is still wearing your jam lid.
 > I've come about the lid.
-  quill [o]: At last! It's not Tuesday. No, no, sit down. I'll have to look for it. It may take all afternoon.
+  quill [o]: At last! It's not Tuesday. No, no, don't go. I'll have to look for it. It may take all afternoon.
 > Keep the lid.
   quill [smile]: I'm aware that it suits me. Footnote: thank you.
 <
@@ -228,7 +228,7 @@ quill: They'll have to come in to use it. That's the clever part.
 ~ quill | any | You're squinting. Good. Science is mostly squinting.
 ~ quill | any | Do not poke it. Observe it. If you must poke it, take notes.
 ~ quill | any | I have dined with three professors. Footnote: they were at another table.
-~ quill | any | That's a heart urchin you have there. Do put her down. We're related.
+~ quill | any | If you pick up a heart urchin, do put her down again. We're related.
 ~ quill | any | Hobb tells me my shutter is loose. My shutter is expressive.
 ~ quill | any before 10 | Seventy-two plates, and people ask about the binding.
 ~ quill | any | Everything has a Latin name. Yours would be long.
@@ -238,7 +238,7 @@ quill: They'll have to come in to use it. That's the clever part.
 ~ quill | morning | Dew. Footnote: I sat in it.
 ~ quill | low | Low water! The page is turned! Do run along and read it.
 ~ quill | high | High water. Everything interesting is now somewhere I'm not.
-~ quill | spring-tide | The lowest of the fortnight. If you see anything on its own out there, write it down.
+~ quill | spring-tide low | The lowest of the fortnight. If you see anything on its own out there, write it down.
 ~ quill | rain | The rain brings the sea trout to the quay. It brings everyone else to my doorway.
 ~ quill | rain | I don't mind the wet. I mind what sticks to me when it dries.
 ~ quill | fog | One can't see one's own feet. Footnote: I have several hundred, and I worry.
@@ -254,9 +254,9 @@ quill: They'll have to come in to use it. That's the clever part.
 ~ quill | music | I don't sing. I annotate.
 ~ quill | new | Show me. Closer. No, closer. Hm. That's correct. Don't let it make you careless.
 ~ quill | new | A new one! Describe it. Leave out how you felt.
-~ quill | pot | Your pot holds my pencils. The glaze has run on the left side. So have I. We get on.
+~ quill | pot | Your pot holds my pencils. It is a little rounder on one side. So am I. We get on.
 ~ quill | pot | I've cataloged your pot. "Vessel, local, upright." It's one of my warmer entries.
-~ quill | away | You've been missed. Footnote: by the kettle lid. It asked twice.
+~ quill | away | You've been missed. Footnote: by the jam lid. It asked twice.
 ~ quill | away | At last. I had a great deal to correct, and nobody to have said it.
 ~ quill | after 3 | It's Tuesday. Footnote: I don't care what day it is. Come in.
 ~ quill | after 7 | I said good morning to the gravel. It was very civil about it.

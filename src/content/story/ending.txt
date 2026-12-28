@@ -76,7 +76,7 @@ wick: I am telling you that it goes in the log.
 ! flag page
 
 == ending.5 | Slack water
-note: Everybody is on the steps, down as far as the third. Wick is in red and gold. One of his sleeves has faded.
+note: Everybody is along the wall. Wick has the red and gold coat on, under his oilskin. One sleeve has faded.
 june [o]: Thirty-two candles? I only practiced for twenty.
 otto: Go on.
 note: It takes her a while to light the cake. Nobody helps. And then you can see everybody's face.
@@ -104,5 +104,5 @@ wick: Well, keeper. What sort of a day was it?
 > The bell rang. Everybody was here.
   wick [smile]: What time?
 <
-note: Down on the harbor wall, somebody is counting windows. You write small. It is one page, whatever happens.
+note: Farther along the harbor wall, somebody is counting windows. You write small. It is one page, whatever happens.
 ! flag done

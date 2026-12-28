@@ -2,8 +2,8 @@
 // He does not know there was a party. Nobody has told him. Keep it that way until ending.2.
 
 == wick.1 | In case you are tidal
-wick: Stand against the wall, keeper. Heels in. Thank you.
-note: He draws a chalk line over your head. There are other lines on the wall, with dates by them.
+wick: Stand against the tide board, keeper. Heels in. Thank you.
+note: He draws a chalk line over your head. There are other lines on the board, with dates by them.
 wick: Spring tide, March. High water, the year of the herring. You.
 > Why are you measuring me?
   wick: In case you turn out to be tidal.
@@ -19,10 +19,10 @@ wick: "Keeper arrived. Four minutes late. Boots wet. Disposition." What is your 
 <
 note: There is one more line, a long way above your head. It has no date.
 wick [shut]: ...
-wick [flat]: That is a crack. Good evening, keeper.
+wick [flat]: That is a crack. Good day, keeper.
 
 == wick.2 | Very ordinary
-note: There are forty books on the shelf. Wick runs a claw along them and takes one down by feel.
+note: Wick has brought an old log down with him. There are forty, up at the light. He finds the page by feel.
 wick: This day, nineteen years ago. "Wind west. Tide ordinary. Saw Bram. Could not be helped."
 wick: The day after. "Ordinary." The day after that. "Very ordinary."
 wick [smile]: That was a fine week.
@@ -34,7 +34,7 @@ wick [smile]: That was a fine week.
 wick: The first eight books are Keeper Nance's. Her handwriting is better than mine.
 wick: Her language is not. "Same blasted sea as yesterday."
 wick: She retired inland. She writes that nothing there goes in or out, and she cannot sleep.
-note: His claw goes back along the shelf. At one book it lifts, passes over, and comes down on the next.
+note: He taps the forty out on his sleeve. At one book the claw lifts, passes over, and comes down on the next.
 wick: Forty years, keeper, and every day written down.
 wick [flat]: Every day.
 
@@ -71,7 +71,7 @@ wick: Some weeks run short.
 wick: It will have been the damp. Or mice. I had a mouse, that year.
 wick [shut]: ...
 wick [flat]: No. There was no mouse. I won't have that put down to a mouse.
-note: He takes the book from you, puts it back in its place, and straightens his hat with both claws.
+note: He takes the book from you, shuts it, and straightens his hat with both claws.
 wick: I have told that log one lie in thirty-two years, keeper.
 wick: You have just had your thumb on it.
 
@@ -80,7 +80,7 @@ note: Wick is tapping a dent out of the saucepan lid with a small hammer. He hol
 wick: Hit it an inch from the knob. Not the middle. The middle is for people in a temper.
 note: You hit it. It goes tunk.
 wick: That is a cupboard. Again.
-note: CLANG. A long way down the hill, a door opens, and somebody starts to walk home.
+note: CLANG. A long way up the hill, a door opens, and somebody starts to walk home.
 wick [smile]: There. You have sent somebody in to supper.
 > Where did you get it?
   wick: I borrowed it.
@@ -97,8 +97,8 @@ wick: I have always meant to take it back.
 wick: But then what would I hit?
 
 == wick.6 | Four hundred and ten feet
-note: A rope comes out of the lighthouse wall, over a pulley, and down the hill. It stops at the harbor wall.
-wick: Hold the oil, keeper. I do the pulley on the first of the month.
+note: A rope comes down the hill from the lighthouse, over a pulley. It stops here, at the harbor wall.
+wick: Hold the oil, keeper. I do the pulley once a month.
 > What is it for?
   wick: It is a line. It is for pulling.
 > It doesn't go anywhere.
@@ -126,7 +126,7 @@ note: You read down the page. Post boat, paid. Market boat, paid. Bram, paid. Br
   wick: Bram says a good many things.
 <
 note: Every "paid" on Bram's line is in Wick's writing. It has the same careful sevens.
-wick: He came up here the first winter, with a jar of money. I told him it was settled.
+wick: He came up to the light the first winter, with a jar of money. I told him it was settled.
 wick: He asked who had settled it. I said it was a clerical matter.
 wick [flat]: He has not been up since. He waves, from the jetty. He does it with his back to me.
 > Are you angry with him?
@@ -141,7 +141,7 @@ wick: I have it down as "vessel unknown."
 == wick.8 | Fifty-two minutes
 @ door 6
 wick: Hold the watch, keeper. I do this now and then. Up here, where it is dry.
-note: He goes along the balcony rail and raps on every post, as if each one were somebody's door.
+note: He raps on the tide board, once for every name, as if each time it were somebody's door.
 wick: Four minutes past eleven, Dr. Quill. No answer. Six minutes past, Mr. Sepple. No answer.
 wick: Nine minutes past, the post room. Somebody said, "Coming." Nobody came.
 wick: Twelve minutes past. There they were. All in the one house, in the dark, in their good clothes.
@@ -162,7 +162,7 @@ wick: A noise. It was nothing. Eleven fifty-two, the clock.
 wick: You may stop the watch.
 
 == wick.9 | Four cups
-note: Wick has a kettle on. He pours the tea with his head turned to one side, listening for the top.
+note: Wick has a flask of tea. He pours it with his head turned to one side, listening for the top.
 wick: How is Miss Pell? I hear her on the hill. She stops more than she did.
 > She says she's checking addresses.
   wick: Then that is what she is doing.
@@ -184,9 +184,9 @@ wick [smile]: I think of it whenever I do up a boot.
 
 == wick.10 | Ten past four
 note: Wick is looking at the hill road through the telescope. He has it the wrong way round.
-wick: What time is it, keeper? No. I know what time it is.
+wick: What time is it, keeper? No. Don't tell me.
 wick [flat]: I do not care for ten past four.
-wick: I was standing here, that afternoon. I saw something on the road that I did not understand.
+wick: I was up at the light, that afternoon. I saw something on the road that I did not understand.
 > What was it?
   wick: Somebody I know, with a cart, and a thing in it under a blanket.
 > Why didn't you go and ask?
@@ -206,9 +206,9 @@ note: He turns the telescope the right way round, and looks again, and puts the 
 
 == wick.11 | Under half an ounce
 @ door 18
-note: The wind takes Wick's hat. He goes after it faster than you have ever seen him move.
+note: A gust has had Wick's hat off. He went after it faster than you have ever seen him move.
 wick [o]: The hat, keeper! Never mind me! The hat!
-note: You catch it on the harbor steps. There is something flat inside the band, folded small.
+note: You caught it on the harbor steps. There is something flat inside the band, folded small.
 > I hand it straight back.
   wick [shut]: Thank you.
   wick [flat]: You didn't shake it. The last keeper would have shaken it.
@@ -227,13 +227,13 @@ wick: Miss Pell weighed it for me once, on the parcel scale. She didn't ask. Und
 wick: My neck aches all the same.
 
 == wick.12 | Pencil
-wick: I will not be checking you tonight, keeper. Sit down. There is a pencil.
+wick: I will not be checking you today, keeper. There is a pencil.
 note: The big log is open. Tuesday, Wednesday and Thursday are all on one page, on top of each other.
 wick [flat]: Miss Pell pointed it out. I had thought the ink was running heavy.
 wick: You say what it was like. I will say whether it goes in.
 > Wind west. Tide ordinary.
   wick [smile]: You have been reading my books.
-> Bram fell off his post.
+> Bram fell off the jetty.
   wick [o]: At what time?
 <
 note: He shuts his eyes, and listens to the pencil.
@@ -250,10 +250,10 @@ wick: I must see to that first.
 
 // ---- daily lines
 
-~ wick | any | Good evening, keeper. I have it down as fair, but it may improve.
+~ wick | any | Good day, keeper. I have it down as ordinary, but it may improve.
 ~ wick | any | I logged a cloud this morning. It looked like a boot. I left out the boot.
 ~ wick | any | Keeper Nance used to say that the sea is only a large animal lying down.
-~ wick | any | Two gulls on the rail at noon. There are generally two. I don't believe it is the same two.
+~ wick | any | Two gulls on the rail at six. There are generally two. I don't believe it is the same two.
 ~ wick | any | I had an egg today. That goes in the small log.
 ~ wick | any | A bell? ... I think that is my kettle, keeper.
 ~ wick | any | It is eleven minutes to the jetty at my pace. I am told it is four at other people's.
@@ -263,20 +263,20 @@ wick: I must see to that first.
 ~ wick | any | I am never lost. I am sometimes early for where I am going.
 ~ wick | any | That gauge is out by half an inch. I have known it thirty years. We make allowances.
 ~ wick | any | I don't sleep a great deal. The light goes round, and I go round with it.
-~ wick | morning | You are up before the lamp is out, keeper. One of us is early. I will look into it.
+~ wick | morning | You are up, keeper, and so am I. One of us is early. I will look into it.
 ~ wick | rain | Four tenths of an inch since breakfast. I left a cup out. I have drunk the evidence.
 ~ wick | fog | I have written "Saw nothing." I have never been more accurate.
-~ wick | storm | Stay above the wall tonight. I have counted everybody in. I will count again at ten.
+~ wick | storm | Stay near the wall today. I have counted everybody in. I will count again at ten.
 ~ wick | wind | Force seven. The hat is tied on. Thank you for not asking.
-~ wick | clear | You can see the next light along, and the one after that. Somebody is up, all the way down.
+~ wick | clear high | You can see the next light along, and the one after that. Somebody is up, all the way down.
 ~ wick | spring | First swallow, 7:40. It did not know that it was first.
 ~ wick | summer | It is light until ten. I light the lamp regardless. It is not only for seeing by.
 ~ wick | autumn | We lose three minutes a day now. You don't notice, until you are looking for your spoon.
-~ wick | winter | There is ice on the stair. I come down it once a day, and all in one go.
-~ wick | low | Two foot eleven at the wall, and falling. The rest of it is yours until you hear me.
+~ wick | winter | There was ice on my stair this morning. I came down it once, and all in one go.
+~ wick | low | The sea is out, keeper. What it has left is yours until you hear me.
 ~ wick | high | Eleven foot four. It is on the fourth step. It has been higher.
-~ wick | spring-tide | It is going a long way out. I would be glad if you came up a little before I call.
-~ wick | spring-tide | Lower than the chart says. I have checked the chart. I am now checking the sea.
+~ wick | spring-tide low | It is going a long way out. I would be glad if you came up a little before I call.
+~ wick | spring-tide low | Lower than the chart says. I have checked the chart. I am now checking the sea.
 ~ wick | market | Marguerite sold me a barometer. It says "Change." It has said so for six years.
 ~ wick | music | I hear the café on a Friday. It reaches me a second and a half late. I clap on my own.
 ~ wick | after 2 | This day last year. "Ordinary." I was being modest. There was a remarkable sunset.
@@ -285,12 +285,12 @@ wick: I must see to that first.
 ~ wick | after 5 | Ines mentioned the lid. I said I thought it was turning colder.
 ~ wick | after 6 | I oiled the pulley. I pull it at eleven, some nights. It is good for the claw.
 ~ wick | after 7 | This year's spoon has a better tone than the last. Somebody is getting very good.
-~ wick | after 8 | Fifty and a half minutes, today, on the balcony. It was the knocking.
-~ wick | after 10 | Ten past four. I am going down to ask somebody something. It doesn't matter what.
+~ wick | after 8 | Fifty and a half minutes, this time. It was the knocking.
+~ wick | after 10 | Ten past four, yesterday. I went and asked somebody something. It doesn't matter what.
 ~ wick | after 11 | My neck is no better. Dr. Quill says that it isn't the hat. I said, "No. It wouldn't be."
 ~ wick | after 12 | Read me today's again, keeper. Only the last line.
 ~ wick | after 12 | I can tell which of you is on the stair now. You are the one who stops to look.
-~ wick | pot | Your pot is on my sill. It holds one pencil and a good deal of light.
+~ wick | pot | Your pot is outside my door. It holds one pencil and a good deal of light.
 ~ wick | pot | I had my tea in your pot. Two and a quarter inches. I keep wanting to write it down.
 ~ wick | new | Something new? Time, place, number of legs. In that order, please.
 ~ wick | new | Nance had one of those in her book. She drew it. Badly, and with great feeling.

@@ -2,7 +2,7 @@
 // Cormorant feathers really do soak through, which is why she is always drying.
 
 == marguerite.1 | Drying
-note: A green boat has tied up at the jetty. On its roof a cormorant holds out both wings, like washing.
+note: A red boat has tied up at the jetty. Beside it a cormorant holds out both wings, like washing.
 marguerite [flat]: I'm not greeting you. I'm drying.
 marguerite: Forty harbors, and I've never met a duck I didn't envy.
 marguerite [smile]: You're the new Tide House. That's an honest face. It'll cost you.
@@ -70,7 +70,7 @@ marguerite [flat]: So I tie up with a slipknot. It saves a minute, each end.
 
 == marguerite.5 | Two glass
 @ after smalls 9
-marguerite [smile]: Sit. I'm giving this one away, and if you repeat that I'll sue.
+marguerite [smile]: Listen. I'm giving this one away, and if you repeat that I'll sue.
 marguerite: Port Lorne, Saturday. There's a deckhand going along my stall. About so high. Chin like an anchor.
 marguerite: She wants an oilskin. I say five. She says, "What's wrong with it?"
 marguerite: Nothing's wrong with it, I say. She says, "Then why've you still got it?"
@@ -103,7 +103,7 @@ ines [o]: For a hook?
 marguerite [flat]: Everything's something.
 ines [smile]: Wednesdays.
 marguerite [flat]: I'm not stopping. The scarf's stopping. It's an old scarf.
-note: When the green boat goes out on the tide it's still hanging there. It is her best one.
+note: When the red boat goes out on the tide it's still hanging there. It is her best one.
 ! flag eleventhHook
 
 // ---------- barks: all used while trading

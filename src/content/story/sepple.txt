@@ -2,7 +2,7 @@
 // "I'm told" in the early scenes and barks is the clue. Scene 4 says it.
 
 == sepple.1 | Quite well, thank you
-note: The tailor looks up from his pins. He is a pleasant sandy pink.
+note: The tailor looks up from his pins. He is a pleasant lilac pink.
 sepple [o]: Quite well, thank you!
 note: You had not asked. He goes mustard, starting at the collar.
 sepple [smile]: One likes to be ahead. You are the Tide House. Thirty-six round, and you lean to the left.
@@ -27,7 +27,7 @@ note: Mustard, asked him a thing. Green, Bram was singing. Purple, soup.
 > Is it accurate?
   sepple: I'm told it's extremely accurate. Dr. Quill has asked for a copy.
 > You're mustard now.
-  sepple [o]: Am I? Still? You only came in for thread.
+  sepple [o]: Am I? Still? You only came for thread.
 <
 sepple: One can't be expected to keep an eye on one's own face. One has customers.
 sepple [flat]: You'll see there's a row at the bottom. It says FINE. They have left the box empty.
@@ -35,7 +35,7 @@ sepple [shut]: ...
 sepple [smile]: An oversight. They are very young. Was it the gray thread, or the other gray?
 
 == sepple.3 | The glass is resting
-note: Your coat wants letting out. In the fitting room there is a tall mirror with a sheet over it.
+note: Your coat wants letting out. By the shop door there is a tall mirror with a sheet over it.
 sepple [smile]: The glass is being cleaned.
 ? There is dust on the sheet.
 > Then how do I look?
@@ -51,11 +51,11 @@ sepple: And a loud coat is a kindness to him. He says, "Good heavens, Sepple, th
 sepple [flat]: Then he's said something, and one has said something back, and nobody's had to look higher.
 sepple [smile]: Turn round for me. Good heavens. That coat.
 
-== sepple.4 | Third shelf, it will say so
-sepple [smile]: Pass me the green, would you? Third shelf. It will say so.
-note: Two hundred spools, each with a paper label. The one you pick up has lost its label.
+== sepple.4 | Third row, it will say so
+sepple [smile]: Pass me the green, would you? Third row. It will say so.
+note: A tray of two hundred spools, each with a paper label. The one you pick up has lost its label.
 sepple [flat]: Ah. And who is this?
-? He is holding it up to the window.
+? He is holding it up to the light.
 > It's green.
   sepple [smile]: Is it? How do you do.
 > Can't you see it?
@@ -74,10 +74,10 @@ sepple: You might tell me, now and then. What am I at present?
 <
 note: He writes it on a slip of paper and ties it to his own button.
 
-== sepple.5 | Next drawer down
+== sepple.5 | Next box down
 @ door 4
-note: The drawer sticks, then comes all at once. Inside is a single sleeve, silk-lined, in tissue.
-sepple [o]: Buttons! I said the button drawer!
+note: The lid of the box sticks, then comes all at once. Inside is a single sleeve, silk-lined, in tissue.
+sepple [o]: Buttons! I said the button box!
 ? You have seen the coat it belongs to.
 > It's from the window. Down there.
   sepple [flat]: You have an eye. One does leave with whatever one is holding.
@@ -92,7 +92,7 @@ sepple: I press it every spring. A sleeve will crease, you know, if there's nobo
 sepple [shut]: I never discuss a client. Buttons are the next one down.
 
 == sepple.6 | A pinch
-note: There's smoke under the shop door. Mr. Sepple opens it a crack. He is the color of the smoke.
+note: There's smoke coming under the shop door. Mr. Sepple stands in front of it, the color of the smoke.
 sepple [smile]: Quite well, thank you! A small fire. We were expecting it.
 ? There's a pan behind him, with something in it.
 > Are you cooking?
@@ -107,19 +107,20 @@ sepple: Say a friend. No. Say a friend of someone you've never met.
 note: Next morning he has a new pincushion. It is just the right size, and very firm.
 
 == sepple.7 | Airing
-note: The shop is shut and the lamp is out. Under the door there's a light. Blue, then rose, then green.
-note: You knock. It goes dark in there like a lid coming down.
+@ high
+note: There was a light behind the tailor's just now. Blue, then rose, then green.
+note: You came round the corner, and it went dark like a lid coming down.
 sepple [o]: One moment! Dressing!
-sepple [smile]: Quite well, thank you. It's extremely late. You're extremely wet.
-? The blinds are down, and the table has been pushed to the wall.
+sepple [smile]: Quite well, thank you. It's extremely late. You're extremely quiet.
+? He is out of breath.
 > Were you dancing?
-  sepple [o]: In here? There's no room. I have already hit the table.
+  sepple [o]: Out here? There's no room. I have already hit the signpost.
 > There was a light.
   sepple [flat]: The lamp. ... It's a very old lamp. It has moods.
 <
 sepple [flat]: Some nights I take the coat off. One ought to air the skin.
 sepple: I don't know what it does. It feels rather like humming.
-note: You tell him what came under the door, and in what order.
+note: You tell him what came round the corner, and in what order.
 sepple [o]: Rose?
 sepple [shut]: Well. Good night. ... Rose.
 
@@ -161,7 +162,7 @@ fen [o]: Oh, you've got a new one! It's not on the chart.
 fen [smile]: There's a box we never filled in, at the bottom. I'll bring the crayons.
 
 == sepple.10 | A great deal left over
-note: A length of cloth on the cutting table. For once there's no label on it.
+note: Mr. Sepple has a length of cloth over one arm. For once there's no label on it.
 sepple [smile]: Marguerite asked what color. I said, whatever you have that nobody wants.
 sepple: What is it, in fact?
 ?
@@ -179,7 +180,7 @@ sepple [shut]: Not this Thursday.
 
 == sepple.11 | The client
 @ door 20
-note: There's a festive coat on the stand in the window. It has both its sleeves.
+note: There's a festive coat on the stand in the shop window. It has both its sleeves.
 sepple [flat]: You've seen the banner. So I may discuss the client.
 sepple: Twenty years at the lamp. Everybody was to bring something. I was to bring a coat.
 sepple: I had the one sleeve. I have cut the rest again to go with it.
@@ -215,7 +216,7 @@ note: He carries it down the street himself with the lid off, rose to the ends o
 
 // ---------- barks
 
-~ sepple | any before 12 | Quite well, thank you! Oh. You said good morning.
+~ sepple | any before 12 | Quite well, thank you! Oh. You only said hello.
 ~ sepple | any | A hem is a promise. That one was made by a liar. Give it here.
 ~ sepple | any | Do forgive the pins. Do also watch your feet.
 ~ sepple | any | I'm told this lining is scarlet. I asked for something quiet. I'm told it isn't.
@@ -234,11 +235,11 @@ note: He carries it down the street himself with the lid off, rose to the ends o
 ~ sepple | high | High water makes me restless. My people were swimmers. I sew faster.
 ~ sepple | spring-tide | I don't care to look, on the very low ones. Tell me about it. Or don't.
 ~ sepple | rain | Rain is hard on velvet and good for trade.
-~ sepple | rain | Come in, come in. Drip on the oilcloth. That's what I tell it it's for.
+~ sepple | rain | Stand in, stand in. Drip on the step. That's what I tell it it's for.
 ~ sepple | before 12 fog | Such a restful day. Nobody can see across the street. I left the collar off.
 ~ sepple | before 12 storm | Quite well! That was thunder. Quite well.
 ~ sepple | wind | A hat went by. I made that hat. It's never looked better.
-~ sepple | clear | Strong light today. It's marvelous for stitching, and one can't hide a thing.
+~ sepple | clear | We had a strong light this morning. It's marvelous for stitching, and one can't hide a thing.
 ~ sepple | spring | Everyone wants yellow in the spring. I hand them the one marked yellow.
 ~ sepple | summer | Linen, linen, linen. It creases if you so much as remember something.
 ~ sepple | autumn | I'm told the hill has turned. I went up to see. It was a very fine gray.

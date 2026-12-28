@@ -27,9 +27,9 @@ dot [grin]: You can pass!
 fen [smile]: You have to come back this way as well. That's why we picked it.
 
 == smalls.2 | A brave boot
-note: The Smalls have dug a hole in the beach and are standing round it with their hats off.
+note: The Smalls have dug a hole by their boat, and are standing next to it, very straight.
 dot [flat]: We are gathered here
-tuck [flat]: at ten past four
+tuck [flat]: by our boat
 fen [shut]: for my boot.
 ? Fen is wearing one boot.
 > Which boot?
@@ -110,12 +110,12 @@ tuck [o]: In case what?
 dot [flat]: In case you don't come back to it.
 tuck [flat]: Who doesn't come back to their bed?
 fen: We didn't.
-note: It goes quiet. Tuck looks at Fen. Dot looks at the boat with the mail in it.
+note: It goes quiet. Tuck looks at Fen. Dot looks at the jetty.
 dot [flat]: See?
 tuck [flat]: I'm just going home for a minute. I'll be back. I'm just going to do my bed.
 
 == smalls.6 | Until we mind
-note: Two of the Smalls are sitting on the harbor wall with an alarm clock.
+note: Tuck and Fen are looking at an alarm clock. Dot is right next to them, with her hands over her eyes.
 tuck [flat]: Dot's hiding. We've got to count until we
 fen: mind.
 ?
@@ -124,7 +124,7 @@ fen: mind.
 > Shall we go and find her?
   tuck [flat]: That's not the game. That's a different game. That one's got finding in it.
 <
-tuck: Monday it was four minutes. Yesterday it was nineteen. She says we're getting
+tuck: The first time it was four minutes. Yesterday it was nineteen. She says we're getting
 fen: worse
 tuck [flat]: better. She said better.
 note: You all look at the clock. A gull looks at it too.
@@ -134,9 +134,9 @@ dot [grin]: You didn't mind at all!
 fen [smile]: I minded at two. I didn't say. You were doing so well.
 
 == smalls.7 | It only works in order
-note: Dot is on your step by herself, with her arms folded.
+note: The Smalls are all looking different ways. Dot has her arms folded.
 dot [flat]: We've had a fight. I'm not speaking to them. You can tell them that I'm
-note: She waits for somebody to do the next bit. There's only you. She goes home the long way.
+note: She waits for somebody to do the next bit. There's only you.
 tuck [flat]: I'm not speaking to Dot. Tell her not
 tuck [o]: ... It's got no end on.
 fen [flat]: I'm not cross. I just do the ends. I've only got one word this time.
@@ -146,7 +146,7 @@ fen [flat]: I'm not cross. I just do the ends. I've only got one word this time.
 > You don't have to say it.
   fen [flat]: I know. It's "going," though.
 <
-note: You get all three of them onto the step at once. Nobody looks at anybody.
+note: You turn all three of them round to face the front. Nobody looks at anybody.
 dot [flat]: I'm
 tuck [flat]: not
 fen [flat]: going.
@@ -155,7 +155,7 @@ dot [shut]: ...
 fen: It's only that if we stand in this order.
 
 == smalls.8 | Fourteen things
-note: Dot has a bag, and she has checked behind her twice.
+note: Dot has a bag, and she has waited until the other two were looking at a gull.
 dot [flat]: Don't tell the others. I'm going on Monday. On the post boat. I've packed and everything.
 ?
 > They'll want to know.
@@ -173,7 +173,7 @@ note: Under the socks there's a knitted hat, very small. It isn't on the list.
 dot [shut]: That's for my feet.
 
 == smalls.9 | Monday
-note: The post boat is in. Tuck and Fen have the rope across the end of the jetty.
+note: It's nearly time for the post boat. Tuck and Fen have the rope across the way to the jetty.
 tuck [flat]: Halt.
 dot [flat]: You can't say halt. I'm going out, not in.
 tuck [flat]: What have you got to
@@ -181,7 +181,7 @@ dot [smile]: declare? Nothing.
 tuck [flat]: Nobody's got nothing.
 dot [o]: ...
 ?
-> Hold the bag while she gets in.
+> Hold the bag for her.
   dot [flat]: Careful. It's got the socks in. Both.
 > Ten envelopes, Dot.
   dot [smile]: I know. I'll have to do big things or it's a waste of a stamp.
@@ -215,7 +215,7 @@ fen: I get out three spoons. So it's not just you.
 tuck [flat]: You can go through. There's nobody on that end.
 
 == smalls.11 | The bed by the door
-note: Dot's bed has the covers on the floor, a wet sock in it, and crumbs.
+note: You can see Dot's bed from the door. It has the covers on the floor, a wet sock in it, and crumbs.
 tuck [flat]: We did that.
 ?
 > Why?
@@ -241,7 +241,7 @@ fen [o]: That was you. You did all of it.
 tuck [o]: I just didn't stop.
 ?
 > Do another one.
-  tuck [flat]: It's Monday and I had an egg.
+  tuck [flat]: It was Monday and I had an egg.
   tuck [grin]: It had TWO things in it!
 > Fen, you have a go.
   fen [o]: From the front? By myself?
@@ -287,7 +287,7 @@ note: You've gone by before they start on who said it first.
 ~ tuck | pot | Your pot holds eleven winkles. Ten, if they don't like each other.
 ~ tuck | away | You were gone, and then you weren't. I've put both down.
 ~ tuck | after 9 | There's a lot of soup. I still make it for three. I don't know how you make it for two.
-~ tuck | after 9 | It's Monday. The post boat comes at ten. I'm not waiting. I'm just standing here till ten.
+~ tuck | after 9 | The post boat comes Mondays at ten. I'm not waiting. I'm just standing here till it's Monday.
 ~ tuck | after 12 | I said a whole one to Pell this morning. She gave me a stamp.
 ~ fen | any | There's a noise that's only there when you stop.
 ~ fen | any | Do you think the sea knows it's the same sea?
@@ -314,4 +314,4 @@ note: You've gone by before they start on who said it first.
 % smalls.f5 | deliver pell | It's a parcel for Pell. It's from us. It's rattling because it's nice. | She sent us a receipt! It says "One crab, live, returned to sender." We got a RECEIPT.
 % smalls.f6 | find rubberDuck | We've lost a duck. It wasn't ours. It was going past, and we liked it. | That's him! He's been round the world. You can tell by his expression.
 % smalls.f7 | fish mackerel | Is it true a mackerel can't stop? We need to ask one. You'll have to be quick. | It didn't stop. We ran along the jetty with it as far as the jetty went.
-% smalls.f8 | glass 10 | Ten bits of sea glass, please. It's for a window. Our house was a boat, so it hasn't got one. | Now it's green in here in the mornings. We all look seasick. We love it.
+% smalls.f8 | glass 10 | Ten bits of sea glass, please. It's for a window. The ones we've got are all yellow. | Now it's green in here in the mornings. We all look seasick. We love it.

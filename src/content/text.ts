@@ -38,7 +38,7 @@ export const CREATURE_TEXT: Record<string, CText> = {
     habit: 'It goes on shedding its skin all its life, long after other insects have settled on one.',
     secret: 'A slap of the tail on the rock throws it clear. Its kind were jumping before insects had wings.',
     quill: 'Older than flight. People walk straight past it to look at a butterfly.',
-    hint: 'In summer, lay a hand on the dry stones at the wall foot and wait.',
+    hint: 'In spring or summer, lay a hand on the dry stones at the wall foot and wait.',
   },
   acornBarnacle: {
     sign: 'A click as the wall dries',
@@ -75,7 +75,7 @@ export const CREATURE_TEXT: Record<string, CText> = {
     habit: 'It lies low by day and hunts at night, shifting its shade to match whatever floor it is on.',
     secret: 'It fans out a hollow, sinks, and sweeps sand over itself with its feelers. The eyes stay up.',
     quill: 'Excellent on toast, I am told, by people I no longer visit.',
-    hint: 'Sweep the runs on the ribbed sand, spring to autumn, the way the water goes.',
+    hint: 'Sweep the runs on the ribbed sand, any season, the way the water goes.',
   },
   maskedCrab: {
     sign: 'Two feelers standing up like a drinking straw',
@@ -102,7 +102,7 @@ export const CREATURE_TEXT: Record<string, CText> = {
     habit: 'A year or so is a whole lifetime, and he spends the spring of it keeping house.',
     secret: 'He turns a shell hollow side down, heaps sand on it, and guards the eggs stuck to its ceiling.',
     quill: 'He fans them night and day. When peckish he eats a few. I report, I do not judge.',
-    hint: 'Lift shells that lie hollow side down on the ribbed sand, spring and summer.',
+    hint: 'Lift shells that lie hollow side down on the ribbed sand, any season.',
   },
   youngFlounder: {
     sign: 'A patch of sand that blinks',
@@ -111,7 +111,7 @@ export const CREATURE_TEXT: Record<string, CText> = {
     habit: 'One shiver of the fins throws sand over its back, and where there was a fish there is floor.',
     secret: 'It hatched upright like any fish. Then one eye moved round its head, and it lay down to suit.',
     quill: 'Most lie on the left side. A good many do not, and I have written to them.',
-    hint: 'Old marks on the ribbed sand go soft. Follow sharp ones, spring and summer.',
+    hint: 'Old marks on the ribbed sand go soft. Follow sharp ones, any time but autumn.',
   },
   seaMouse: {
     sign: 'A bristly cushion, thrown up by the storm',
@@ -130,7 +130,7 @@ export const CREATURE_TEXT: Record<string, CText> = {
     habit: 'After each molt it tucks new grains of sand into its head. Their weight tells it which way is up.',
     secret: 'Keep still and it will pick your finger clean. It does the same for passing plaice.',
     quill: 'It did my left side in eleven minutes. Adequate.',
-    hint: 'From spring to autumn, sweep the weedy edge of the upper pools. Slowly.',
+    hint: 'Any season, sweep the weedy edge of the upper pools. Slowly.',
   },
   flatTopshell: {
     sign: 'Stripes on a wet stone',
@@ -184,7 +184,7 @@ export const CREATURE_TEXT: Record<string, CText> = {
     habit: 'The male turns nearly black in spring and guards the eggs on the roof of his crevice.',
     secret: 'Two of its fins have joined into a cup. It sticks itself to the rock and lets the wave go by.',
     quill: 'The yellow band on the front fin settles any argument. I carry a card.',
-    hint: 'Keep a still hand at a crevice in the upper pools, spring to autumn.',
+    hint: 'Keep a still hand at a crevice in the upper pools, any season.',
   },
   wormPipefish: {
     sign: 'Weed that swims upstream',
@@ -193,7 +193,7 @@ export const CREATURE_TEXT: Record<string, CText> = {
     habit: 'It has no side fins and hardly a tail. It gets about by wriggling, and eats in quick sips.',
     secret: 'She glues the eggs in rows along his belly, and he wears them until they hatch.',
     quill: 'A cousin of the seahorse that did not come into the money.',
-    hint: 'Sweep the brown weed in the upper pools, spring and summer. Look twice.',
+    hint: 'Sweep the brown weed in the upper pools, spring to autumn. Look twice.',
   },
   // 4 Mussel beds
   peaCrab: {
@@ -221,7 +221,7 @@ export const CREATURE_TEXT: Record<string, CText> = {
     habit: 'When the current runs, up go the arms, and supper snags on the spines.',
     secret: 'Hold it by an arm and it will leave you the arm. It grows another. You feel dreadful.',
     quill: 'Handle by the disc, if at all. I keep a drawer of regrettable arms.',
-    hint: 'Lift by inches in the mussel beds, all year. Light scatters them.',
+    hint: 'Keep a still hand by a crack in the mussel beds, all year. Light scatters them.',
   },
   porcelainCrab: {
     sign: 'A flat stone with a hairy edge',
@@ -285,7 +285,7 @@ export const CREATURE_TEXT: Record<string, CText> = {
     habit: 'Other crabs run. This one spreads its claws wide and comes forward.',
     secret: 'Its back legs end in paddles. It can row itself off the bottom and after its supper.',
     quill: 'The velvet is a fine crop of hairs. I stroked it once. Once.',
-    hint: 'Wait well back from the ledge. Weed flats, all through summer and autumn.',
+    hint: 'Wait well back from the ledge. Weed flats, summer through winter.',
   },
   squatLobster: {
     sign: 'Something leaves backward',

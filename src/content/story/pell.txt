@@ -1,7 +1,7 @@
 // Pell, hermit crab, postmistress. She will not move house. The last time she changed, the sea came.
 
 == pell.1 | The occupant
-note: Somebody knocks at your door, at about the height of your ankle.
+note: Somebody knocks on your boot, at about the height of the ankle.
 pell: Parcel for the occupant. Are you the occupant?
 > I live here.
   pell: Anyone can live somewhere. I need it in writing.
@@ -17,7 +17,7 @@ pell: And how long do you intend to occupy?
 <
 note: You open the parcel. It is a pad of forms, for receiving parcels.
 pell [smile]: You'll get through those. There's a great deal of post here, and I'm all of it.
-note: She turns to go. Her lid rattles. She puts a claw up and holds it still.
+note: The wind drops. Her lid rattles. She puts a claw up and holds it still.
 pell [flat]: That was the wind.
 
 == pell.2 | Roomy
@@ -52,24 +52,24 @@ pell: The stamp is correct. The delivery is also correct. I don't see the diffic
 pell [smile]: You've got ink on your nose. It says NO SUCH.
 
 == pell.4 | The hill has got longer
-pell: You may carry the bag as far as the lighthouse. You may not swing it.
-note: Halfway up she stops to read the number on a gate. The gate doesn't have a number.
-pell [flat]: Checking the address.
-pell: Twelve hundred and six. Twelve hundred and seven. Don't talk to me on a hill.
-note: She checks the next gate, and the one after that.
+pell: You carried that bag to the lighthouse and back very nicely. You only swung it once.
+note: Halfway up she had stopped to read the number on a gate. The gate doesn't have a number.
+pell [flat]: I was checking the address.
+note: She had checked the next gate, too, and the one after that.
+pell: I'd got to twelve hundred and seven, and you talked to me. Don't talk to me on a hill.
 > How many steps is the whole round?
   pell: Two thousand, two hundred and four. It was nineteen hundred when I started.
   pell: Hills get longer. Nobody tells you.
-> Shall we sit down for a minute?
+> We could have sat down for a minute.
   pell: The post doesn't sit. It pauses. It never used to pause.
 <
 pell: I did it in nineteen hundred when I'd a longer stride. I expect I've got more careful.
 note: Her feet come out from under the teapot just as far as they can, which is not very far.
-pell [smile]: There. The top. Everything from here is downhill with an empty bag.
+pell [smile]: Still. From the top it's all downhill with an empty bag.
 pell: That's the only reason anybody takes the job.
 
 == pell.5 | Forty and one
-note: An empty mailbag hangs behind the counter. Pell takes it down, dusts it, and hangs it up again.
+note: Pell has an empty mailbag with her, as well as the full one. She dusts it, and folds it up again.
 pell: Twenty-three years in the post, and nothing lost. One bag is late.
 > How late?
   pell [flat]: Twelve years. It was a wet night.
@@ -88,8 +88,8 @@ pell [smile]: You have to bring it in naturally.
 pell [flat]: And nobody's ever asked how I know what was in them. So don't you start.
 
 == pell.6 | For a friend
-note: Pell is in your kitchen, measuring a pot. She hears you, and measures the table instead.
-pell [o]: Routine inspection. How wide is this one at the neck?
+note: Pell is measuring a flowerpot. She sees you, and measures the ground next to it instead.
+pell [o]: Routine inspection. Those pots of yours. How wide do they come, at the neck?
 > Are you looking for a pot?
   pell [flat]: Me? I've got a pot. A friend is looking.
 > Who's it for?
@@ -106,11 +106,11 @@ pell: Not that she's moving. She's perfectly happy. She wondered what there was.
   pell: She's two years late as it is.
   pell [o]: So I understand.
 <
-note: When she has gone you find the tape measure still on the shelf, round the biggest one.
+note: She has forgotten the tape measure. It's still round the flowerpot.
 
 == pell.7 | Seven cards
 @ door 7
-note: There are seven cards on the counter, a little damp. Pell is not sorting them.
+note: Pell is holding seven cards, a little damp. She is not sorting them.
 pell: Hobb kept these for me, down there, in a chest. You can't get a chest up a whelk.
 pell [smile]: Change-of-address cards. I drew them myself. One for every house.
 pell: "Pell has moved. The Whelk, Lower Street. Mind the draft."
@@ -128,7 +128,7 @@ pell: Now. Parcels.
 
 == pell.8 | Whoever is last out
 @ door 11
-note: Pell locks the post office, turns the sign round, and puts a sealed letter on the counter.
+note: Pell looks up the street, and down it, and takes a sealed letter out of the bag.
 pell [flat]: "Whoever is last out." Well, you've been in that room since, and come out again. So it's yours.
 pell: I've looked it up. There's nothing I can do about it.
 note: "I am behind the counter. I am not dressed. Please bring something with a lid. P."
@@ -143,11 +143,11 @@ pell: Then Wick hammered on the door, and I jumped, and it broke.
 pell: So I wrote to somebody. It's what I do. There was nobody to give it to.
 pell: I changed house, and the sea came. I know the one isn't because of the other.
 pell: I've told myself so in writing.
-note: She turns the sign back to OPEN and unlocks the door.
+note: She looks up the street again, and down it, and does up the bag.
 pell: There. You've had your post.
 
 == pell.9 | Thank you for the
-note: There's a stack of paper on the counter. Every sheet begins "Thank you for the," and stops.
+note: Pell has a stack of paper under one arm. Every sheet begins "Thank you for the," and stops.
 pell: Twelve years I've been at this. I'm not usually slow.
 pell: Somebody came back down for me. The water was over the step by then. I could hear it.
 pell: The door opened about so far. A claw came round it, holding a teapot. Then it went away.
@@ -165,7 +165,7 @@ pell: That's further than last year.
 
 == pell.10 | Tick
 note: Tick. It is a very small sound. Pell stops in the middle of a word.
-pell [o]: That was the counter.
+pell [o]: That was the gate.
 note: Tick. A line runs down from the handle to the spout. You could post a stamp through it.
 pell: Don't touch it. Don't breathe on it. What time is low water?
 > You'll have to come out, Pell.
@@ -184,9 +184,9 @@ pell: That's a parcel knot. It'll do me to the end of the week. I've sent worse 
 == pell.11 | Ten minutes
 @ needs pot
 @ low
-note: Your pot is on the dry sand, under the wall. Pell walks round it twice.
+note: Your pot is on the ground by the post office. Pell has walked round it twice.
 pell [flat]: You'll face the lighthouse. You'll count, out loud. If you get past ten, start again and I'll hurry.
-note: You face the lighthouse. One. Two. String being cut. Three. Something quick, on sand.
+note: You face the lighthouse. One. Two. String being cut. Three. Something quick, on stone.
 > Four. Five.
   pell: Slower. No. Faster.
 > The sea's a long way out, Pell.
@@ -203,7 +203,7 @@ pell [grin]: Turn round. I'm going to do it again.
 ! moves pell
 
 == pell.12 | The eighth card
-note: The teapot is on a post outside the post office. The crack is mended. Over the spout it says LETTERS.
+note: Pell has the teapot on. Nobody lives in it now. The crack is mended. Over the spout it says LETTERS.
 pell [smile]: Spout for postcards, lid for parcels. First collection was nine this morning.
 pell: I'd never seen it from the outside. Somebody lived in there for twelve years. I don't know how.
 > How's the new place?
@@ -239,14 +239,14 @@ pell [smile]: Put that away. It isn't post. It's from me.
 ~ pell | fog | I got a signature off a cow this morning. In fog, a signature's a signature.
 ~ pell | storm | A postcard went clean over the lighthouse. I've marked it airmail.
 ~ pell | wind | Hold this. And this. And me, if you wouldn't mind.
-~ pell | clear | You can see the post boat from here. Twenty minutes late, and waving about it.
+~ pell | clear | When it's clear you can see the post boat an hour off. It's still late, and waving about it.
 ~ pell | spring | Eggs, by post. Everyone thinks of it in spring. Nobody thinks of me.
 ~ pell | before 11 summer | China warms up. By noon I'm practically tea.
 ~ pell | autumn | Leaves in the letterbox again. I've checked both sides. They're not for anyone.
 ~ pell | winter | Eighty-one cards this week. One's yours. I can't say who from. She put a bun in it.
 ~ pell | low | I do the beach at low water. Nobody lives there. I like to check.
 ~ pell | high | With the water in, three houses get their post on the end of a hook.
-~ pell | spring-tide | Very low tonight, isn't it. I'll be up at the lighthouse. Sorting. The light's better.
+~ pell | spring-tide | Very low today, isn't it. I'll be up at the lighthouse. Sorting. The light's better.
 ~ pell | market | Marguerite weighs things by eye. I've watched her do it. I had to sit down.
 ~ pell | before 11 music | On Fridays I shut the lid and hum. It carries, in china.
 ~ pell | after 2 before 11 | Snug is for cushions. This is fitted.
@@ -259,7 +259,7 @@ pell [smile]: Put that away. It isn't post. It's from me.
 ~ pell | after 11 | I've been measuring for curtains. Me! Curtains!
 ~ pell | after 12 | The teapot took nine letters and an acorn today. I've answered the acorn.
 ~ pell | after 12 rain | It drums on this one. The other one used to drip. I lay and listened to it.
-~ pell | before 11 pot | Your pot's behind the counter, where I can see it. People ask. I say it's reserved.
+~ pell | before 11 pot | Your pot's by the door, where I can see it. People ask. I say it's reserved.
 ~ pell | after 11 pot | Somebody said, "Nice pot." I said, "Would you like to see the hall?"
 ~ pell | new | You've found something. You've got the walk. How many legs, and is it staying?
 ~ pell | new | A new one? I'll need the full name, for the label. Spell it slowly.

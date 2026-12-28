@@ -18,7 +18,7 @@ june: You're very solid, aren't you? Is it like that all the way through? Is it 
   june: No. I expect it's quite dark in there.
 <
 june: I'm June. I'm the lamps. When the water's out, I'm in bed.
-note: She has gone three lamps along before she stops, and comes all the way back.
+note: She turns to go to the next lamp, and stops, and turns all the way back.
 june: I meant to say hello. It goes hello, and then the rest of it. Hello.
 
 == june.2 | The hill in the floor
@@ -64,7 +64,7 @@ june: I'm going to put it under Thursday. He feels the cold.
 == june.4 | Until it comes over
 @ high
 june: Hold the can. More. More than that. Until it comes over the top.
-note: Oil runs down the lamp post, over your cuff and into your shoe.
+note: Oil runs down the lamp post, over your cuff and into your boot.
 june [smile]: That's one.
 > It's full, June.
   june: Yes. Now a bit more.
@@ -126,7 +126,7 @@ june [smile]: But when I came home the towel was folded. And I hadn't.
 
 == june.7 | The one without a name
 @ high
-note: There's a wind getting up. June is holding on to the railing with every arm she has.
+note: A gust comes up the street. June is holding on to the lamp post with every arm she has.
 june: I can't do the round in this. I tried it once, and I had to be got out of a tree.
 june: You take the pole. I'll shout. Gerald first. Mind, he coughs.
 note: You light Gerald, and Mrs. Hale, and Thursday, and eleven others. She calls each one by its name.
@@ -144,7 +144,7 @@ june: I'm waiting to see what it's like.
   june: ...
   june: That's right. Up a bit. Yes. That's what it does.
 <
-june: Now come in out of that.
+june: There. It's blown itself out.
 june [smile]: You smell of Gerald.
 
 == june.8 | An experiment
@@ -283,7 +283,7 @@ june [smile]: I've thought what to call that lamp. Don't tell him. No. Tell him.
 ~ june | wind | I went to the end of the jetty, and the wind said no.
 ~ june | clear | The water's full of stars. I've been trying not to get in front of them.
 ~ june | spring | They're all hatching. The harbor's full of people who've never seen a lamp.
-~ june | summer | It won't get dark. I've been standing here with a match since nine.
+~ june | summer | It took so long to get dark. I've been standing here with a match since nine.
 ~ june | autumn | Evening came while I was still on Mrs. Hale. I had to do Thursday in a hurry. He's sulking.
 ~ june | winter | I like winter. Everybody needs me by four o'clock.
 ~ june | high | It's right up. I can see in at the kitchens. Everybody's so upright, indoors.
@@ -304,7 +304,7 @@ june [smile]: I've thought what to call that lamp. Don't tell him. No. Tell him.
 ~ june | after 12 | He told me about the wall tonight. It was eleven words. I've got them all here.
 ~ june | after 12 | I'm not early. I'm exactly when I said I'd be.
 ~ june | after 12 | That one? That's Otto. He burns very evenly. He was mortified.
-~ june | pot | I put a candle in your pot, and the whole room went that color. I stayed in it for ages.
+~ june | pot | I put a candle in your pot, and the whole lane went that color. I stayed in it for ages.
 ~ june | new | You've seen something new. It's still in your eyes. Don't blink yet.
 ~ june | away | I kept your lamp lit. It's no trouble. It likes the view.
 ~ june | away | You missed four evenings. I saved you one. It's a bit orange.

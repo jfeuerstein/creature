@@ -1,7 +1,7 @@
 // Small scenes the game sets off by itself.
 
 == extra.boot | The other one
-note: You put the boot down in front of Fen. It doesn't take up much of the jetty.
+note: You put the boot down in front of Fen. It doesn't take up much of the lane.
 tuck [flat]: That can't be it. It went in the sea.
 fen [shut]: It's got my toe in it. The shape of it.
 fen: I've grown it since.

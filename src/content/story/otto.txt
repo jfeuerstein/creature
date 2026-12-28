@@ -5,9 +5,9 @@
 == otto.1 | On the roof
 @ low
 otto: You're on my roof.
-note: There is nobody here. There is a small heap of sand, and your left foot.
+note: He is up to his waist in a small heap of sand. Your left foot is on it.
 otto: Other foot as well.
-note: A round brown head comes up, in goggles. It looks at the dent you made, and pats it flat.
+note: He looks at the dent you made, and pats it flat.
 otto: No harm. Sand forgives. Stone doesn't.
 otto: Otto. I do the wall.
 > The whole wall?
@@ -97,7 +97,7 @@ otto: She thinks I don't like company.
 > Do you?
   otto: I like hearing it.
 > Shall I leave you to eat?
-  otto: No. Sit. You don't have to do anything.
+  otto: No. Stay. You don't have to do anything.
 <
 otto: Used to eat in the kitchen. Down there. After closing. Me and the pan.
 otto: One night I was meant to be next door, with everybody. Couldn't go in. Thought, I'll have a bite first.
@@ -125,7 +125,7 @@ otto: I don't need one. I'm under the floor.
   otto [o]: Lower. For the basin. Hm.
 <
 otto: I do a bit while she's asleep. Blow the dust the other way.
-note: He gets down on the ground and puts his cheek against the wall, and squints up, to see what you'd see.
+note: There is dust all down one side of his face. He has been lying in there, to see what you'd see.
 otto: Chimney. Bit of wall. Then it's all sky.
 > She'll want to know who did it.
   otto: No.
@@ -136,7 +136,7 @@ otto: Say it was weather.
 
 == otto.7 | How they walk
 @ low
-note: Behind the house there's a row of stones, each stood on its end. Otto is dusting them.
+note: By the house there's a row of stones, each stood on its end. Otto has been dusting them.
 otto: That's Dr. Quill. She'd a case. It hit every step. Small ones on top, that's the Smalls. Got a ride up.
 otto: That big one's Wick. Heavy. Careful. Went up, came down, went up. That's Pell behind him. Rattling.
 > These are people?
@@ -179,7 +179,7 @@ otto: Thought, I'll say it after. Don't be the one.
 otto [shut]: ...
 otto: Five hours. "Sand's wrong." That's two words.
 > You're telling me now.
-  otto: You're easy. You don't have a good coat on.
+  otto: You're easy. You don't have anywhere to be.
 > They'd have listened.
   otto: They would. That's it. They would have.
 <
@@ -209,24 +209,24 @@ note: I LIKE THE FOLDING.
 
 == otto.10 | Nine minutes over
 @ low
-note: The water is up round Otto's middle. He ought to have gone down by now.
-otto: Hold the glass. When the sand's through, say.
-otto: Did four minutes yesterday.
-> Does it hurt?
+note: Otto has a sandglass. Last night the water came up round his middle, and he didn't go down.
+otto: Hold that. When the sand was through, I turned it over.
+otto: Only did four minutes, the night before.
+> Did it hurt?
   otto: Aches. Like holding a door.
 > What's it for?
   otto: Nothing. Seeing what I miss.
 <
 otto: Stayed up late once before. Didn't notice it, then. I'd somebody to listen to.
-note: Far along the quay a lamp comes on. Then the one next to it. Then the next.
+note: He points along the quay, at one lamp. Then the one next to it. Then the next.
 otto [o]: Is that how she does it? One at a time?
 > She says hello to each of them.
   otto: Does she?
 > How did you think they came on?
   otto: Thought they just did. I'm in bed.
 <
-note: He watches all of them. When the glass runs out you turn it over, and you don't say.
-otto: That's never four minutes.
+note: You turn the glass over. He looks at the lamps until it has run out, and you don't say.
+otto: Nine minutes, that was.
 otto [smile]: That's long enough for a hello, that is. If you were quick.
 
 == otto.11 | Hands
@@ -293,14 +293,14 @@ otto [smile]: I did wonder.
 ~ otto | fog | Can't see the wall. It's there, though. Put your hand out.
 ~ otto | storm | It'll have a few off tonight. I'll put them back. We've an arrangement.
 ~ otto | wind | Dust's blowing out to sea. Good. She'll not get it in the basin.
-~ otto | clear | Clear night. Stone's giving its warm back. Sit on that one.
+~ otto | clear | Clear sky. Stone likes it. Put your hand on that one.
 ~ otto | spring | Something's laid its eggs in my sleeve. So I'm working left-handed.
 ~ otto | summer | Move that one into the shade for me. It won't ask.
 ~ otto | autumn | Thrift's gone over. Wall looks bare. Don't say so in front of it.
 ~ otto | winter | Frost gets in the cracks. I go round in the evening and tell them, March.
 ~ otto | low | Long way out. Plenty of time. Half an hour, anyway.
 ~ otto | before 8 spring-tide | Sand's pulling. It's likely nothing. Mind how you go.
-~ otto | after 8 spring-tide | Sand's pulling hard tonight. I've told Wick. I've told Ines. I'm telling you.
+~ otto | after 8 spring-tide | Sand's pulling hard today. I've told Wick. I've told Ines. I'm telling you.
 ~ otto | market | Marguerite made an offer on the wall. I said, what for? She said, to see your face.
 ~ otto | music | Friday. Comes through the ground. Somebody up there stamps on the two.
 ~ otto | after 2 | Got a thicker sock.
@@ -313,7 +313,7 @@ otto [smile]: I did wonder.
 ~ otto | after 9 | Folded it myself today. Took four goes.
 ~ otto | after 10 | Eleven minutes. Got as far as the crooked lamp.
 ~ otto | after 11 before 12 | Goggles on, d'you think? Or off?
-~ otto | after 12 | Six minutes again tonight. We don't always talk.
+~ otto | after 12 | Six minutes again last night. We don't always talk.
 ~ otto | after 12 | She did Thursday for me. The lamp. All about it. Took the whole six.
 ~ otto | after 12 | Took the sock off. She said to.
 ~ otto | pot | My small chisels are in your pot. They stand up straighter for it.

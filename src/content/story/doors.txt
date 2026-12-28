@@ -26,7 +26,7 @@ note: It is laid for ten. Ten plates, ten spoons, and ten rings on the cloth whe
 note: You rub a plate with your thumb. It's clean. Nobody ever ate off it.
 
 == doorafter.2 | The good plates
-ines [o]: Ten? Is it ten? I always lay ten. You're thin. Sit there.
+ines [o]: Ten? Is it ten? I always lay ten. You're thin. Stay there.
 ines [smile]: It was a supper. People have suppers. Eat that. That's got leeks in it.
 ines: Those were my good plates, you know. The ones with the...
 ines [flat]: Well, there's no story in a plate. Finish your crust.
@@ -45,7 +45,7 @@ pell [flat]: That's been misdirected. Give it here. By the edges.
 pell: It isn't addressed to you. It's addressed to whoever was last out, and that was never settled.
 pell [shut]: ...
 pell [flat]: I know what's in it. I wrote it. It wasn't urgent.
-pell: You'd be surprised how much of the post isn't. Good morning.
+pell: You'd be surprised how much of the post isn't. Good day.
 
 == door.4 | A tailor's window
 note: A bay window without its glass. A pair of scissors has rusted open on the sill.
@@ -61,7 +61,7 @@ sepple [smile]: Quite well, thank you.
 sepple: That? A commission. The occasion was... withdrawn.
 note: He turns the coat until the pinned side is facing the wall.
 sepple [flat]: One does not sew a collar like that for a Tuesday.
-sepple: I never could abide a person asking after a sleeve. Good afternoon.
+sepple: I never could abide a person asking after a sleeve. Good day.
 
 == door.5 | A bedroom
 note: The ceiling is so low that you have to go in on your knees.
@@ -81,8 +81,8 @@ dot [grin]: I can stand on my head. Count.
 
 == door.6 | The street clock
 note: A corner, where two walls meet, and where people used to say they'd meet each other.
-note: An upturned crate, with a dip worn in it. Somebody short stood on that to read the time.
-note: A heap of old tide tables, gone to pulp. High water. Low water. High water. Low water.
+note: A crate, with one edge worn down. Somebody short stood on that to read the time.
+note: A stack of old tide tables, swollen shut. High water. Low water. High water. Low water.
 note: And the clock, on an iron post, leaning over like somebody hard of hearing. Eight minutes to midnight.
 note: The glass isn't broken. There is still water behind it, up to the nine, with one small shrimp going round.
 note: You put your ear against the post. You find that you're waiting for the next tick.
@@ -188,7 +188,7 @@ pell: They're all much too small. I checked. I mean, I looked at them.
 
 == door.12 | The boathouse
 note: Big doors, a ramp, and two rings in the wall to tie a boat to.
-note: A crate with a cushion on it, set as far from the water as the room would allow.
+note: A crate to sit on, set as far from the water as the room would allow.
 note: Everything a man takes in a boat is here on the table. An oilskin. A lantern. A coil of rope. A biscuit.
 note: Beside the door is a parcel in oilcloth, with post office string. You undo it. It's a pair of boots.
 note: They're dry. The soles are clean. You put your hand in, and there is still newspaper in the toes.
@@ -224,8 +224,8 @@ otto [shut]: Took them a while.
 
 == door.14 | The turn of the stair
 note: Halfway up, the stair bends. From here you can see down to the back of that door, and no farther.
-note: A chair, on its side. Somebody had been carrying it to safety, and thought again.
-note: A crate, with a smooth place on the lid, where somebody settled, and didn't get up again for hours.
+note: A chair, halfway round the bend. Somebody had been carrying it to safety, and thought again.
+note: A crate, with a smooth place on the edge, where somebody settled, and didn't get up again for hours.
 note: In a hollow in the wall stands a lamp. The glass is black at the top and clean at the bottom.
 note: There isn't a crumb of wick left in it.
 note: You couldn't have seen who was down there. You could have heard them, though.
@@ -329,7 +329,7 @@ note: A small schoolroom. The sum on the wall is still waiting for somebody to p
 note: The desks have all been pushed back. Somebody wanted the floor.
 note: A pile of spelling books, with three paintbrushes on it. Nobody had washed them.
 note: A long roll of cloth is caught over a beam. It takes both your arms to open it out.
-note: The letters are as tall as you are. At least three people painted them, and one of them did the comma.
+note: A sun, a lighthouse, small handprints. The words are down in the last fold. Somebody was proud of the comma.
 note: 20 YEARS, WICK
 
 == doorafter.20 | Still a surprise
@@ -343,7 +343,7 @@ fen: And he did come in.
 == door.21 | A pantry
 note: A cold little room with a stone floor. You would swear that it still smells of nutmeg.
 note: Shelves of jars, all burst but one. The label says LEMON.
-note: Ten small plates, stacked on a crate, and a knife with a ribbon round the handle.
+note: Ten small plates, packed in a crate, and a knife with a ribbon round the handle.
 note: And on a marble slab, under a glass dome, a cake. The icing has gone as hard as the marble.
 note: Twenty candles. The wicks are white.
 note: There's a box of matches beside it. One has been taken out already, and laid ready.
