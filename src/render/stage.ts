@@ -27,14 +27,18 @@ const YEAR = [
   { sun: C('#FFE3D6'), sky: C('#BFD6F2'), bg: C('#C9DBEA'), bg2: C('#F2DEDC'), k: .7, si: .9, low: .66, sat: .95 },
 ];
 /** what the ground and the leaves are doing: grass, how much flowers, frost, and what lies about */
-const GROW = [
-  { leaf: '#8DA953', leaf2: '#A9B563', bloom: 1, frost: 0, speck: [.26, .13, 1.0, 0], a: '#F7C9D2', b: '#FBF4E6' },
-  { leaf: '#75914A', leaf2: '#94A052', bloom: 1, frost: 0, speck: [.15, .10, 1.0, 0], a: '#FBF6E8', b: '#F2D35A' },
-  { leaf: '#B3943F', leaf2: '#7F8E4A', bloom: .55, frost: 0, speck: [.42, .23, 1.8, 1], a: '#C4562A', b: '#E0A238' },
-  { leaf: '#98A583', leaf2: '#8C8C6C', bloom: .0, frost: .5, speck: [0, .1, 1, 0], a: '#ffffff', b: '#ffffff' },
+const GROW = [ // P1 P2 S1 S2 A1 A2 W1 W2
+  { leaf: '#93AD55', leaf2: '#B4BC68', bloom: 1, frost: 0, speck: [.2, .12, 1.0, 0], a: '#FBF4E6', b: '#F4DE7A' },
+  { leaf: '#83AC4E', leaf2: '#A4BC5A', bloom: 1, frost: 0, speck: [.28, .13, 1.0, 0], a: '#F7C9D2', b: '#FBF4E6' },
+  { leaf: '#71974A', leaf2: '#93A850', bloom: 1, frost: 0, speck: [.15, .10, 1.0, 0], a: '#FBF6E8', b: '#F2D35A' },
+  { leaf: '#A19A4A', leaf2: '#B7AC5C', bloom: .8, frost: 0, speck: [.12, .10, 1.0, 0], a: '#F2D35A', b: '#F6EBCF' },
+  { leaf: '#A5984A', leaf2: '#7F9450', bloom: .6, frost: 0, speck: [.2, .2, 1.7, 1], a: '#E0B248', b: '#C98A34' },
+  { leaf: '#B3853A', leaf2: '#8A8248', bloom: .4, frost: 0, speck: [.5, .24, 1.8, 1], a: '#C4562A', b: '#E0A238' },
+  { leaf: '#93A07C', leaf2: '#8A8C66', bloom: .0, frost: .38, speck: [0, .1, 1, 0], a: '#ffffff', b: '#ffffff' },
+  { leaf: '#9FAB96', leaf2: '#93947A', bloom: .0, frost: .6, speck: [0, .1, 1, 0], a: '#ffffff', b: '#ffffff' },
 ];
 export class Stage {
-  private yr = [0, 1, 0, 0];
+  private yr = [0, 0, 1, 0, 0, 0, 0, 0];
   /** the year turns: called once a day with how much of each season there is, and how much snow is lying */
   year(mix: number[], snow = 0) {
     this.yr = mix; const c = new T.Color(), S = (f: (g: typeof GROW[0]) => number) => GROW.reduce((n, g, i) => n + f(g) * mix[i], 0), col = (o: T.Color, f: (g: typeof GROW[0]) => string) => { o.setRGB(0, 0, 0); GROW.forEach((g, i) => { c.set(f(g)); o.r += c.r * mix[i]; o.g += c.g * mix[i]; o.b += c.b * mix[i]; }); };

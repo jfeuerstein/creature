@@ -46,7 +46,7 @@ export class Game {
   }
   private yearDay = -1;
   /** leaves, light and lying snow for today */
-  private turnYear() { const s = this.save, d = this.yearDay = this.started ? s.day : this.front.day; const w = (n: number) => Cal.sky(s, d - n) === 'snow'; this.stage.year(Cal.seasonMix(d), w(1) ? .4 : w(2) ? .2 : 0); }
+  private turnYear() { const s = this.save, d = this.yearDay = this.started ? s.day : this.front.day; const w = (n: number) => Cal.sky(s, d - n) === 'snow'; this.stage.year(Cal.halfMix(d), w(1) ? .4 : w(2) ? .2 : 0); }
   private newDay() { this.pickFav(); this.lastClock = 0; this.saidTurn = false; this.save.flags.walked = 0; const s = this.save; s.bucket = []; if (this.shore) this.shore.pos.set(-7.0, 0, -4.6); }
   /** the keeper has changed: on the shore, in pictures */
   dressed() { this.shore?.dress(); if (this.house) dressKeeper(this.house.hero.a, this.save.on); this.touchSave(); }

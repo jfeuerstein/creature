@@ -12,6 +12,11 @@ export function dateText(day: number) { const x = dateOf(day); return `${WEEK[x.
 /** how much of each season there is: spring, summer, autumn, winter. The year turns over about two weeks, not overnight */
 export function seasonMix(day: number): [number, number, number, number] { const o: [number, number, number, number] = [0, 0, 0, 0], k = ['P', 'S', 'A', 'W']; for (let i = -7; i <= 7; i++) o[k.indexOf(season(day + i))] += 1 / 15; return o; }
 export function season(day: number): Season { const { m, d } = dateOf(day); const k = m * 100 + d; return k >= 220 && k < 521 ? 'P' : k >= 521 && k < 823 ? 'S' : k >= 823 && k < 1122 ? 'A' : 'W'; }
+/** each season in two halves of about six weeks, so that the village never wears one look for long. P1 is March to mid April; the last of the old year's lights come down in the second week of January */
+export const HALVES = ['P1', 'P2', 'S1', 'S2', 'A1', 'A2', 'W1', 'W2'] as const; export type Half = typeof HALVES[number];
+const TURN: [number, number][] = [[1, 13], [3, 1], [4, 15], [6, 1], [7, 15], [9, 1], [10, 15], [12, 1]];
+export function half(day: number): Half { const { m, d } = dateOf(day), k = (m + 1) * 100 + d; let n = 6; TURN.forEach(([a, b], i) => { if (k >= a * 100 + b) n = (i + 7) % 8; }); return HALVES[n]; }
+export function halfMix(day: number): number[] { const o = HALVES.map(() => 0); for (let i = -5; i <= 5; i++) o[HALVES.indexOf(half(day + i))] += 1 / 11; return o; }
 export const SEASON_NAME: Record<Season, string> = { P: 'Spring', S: 'Summer', A: 'Autumn', W: 'Winter' };
 const SYN = 29.530588853;
 /** 0 new, .5 full. Taken at 9 in the evening UTC of the day. */
