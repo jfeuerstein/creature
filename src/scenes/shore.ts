@@ -54,7 +54,7 @@ export class Shore implements Mode {
   // -------------------------------------------------------------- fixed scenery
   private scenery() {
     const r = new Rng(77), s = this.scene; const M = (x: number, z: number, y: number, rot: number, k: number, ky = k) => new T.Matrix4().compose(new V(x, y, z), new T.Quaternion().setFromEuler(new T.Euler(r.range(-.06, .06), rot, r.range(-.06, .06))), new V(k, ky, k)); const bag: Record<string, T.Matrix4[]> = {}; const add = (n: string, m: T.Matrix4) => { (bag[n] ??= []).push(m); };
-    for (let x = -22; x <= 22; x += 4) if (Math.abs(x - STEP) > 3) add('wallSeg', M(x, -.35, -3.02, 0, 1)); else if (x < STEP) add('wallSeg', new T.Matrix4().makeTranslation(-6.35, -3.02, -.35)); else add('wallSeg', new T.Matrix4().makeTranslation(1.35, -3.02, -.35));
+    for (let x = -6; x >= -26; x -= 4) add('wallSeg', M(x, -.35, -3.02, 0, 1)); for (let x = 1.22; x <= 26; x += 4) add('wallSeg', M(x, -.35, Math.abs(x - JX) < 2.2 ? -3.16 : -3.02, 0, 1)); // two straight runs, one either side of the steps
     if (has('wallSteps')) { const a = new Actor('wallSteps', true); const b = new T.Box3().setFromObject(a); a.position.set(STEP, -b.max.y + .02, -.3 - b.min.z * 1); s.add(a); }
     for (let z = map.jetty.z0; z < map.jetty.z1; z += 4) add('jettySeg', new T.Matrix4().makeTranslation(JX, 0, z + 2));
     for (let i = 0; i < 26; i++) { const sd = i % 2 ? 1 : -1, z = 2 + i * 3.1; add(r.pick(['boulderA', 'boulderB', 'boulderC']), M(sd * r.range(13.2, 15), z, height(sd * 13.6, z) - .5, r.range(0, 6), r.range(.9, 1.35))); }
