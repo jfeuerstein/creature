@@ -7,10 +7,13 @@ export class Puppet {
   t = rnd(performance.now()) * 9; phase = 0; speed = 0; talking = 0; mood = 'smile'; blink = 2; private last = -1; hop = 0; look = 0; lookX = 0; seed = Math.random() * 100; pose = ''; sad = 0; carry = false; wave = 0;
   root: T.Object3D;
   constructor(public a: Actor, public gait: 'walk' | 'hop' | 'glide' | 'shuffle' = 'walk') { this.root = a.children[0]; a.show('mouth', 'smile'); a.show('eyes', 'open'); }
+  private doing: { n: string; t: number; d: number } | null = null;
+  /** one small physical thing, over in a moment */
+  act(n: string) { if (n === 'hop') this.hop = 1; else if (n === 'wave') this.wave = 1.7; else this.doing = { n, t: 0, d: ({ spin: .9, bow: 1.3, duck: 1.9, shake: 1.1, nod: .9, shiver: 1.3, startle: .7, droop: 2.8, laugh: 1.3, point: 1.9, peer: 1.8, stretch: 1.4, turn: 3.2, lift: 1.7, sit: 3.4 } as Record<string, number>)[n] ?? 1 }; }
   rot(n: string, x = 0, y = 0, z = 0) { const p = this.a.part(n); if (p) p.rotation.set(x, y, z); }
   lift(n: string, y: number) { const p = this.a.part(n), r = this.a.rest.get(n); if (p && r) p.position.y = r.p.y + y; }
   update(dt: number) {
-    this.t += dt; this.phase += dt * this.speed * 1.55; this.talking = Math.max(0, this.talking - dt); this.hop = Math.max(0, this.hop - dt * 2.2); this.wave = Math.max(0, this.wave - dt);
+    this.t += dt; this.phase += dt * this.speed * 1.55; this.talking = Math.max(0, this.talking - dt); this.hop = Math.max(0, this.hop - dt * 2.2); this.wave = Math.max(0, this.wave - dt); if (this.doing && (this.doing.t += dt) >= this.doing.d) { this.doing = null; this.root.position.z = this.root.position.x = 0; this.root.rotation.y = 0; }
     this.blink -= dt; if (this.blink < -.12) this.blink = 1.8 + rnd(this.t) * 3.4; const k = Math.floor(this.t * FPS); if (k === this.last) return; this.last = k; const t = k / FPS, a = this.a, w = Math.min(1, this.speed / 3), ph = Math.floor(this.phase * 6) / 6 * Math.PI;
     a.show('eyes', this.blink < 0 || this.mood === 'shut' ? 'shut' : 'open'); if (this.talking > 0) { const m = ['o', 'flat', 'grin', 'o', this.mood === 'shut' ? 'flat' : this.mood][Math.floor(rnd(k * .5 | 0) * 5)]; a.show('mouth', m); } else a.show('mouth', this.mood === 'shut' ? 'flat' : this.mood);
     const br = S(t * 1.9 + this.seed) * .5 + .5, j = (rnd(k + this.seed) - .5) * .02; const r = this.root; let y = 0, rz = 0, rx = 0, sy = 1 + br * .012 * (1 - w) + j * .15;
@@ -21,11 +24,14 @@ export class Puppet {
     if (this.talking > 0) { const g = S(t * 7 + this.seed); y += Math.abs(g) * .025; this.rot('armR', this.carry ? -1.05 : -.25 - Math.max(0, S(t * 2.3 + this.seed)) * .55, 0, .12); this.rot('armL', -.15 - Math.max(0, S(t * 1.9 + 2 + this.seed)) * .4, 0, -.12); }
     if (this.wave > 0) this.rot('armR', 0, 0, 2.3 + S(t * 11) * .35);
     if (this.hop > 0) { const h = S(this.hop * Math.PI); y += h * .5; sy *= 1 + h * .10; }
-    this.rot('head', (this.talking > 0 ? S(t * 5 + this.seed) * .05 : 0) + this.lookX + this.sad * .3 + br * .015, this.look + S(t * .45 + this.seed) * .09 * (1 - w), rz * -.6 + S(t * .6 + this.seed * 2) * .03);
+    let hx = 0, hy = 0, ry = 0, dz = 0; const D = this.doing; if (D) { const u = Math.floor(D.t * FPS) / FPS / D.d, hold = Math.min(1, u * 5, (1 - u) * 5), arc = S(u * Math.PI); const arms = (x: number, z = .2) => { this.rot('armL', x, 0, -z); this.rot('armR', x, 0, z); };
+      if (D.n === 'spin') { ry = u * u * (3 - 2 * u) * Math.PI * 2; y += arc * .2; arms(0, .9); } else if (D.n === 'bow') { rx += hold * .5; hx = hold * .3; } else if (D.n === 'duck') { sy *= 1 - hold * .42; hx = -hold * .2; } else if (D.n === 'shake') hy = S(u * Math.PI * 5) * .55; else if (D.n === 'nod') hx = Math.max(0, S(u * Math.PI * 4)) * .42; else if (D.n === 'shiver') { rz += (k % 2 ? 1 : -1) * .05; arms(-.5, -.1); } else if (D.n === 'startle') { y += arc * .45; dz = -arc * .35; arms(0, 1.4 * hold); a.show('mouth', 'o'); }
+      else if (D.n === 'droop') { rx += hold * .14; hx = hold * .5; sy *= 1 - hold * .07; } else if (D.n === 'laugh') { y += Math.abs(S(u * Math.PI * 5)) * .16; hx = -.25 * hold; a.show('mouth', 'grin'); } else if (D.n === 'point') this.rot('armR', -1.5 * hold, 0, .35 * hold); else if (D.n === 'peer') { rx += hold * .3; hx = -.15 * hold; dz = hold * .15; } else if (D.n === 'stretch') { sy *= 1 + hold * .13; arms(-2.6 * hold, .3); } else if (D.n === 'turn') ry = hold * 2.6; else if (D.n === 'lift') { arms(-1.9 * hold, .15); sy *= 1 + hold * .04; } else if (D.n === 'sit') { sy *= 1 - hold * .2; rx -= hold * .1; } }
+    this.root.rotation.order = 'YXZ'; this.rot('head', hx + (this.talking > 0 ? S(t * 5 + this.seed) * .05 : 0) + this.lookX + this.sad * .3 + br * .015, hy + this.look + S(t * .45 + this.seed) * .09 * (1 - w), rz * -.6 + S(t * .6 + this.seed * 2) * .03);
     for (let i = 1; i <= 8; i++) { this.rot('hair' + i, S(t * 1.7 + i * 1.3) * .10, 0, S(t * 1.4 + i * 2.1) * .13); this.rot('beard' + i, S(t * 1.5 + i) * .12, 0, S(t * 1.8 + i * 1.7) * .1); this.rot('rib' + i, S(t * 1.2 + i * 1.1) * .16, 0, S(t * 1.0 + i * 1.9) * .13); }
     this.rot('tail', S(t * 1.6) * .06, S(t * 1.6 + this.seed) * .22); this.rot('feelL', S(t * 1.3) * .08, 0, S(t * 1.1) * .1); this.rot('feelR', S(t * 1.4 + 1) * .08, 0, -S(t * 1.2) * .1); this.rot('bill', this.talking > 0 ? .06 + Math.max(0, S(t * 13)) * .26 : 0); this.rot('jaw', this.talking > 0 ? Math.max(0, S(t * 13)) * .2 : 0);
     const bl = a.part('bell'); if (bl) { const p = S(t * 2.1); bl.scale.set(1 + p * .035, 1 - p * .05, 1 + p * .035); } const fr = a.part('frill'); if (fr) fr.scale.set(1 + S(t * 3) * .02, 1, 1 + S(t * 2.6) * .03);
-    r.position.y = y; r.rotation.set(rx, 0, rz); r.scale.set(1 / Math.sqrt(sy), sy, 1 / Math.sqrt(sy));
+    r.position.y = y; r.position.z = dz; r.rotation.set(rx, ry, rz); r.scale.set(1 / Math.sqrt(sy), sy, 1 / Math.sqrt(sy));
   }
 }
 

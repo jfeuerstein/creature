@@ -14,7 +14,7 @@ export const LAMPS: [number, number][] = [[-4.6, -2.3], [1.35, -7.7], [-1.0, -12
 export const JLAMPS: [number, number][] = [[10.5, 6], [10.5, 14], [10.5, 23]];
 /** Other places each neighbor drifts to in the course of a tide. The first is their usual spot in STAND. */
 export const STROLL: Record<string, [number, number, number][]> = {
-  pell: [[2.3, -4.9, -.2], [-3.0, -4.4, .3]], wick: [[-6.3, -3.6, .3], [.2, -3.7, .2]], ines: [[1.9, -3.3, -.1], [5.6, -3.1, .1]], hobb: [[-6.0, -13.0, .4], [-5.8, -10.2, .1]], quill: [[-.8, -14.7, .3], [-5.0, -14.9, .2]], otto: [[-5.6, 4.6, .3], [-8.6, 5.4, .2]], sepple: [[5.3, -5.2, .2]], smalls: [[-8.0, -3.9, .3], [-.8, -3.4, 0]],
+  pell: [[2.3, -4.9, -.2], [-3.0, -4.4, .3]], wick: [[-6.3, -3.6, .3], [.2, -3.7, .2]], ines: [[1.9, -3.3, -.1], [5.6, -3.1, .1]], hobb: [[-6.0, -13.0, .4], [-4.7, -4.9, .1]], quill: [[-.8, -14.7, .3], [-5.0, -14.9, .2]], otto: [[-5.6, 4.6, .3], [-8.6, 5.4, .2]], sepple: [[5.3, -5.2, .2]], smalls: [[-8.0, -3.9, .3], [-.8, -3.4, 0]],
 };
 export const STAND: Record<string, [number, number, number]> = { // where people wait: x, z, facing
   pell: [-.4, -5.9, .1], wick: [-.4, -2.1, -.2], bram: [8.4, 22.4, -1.2], ines: [3.9, -3.7, -.2], hobb: [-8.0, -14.2, .3], smalls: [-10.4, -3.0, .5], quill: [-2.2, -15.2, .1], otto: [-7.6, 3.2, .5], sepple: [3.4, -5.6, -.1], june: [-3.6, -3.4, .4], marguerite: [8.4, 10.8, -1.4],

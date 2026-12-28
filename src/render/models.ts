@@ -49,6 +49,8 @@ export class Actor extends T.Group {
       if (p.includes('_')) { const [f, v] = p.split('_'); if (!this.fam.has(f)) this.fam.set(f, new Map()); this.fam.get(f)!.set(v, n); n.visible = this.fam.get(f)!.size === 1 && f !== 'held'; }
     });
   }
+  /** people are never cut open to see past them */
+  folk() { this.traverse((n) => { const m = n as T.Mesh; if (m.isMesh && m.material === MAT.clay) m.material = MAT.folk; }); return this; }
   part(n: string) { return this.parts.get(n); }
   show(f: string, v: string | null) { const m = this.fam.get(f); if (m) for (const [k, n] of m) n.visible = k === v; }
   reset() { for (const [k, r] of this.rest) { const n = this.parts.get(k)!; n.position.copy(r.p); n.quaternion.copy(r.q); n.scale.set(1, 1, 1); } }

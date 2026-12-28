@@ -21,23 +21,24 @@ export function loadTextures(base = './tex/') {
   return { clay: U.clayTex.value, sand: t('sand') };
 }
 
-export interface ClayOpts { scale?: number; print?: number; boil?: boolean; side?: T.Side; under?: boolean }
+export interface ClayOpts { see?: boolean; scale?: number; print?: number; boil?: boolean; side?: T.Side; under?: boolean }
 
 export function clayMaterial(o: ClayOpts = {}) {
   const m = new T.MeshStandardMaterial({ vertexColors: true, roughness: .8, metalness: 0, side: o.side ?? T.FrontSide });
-  const loc = { uScale: { value: o.scale ?? .5 }, uPrint: { value: o.print ?? 1 }, uBoil: o.boil === false ? { value: new T.Vector3() } : U.boil };
+  const loc = { uScale: { value: o.scale ?? .5 }, uPrint: { value: o.print ?? 1 }, uBoil: o.boil === false ? { value: new T.Vector3() } : U.boil, uFade: { value: 1 }, uSee: o.see === false ? { value: new T.Vector4() } : U.see };
   (m as any).loc = loc;
   m.onBeforeCompile = (s) => {
-    Object.assign(s.uniforms, loc, { uClay: U.clayTex, uSun: U.sunDir, uSunCol: U.sunCol, uRim: U.rimCol, uWaterY: U.waterY, uTime: U.time, uSee: U.see, uRain: U.rain });
+    Object.assign(s.uniforms, loc, { uClay: U.clayTex, uSun: U.sunDir, uSunCol: U.sunCol, uRim: U.rimCol, uWaterY: U.waterY, uTime: U.time, uRain: U.rain });
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\nvarying vec3 vOP; varying vec3 vON; varying vec3 vWP;`)
       .replace('#include <begin_vertex>', `#include <begin_vertex>\n vOP = position; vON = normal; { vec4 q = vec4(position,1.);\n#ifdef USE_INSTANCING\n q = instanceMatrix*q;\n#endif\n vWP = (modelMatrix*q).xyz; }`);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
 varying vec3 vOP; varying vec3 vON; varying vec3 vWP;
-uniform sampler2D uClay; uniform vec4 uSee; uniform float uRain, uScale, uPrint, uWaterY, uTime;
+uniform sampler2D uClay; uniform vec4 uSee; uniform float uFade, uRain, uScale, uPrint, uWaterY, uTime;
 // light bent by the surface, sliding over everything below it
 float caustic(vec2 q){ vec2 p = mod(q*6.2832,6.2832)-250., i = p; float c = 1., t = uTime*.55+23.; for(int n=0;n<3;n++){ float a = t*(1.-(3.5/float(n+1))); i = p+vec2(cos(a-i.x)+sin(a+i.y),sin(a-i.y)+cos(a+i.x)); c += 1./length(vec2(p.x/(sin(i.x+a)/.005),p.y/(cos(i.y+a)/.005))); } c = 1.17-pow(c/3.,1.4); return pow(abs(c),8.); } uniform vec3 uBoil, uSun, uSunCol, uRim;
 uniform mat3 normalMatrix;`)
       .replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
+if (uFade < .999 && fract(52.9829189*fract(dot(floor(gl_FragCoord.xy),vec2(.06711056,.00583715)))) > uFade) discard;
 if (uSee.w > .01) { vec3 a = uSee.xyz-cameraPosition; float L = length(a); a /= L; vec3 b = vWP-cameraPosition; float al = dot(b,a); if (al < L-.8 && vWP.y > uSee.y-.5) { float d = length(b-a*al)/(1.7*uSee.w); if (fract(52.9829189*fract(dot(floor(gl_FragCoord.xy),vec2(.06711056,.00583715)))) > smoothstep(.62,1.,d)) discard; } }`)
       .replace('#include <roughnessmap_fragment>', `
 float gloss = vColor.a; float bead = smoothstep(.82,.95,gloss);
@@ -64,7 +65,7 @@ float roughnessFactor = mix(.86,.20,max(gloss,uRain*.52*clamp(vWP.y+3.5,0.,1.)))
 }
 #include <opaque_fragment>`);
   };
-  m.customProgramCacheKey = () => 'clay6';
+  m.customProgramCacheKey = () => 'clay7';
   return m;
 }
 
@@ -96,7 +97,7 @@ export function glassMaterial() {
   return m;
 }
 
-export const MAT: { clay: T.Material; still: T.Material; glow: T.Material; glass: T.Material } = {} as any;
+export const MAT: { clay: T.Material; still: T.Material; glow: T.Material; glass: T.Material; folk: T.Material; fade: T.Material } = {} as any;
 export function initMaterials() {
-  MAT.clay = clayMaterial(); MAT.still = clayMaterial({ boil: false }); MAT.glow = glowMaterial(); MAT.glass = glassMaterial();
+  MAT.clay = clayMaterial(); MAT.still = clayMaterial({ boil: false }); MAT.glow = glowMaterial(); MAT.glass = glassMaterial(); MAT.folk = clayMaterial({ see: false }); MAT.fade = clayMaterial({ see: false });
 }

@@ -1,0 +1,53 @@
+// Keeps every conversation readable: who stands where, where the camera goes for each line, and what has to get out of the way.
+import * as T from 'three';
+import { MAT } from '../render/clay'; import type { Actor } from '../render/models'; import { FEEL } from '../feel';
+const V = T.Vector3; const PITCH = .40, clamp = (x: number, a: number, b: number) => Math.max(a, Math.min(b, x));
+
+/** a small crowd that fits a tall, narrow screen: staggered rows, going back. The first place is whoever leads. x, z from the middle */
+const ROWS: [number, number][] = [[.5, -.5], [-.95, -1.25], [1.95, -1.4], [.35, -2.75], [-1.75, -2.9], [2.45, -3.2], [-.6, -4.3], [1.3, -4.6], [-2.4, -4.6]];
+/** the Smalls are short, and stand in front */
+const SHORT: [number, number] = [1.75, .55];
+export const PLAYER_AT: [number, number] = [-1.75, .85];
+/** First Tide: one long row to the water, front to back, everybody facing it */
+const LINE: [number, number][] = [[-.55, .1], [.6, -.75], [1.7, -1.6], [-.75, -1.75], [.45, -2.7], [2.75, -2.6], [1.7, -3.7]];
+export type Seat = { who: string; x: number; z: number; f: number };
+/** a place for each of them round here, on ground that will take them */
+export function seats(at: { x: number; z: number }, who: string[], ok: (x: number, z: number) => boolean, date = ''): Seat[] { const rows = date === 'firstTide' ? LINE : ROWS;
+  const out: Seat[] = [], taken: [number, number][] = [[at.x + PLAYER_AT[0], at.z + PLAYER_AT[1]]]; let row = 0;
+  for (const w of who) {
+    const s = w === 'smalls'; const want = s ? SHORT : rows[Math.min(rows.length - 1, row++)]; let best: [number, number] | null = null;
+    for (const [dx, dz] of [[0, 0], [.5, 0], [-.5, 0], [0, .6], [0, -.6], [.9, .4], [-.9, .4], [.9, -.6], [-.9, -.6], [1.5, 0], [-1.5, 0], [0, 1.3], [1.6, 1], [-1.6, 1], [2.4, 0], [-2.4, 0]]) { const x = at.x + want[0] + dx, z = at.z + want[1] + dz; if (taken.every(([a, b]) => Math.hypot(a - x, b - z) > (s ? 1.5 : 1.2)) && ok(x, z)) { best = [x, z]; break; } }
+    const [x, z] = best ?? [at.x + want[0], at.z + want[1]]; taken.push([x, z]); out.push({ who: w, x, z, f: Math.atan2(at.x - .3 - x, at.z + 3.2 - z) * .85 });
+  }
+  return out;
+}
+
+interface Body { o: T.Object3D; box: T.Box3; big: boolean }
+/** Whole things step out of the light. Nothing is ever sliced open to see past it. */
+export class Clearing {
+  private bodies: Body[] = []; private gone = new Set<T.Object3D>(); private fade: { m: T.Mesh; was: T.Material }[] = []; private k = 1; private to = 1; blocked = false;
+  /** everything that could be in the way, measured once per conversation */
+  start(roots: T.Object3D[], keep: Set<T.Object3D>) { this.bodies = []; for (const r of roots) for (const o of r.children) { if (keep.has(o) || !o.visible || !(o as Actor).asset || (o as Actor).asset === 'ground' || (o as Actor).asset.startsWith('hill') || (o as Actor).asset.startsWith('cloud')) continue; const box = new T.Box3().setFromObject(o), s = box.getSize(new V()); if (s.x < .01) continue; this.bodies.push({ o, box, big: Math.max(s.x, s.y, s.z) > 4.6 }); } }
+  /** make room between the camera and these people */
+  room(cam: T.Vector3, who: T.Object3D[], near: { x: number; z: number; w: number } | null, extra: T.Object3D[] = []) {
+    const pts: T.Vector3[] = []; for (const o of who) { const p = o.position; for (const [x, y] of [[0, 1.5], [0, .85], [-.5, 1.1], [.5, 1.1], [0, .3]]) pts.push(new V(p.x + x, p.y + y, p.z)); } const ray = new T.Ray(), hit = new V(); const hide: T.Object3D[] = []; this.blocked = false;
+    const inWay = (b: T.Box3) => pts.some((q) => { const d = q.clone().sub(cam), L = d.length(); ray.origin.copy(cam); ray.direction.copy(d.divideScalar(L)); const h = ray.intersectBox(b, hit); return !!h && h.distanceTo(cam) < L - .42; });
+    for (const b of this.bodies) { if (this.gone.has(b.o)) continue; if (inWay(b.box)) { if (b.big) this.blocked = true; else hide.push(b.o); } }
+    for (const o of extra) if (!this.gone.has(o)) { const b = new T.Box3().setFromObject(o); if (inWay(b) || near && (Math.abs(o.position.x - near.x) < near.w && o.position.z > near.z - .7 && o.position.z < near.z + 9 || Math.abs(o.position.x - near.x) < near.w * .7 && o.position.z > near.z - 3 && o.position.z <= near.z - .7)) hide.push(o); }
+    if (hide.length) this.out(hide);
+  }
+  /** is there a house between here and them? */
+  walled(cam: T.Vector3, who: T.Object3D[]) { const ray = new T.Ray(), hit = new V(); return who.some((o) => [.5, 1.5].some((y) => { const d = new V(o.position.x, o.position.y + y, o.position.z).sub(cam), L = d.length(); ray.origin.copy(cam); ray.direction.copy(d.divideScalar(L)); return this.bodies.some((b) => { if (!b.big) return false; const h = ray.intersectBox(b.box, hit); return !!h && h.distanceTo(cam) < L - .42; }); })); }
+  private settle() { for (const f of this.fade) f.m.material = f.was; this.fade = []; if (this.to === 0) for (const o of this.gone) o.visible = false; }
+  private swap(l: T.Object3D[]) { for (const o of l) o.traverse((n) => { const m = n as T.Mesh; if (m.isMesh && (m.material === MAT.clay || m.material === MAT.still || m.material === MAT.folk)) { this.fade.push({ m, was: m.material as T.Material }); m.material = MAT.fade; } }); }
+  private out(l: T.Object3D[]) { this.settle(); for (const o of l) this.gone.add(o); this.swap(l); this.k = 1; this.to = 0; }
+  /** put these back at once: they have something to say */
+  back(l: T.Object3D[]) { for (const o of l) if (this.gone.delete(o)) { o.visible = true; o.traverse((n) => { const i = this.fade.findIndex((f) => f.m === n); if (i >= 0) { this.fade[i].m.material = this.fade[i].was; this.fade.splice(i, 1); } }); } }
+  end() { this.settle(); const l = [...this.gone]; for (const o of l) o.visible = true; this.gone.clear(); this.swap(l); this.k = 0; this.to = 1; this.bodies = []; }
+  tick(dt: number) { if (!this.fade.length && this.k === this.to) return; this.k = clamp(this.k + Math.sign(this.to - this.k) * dt * 5, 0, 1); (MAT.fade as any).loc.uFade.value = this.k; if (this.k === this.to) this.settle(); }
+}
+/** where the camera will be once it has finished moving */
+export const lens = (at: T.Vector3, zoom: number, pitch = PITCH) => { const D = FEEL.dist * zoom; return new V(at.x, at.y + 1.05 + Math.sin(pitch) * D, at.z + Math.cos(pitch) * D); };
+/** how far back shows this much from side to side */
+export const fit = (w: number) => w / (2 * Math.tan(FEEL.fov * Math.PI / 360) * Math.min(.62, innerWidth / innerHeight)) / FEEL.dist;
+export { PITCH };

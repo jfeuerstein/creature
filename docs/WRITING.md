@@ -89,6 +89,9 @@ pell: Off you go. The post doesn't walk itself. Well. It does. I walk it.
 - `note:` is quiet narration, for what is seen or done. Use it sparingly, at most three in a scene.
 - Conditions: `@ needs pot`, `@ needs creature:<id>`, `@ needs find:<id>`, `@ door 6` (doorway 6 has been opened), `@ low` or `@ high` (tide), `@ season winter`, `@ machine 6`, `@ after hobb 5` (Hobb's fifth scene is done), `@ day 60` (days played), `@ weekday monday`, `@ flag <name>`. A scene also waits for its place in the order.
 - Effects: `! give <item>`, `! moves <who>`, `! flag <name>`.
+- Stage directions, so that things are shown and not only told. They run just before the line that follows them.
+  - `! act <who> <what>`: `hop` (one jump for joy), `wave`, `spin`, `bow`, `duck` (down and up again), `shake` (no), `nod`, `shiver`, `startle` (jumps back), `droop`, `laugh`, `point`, `peer` (leans in to look), `stretch`, `turn` (turns their back, then round again), `lift` (holds something up), `sit`, `near` (a step toward you), `back` (a step away), `leave` (walks out of the picture and stays out), `into` (climbs into the last thing brought on). `keeper` is the player.
+  - `! prop <model> <who> [scale]` puts a model down beside somebody for this scene; `! drop` lets it fall from above. Models are the names in `public/models`.
 
 ### Daily lines (barks)
 

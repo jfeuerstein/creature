@@ -11,6 +11,8 @@ export interface FavorT { id: string; who: string; kind: string; arg: string; as
 export interface Story { scenes: Scene[]; barks: Bark[]; favors: FavorT[]; errors: string[] }
 export const PEOPLE = ['pell', 'wick', 'ines', 'sepple', 'bram', 'otto', 'june', 'hobb', 'quill', 'dot', 'tuck', 'fen', 'smalls', 'marguerite'];
 const MOODS = ['smile', 'flat', 'o', 'grin', 'shut'];
+/** small physical things a person can do in a scene; see src/render/puppet.ts and the end of src/scenes/shore.ts act() */
+export const ACTS = ['hop', 'wave', 'spin', 'bow', 'duck', 'shake', 'nod', 'shiver', 'startle', 'droop', 'laugh', 'point', 'peer', 'stretch', 'turn', 'lift', 'sit', 'near', 'back', 'leave', 'into'];
 const MAX = 125;
 
 export function parseStory(src: string, file = ''): Story {
@@ -30,7 +32,7 @@ export function parseStory(src: string, file = ''): Story {
     if (l.startsWith('?')) { if (ask) return err(n, 'choices cannot be nested'); ask = { k: 'ask', t: l.slice(1).trim(), opts: [] }; opt = null; sc.lines.push(ask); return; }
     if (l.startsWith('>')) { if (!ask) { ask = { k: 'ask', t: '', opts: [] }; sc.lines.push(ask); } opt = []; const t = l.slice(1).trim(); if (t.length > 46) err(n, `choice is ${t.length} characters, limit 46`); ask.opts.push({ t, then: opt }); return; }
     if (l === '<') { if (!ask) return err(n, '< without a choice'); if (ask.opts.length < 2) err(n, 'a choice needs two options'); ask = opt = null; return; }
-    if (l.startsWith('! ')) { const [w, ...a] = l.slice(2).split(/\s+/); put({ k: 'do', what: w, arg: a.join(' ') }); return; }
+    if (l.startsWith('! ')) { const [w, ...a] = l.slice(2).split(/\s+/); if (w === 'act') { if (a[0] !== 'keeper' && !PEOPLE.includes(a[0])) err(n, 'unknown actor ' + a[0]); if (!ACTS.includes(a[1])) err(n, 'unknown act ' + a[1]); } if ((w === 'prop' || w === 'drop') && a[1] !== 'keeper' && !PEOPLE.includes(a[1])) err(n, `${w} needs a model and a person`); put({ k: 'do', what: w, arg: a.join(' ') }); return; }
     const m = /^([a-z]+)\s*(?:\[(\w+)\])?\s*:\s*(.+)$/.exec(l); if (!m) return err(n, 'cannot read: ' + l.slice(0, 50));
     if (m[3].length > MAX) err(n, `line is ${m[3].length} characters, limit ${MAX}`);
     if (m[1] === 'note') return put({ k: 'note', t: m[3] });
