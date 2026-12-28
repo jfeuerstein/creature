@@ -1,0 +1,39 @@
+// Finds, ingredients, glazes, machines, house upgrades, street projects and shop goods. Words for them live in text.ts
+export const FINDS = {
+  sea: ['hagStone', 'seaBean', 'ammonite', 'belemnite', 'amber', 'jet', 'seaCoal', 'heartUrchin', 'eggBall', 'goosePlank', 'driftHorse', 'stopper'],
+  street: ['pipeStem', 'chinaArm', 'brassKey', 'slate', 'thimble', 'spectacles', 'cup', 'shopWeight', 'shoeSole', 'spoon', 'inkwell', 'clapper'],
+  far: ['messageBottle', 'glassFloat', 'cargoTag', 'rubberDuck', 'porthole', 'foreignCoin', 'marble', 'compassLid', 'playingPiece', 'stencil', 'sailorButton', 'postcardTin'],
+};
+export const ALL_FINDS = [...FINDS.sea, ...FINDS.street, ...FINDS.far];
+export const ING = ['ash', 'copper', 'shell', 'rust', 'coal', 'glass', 'slate', 'salt'] as const; export type Ing = (typeof ING)[number];
+/** day in the log from which each ingredient can turn up */
+export const ING_DAY: Record<Ing, number> = { ash: 1, copper: 1, shell: 3, rust: 12, coal: 30, glass: 55, slate: 90, salt: 150 };
+export const glazeKey = (a: Ing, b: Ing) => (ING.indexOf(a) < ING.indexOf(b) ? `${a}+${b}` : `${b}+${a}`);
+export const GLAZES = ING.flatMap((a, i) => ING.slice(i + 1).map((b) => `${a}+${b}`));
+/** base colour, second colour, gloss, pattern */
+export const GLAZE_LOOK: Record<string, [string, string, number, 'drip' | 'speck' | 'crackle' | 'band' | 'bloom' | 'mist']> = {
+  'ash+copper': ['#5E8F6E', '#2F5B4C', .6, 'drip'], 'ash+shell': ['#EDE3CE', '#C9B48C', .45, 'speck'], 'ash+rust': ['#B8763F', '#5B3320', .55, 'drip'], 'ash+coal': ['#4B4A46', '#A99C80', .4, 'mist'], 'ash+glass': ['#9DBE8B', '#E2E6C4', .8, 'drip'], 'ash+slate': ['#7C8A86', '#C8C2A6', .4, 'band'], 'ash+salt': ['#D9CDB0', '#8F7A52', .7, 'crackle'],
+  'copper+shell': ['#7FC4B4', '#EAF1E2', .7, 'crackle'], 'copper+rust': ['#2F7F7A', '#B4532F', .65, 'drip'], 'copper+coal': ['#1F4B4E', '#3FA08F', .75, 'bloom'], 'copper+glass': ['#49B7B0', '#BFEDE2', .95, 'drip'], 'copper+slate': ['#4A7480', '#27454F', .5, 'band'], 'copper+salt': ['#3E9A8B', '#D98B5F', .8, 'bloom'],
+  'shell+rust': ['#F0D9BE', '#C46A3E', .5, 'speck'], 'shell+coal': ['#E9E4D8', '#3A3837', .55, 'speck'], 'shell+glass': ['#F4EFE2', '#A9D8D0', .95, 'mist'], 'shell+slate': ['#D7DAD5', '#7D8C96', .5, 'crackle'], 'shell+salt': ['#FFF6E6', '#F0C9B0', .85, 'mist'],
+  'rust+coal': ['#3A2520', '#9C3F22', .6, 'bloom'], 'rust+glass': ['#D98A3A', '#7A2E1A', .95, 'drip'], 'rust+slate': ['#8C5A48', '#4C5660', .45, 'band'], 'rust+salt': ['#C65D3C', '#F2C27A', .75, 'bloom'],
+  'coal+glass': ['#23262E', '#5E7FA0', .98, 'mist'], 'coal+slate': ['#33383D', '#5D6B73', .3, 'band'], 'coal+salt': ['#1E2230', '#E8E3D2', .85, 'speck'],
+  'glass+slate': ['#7FA8B8', '#DDEBEA', .9, 'band'], 'glass+salt': ['#B9E2DE', '#F4D9E2', 1, 'bloom'], 'slate+salt': ['#56647A', '#D9DDF0', .8, 'crackle'],
+};
+export const MACHINES = ['rowBoat', 'handCart', 'shipLantern', 'weatherVane', 'divingBell', 'harmonium', 'cafeStove', 'printPress', 'copperBath', 'harborClock', 'orrery', 'tideBell'] as const; export type Machine = (typeof MACHINES)[number];
+export const MACHINE_AT: Record<Machine, [number, number, number]> = { rowBoat: [6.4, 3.0, 2.6], handCart: [-3.6, -3.3, .5], shipLantern: [5.2, -1.6, 0], weatherVane: [-12.0, -12.2, 0], divingBell: [12.6, -2.6, -.3], harmonium: [10.6, -7.6, -.5], cafeStove: [11.6, -5.0, -.6], printPress: [-4.4, -5.6, .4], copperBath: [-11.6, -4.6, .5], harborClock: [2.6, -1.7, 0], orrery: [-1.2, -17.4, 0], tideBell: [-5.6, -1.5, 0] };
+export interface Upgrade { id: string; name: string; note: string; glass: number; days: number }
+export const UPGRADES: Upgrade[] = [
+  { id: 'loft', name: 'Loft shelves', note: 'A dormer, a wall of shelves, and a better view of the weather.', glass: 220, days: 3 },
+  { id: 'tankroom', name: 'Tank room', note: 'Four more tanks behind a big window on the street.', glass: 650, days: 10 },
+  { id: 'kiln2', name: 'Second kiln', note: 'Two pots a night instead of one.', glass: 1300, days: 22 },
+  { id: 'terrace', name: 'Roof garden', note: 'Beds for your planters. Visitors linger.', glass: 2400, days: 45 },
+  { id: 'lantern', name: 'Lantern room', note: 'Four dark tanks for animals that dislike the day.', glass: 4200, days: 80 },
+  { id: 'slipway', name: 'Slipway', note: 'A boat of your own colors, and a second trip each tide.', glass: 6500, days: 130 },
+];
+export interface Project { id: string; name: string; glass: number; days: number }
+/** Small works for the street. Each is visible the next morning. */
+export const PROJECTS: Project[] = [
+  { id: 'lamps', name: 'Lamps along the wall', glass: 60, days: 1 }, { id: 'bench', name: 'A bench facing the sea', glass: 90, days: 2 }, { id: 'boxes', name: 'Flower boxes', glass: 140, days: 5 }, { id: 'bunting', name: 'Bunting across the street', glass: 200, days: 9 },
+  { id: 'garden', name: 'Kitchen gardens', glass: 320, days: 16 }, { id: 'trees', name: 'Wind-bent pines', glass: 450, days: 26 }, { id: 'jettylamps', name: 'Lamps for the jetty', glass: 600, days: 36 }, { id: 'paint', name: 'Fresh paint for every door', glass: 900, days: 55 }, { id: 'birdbath', name: 'A bath for the gulls', glass: 1200, days: 75 }, { id: 'lights', name: 'Lights on every roof', glass: 2000, days: 110 },
+];
+export const BAITS = { worm: { name: 'Lugworm cast', cost: 0 }, mussel: { name: 'Mussel', cost: 2 }, bread: { name: 'Café bread', cost: 2 }, feather: { name: 'Feather lure', cost: 3 } } as const; export type Bait = keyof typeof BAITS;

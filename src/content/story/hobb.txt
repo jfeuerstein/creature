@@ -1,0 +1,278 @@
+// Hobb: limpet, carpenter. Every distance is in steps from their mark.
+// Shame: the stair door's top hinge was one screw short. It was on the list. "I thought, morning."
+
+== hobb.1 | Twenty-two steps
+note: The carpenter is sitting on a round mark worn into the threshold. It's exactly their size.
+hobb [flat]: Stop there. That's nine.
+hobb: Nine steps from my mark. I'm Hobb. I do doors. Yours sticks.
+? You have only just arrived.
+> How do you know?
+  hobb: Heard it. Twenty-two steps, uphill, wind behind it.
+> Could you come and see to it?
+  hobb: It's twenty-two steps. Bring it here.
+> It's all right, I shove it.
+  hobb: I know. I heard that as well.
+<
+note: You go home, take the front door off, and carry it down the street.
+hobb: Other way up.
+note: Four strokes with the plane. It takes about as long as a sneeze.
+hobb [flat]: That's her. Best get back. You've got no door.
+
+== hobb.2 | Two ways to make a corner
+note: Hobb is out at the crab pots, eleven steps from their mark, explaining corners.
+hobb [flat]: There's two ways to join a corner. There's the way that lasts, and
+note: The sun touches the hill. Hobb puts down the pencil and leaves. It is not fast, but it's everything they have.
+? They are on the mark, shell down, before the first lamp is lit.
+> And what?
+  hobb [shut]: Shut.
+> Good night, Hobb.
+  hobb [shut]: Night.
+> Knock on the shell.
+  hobb [shut]: Nobody in. Try seven.
+<
+note: At seven the next morning the shell goes up.
+hobb [flat]: ... the way that's quicker. Pass me that pencil.
+hobb: You're standing in my light. Two steps left.
+
+== hobb.3 | Stools for Ines
+note: Six stools stand on the bench. No stool has two legs the same.
+hobb [flat]: Hold that one steady. It won't be.
+? It isn't.
+> They wobble.
+  hobb: They wobble here. Down there the floor drops two thumbs from the front leg to the back.
+> Are they meant to be like that?
+  hobb: Everything on this bench is meant. Except that. That's a sandwich.
+<
+hobb: She has new ones off me every month. Says the old ones have gone wrong.
+hobb: They've not gone wrong. They're right for where it was.
+hobb [shut]: I didn't say where what was.
+hobb [flat]: That pair's the slope at the post. That pair's the slope by the chain. That's next month.
+note: Up in the rafters hang two more. All their legs are the same length. There's dust on them.
+hobb: Those haven't been ordered yet.
+
+== hobb.4 | Is there a pump
+hobb [flat]: You get about. What's round the corner past the post office?
+note: There's a map on the wall. Up to eighteen steps it is ink. After that it's pencil, and rubbed out a lot.
+hobb: I've got a pump at twenty-four. Is there a pump?
+? They have the pencil ready.
+> There's a pump.
+  hobb: Bram said trough. ... Ferrymen.
+> There's a bench now, too.
+  hobb [o]: A bench. Who made it?
+  hobb [flat]: Is it any good? Don't tell me.
+<
+hobb: Everyone's given me their bit. The Smalls say there's a lion. I've put it in small.
+hobb: All that was built after we came up. I made the doors. People fetched them.
+hobb: Thirty-one doors. I've never seen one shut.
+hobb [shut]: ...
+hobb [flat]: Here. You do it. Pump handle. Left or right?
+
+== hobb.5 | Between your hands
+@ door 7
+hobb [flat]: You've been in the old shop. There'd be a ring on the floor, by the door.
+? They have stopped sawing.
+> It's still there.
+  hobb: It would be. That was oak.
+> It's worn very deep.
+  hobb: You get that with sitting.
+<
+hobb: How big is it? Show me.
+note: You hold your hands apart. Hobb unfolds a rule and measures the air between them.
+hobb: Don't breathe. Eleven and a quarter.
+note: They lay the rule across the mark they are sitting on.
+hobb [flat]: Thirteen.
+hobb [shut]: ...
+hobb [flat]: Salt does that. Gets into a floor and shrinks it.
+hobb: You can put your hands down.
+
+== hobb.6 | By dark
+note: The list is nailed up by the door. It's four o'clock, and two lines are left on it.
+hobb [flat]: You're holding. I'm hammering. Dr. Quill's shutter, then the oar.
+? The sun is well over.
+> Can't the oar wait?
+  hobb: No.
+  hobb: If it goes up in the morning it comes down by dark. That's all the rule there is.
+> Hold the shutter.
+  hobb: Up. Up. Down a hair. Whose hair? Not mine. That's it.
+<
+note: They cross out the oar and spike the sheet on a pile as high as a chair. Twelve years. Every line is crossed.
+hobb: Eight minutes over. We could've had tea.
+note: The sheet at the very bottom is stained with salt. You can see the edge of it, and one line with nothing through it.
+? They see you looking.
+> What's that one?
+  hobb [flat]: That's a top hinge.
+> Square up the pile so it's covered.
+  hobb [flat]: ... Ta.
+<
+hobb: Don't you go crossing it off for me.
+
+== hobb.7 | The far end of the string
+note: One end of a chalk line is nailed to the middle of the mark. The other is round Hobb.
+hobb [flat]: You've got the reel. When it goes tight, that's me done.
+hobb: Seventeen. Eighteen. That's the ink used up.
+note: At twenty they stop, and take an interest in a gutter.
+hobb [flat]: Good gutter.
+? The corner is right there.
+> It's only four more.
+  hobb: It's eight. I've to come back.
+> We can go home if you like.
+  hobb [flat]: I'll say when. ... I'm not saying it.
+<
+hobb: Twenty-three.
+hobb [o]: It's a pump.
+hobb [flat]: Handle's on the right. I'll be having a word with Bram.
+note: Across the way, somebody goes indoors. A blue door closes behind them.
+hobb [o]: That's one of mine.
+hobb [smile]: Hear that? No. Nor did I.
+
+== hobb.8 | Three to a hinge
+@ door 13
+note: Hobb has a brass screw in their hand. It has been there all day. It's gone warm.
+hobb [flat]: You've seen the stair door. Off its hinges.
+hobb: Top hinge takes three. It had two. I knew. It was on the list.
+hobb: I was busy with trestles for a do. It was getting dark. I thought, morning.
+? They are looking at the screw.
+> Somebody held the door up.
+  hobb [flat]: Somebody had to. That's not a thing you want said about a door.
+> One screw wouldn't have saved it.
+  hobb: No. I've done the sum. The sea was always having that door.
+  hobb [flat]: It could have had it with three in, though.
+<
+hobb [shut]: ...
+hobb [flat]: So nothing stays up overnight. And I'm here when it gets dark. In case it's a door again.
+hobb: They never said who it was that held it. I've asked. People look at their feet.
+hobb: Whoever it was, they've got a door coming. I've had the wood by for years.
+
+== hobb.9 | It's the cart that's going
+@ low
+@ machine 2
+note: Hobb is sitting in the handcart with their eyes shut.
+hobb [shut]: I'm not going anywhere. I'm sat down. It's the cart that's going.
+note: You take it down the slip, over the wet sand, and as far as the old shop floor.
+? What number's this?
+> Three hundred and six.
+  hobb [shut]: I said what number. I didn't say tell me.
+> I've lost count.
+  hobb [shut]: Good. Stay lost.
+<
+hobb [o]: There it is.
+note: They climb down, shuffle over, turn round once, and sit on the ring. The shell rocks.
+hobb [flat]: It doesn't fit.
+hobb: I hang over. All the way round.
+hobb [shut]: Twelve years I've thought the good one was down here.
+hobb [flat]: Rocks like one of Ines's stools.
+hobb: Right. Up the hill. Not so fast as before. I've got my eyes open.
+
+== hobb.10 | Pine
+note: Hobb is in your kitchen, twenty-two steps out, putting up a shelf. The window has gone blue.
+hobb [flat]: Left end up. Bit more. Level. That's her.
+hobb [o]: What's that lamp doing on?
+? Nobody says anything for a moment.
+> It's been dark a while, Hobb.
+  hobb [flat]: How long's a while?
+> You could still make it.
+  hobb [flat]: Down that hill? In this? I'd be over the wall and halfway to Marguerite.
+<
+hobb [shut]: ...
+hobb [flat]: What do people do?
+note: You find a blanket. Hobb puts it on over the shell, and sits down on your floor, and holds on.
+hobb [shut]: Pine. Soft.
+hobb [shut]: You don't have to stop talking. I've never known how the evenings go.
+note: In the morning the shelf is straight, Hobb has gone, and there's a faint round mark on your floor.
+! flag hobbRing
+
+== hobb.11 | With the grain
+note: Hobb is standing next to their mark, holding a sanding block. It is nearly noon.
+hobb [flat]: It's my floor. I can sand it if I want.
+hobb: I've been about to since seven.
+? The mark is as deep as a saucer.
+> I'll do the first stroke.
+  hobb [flat]: With the grain. With. ... Good. That's it started, then. No going back on a start.
+> You don't have to.
+  hobb [flat]: No. That's what's slowing me down. If I had to, it'd be done by dark.
+<
+note: You take turns. It comes up the color of bread.
+hobb: I made this in one night. First night up here. No tools. I just turned round and round.
+hobb: Couldn't sit still till I had somewhere to sit still in.
+hobb [flat]: Nice bit of wood under it. I never knew.
+note: When it's smooth they go to sit down, and stop halfway.
+hobb [o]: Where do I go?
+
+== hobb.12 | Four hundred and ten
+note: The workshop is shut. The card on the door says OUT. BACK BY DARK, OR NOT.
+note: They are at the far end of the jetty, on a board with a neat round hollow cut in it.
+hobb [smile]: It folds.
+hobb [flat]: Brass hinges. Three to a hinge. I put it down where I like, and that's my mark.
+hobb: Today it's at four hundred and ten.
+? They have been looking back at the village.
+> What do you make of it?
+  hobb: Had it wrong. All those chimneys, and I'd drawn them straight.
+  hobb: There's no lion, either.
+> What if it gets dark?
+  hobb [flat]: I'm told it does. I'm told there's lamps.
+<
+hobb: Post office gutter's come loose. I can see it from here.
+note: You wait for them to get up. The sun goes down behind the hill.
+hobb [shut]: ...
+hobb [flat]: I'll do it in the morning.
+! moves hobb
+! flag hobbBoard
+
+// ---------- barks
+
+~ hobb | any | You're at six. Six is fine.
+~ hobb | any | Measure twice. Then ask yourself why you didn't trust the first one.
+~ hobb | any | That's not a squeak. That's a hinge telling you something.
+~ hobb | any | Glue's drying. Don't look at it.
+~ hobb | any | Pencil's behind my ear. I haven't got ears. It's behind something.
+~ hobb | any | People say "just a shelf." There's no such thing as just a shelf.
+~ hobb | any | Bram wants a boat that doesn't get wet. I've quoted him for a table.
+~ hobb | any | Oak remembers. Pine forgives. Elm couldn't care less.
+~ hobb | any | Post office is seventeen. Pell says sixteen. She's got more legs.
+~ hobb | any | Your door's quiet this week.
+~ hobb | any | Barnacle on my shell's called Desmond. He was there first.
+~ hobb | any | If it wobbles, it's honest. It's the ones that lean you want to watch.
+~ hobb | any | I don't do art. That's a doorstop. It just came out like a whale.
+~ hobb | morning | Seven o'clock. Shell up. Nothing fell down in the night. I checked by listening.
+~ hobb | morning | Morning. You're at four. That's close, for a morning.
+~ hobb | low | Low water. You can hear the wall dry. It clicks.
+~ hobb | high | Water's at the seventh course. That's where it should be. I like it where it should be.
+~ hobb | spring-tide | Going out a long way tonight, that. I'll be staying in.
+~ hobb | rain | Wood swells in this. Give it a day before you swear at your drawers.
+~ hobb | rain | Roof's sound. You can stand under me if yours isn't.
+~ hobb | fog | Can't see past five. Suits me. There's not much I need past five.
+~ hobb | storm | Shutters are all three screws. I went round. Round as far as I go.
+~ hobb | wind | That's a loose slate. That's a loose slate landing. That's Dr. Quill.
+~ hobb | clear | You can see the lighthouse from here. A hundred and ninety, by eye. Give or take a sea.
+~ hobb | spring | Sap's up. Everything I made last winter's trying to grow.
+~ hobb | summer | Light till ten. I could get to fifteen and back twice, if I wanted fifteen.
+~ hobb | autumn | Dark's coming in earlier. I've moved lunch.
+~ hobb | winter | Half past three and I'm in. Come and talk to the shell if you like. I can hear.
+~ hobb | winter | Ice on the plane this morning. Shaved it. Good ice. No knots.
+~ hobb | market | Tell Marguerite I want brass screws. Tell her I'll count them.
+~ hobb | music | I can hear the music from here. There's a pedal wants oiling.
+~ hobb | new | You've caught something new. You walk heavier. No, it's good. Good steps.
+~ hobb | new | What's it live in? Did it make it, or was it there already?
+~ hobb | pot | Your pot's got a flat bottom. I checked. You'd be surprised how many don't.
+~ hobb | pot | I keep the good screws in your pot. Not the screws. The good screws.
+~ hobb | away | Ah. Twenty-two's been quiet. I went and listened at eighteen.
+~ hobb | away | You're back. Your gate swung in the wind, so I did it. No charge. It was bothering me.
+~ hobb | after 4 | Handle's on the right, you said. I've inked it.
+~ hobb | after 5 | There was a chest in the old shop as well. It's not mine. I said I'd keep it dry.
+~ hobb | after 7 | Went to look at the pump again. It was still there. I don't know what I expected.
+~ hobb | after 8 | There's a door leaning by the bench. It's not for sale. I'm waiting on a name.
+~ hobb | after 10 | How's that shelf? How's the floor? Don't sand it. Unless you want to.
+~ hobb | after 11 | Slept by the stove. Slept by the window. Slept under the bench. Bench was worst.
+~ hobb | after 12 | Thirty-four at breakfast, two hundred by lunch. I'm nowhere near anything.
+~ hobb | after 12 | Three things on the list tonight. They're still there. I looked at them and had soup.
+
+// ---------- favors
+
+% hobb.f1 | find any | I need a wedge. Doesn't matter what, so long as it's stubborn. What's washed in? | That's in there now. That'll be in there when we're gone.
+% hobb.f2 | deliver quill | Dr. Quill's shutter pin. It's thirty-one steps, so it's yours. | She corrected the pin? ... What did she say was wrong with it?
+% hobb.f3 | look lighthouse | Third step up at the lighthouse. I did it from a drawing. Go and stand on it. | No creak? None? Stand on it again tomorrow. I'll wait.
+% hobb.f4 | pot dish | I want something flat to keep screws in while I work. They roll. I don't. | Flat enough. High enough at the edge. I've no notes.
+% hobb.f5 | creature chiton | There's a thing in the mussel beds that sits tighter than I do, I'm told. Show me. | Eight plates. All jointed. ... I'd like to see who did his hinges.
+% hobb.f6 | find sea | Bring us a bit of driftwood or whatever the sea's been sanding. I like to see its work. | It does a lovely edge. No idea when to stop.
+% hobb.f7 | deliver june | Lamp hook for June. She's only about at high water, and by then I'm in for the night. | Did it float off? No? Then it's the right weight. I guessed at her.
+% hobb.f8 | glass 10 | Lend me ten bits of sea glass. I'm letting a window into something. | It's for the shed door. About limpet height. So it's not dark in there straight away.

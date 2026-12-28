@@ -18,9 +18,15 @@ export function loadPack(file: string, base = './models/') {
 }
 export const packAssets = (file: string) => [...assets.values()].filter((a) => (a as any).pack === file).map((a) => a.name);
 
+/** Packing stores each mesh in its own 0..1 box. Put real sizes back, so thumbprints are the same size on every part. */
+function unpack(m: T.Mesh) {
+  m.updateMatrix(); const g = m.geometry; if (!g.userData.real) { const p = g.attributes.position, f = new Float32Array(p.count * 3), v = new T.Vector3(); for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p as T.BufferAttribute, i).applyMatrix4(m.matrix); v.toArray(f, i * 3); } g.setAttribute('position', new T.BufferAttribute(f, 3)); g.userData.real = true; g.computeBoundingSphere(); g.computeBoundingBox(); }
+  m.position.set(0, 0, 0); m.quaternion.identity(); m.scale.set(1, 1, 1); m.updateMatrix();
+}
+
 function prepare(o: T.Object3D) {
   o.traverse((n) => {
-    const m = n as T.Mesh; if (!m.isMesh) return;
+    const m = n as T.Mesh; if (!m.isMesh) return; unpack(m);
     const k = (m.material as T.Material).name.split('.')[0]; m.userData.kind = k;
     m.material = k === 'glow' ? MAT.glow : k === 'glass' ? MAT.glass : MAT.clay;
     m.castShadow = k === 'clay'; m.receiveShadow = k === 'clay';

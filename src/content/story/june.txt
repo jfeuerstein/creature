@@ -1,0 +1,321 @@
+// June, moon jelly, lamplighter. High water only. Every scene is @ high.
+// She lit the stair that night, and talked for four hours to somebody holding a door. She never learned who.
+
+== june.1 | In front of Gerald
+@ high
+june: Don't move. No, do. You're standing in front of Gerald.
+note: She reaches past you with a long pole. The lamp behind you coughs, and comes on.
+june [smile]: There. He smokes. The one by the steps is Mrs. Hale, and she leans. That's Thursday.
+> Do they all have names?
+  june: They did when I got here. Well. I told them what they were.
+> Why Thursday?
+  june: It had been Wednesday for years, and it wasn't happy.
+<
+june: You're very solid, aren't you? Is it like that all the way through? Is it tiring?
+> A bit, by evening.
+  june: You should be lit from behind. It takes the weight off.
+> I've never thought about it.
+  june: No. I expect it's quite dark in there.
+<
+june: I'm June. I'm the lamps. When the water's out, I'm in bed.
+note: She has gone three lamps along before she stops, and comes all the way back.
+june: I meant to say hello. It goes hello, and then the rest of it. Hello.
+
+== june.2 | The hill in the floor
+@ high
+june: Do you live with anybody? I live with a hill.
+june: It's in the floor. Hobb said, two to a room, and I said, two whats? And there was a hill.
+june: It goes up and down. Very slowly. I think it's asleep.
+> That's Otto.
+  june: I know what it says on the door. We haven't been introduced.
+> Have you tried knocking?
+  june: On a hill?
+<
+june: You can tell when he's been. Everything's so straight. Even the soap's straight.
+june: I fold the towel. It's a small towel. There isn't a great deal you can say with it.
+> He's noticed the towel.
+  june [o]: Has he? What did he do with his face?
+> You could write to him.
+  june: Paper doesn't keep in our house. The table goes under. You'd have to carry it about.
+<
+june: I say good morning to him when I go out. It isn't morning. It's just what you say to a hill.
+june: Then I go and do the lamps, and I think about it going up and down.
+
+== june.3 | Six lamps
+@ high
+note: June has a flat gray stone. She is holding it against her middle with all of her arms.
+june: I asked him what dry was like, and this came.
+june: It was wet when it got to me. Things are. But it was warm inside. In the middle.
+june: It lasted six lamps. I kept checking. Mrs. Hale, still warm. Gerald, a bit less.
+> He'd had it out in the sun all day.
+  june [o]: So that was the day? That was some of the actual day?
+> That's what dry is like.
+  june: Warm in the middle. I'd have said quiet. I had it down as a sort of quiet.
+<
+june: When people come up out of the water they stop talking for a second. I always wondered what they'd found.
+> You could send him something back.
+  june: What have I got? It'd be wet.
+> Do you ever wish you could stay out?
+  june: I am out. This is out.
+<
+june [shut]: ...
+june: I'm going to put it under Thursday. He feels the cold.
+
+== june.4 | Until it comes over
+@ high
+june: Hold the can. More. More than that. Until it comes over the top.
+note: Oil runs down the lamp post, over your cuff and into your shoe.
+june [smile]: That's one.
+> It's full, June.
+  june: Yes. Now a bit more.
+> It only has to last till morning.
+  june: That's what it says on the can.
+<
+june: Hobb worked it out. I put in enough for three nights, every night. They did me a drawing.
+june [smile]: It's a very good drawing. I've got it up on the wall.
+note: You do the next one together, and the next. By the end of the quay you squelch.
+> It's an awful waste of oil.
+  june [flat]: Where's it gone? It's all here. It's on you.
+> What if it ran out?
+  june [flat]: Then it's out. And you're still there.
+<
+june [flat]: Half a lamp is four hours and a quarter.
+june: In case anybody ever asks you.
+
+== june.5 | Eleven of me
+@ high
+june: What were you before?
+> Smaller.
+  june: Just smaller? The same, but less of it? How tidy.
+> Before what?
+  june: Before this. What were you shaped like?
+<
+june: I was a sort of plant. Under the café step. Then I was a stack of saucers.
+june: Then I was eleven of me. We came off the top, one at a time, and had a look round.
+note: She says it the way anybody else would say they grew up on a farm.
+june: The rest went out on the ebb, all together. You could see right through them. I was going too.
+june: And then somebody lit a lamp, on the jetty. I thought, I'll just see what that is.
+> Do you miss them?
+  june: I don't know which one I'd be missing. I might have been one of the ones who went.
+> Do they write?
+  june: We hadn't got arms yet. We hadn't got anything. We were mostly edges.
+<
+june: I went straight up to it. I bumped into it, quite hard.
+june [smile]: I still don't know what it is, really. I've been looking at it ever since.
+
+== june.6 | The moon comes in
+@ high
+june: There's a hole in my wall with the moon in it.
+> Is it cold?
+  june: No. Somebody's done the edges, so I won't catch on them.
+> It was the weather.
+  june: It's very square, for weather.
+<
+june: It's low down. You'd have to lie in the basin to see out properly.
+june: So I did. There's a chimney, and a bit of wall, and after that it's all sky.
+june [o]: So somebody's had their head where my head goes. To see.
+june [shut]: ...
+june: I'd forgotten the moon does it by itself. You don't have to fill it.
+> What are you going to do?
+  june: I did it. I wrote "thank you" on the sill, in wet.
+> You should thank him.
+  june: Thank who? It was weather. I wrote it on the sill, in wet.
+<
+june: It'd be gone before he was up. I know that. You can't write in water and expect a letter.
+june [smile]: But when I came home the towel was folded. And I hadn't.
+
+== june.7 | The one without a name
+@ high
+note: There's a wind getting up. June is holding on to the railing with every arm she has.
+june: I can't do the round in this. I tried it once, and I had to be got out of a tree.
+june: You take the pole. I'll shout. Gerald first. Mind, he coughs.
+note: You light Gerald, and Mrs. Hale, and Thursday, and eleven others. She calls each one by its name.
+june: And the one at the top of the steps.
+> What's that one called?
+  june: It isn't called anything.
+> You left out its name.
+  june: No, I didn't.
+<
+june: I had a stair lamp before. Edith. This is the new one. It's been the new one for twelve years.
+june: I'm waiting to see what it's like.
+> It seems like a good lamp.
+  june: It is. It doesn't know it's on a stair. I haven't liked to tell it.
+> I light it.
+  june: ...
+  june: That's right. Up a bit. Yes. That's what it does.
+<
+june: Now come in out of that.
+june [smile]: You smell of Gerald.
+
+== june.8 | An experiment
+@ high
+june: Say "go on."
+> Go on.
+  june: No. It was nice, though.
+> Why?
+  june: It's an experiment. I'm doing everybody.
+<
+june: Pell said "Proceed." Wick said "Carry on, June." Hobb said, "Where to?"
+june [smile]: I asked Bram, and he didn't stop for forty minutes.
+note: She does the lamp over your head. It takes her two matches.
+june: I was on a stair once, with a lamp, and there was somebody at the bottom. I couldn't see them.
+june: It was dark, so I told them about the lamps. One at a time. I'd got as far as Gerald.
+june: They only ever said that. "Go on." So I did.
+> And it isn't anybody?
+  june: I've done nearly the whole village.
+> Who haven't you asked?
+  june: There's one. I haven't been introduced.
+<
+june [shut]: ...
+june: If I ask, and it isn't, then it was nobody.
+june: Or it was Hobb.
+
+== june.9 | Half a can
+@ high
+@ door 14
+june: You found Edith.
+june: Was she empty? I mean right down? Not even a drop in the corner?
+> Right down to the end.
+  june: She would.
+> I'm sorry about your lamp.
+  june: She was a lamp. She had a lovely time.
+<
+june: I only gave her half. I'd gone round early, and there was something in the schoolroom window.
+june: They were hanging it up. It had colors on. I stopped to look at it for much too long.
+june: So I thought, well, half will do. Nobody's going to be out tonight.
+note: The can in her hands is dripping. She doesn't look down.
+june [flat]: If I'd filled her, she'd have gone till morning. It would've been light. I'd have seen who came up.
+june: I said, "I'm just stopping for a minute. Edith's gone out." And nobody said, go on.
+> It's a small thing, half a can.
+  june: Yes. It's this big. I've had a lot of time to look at it.
+> You stayed four hours.
+  june: Four and a quarter.
+<
+june [shut]: ...
+june: I did say good night. I didn't know who to, so I just said it to the stairs.
+
+== june.10 | Eleven inches
+@ high
+note: June has come out much too early. She's moving very carefully, like somebody carrying a full tray.
+june: It's eleven inches. I measured it by standing in it.
+june [o]: Everything's so near. Is it always like this? You put your arm out, and there's a thing?
+> What are you doing?
+  june: Getting used to the edge.
+> Doesn't it hurt?
+  june: I've gone flat on one side. It'll come back.
+<
+june: I touched the bottom. It's very definite.
+june: And then I went as far as our house. There's a hill outside it, too. Did you know that?
+june: The sand was still running down it. He'd only just gone in.
+june: I'd missed him by about as long as it takes to say so.
+> What did you do?
+  june: I said good morning.
+> You could have knocked.
+  june: I thought about it. I thought about which side.
+<
+june [smile]: I think it stopped, for a second. I think the hill was listening.
+
+== june.11 | Only one thing
+@ high
+june: Don't tell me what he looks like.
+june [o]: No. Tell me one thing. A small one.
+> There's a sock on his mallet.
+  june: Whatever for?
+  june [o]: Oh.
+> He talks to the stones.
+  june: What does he say to them? No. Don't. I'll ask him. Then I'll have something to ask.
+<
+june: He wrote to me. It's very short. It says, "I like the folding."
+june: I've folded that towel eleven times today. It's got a line in it now.
+june: What if he's only being polite? Stone's polite. It lets anyone lean on it.
+> Start with hello.
+  june: That's the part I always leave out.
+> You'll think of something to say.
+  june: I'll think of everything. I've put it all in order. By brightness.
+<
+note: She fills the lamp at the top of the steps. It comes over the top and runs all the way down the post.
+june: It's only six minutes. That ought to do it, don't you think?
+
+== june.12 | The same six minutes
+@ high
+@ door 14
+@ after otto 11
+june: Has it stopped? I can't tell from inside it.
+> It's stopped.
+  june: Then that's one of them gone already.
+> Hello comes first, June.
+  june: Hello. Hello. Yes.
+<
+note: Somebody's on the third step. His hands are held a little way apart, and there's nothing in them.
+june [o]: You're not as tall as the hammering.
+otto: No.
+june: That wasn't what I was going to say. That was from much farther on.
+otto: Go on.
+note: It is very quiet. Up at the top of the steps the lamp is running down its post.
+june: There was a door, and I was on the stair. I didn't like to go up and leave you.
+otto: I didn't like to let go and leave you.
+june [o]: You were waiting for me?
+otto [smile]: Four hours.
+june: I don't mind the hammering. I never said. It's how I know there's somebody in.
+note: The water moves. He goes down slowly, and she goes up slowly, and they are both late.
+june [smile]: I've thought what to call that lamp. Don't tell him. No. Tell him.
+! flag met
+
+// ---- daily lines
+
+~ june | any | Gerald's behaving. I don't like it.
+~ june | any | Do your hands know each other?
+~ june | any | There's a bit of light left over on that wall. Somebody should use it.
+~ june | any | I was going to tell you something. It was about this big.
+~ june | any | When you go indoors, do you stay the same size?
+~ june | any | Mrs. Hale's leaning again. I think she's listening to somebody.
+~ june | any | You've got evening all down one side.
+~ june | any | What do you do with the dark you don't use?
+~ june | any | Somebody's left a window on. No, leave it. It's company.
+~ june | any | A bell? I don't... can you hear the lamps hum? Gerald's flat.
+~ june | any | I counted the lamps and got a different number. I've decided to like it.
+~ june | any | I'm nearly all water, you know. The rest is just paying attention.
+~ june | any | There you are. I'd left a gap about your size.
+~ june | morning | Is this morning? It's very thin.
+~ june | rain | Every drop's got the whole street in it, upside down. Don't step on Ines.
+~ june | fog | It's only light that's had to sit down.
+~ june | storm | I'm tied on. It's a good knot. I'd still like it if you talked to me.
+~ june | wind | I went to the end of the jetty, and the wind said no.
+~ june | clear | The water's full of stars. I've been trying not to get in front of them.
+~ june | spring | They're all hatching. The harbor's full of people who've never seen a lamp.
+~ june | summer | It won't get dark. I've been standing here with a match since nine.
+~ june | autumn | Evening came while I was still on Mrs. Hale. I had to do Thursday in a hurry. He's sulking.
+~ june | winter | I like winter. Everybody needs me by four o'clock.
+~ june | high | It's right up. I can see in at the kitchens. Everybody's so upright, indoors.
+~ june | spring-tide | It'll go out so far tonight. I'll be in bed. Will you look at it for me?
+~ june | market | Marguerite tried to sell me a mirror. I said, there's somebody using that one.
+~ june | music | On Fridays the water goes in rings. I just stand in it.
+~ june | after 1 | Hello. There. I did it first, this time.
+~ june | after 2 | The hill was very slow today. I think it had a long morning.
+~ june | after 3 | Thursday's much steadier, with that stone under him.
+~ june | after 4 | Come and look at this one. It's so full it's bulging.
+~ june | after 5 | I saw some of me go by last night, far out. I put the pole up. I think one of them slowed down.
+~ june | after 6 | The moon got in again. It went over the floor, and up over the hill, and down the other side.
+~ june | after 7 | You did the lamps better than I do. Gerald asked after you.
+~ june | after 8 | The Smalls did it in pieces. "Go." "On." "On what?"
+~ june | after 9 | I fill them right up. You know why, now, so you needn't watch the drips.
+~ june | after 10 | Nine inches, today. I touched a wall. On purpose.
+~ june | after 11 before 12 | Is it Thursday yet? Not the lamp.
+~ june | after 12 | He told me about the wall tonight. It was eleven words. I've got them all here.
+~ june | after 12 | I'm not early. I'm exactly when I said I'd be.
+~ june | after 12 | That one? That's Otto. He burns very evenly. He was mortified.
+~ june | pot | I put a candle in your pot, and the whole room went that color. I stayed in it for ages.
+~ june | new | You've seen something new. It's still in your eyes. Don't blink yet.
+~ june | away | I kept your lamp lit. It's no trouble. It likes the view.
+~ june | away | You missed four evenings. I saved you one. It's a bit orange.
+
+// ---- favors
+
+% june.f1 | deliver otto | It's a question. I've folded it, so it can't get out on the way. | Did he read it standing up or lying down? It's quite a lying-down question.
+% june.f2 | find sea | I want something you can see through. Then I'll hold it up, and we'll both know. | Oh, look. Everything's still there, but it's thinking.
+% june.f3 | pot vase | Could you make something for a flame to be in? Narrow at the top. So it has to think. | It's gone tall. Look at it. It had no idea it was tall.
+% june.f4 | fish any | Somebody comes up under Gerald at night, to look at him. Would you find out who? | So that's who. I'll leave him on a bit later.
+% june.f5 | look jetty | The end lamp. I lit it. But is it on? Would you go and see? | It was on the whole time? Even with nobody there? Oh, good.
+% june.f6 | glass 10 | I need ten bits of sea glass. One of my lamps has got a dull side. | There. Now it's got a green side.
+% june.f7 | lift 3 | Hold still for three things, and then come and tell me what still is like. | Like that? With your breath in? I've been doing it wrong.
+% june.f8 | creature 3 | I'm over those pools every night, and I've never met anybody. Bring me somebody to meet. | Hello. I'm the light. No, I'm only near it.

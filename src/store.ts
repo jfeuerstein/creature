@@ -1,0 +1,12 @@
+// Saves: localStorage first, IndexedDB as a second copy and for photographs. Everything survives a blocked or missing store.
+import type { Save } from './sim/state';
+const KEY = 'slackwater.save'; let db: Promise<IDBDatabase | null> | null = null; const mem = new Map<number, string>();
+function open() { return (db ??= new Promise((ok) => { try { const r = indexedDB.open('slackwater', 1); r.onupgradeneeded = () => { r.result.createObjectStore('photos'); r.result.createObjectStore('save'); }; r.onsuccess = () => ok(r.result); r.onerror = r.onblocked = () => ok(null); } catch { ok(null); } })); }
+async function run<R>(store: string, mode: IDBTransactionMode, f: (s: IDBObjectStore) => IDBRequest<R>): Promise<R | null> { const d = await open(); if (!d) return null; return new Promise((ok) => { try { const q = f(d.transaction(store, mode).objectStore(store)); q.onsuccess = () => ok(q.result); q.onerror = () => ok(null); } catch { ok(null); } }); }
+export function put(s: Save) { const t = JSON.stringify(s); try { localStorage.setItem(KEY, t); } catch { /* full or private */ } void run('save', 'readwrite', (o) => o.put(t, 'main')); }
+export async function get(): Promise<Save | null> { let a: string | null = null; try { a = localStorage.getItem(KEY); } catch { /* private */ } const b = (await Promise.race([run<string>('save', 'readonly', (o) => o.get('main')), new Promise<null>((r) => setTimeout(() => r(null), 1500))])) as string | null; const p = (x: string | null) => { try { return x ? (JSON.parse(x) as Save) : null; } catch { return null; } }; const A = p(a), B = p(b); if (A && B) return A.day > B.day || (A.day === B.day && A.earned >= B.earned) ? A : B; return A ?? B; }
+export function photo(day: number, url: string) { mem.set(day, url); void run('photos', 'readwrite', (o) => o.put(url, day)); }
+export async function getPhoto(day: number): Promise<string | null> { return mem.get(day) ?? (await run<string>('photos', 'readonly', (o) => o.get(day))) ?? null; }
+export async function wipe() { try { localStorage.removeItem(KEY); } catch { /* private */ } await run('save', 'readwrite', (o) => o.clear() as any); await run('photos', 'readwrite', (o) => o.clear() as any); }
+export const encode = (s: Save) => 'SLACK1.' + btoa(unescape(encodeURIComponent(JSON.stringify(s))));
+export function decode(t: string): Save | null { try { if (!t.startsWith('SLACK1.')) return null; const s = JSON.parse(decodeURIComponent(escape(atob(t.slice(7))))) as Save; return typeof s.days === 'number' && s.today && s.cre ? s : null; } catch { return null; } }

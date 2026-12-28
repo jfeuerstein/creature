@@ -1,0 +1,413 @@
+// The drowned street. door.N is what the player finds. doorafter.N is the neighbor it belongs to, once they have been shown it.
+// door.N never says whether the player takes a thing or leaves it: the game asks that afterward.
+// Order of the notes in door.N: the first is the way in, the second and third are the two lesser things in the room
+// (in the order of ROOMS in src/scenes/doorway.ts), and everything from the fourth on is about the thing that matters.
+
+== door.1 | A hallway
+note: The sand comes away in slabs. Behind it there's a doorframe, and behind that a hallway with no roof.
+note: Ten coat hooks. Each one has run down the wall and left a long brown stain, the shape of a coat.
+note: A crate by the door, for muddy boots. It's empty. Everybody had time to put theirs on.
+note: Nearly everybody. Under the lowest hook stands one boot. It would be a tight fit on your thumb.
+note: It is full of sand, and it is still tied, in a very careful double bow.
+
+== doorafter.1 | One boot
+dot [flat]: That isn't ours.
+tuck: It's a boot.
+fen [smile]: It's my boot.
+dot [flat]: We don't know whose it is.
+tuck: It says FEN inside.
+fen: I only had one on when it was time to go. You can't go back for one boot.
+
+== door.2 | A long table
+note: A room so long that somebody has taken a wall out to make it.
+note: Ten chairs, all of them pushed back. One has three cushions on it.
+note: Candles, all down the middle of the table. The wicks are white. Nobody had lit them.
+note: It is laid for ten. Ten plates, ten spoons, and ten rings on the cloth where there used to be cups.
+note: You rub a plate with your thumb. It's clean. Nobody ever ate off it.
+
+== doorafter.2 | The good plates
+ines [o]: Ten? Is it ten? I always lay ten. You're thin. Sit there.
+ines [smile]: It was a supper. People have suppers. Eat that. That's got leeks in it.
+ines: Those were my good plates, you know. The ones with the...
+ines [flat]: Well, there's no story in a plate. Finish your crust.
+
+== door.3 | The post room
+note: A hatch in a wall. The sign over it has lost some of its letters. P ST OFF CE.
+note: Behind the counter, low down, is a place as big as a cushion, where somebody could sit and not be seen.
+note: Pigeonholes, floor to ceiling. The sea has been through every one of them and kept what it liked.
+note: An envelope is wedged under the counter, where anybody who came round to look would find it.
+note: It's still sealed. The ink has gone brown. "Whoever is last out."
+note: Whoever wrote it has put a stamp on.
+
+== doorafter.3 | Misdirected
+pell [o]: Where did you get that?
+pell [flat]: That's been misdirected. Give it here. By the edges.
+pell: It isn't addressed to you. It's addressed to whoever was last out, and that was never settled.
+pell [shut]: ...
+pell [flat]: I know what's in it. I wrote it. It wasn't urgent.
+pell: You'd be surprised how much of the post isn't. Good morning.
+
+== door.4 | A tailor's window
+note: A bay window without its glass. A pair of scissors has rusted open on the sill.
+note: A stool, with a tray of buttons on it. Each has a paper label tied on. Red. Red. Louder red.
+note: On the customers' chair is a kitchen bowl, scraped clean. Somebody has chalked BETTER on the bottom.
+note: A dressmaker's dummy stands up to the hips in sand, facing the street. It is wearing a coat.
+note: Red, and then gold, and a collar like a sunrise. It has one sleeve.
+note: Round the other shoulder there's a row of pins, all still in line.
+
+== doorafter.4 | A commission
+note: Mr. Sepple goes a thin lemon color, and then, very quickly, navy.
+sepple [smile]: Quite well, thank you.
+sepple: That? A commission. The occasion was... withdrawn.
+note: He turns the coat until the pinned side is facing the wall.
+sepple [flat]: One does not sew a collar like that for a Tuesday.
+sepple: I never could abide a person asking after a sleeve. Good afternoon.
+
+== door.5 | A bedroom
+note: The ceiling is so low that you have to go in on your knees.
+note: A rug, with a track worn all round the edge of it. Somebody used to run laps.
+note: One candle, cut down very short, so that it would have to go out by itself.
+note: Three beds in a row. Each is about as long as your arm. Two of them are a muddle.
+note: The third is made. The corners are folded under, square and tight.
+note: The sea has gone over it twice a day for years, and it hasn't got one corner loose.
+
+== doorafter.5 | Hospital corners
+dot [grin]: That's mine. I always make mine.
+tuck: You made it at night. You're meant to make it in the morning.
+dot [flat]: I like it done.
+fen: She does it so it looks as if she's coming back.
+dot [shut]: ...
+dot [grin]: I can stand on my head. Count.
+
+== door.6 | The street clock
+note: A corner, where two walls meet, and where people used to say they'd meet each other.
+note: An upturned crate, with a dip worn in it. Somebody short stood on that to read the time.
+note: A heap of old tide tables, gone to pulp. High water. Low water. High water. Low water.
+note: And the clock, on an iron post, leaning over like somebody hard of hearing. Eight minutes to midnight.
+note: The glass isn't broken. There is still water behind it, up to the nine, with one small shrimp going round.
+note: You put your ear against the post. You find that you're waiting for the next tick.
+
+== doorafter.6 | It wants winding
+wick: Eight minutes to twelve. Yes. That was a good clock.
+wick: The tide turned at eleven, that night. I have it written... I had it written down.
+> What happened in between?
+  wick [shut]: ...
+  wick [flat]: A great deal of knocking.
+> So the water came in slowly?
+  wick [flat]: No, keeper. It did not.
+<
+wick: It was due to be wound on the Thursday.
+
+== door.7 | A workshop
+note: A row of saws on the wall, hung in order of size, all rusted into one long comb.
+note: A chest, tarred shut like a boat. On it, in pencil: NOT MINE. KEEP DRY. The letters inside are dry.
+note: A three-legged stool. One of the legs has been replaced. So, later on, have the other two.
+note: By the door there's a ring worn in the stone floor, as wide as a hat and as smooth as the inside of a cup.
+note: Somebody came back to that exact spot, every night, for a very long time.
+
+== doorafter.7 | Not mine
+hobb [flat]: That's the old mark. You stood in it, didn't you. People do.
+hobb: Chest is Pell's. She moved house a lot. I didn't. So I had the chest.
+hobb: Tarred the lid every spring. She never asked me to. I never brought it up.
+> The letters are dry.
+  hobb [o]: Are they?
+  hobb [flat]: Good tar, that.
+> Did you ever read them?
+  hobb [flat]: Says on the lid. Not mine.
+<
+
+== door.8 | A fitting room
+note: A small room with a curtain rail. The curtain has gone. The rings are all still there.
+note: A tall mirror, with a sheet tied over it in ribbon. You had forgotten what you looked like down here.
+note: An apron, folded over the back of a chair. It has been beautifully cut. It has also been on fire.
+note: Under the apron is a recipe book, open at page nine. One corner is burned. There is gravy on the spine.
+note: The margin is full of tailor's chalk. "Page 9. Burned." "Page 9. Burned. Buried it."
+note: And at the very bottom, quite small: "Page 9. Better. Cannot ask her."
+
+== doorafter.8 | A pattern book
+note: Mr. Sepple goes the exact brown of gravy, and puts both hands over the cover.
+sepple [smile]: A pattern book.
+sepple: For a dumpling. A sort of... sleeve.
+sepple [flat]: She must not hear that I have it. She would want it back, and I have not finished.
+> She'd be glad to show you.
+  sepple [shut]: One cannot ask a person how to make the thing one is making for them.
+> What page are you on?
+  sepple [flat]: Nine. It is rather a long page.
+<
+
+== door.9 | The café kitchen
+note: A big low kitchen. The beam has a shiny place in the middle, where tall people learned.
+note: The stove has a pan on it. You look round for the lid. You look twice. There isn't one.
+note: A stool, at the end of the counter, where a person would be in the warm and out of the way.
+note: One place is laid. A fork, the salt, and a napkin folded into a fish.
+note: Next to the fork is a stone chisel. The handle has worn to the shape of a small round hand.
+
+== doorafter.9 | Doing the pans
+@ low
+note: Otto wipes the chisel on his apron, and tries the edge against his thumb.
+otto: That's mine.
+otto: She kept the kitchen lit for me. After closing. Never said that was why. Said she was doing the pans.
+> Every night?
+  otto: Every low water.
+> On your own?
+  otto: No. She was doing the pans.
+<
+otto [smile]: Still sharp.
+
+== door.10 | A study
+note: A round room. The door is blocked, so you climb in at the window, over what used to be a view.
+note: The brass plate on the desk says DR. QUILL. It has been polished a good deal more at the DR. end.
+note: A pile of books, swollen until they've joined up. They are all the same book.
+note: By the door stands a suitcase. Beside it is a space of the same shape, one size bigger.
+note: Everything in it is folded, with paper between. It was packed before any water came.
+note: On the top is a ticket for the night boat. One way.
+
+== doorafter.10 | A conference
+quill [smile]: I was going to a conference. A conference is a meeting of scholars. Chiefly soup.
+quill: The ticket is one way because one buys the other half when one gets there. That was the system.
+note: All of her spines have gone flat.
+quill [flat]: Was my book there? On the desk? Was it open? At which page?
+quill: It is a very sound book, you know.
+quill [flat]: Very nearly all of it.
+
+== door.11 | A storeroom
+note: On the door of this one is a 7. It has been painted over a 6, and the 6 over a 5.
+note: One long shelf. Somebody has glued a strip of felt along it, so that nothing would get scratched.
+note: A crate of lids, corks and stoppers. They're front doors.
+note: And all along the shelf, seven houses. Just inside each is a tiny hook, at the right height for a cap.
+note: A winkle. A whelk. An inkwell. A jam jar. A bigger whelk. A mustard pot. A sugar bowl.
+note: After the sugar bowl there's a space. It has been dusted, and there's nothing on it.
+
+== doorafter.11 | The Mustard Pot
+pell [smile]: Oh, that's the Mustard Pot. I had a balcony.
+pell: You'd wake up one morning and your elbows were wrong, and you'd think, well. That's that, then. Next.
+pell: And you'd go across the street in nothing at all, with your cap on. I used to wave.
+note: She tries one claw in the sugar bowl. It goes in as far as the first joint.
+pell [flat]: I used to wave.
+pell: They're all much too small. I checked. I mean, I looked at them.
+
+== door.12 | The boathouse
+note: Big doors, a ramp, and two rings in the wall to tie a boat to.
+note: A crate with a cushion on it, set as far from the water as the room would allow.
+note: Everything a man takes in a boat is here on the table. An oilskin. A lantern. A coil of rope. A biscuit.
+note: Beside the door is a parcel in oilcloth, with post office string. You undo it. It's a pair of boots.
+note: They're dry. The soles are clean. You put your hand in, and there is still newspaper in the toes.
+
+== doorafter.12 | Somebody's boots
+bram [smile]: Boots! Well, well. Somebody's boots.
+bram: Could be anybody's, those. There's a lot of people that size, with a B.
+> You always wear your boots in the boat.
+  bram [flat]: I do say that.
+> They're dry, Bram.
+  bram [flat]: They would be. It was good oilcloth.
+<
+bram [shut]: ...
+bram [flat]: What would you take, not to have found them?
+
+== door.13 | The foot of the stair
+note: Steps, going up. They're worn on the left, where people kept a hand to the wall.
+note: A candle, trodden flat by a good many feet.
+note: A doormat, four steps higher than anybody would put a doormat.
+note: And the door. It has come right off its hinges. The hinges didn't break. The frame did.
+note: The back of it is faced with clay, to keep out drafts. There are two hand marks in it, wrist deep.
+note: Between them, lower down, is a round dent, where somebody put his forehead.
+note: You put your own hands into the marks. You have to lean your whole weight in before they fit.
+
+== doorafter.13 | Somebody on the stair
+@ low
+otto: Hinges went. It was coming down across the steps. So I stood behind it.
+otto: Nobody saw. That's all right. They'd things to carry.
+otto: Then they were all up. But there was still a light, on the bend. Still talking.
+otto: Couldn't let go. Not with somebody on the stair.
+otto: So I waited for them to go up.
+otto [shut]: Took them a while.
+
+== door.14 | The turn of the stair
+note: Halfway up, the stair bends. From here you can see down to the back of that door, and no farther.
+note: A chair, on its side. Somebody had been carrying it to safety, and thought again.
+note: A crate, with a smooth place on the lid, where somebody settled, and didn't get up again for hours.
+note: In a hollow in the wall stands a lamp. The glass is black at the top and clean at the bottom.
+note: There isn't a crumb of wick left in it.
+note: You couldn't have seen who was down there. You could have heard them, though.
+
+== doorafter.14 | Edith
+@ high
+june [o]: Edith! Oh, look at you. You've gone all the way down.
+june: She was my stair lamp. I stood by her, so people would know which way was up.
+june: They all came past. They were very good about it. And then there was still somebody down at the door.
+june: I couldn't go up and leave them in the dark. So I talked. It's what I had on me.
+june: They never came up. It was hours. I was quite worried about them.
+june [flat]: I can't think what they were waiting for.
+
+== door.15 | A nursery shelf
+note: The doorframe is scratched on both sides, as if something round had gone through it in a hurry.
+note: A low shelf, with fish painted along it by somebody who had been told not to use her fingers.
+note: A scrap of rug with one corner chewed flat. Somebody was teething, or thinking.
+note: At the end of the shelf is a boat made of rags. It has a button for a porthole and a spoon for a mast.
+note: Just above it a purple spine has snapped off in the wood. She stopped here. Then she didn't.
+
+== doorafter.15 | One hand
+tuck: That's Dot's boat. It was on the shelf. It was on the shelf the whole time.
+fen: Dr. Quill was going to bring it. She looked right at it.
+tuck [flat]: She'd got her hands full.
+fen: She'd got one hand full. I was on her back. I could see.
+tuck [o]: That's true. It was a suitcase.
+fen [smile]: She's made us a boat every birthday since.
+
+== door.16 | An archway
+note: The top of the stair goes under an arch, with no windows. At night it would be like the inside of a boot.
+note: A crate has been walked into, hard, by somebody who couldn't see it.
+note: So has a stool.
+note: Then you lift the lantern. One whole wall is splashed with color. Orange, violet, a green like a beetle.
+note: You scratch it, and it doesn't come off. It has gone into the clay, the way sun gets into a curtain.
+note: In the middle is a patch with no color at all, where somebody stood flat against the wall, arms out.
+note: Even now, with your lantern down, you could find your way past by it.
+
+== doorafter.16 | A private remark
+note: Mr. Sepple goes gray from the top down, like a blind being drawn.
+sepple [flat]: That will be the damp. One does get it in archways.
+> It's every color there is.
+  sepple [o]: Every... Together? Nobody mentioned "every."
+> It's still bright, down there.
+  sepple [o]: Still? After all this time?
+<
+sepple [shut]: ...
+sepple [flat]: It was a private remark.
+
+== door.17 | The café step
+note: One wide step, worn hollow in the middle by people coming in to get warm.
+note: A chair is jammed in the doorway, so that the door couldn't shut on anybody.
+note: A stub of candle in a saucer, set right out on the step, where feet would need it.
+note: Just inside is an iron table. A rope is tied to its leg with three knots, none of them the right one.
+note: The other end of the rope is a loop, about as big as a waist with an apron on.
+note: There's a groove in the edge of the step where the rope went over. Somebody leaned on it, hard.
+
+== doorafter.17 | One short
+ines [flat]: I can't swim, love. I'm a sitter. So I tied on, and stood on the step, and counted them past me.
+ines: I did it by suppers. No onions. Extra gravy. Three small ones, cut up.
+ines: I came out short. Wick said, "I know." He took my teapot off the table and went back down.
+ines [shut]: ...
+ines [flat]: And I put Bram in to make the ten. I said, "He's in his boat." I didn't know that. I just said it.
+ines: Then he came up the road at midnight, with his feet wet, and I said it to him.
+
+== door.18 | The bell post
+note: The cobbles stop here. A rope comes down out of the sand, and ends in an empty loop.
+note: A crate, pushed up against a post, the way you would to stand on it.
+note: A stool, which had been on top of the crate. Somebody wasn't tall enough, and hadn't liked to ask.
+note: The post is as thick as a tree. At the top is an iron bracket, with nothing on it.
+note: The bolts haven't rusted through. They've been undone, and set in a row on top, to be safe.
+note: On a nail hangs a coat. Brass buttons, a pencil in the pocket, and one cuff black with ink.
+
+== doorafter.18 | Second-best coat
+wick [flat]: That is my second-best coat.
+wick: I pulled the line at eleven, and it ran. So I came down to see. I hung my coat up. One does.
+wick: And I looked at that bracket for... I should say, a quarter of a minute.
+> The bolts were set in a row.
+  wick [o]: Were they? I didn't see that. It was only a quarter of a minute.
+> Then you knew it was gone.
+  wick [flat]: Yes. I have let people say that it was late. It was not late.
+<
+wick: I would be obliged, keeper, if that stayed between you and me and the coat.
+
+== door.19 | A shed
+note: A lean-to with a bolt on the door. The bolt is on the inside.
+note: Rags, gone stiff and green. One of them used to be somebody's good shirt.
+note: Over the shelf, in chalk: 3 coats. The 3 is crossed out. 4. The 4 is crossed out. "One more."
+note: A flat tin. You get it open. It smells like a handful of old coins.
+note: On the floor is a clean ring as wide as a barrel, where something heavy stood, and was turned, and was turned.
+
+== doorafter.19 | Through the wall
+hobb [flat]: My shed. Not my tin.
+hobb: Lent it to Bram for the afternoon. He wanted a bolt on the inside. So I put one on.
+hobb: I could hear him through the wall. Rubbing, and singing. Same song, four times.
+hobb: Didn't ask what he'd got in there. He was happy. You leave a person alone, when they're happy.
+hobb [shut]: ...
+hobb [flat]: I lent him the cart, too.
+
+== door.20 | A schoolroom
+note: A small schoolroom. The sum on the wall is still waiting for somebody to put their hand up.
+note: The desks have all been pushed back. Somebody wanted the floor.
+note: A pile of spelling books, with three paintbrushes on it. Nobody had washed them.
+note: A long roll of cloth is caught over a beam. It takes both your arms to open it out.
+note: The letters are as tall as you are. At least three people painted them, and one of them did the comma.
+note: 20 YEARS, WICK
+
+== doorafter.20 | Still a surprise
+tuck [o]: You can't tell him! It's a surprise.
+fen: It's still a surprise. It hasn't happened yet.
+tuck: We were all going to sit in the dark, and he'd come in, and we'd shout.
+fen [smile]: I did the comma.
+tuck: We did sit in the dark.
+fen: And he did come in.
+
+== door.21 | A pantry
+note: A cold little room with a stone floor. You would swear that it still smells of nutmeg.
+note: Shelves of jars, all burst but one. The label says LEMON.
+note: Ten small plates, stacked on a crate, and a knife with a ribbon round the handle.
+note: And on a marble slab, under a glass dome, a cake. The icing has gone as hard as the marble.
+note: Twenty candles. The wicks are white.
+note: There's a box of matches beside it. One has been taken out already, and laid ready.
+
+== doorafter.21 | Lemon
+ines [smile]: It's lemon. He said once that he liked lemon. In passing, nine years before. I wrote it down.
+ines: We'd have started at low water, for Otto, and kept at it till it was high, for June. That's how you get ten.
+ines: They'd all have been at the one table. Not all at once. But the one table.
+ines [shut]: ...
+ines [flat]: I've not made it since. He asked me, once. I told him there weren't any lemons.
+ines: He was standing next to the lemons.
+
+== door.22 | The hill road
+note: This is higher than the rest, where the street turned into the road.
+note: A crate has come off the back of something. There's a bottle in it, still corked, and ten paper hats.
+note: A lantern, stood upright in the road, burned dry. Whoever left it needed both arms.
+note: And a handcart, on its side. The axle has gone, clean through. One wheel has rolled off and lain down.
+note: The bed of the cart is lined with a blanket. It has been tucked in all round, the way you would for a child.
+note: There are scrapes on the cobbles, going downhill. Somebody put a heavy thing down, and picked it up again.
+note: Every twelve steps. Then every eight. Then every four.
+
+== doorafter.22 | How many times
+bram [flat]: It was a good cart. I put too much in it.
+bram: I'd tucked it in. So it shouldn't get a mark on it.
+> You carried it from there?
+  bram: The weight's all right. It's the shape. There's nowhere to get hold of it.
+> It's a long way down, with that.
+  bram: It's four hundred and six steps.
+<
+bram [flat]: I kept putting it down. That's what I think about. How many times I put it down.
+
+== door.23 | A mantelpiece
+note: One wall is all that's left of this room. It's the wall with the fireplace.
+note: A hearthrug, worn through in two places by somebody who liked to stand with his back to the fire.
+note: An armchair, turned toward the mantel. Anybody sitting in it would have been looking straight at it.
+note: Two china dogs, back to back. Between them is a square of paper, sealed with a blob of candle wax.
+note: You get your thumb under it, and the wax breaks. "Back by eleven. Don't tell Wick. B."
+note: You are the first person who has ever read it.
+
+== doorafter.23 | Sealed
+bram [flat]: That's it. That's my note. I told you. I left word.
+note: He turns it over. The wax has a clean new edge, where your thumb went through.
+bram [o]: This was shut.
+bram [shut]: ...
+bram [flat]: They never opened it. So they never knew. So nobody's been decent about anything.
+bram [o]: Then what have they all been changing the subject about?
+
+== door.24 | The end of the street
+note: The end of the street. After this it is only sand, going down.
+note: The last thing in it is a crate. You look inside. There's nothing inside.
+note: You can see the post from here, and the empty bracket at the top of it.
+note: Something green and curved is showing, like the back of an animal asleep. You dig with both hands.
+note: A bell. It would come up to your waist. There's a dent in the rim, where it hit the stones. It isn't cracked.
+note: You put both arms round it, and heave. Your knee knocks against it. It doesn't make a sound.
+note: You walk from the bell to the post, counting. Eleven steps.
+
+== doorafter.24 | Which way it was going
+wick [flat]: Is it whole?
+> It's dented. It isn't cracked.
+  wick: No. It would not be. It was a good one.
+> It's bigger than I expected.
+  wick: Yes. You had to know it was there.
+<
+wick: And how far from the post, keeper? ... Eleven steps.
+wick [shut]: ...
+wick [flat]: Then it was coming back.
+wick: I had thought it was leaving. I have had it going the other way for twelve years.

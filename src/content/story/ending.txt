@@ -1,0 +1,108 @@
+// The ending. The bell is mended (machine 12) and all 24 doorways are open.
+// Between ending.3 and ending.4 the game asks, door by door, what comes up the hill and what stays with the sea.
+// Nobody has told Wick about the party before ending.2.
+
+== ending.1 | How deep it was
+@ machine 12
+@ door 24
+@ after wick 12
+@ after bram 12
+@ flag met
+note: The bell is up, and nobody has rung it. Bram comes down the steps to the last dry one. He doesn't stop.
+bram [o]: That's cold. That's...
+bram [flat]: No. It's all right.
+bram: Wick.
+bram: It was me. I took it down that afternoon. I wanted it shining, for you. I said I'd be back by eleven.
+bram: The axle went. So I carried it. I got it as far as the end of the street, and I could see the stair.
+bram: I had my arms round it. It won't ring if you've got your arms round it. I never thought of that.
+bram: I just held on.
+> I go and stand next to him.
+  note: The water is very cold. He moves over, to make room for you.
+> I stay where I am.
+  bram [shut]: ...
+<
+bram [flat]: And then I said I'd been in my boat. That's all of it. I thought it'd be longer.
+wick: Bram. You are standing in the sea.
+bram: I know I am.
+wick: It is seven inches deep.
+bram [o]: Is it? I'd have said more.
+
+== ending.2 | Wednesday
+note: Wick takes his hat off. Out of the band he takes a square of paper, worn as soft as cloth.
+wick: I saw you, Bram, and it is all right. I saw you on the road with the cart. I have had it in my hat.
+wick: I thought that you had sold it. I thought, he must have needed the money very badly. So I took the page out.
+bram [o]: You thought I'd sold it? What would I have got for it?
+wick [flat]: I ought to have gone down and asked you. I was in a mood. It was my twenty years, and nobody had said.
+tuck [o]: We couldn't say! It was a surprise party. That's a party where you don't say.
+fen [smile]: Surprise.
+note: Nobody moves. Up on the wall, Ines has put her apron over her face.
+wick [shut]: ...
+wick: Read me the end of it, keeper. The light is not good.
+note: "11:49, all up. 11:51, thought I heard the bell. Once."
+wick: I never knew whether that was so.
+bram [flat]: That was me. That's when I let go of it.
+wick [smile]: Then it rang, Bram.
+
+== ending.3 | Door by door
+pell: There are twenty-four doorways down there, and no regulation. I've looked.
+hobb: I can have any of them up here. Two days a door, with the cart. Or I can leave a thing alone.
+quill: There is a conger in my study. It is a better tenant than I was. One says so without a footnote.
+ines: I want my step back. No, I don't. I want somebody to be sitting on it.
+wick: We tried a vote. Everybody voted for what they thought the others wanted.
+wick: You have been in all of those rooms, keeper. Not one of us has.
+> What if I choose wrong?
+  wick: Then there is a street, or there is a reef. Somebody will be at home, either way.
+> I'll take them one at a time.
+  wick: Yes. That is how I did it.
+<
+note: He gives you a piece of chalk, to mark the ones that are coming up.
+wick: Door by door, then. There is no hurry. I was rather rushed, the last time.
+
+== ending.4 | Where the page goes
+note: It's done. Whatever came up is drying along the wall. Whatever stayed is already full of fish.
+hobb [flat]: That's the right number. I didn't count it. I'm just saying.
+note: Wick puts paste along a quarter of an inch of torn paper, and lays Wednesday down after Tuesday.
+wick: I have been over it again. If that bell had been on its post, I would have rung it, and gone to bed.
+wick: I came down because it didn't ring. And there you all were in the one house, with your good shoes on.
+wick: Ten doors, with everybody asleep, is an hour and ten minutes. I had fifty-two.
+bram [o]: Hold on.
+pell [o]: Are you telling us it was the cake?
+> It was the cake.
+  ines [smile]: It was the lemon.
+> It was all of you, in one room.
+  sepple [flat]: In our good coats. Yours wanted a sleeve. It has it now.
+<
+wick: I am telling you that it goes in the log.
+! flag page
+
+== ending.5 | Slack water
+note: Everybody is on the steps, down as far as the third. Wick is in red and gold. One of his sleeves has faded.
+june [o]: Thirty-two candles? I only practiced for twenty.
+otto: Go on.
+note: It takes her a while to light the cake. Nobody helps. And then you can see everybody's face.
+wick: Ines. This is yours. I have been meaning to mention it.
+ines [o]: That's my lid. Wick! That's my lid!
+wick: It is a very good lid. I will not be needing it. Bram, take the rope.
+bram [o]: Me?
+wick: A steady pull. Not a hard one. You will feel the weight come onto it.
+note: He pulls. It isn't a beautiful sound. It has a dent in it. It goes out over the street, and comes back.
+bram [shut]: ...
+june [o]: Oh. It's warm in the middle.
+! flag bell
+
+== ending.6 | The pen
+pell: Letter for Wick. It's twelve years late. There's no charge.
+note: He holds it to the lamp, and then out to you. "Twenty years! I told you it was only the sea. Nance."
+wick [smile]: Her handwriting is better than mine.
+note: The big log is open at today. He turns it round until it's facing you, and gives you his pen.
+wick: It will not fit your hand. It did not fit mine. You wear it down.
+! give pen
+wick: I will be here in the evenings. I should like to be read to. The dull ones, mostly.
+wick: Well, keeper. What sort of a day was it?
+> Ordinary.
+  wick [smile]: Very?
+> The bell rang. Everybody was here.
+  wick [smile]: What time?
+<
+note: Down on the harbor wall, somebody is counting windows. You write small. It is one page, whatever happens.
+! flag done

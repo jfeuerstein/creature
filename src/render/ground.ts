@@ -1,0 +1,72 @@
+// Ground, sea and pools: shaders that share the height map, so foam and wet sand sit exactly on the tide line.
+import * as T from 'three';
+import map from '../content/map.json'; import hm from '../content/heights.json';
+import { U } from './clay';
+const raw = Uint8Array.from(atob(hm.h), (c) => c.charCodeAt(0)); const H = new Int16Array(raw.buffer); const { nx, nz } = hm; const { x0, z0, x1, z1, step } = map;
+export function height(x: number, z: number) { const fx = Math.min(nx - 1.001, Math.max(0, (x - x0) / step)), fz = Math.min(nz - 1.001, Math.max(0, (z - z0) / step)); const i = fx | 0, j = fz | 0, u = fx - i, v = fz - j; const a = H[j * nx + i], b = H[j * nx + i + 1], c = H[(j + 1) * nx + i], d = H[(j + 1) * nx + i + 1]; return ((a * (1 - u) + b * u) * (1 - v) + (c * (1 - u) + d * u) * v) / 500; }
+let tex: T.DataTexture;
+function heightTex() { if (!tex) { const f = new Float32Array(H.length); for (let i = 0; i < f.length; i++) f[i] = H[i] / 500; const hf = new Uint16Array(f.length); for (let i = 0; i < f.length; i++) hf[i] = T.DataUtils.toHalfFloat(f[i]); tex = new T.DataTexture(hf, nx, nz, T.RedFormat, T.HalfFloatType); tex.minFilter = tex.magFilter = T.LinearFilter; tex.needsUpdate = true; } return tex; }
+export const G = { wet: { value: -3 }, sand: { value: null as T.Texture | null }, foamT: { value: 0 }, storm: { value: 0 }, snow: { value: 0 } };
+
+export function groundMaterial() {
+  const m = new T.MeshStandardMaterial({ vertexColors: true, roughness: .9 });
+  m.onBeforeCompile = (s) => {
+    Object.assign(s.uniforms, { uClay: U.clayTex, uSand: G.sand, uWaterY: U.waterY, uWet: G.wet, uSun: U.sunDir, uSunCol: U.sunCol, uTime: G.foamT, uSnow: G.snow });
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP;').replace('#include <begin_vertex>', '#include <begin_vertex>\n vWP=(modelMatrix*vec4(position,1.)).xyz;');
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
+varying vec3 vWP; uniform sampler2D uClay,uSand; uniform float uWaterY,uWet,uTime,uSnow; uniform vec3 uSun,uSunCol; uniform mat3 normalMatrix;`)
+      .replace('#include <roughnessmap_fragment>', `float beach=smoothstep(-.8,.4,vWP.z); float wet=beach*(1.-smoothstep(uWaterY+.05,uWaterY+1.25,vWP.y))*.85+beach*.12; float roughnessFactor=mix(.92,.30,wet);`)
+      .replace('#include <normal_fragment_maps>', `
+{ vec3 on=normalize(vec3(vWP.x,0.,0.)); vec3 gn=inverseTransformDirection(normal,viewMatrix); float flatn=smoothstep(.86,.97,gn.y);
+  vec3 s1=texture2D(uSand,vWP.xz*vec2(.085,.12)).xyz, s2=texture2D(uSand,vWP.zx*.31+.3).xyz, c1=texture2D(uClay,vWP.xz*.23).xyz;
+  float sat=max(diffuseColor.r-diffuseColor.b,0.); float isSand=beach*flatn*smoothstep(.10,.24,sat);
+  vec2 d=(c1.xy*2.-1.)*.55 + isSand*((s1.xy*2.-1.)*1.05+(s2.xy*2.-1.)*.16); vec3 bn=normalize(gn+vec3(d.x,0.,d.y)*mix(1.,.55,wet));
+  normal=normalize((viewMatrix*vec4(bn,0.)).xyz); float hh=mix(c1.z,s1.z,isSand); diffuseColor.rgb*=.84+.30*hh; diffuseColor.rgb*=mix(1.,.70,wet*.9);
+  diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.86,.90,.95),uSnow*smoothstep(.55,.8,gn.y+c1.z*.2-.15)*(1.-wet)*step(uWaterY+1.2,vWP.y)); }`)
+      .replace('#include <opaque_fragment>', `
+{ vec3 sunV=normalize((viewMatrix*vec4(uSun,0.)).xyz); float nl=dot(normal,sunV); float wr=smoothstep(-.5,.15,nl)*(1.-smoothstep(.05,.6,nl)); outgoingLight+=pow(max(diffuseColor.rgb,vec3(1e-4)),vec3(.72))*vec3(1.,.5,.34)*uSunCol*wr*.09;
+  float dp=clamp((uWaterY-vWP.y)*.9,0.,1.); if(dp>0.){ vec2 q=vWP.xz*.42; float t=uTime*.35; float c=abs(texture2D(uClay,q*.55+vec2(t*.05,t*.03)).z-texture2D(uClay,q*.5-vec2(t*.04,-t*.05)).z); float ca=smoothstep(.10,.0,c)*(1.-dp)*.5; outgoingLight=mix(outgoingLight,outgoingLight*vec3(.38,.84,.86),dp*.85)+ca*uSunCol*.35*dp*4.*(1.-dp); } }
+#include <opaque_fragment>`);
+  };
+  m.customProgramCacheKey = () => 'ground2'; return m;
+}
+
+/** The sea: poured resin with a foam lip that moves in steps, like replacement pieces. */
+export function seaMesh() {
+  const g = new T.PlaneGeometry(76, 130, 76, 130).rotateX(-Math.PI / 2);
+  const m = new T.MeshPhysicalMaterial({ color: '#ffffff', roughness: .13, transparent: true, depthWrite: false, clearcoat: 0 });
+  const u = { uH: { value: heightTex() }, uBox: { value: new T.Vector4(x0, z0, x1 - x0, z1 - z0) }, uT: G.foamT, uClay: U.clayTex, uStorm: G.storm, uNight: U.night, uSunCol: U.sunCol };
+  m.onBeforeCompile = (s) => {
+    Object.assign(s.uniforms, u);
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP; uniform float uT,uStorm;').replace('#include <begin_vertex>', `#include <begin_vertex>
+ { vec3 w=(modelMatrix*vec4(position,1.)).xyz; float a=(.045+.10*uStorm); transformed.y+=a*sin(w.z*.55+uT*1.5+sin(w.x*.22)*1.6)+a*.6*sin(w.x*.6-w.z*.3+uT*1.1); vWP=vec3(w.x,w.y+transformed.y-position.y,w.z); }`);
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
+varying vec3 vWP; uniform sampler2D uH,uClay; uniform vec4 uBox; uniform float uT,uStorm,uNight; uniform vec3 uSunCol; float foamA=0., dep=0.;
+float bed(vec2 p){ vec2 q=(p-uBox.xy)/uBox.zw; return texture2D(uH,clamp(q,.002,.998)).r; }`)
+      .replace('#include <color_fragment>', `#include <color_fragment>
+ dep=vWP.y-bed(vWP.xz); if(abs(vWP.x)>21.) dep=max(dep,.6); if(dep<-.02) discard; float st=floor(uT*7.)/7.;
+ float n=texture2D(uClay,vWP.xz*.16+vec2(st*.02,-st*.015)).z, n2=texture2D(uClay,vWP.xz*.37-vec2(st*.03,st*.02)).z;
+ vec3 sh=mix(vec3(.36,.78,.74),vec3(.10,.24,.34),uNight), mdl=mix(vec3(.075,.42,.46),vec3(.03,.10,.19),uNight), dp=mix(vec3(.018,.20,.28),vec3(.012,.045,.10),uNight);
+ vec3 col=mix(sh,mdl,smoothstep(.05,1.1,dep)); col=mix(col,dp,smoothstep(1.,4.2,dep)); 
+ float lip=smoothstep(.16+.12*n,.0,dep-.02); float r2=abs(dep-.42-.22*n-.07*sin(st*1.1)); float ring=smoothstep(.085,.03,r2)*step(.44,n2)*.75; float r3=abs(dep-.95-.35*n-.1*sin(st*.9+2.)); ring=max(ring,smoothstep(.07,.03,r3)*step(.52,n2)*.45);
+ float crest=smoothstep(.62,.78,n*.6+n2*.55+uStorm*.16)*uStorm*.8; foamA=clamp(max(max(lip,ring),crest),0.,1.); col=mix(col,mix(vec3(.96,.95,.90),vec3(.42,.52,.66),uNight),foamA);
+ diffuseColor.rgb=col; diffuseColor.a=mix(mix(.38,.93,smoothstep(.02,1.3,dep)),.96,foamA);`)
+      .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=mix(.12,.85,foamA);')
+      .replace('#include <normal_fragment_maps>', `{ vec2 a=texture2D(uClay,vWP.xz*.11+vec2(uT*.012,uT*.02)).xy*2.-1., b=texture2D(uClay,vWP.zx*.19-vec2(uT*.018,uT*.01)).xy*2.-1.; vec3 bn=normalize(vec3((a.x+b.y)*(.55+uStorm*.5),1.,(a.y+b.x)*(.55+uStorm*.5))+vec3(0.,foamA*.3,0.)); normal=normalize((viewMatrix*vec4(bn,0.)).xyz); }`);
+  };
+  m.customProgramCacheKey = () => 'sea2'; const o = new T.Mesh(g, m); o.renderOrder = 3; o.receiveShadow = false; o.position.z = 24; o.frustumCulled = false; return o;
+}
+
+/** still water in a rock pool */
+export function poolMaterial(depth = 1) {
+  const m = new T.MeshStandardMaterial({ color: '#4FB3AC', roughness: .07, transparent: true, opacity: .55, depthWrite: false });
+  m.onBeforeCompile = (s) => {
+    Object.assign(s.uniforms, { uT: G.foamT, uClay: U.clayTex, uNight: U.night });
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP; varying vec2 vU;').replace('#include <begin_vertex>', '#include <begin_vertex>\n vWP=(modelMatrix*vec4(position,1.)).xyz; vU=uv;');
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP; varying vec2 vU; uniform sampler2D uClay; uniform float uT,uNight;')
+      .replace('#include <color_fragment>', `#include <color_fragment>
+ float d=length(vU-.5)*2.; diffuseColor.rgb=mix(mix(vec3(.05,.34,.38),vec3(.30,.70,.66),smoothstep(.2,1.,d)),vec3(.03,.09,.17),uNight*.8); diffuseColor.a=mix(.72,.42,smoothstep(.3,1.,d));`)
+      .replace('#include <normal_fragment_maps>', `{ vec2 a=texture2D(uClay,vWP.xz*.2+vec2(uT*.01,uT*.016)).xy*2.-1.; vec3 bn=normalize(vec3(a.x*.30,1.,a.y*.30)); normal=normalize((viewMatrix*vec4(bn,0.)).xyz); }`);
+  };
+  m.customProgramCacheKey = () => 'pool2'; return m;
+}

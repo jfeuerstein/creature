@@ -1,0 +1,58 @@
+// Renderer, film-set lighting that follows the visit from late morning to night, and the camera finish (soft focus, glow, vignette, grain).
+import * as T from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { U } from './clay';
+
+const C = (h: string) => new T.Color(h);
+interface Key { t: number; sun: T.Color; si: number; dir: T.Vector3; sky: T.Color; gnd: T.Color; hi: number; env: number; bg: T.Color; bg2: T.Color; rim: T.Color; night: number; exp: number }
+const K = (t: number, sun: string, si: number, dir: number[], sky: string, gnd: string, hi: number, env: number, bg: string, bg2: string, rim: string, night: number, exp: number): Key => ({ t, sun: C(sun), si, dir: new T.Vector3(...dir).normalize(), sky: C(sky), gnd: C(gnd), hi, env, bg: C(bg), bg2: C(bg2), rim: C(rim), night, exp });
+const KEYS = [
+  K(0, '#FFE3BE', 3.1, [-.62, .95, .42], '#CDE7EE', '#D9AE82', .95, .34, '#BFE0E0', '#F2E3C6', '#CFE6EA', 0, 1),
+  K(.34, '#FFD39A', 3.2, [-.8, .72, .45], '#C6E0E8', '#DDA777', .85, .32, '#B9DBDD', '#F8DDB0', '#D9E3DC', 0, 1),
+  K(.5, '#FFAE66', 3.3, [-.95, .46, .42], '#B9CBDD', '#D98F63', .75, .28, '#F0C49A', '#F6A978', '#FFD0A0', .15, 1),
+  K(.66, '#F58A6A', 1.7, [-1, .36, .30], '#8FA3CF', '#8C5F70', .75, .22, '#8E86AE', '#E98F7C', '#D7A7C0', .65, 1.04),
+  K(.82, '#8FA8E8', .95, [-.5, .8, .5], '#5C78B0', '#3A4766', .7, .16, '#39507C', '#7A7AA6', '#8FB0E0', .95, 1.1),
+  K(1, '#9DB8F0', .9, [-.45, .85, .5], '#4A6AA6', '#2B3A58', .7, .15, '#22355A', '#46608C', '#86A8DC', 1, 1.14),
+];
+const WXM: Record<string, { si: number; hi: number; tint: string; fog: number }> = { clear: { si: 1, hi: 1, tint: '#ffffff', fog: 0 }, cloud: { si: .72, hi: 1.15, tint: '#E9EEF0', fog: .05 }, wind: { si: .95, hi: 1, tint: '#F6FAFA', fog: 0 }, rain: { si: .42, hi: 1.15, tint: '#B9C6CC', fog: .22 }, fog: { si: .36, hi: 1.35, tint: '#DDE3E2', fog: .8 }, storm: { si: .32, hi: 1, tint: '#8E9CA6', fog: .3 }, snow: { si: .6, hi: 1.4, tint: '#E6EDF4', fog: .3 } };
+
+export class Stage {
+  r: T.WebGLRenderer; cam = new T.PerspectiveCamera(30, .46, .5, 220); sun = new T.DirectionalLight(); hemi = new T.HemisphereLight(); env: T.Texture; bg = C('#BFE0E0'); bg2 = C('#F2E3C6'); fog = 0;
+  W = 1; H = 1; dpr = 1; focus = .5; blur = 1; vign = 1; fade = 1; fadeCol = C('#1B2A33'); wx = 'clear'; stormFlash = 0;
+  private rt!: T.WebGLRenderTarget; private a!: T.WebGLRenderTarget; private b!: T.WebGLRenderTarget; private q: T.Mesh; private qs = new T.Scene(); private qc = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  private mBlur: T.ShaderMaterial; private mOut: T.ShaderMaterial; private shadowT = 0; frame = 0; ms = 16; private slow = 0; maxDpr = 2;
+  constructor(canvas: HTMLCanvasElement) {
+    this.r = new T.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', stencil: false }); const r = this.r; r.shadowMap.enabled = true; r.shadowMap.type = T.PCFShadowMap; r.shadowMap.autoUpdate = false; r.toneMapping = T.NeutralToneMapping; r.info.autoReset = false;
+    this.env = new T.PMREMGenerator(r).fromScene(new RoomEnvironment(), .05).texture;
+    this.sun.castShadow = true; this.sun.shadow.mapSize.set(2048, 2048); this.sun.shadow.bias = -.0006; this.sun.shadow.normalBias = .05; this.sun.shadow.radius = 4;
+    const vs = 'varying vec2 v; void main(){ v=uv; gl_Position=vec4(position.xy,0.,1.); }';
+    this.mBlur = new T.ShaderMaterial({ vertexShader: vs, uniforms: { t: { value: null }, d: { value: new T.Vector2() } }, depthTest: false, depthWrite: false, toneMapped: false, fragmentShader: `varying vec2 v; uniform sampler2D t; uniform vec2 d; void main(){ vec3 c=texture2D(t,v).rgb*.196; c+=(texture2D(t,v+d*1.41).rgb+texture2D(t,v-d*1.41).rgb)*.296; c+=(texture2D(t,v+d*3.29).rgb+texture2D(t,v-d*3.29).rgb)*.094; c+=(texture2D(t,v+d*5.2).rgb+texture2D(t,v-d*5.2).rgb)*.012; gl_FragColor=vec4(min(c,vec3(8.)),1.); }` });
+    this.mOut = new T.ShaderMaterial({ vertexShader: vs, uniforms: { t: { value: null }, b: { value: null }, f: { value: .5 }, k: { value: 1 }, vg: { value: 1 }, fd: { value: 1 }, fc: { value: this.fadeCol }, tm: { value: 0 }, fl: { value: 0 } }, depthTest: false, depthWrite: false, fragmentShader: `varying vec2 v; uniform sampler2D t,b; uniform float f,k,vg,fd,tm,fl; uniform vec3 fc;
+float h(vec2 p){ return fract(sin(dot(p,vec2(12.98,78.23)))*43758.5); }
+void main(){ vec3 s=texture2D(t,v).rgb, u=texture2D(b,v).rgb; float m=smoothstep(.20,.52,abs(v.y-f))*k; vec3 c=mix(s,u,m); c+=max(u-vec3(.92),0.)*.42; vec2 q=v-.5; c*=1.-dot(q,q)*.62*vg; c*=1.+fl; gl_FragColor=vec4(c,1.);
+#include <tonemapping_fragment>
+#include <colorspace_fragment>
+gl_FragColor.rgb+=(h(v*913.+tm)-.5)*.018; gl_FragColor.rgb=mix(fc,gl_FragColor.rgb,fd); }` });
+    this.q = new T.Mesh(new T.PlaneGeometry(2, 2), this.mOut); this.q.frustumCulled = false; this.qs.add(this.q); this.resize();
+  }
+  resize() {
+    this.W = innerWidth; this.H = innerHeight; this.dpr = Math.min(devicePixelRatio || 1, this.maxDpr); this.r.setPixelRatio(this.dpr); this.r.setSize(this.W, this.H); const w = Math.round(this.W * this.dpr), h = Math.round(this.H * this.dpr);
+    this.rt?.dispose(); this.a?.dispose(); this.b?.dispose(); this.rt = new T.WebGLRenderTarget(w, h, { type: T.HalfFloatType, samples: 4 }); const o = { type: T.HalfFloatType, depthBuffer: false }; const s = 4 / this.dpr * 2; this.a = new T.WebGLRenderTarget(Math.round(w * 2 / s / 2), Math.round(h * 2 / s / 2), o); this.b = this.a.clone(); this.cam.aspect = this.W / this.H; this.cam.updateProjectionMatrix();
+  }
+  /** L: 0 morning to 1 night */
+  light(L: number, center: T.Vector3, span = 17) {
+    let i = 0; while (i < KEYS.length - 2 && KEYS[i + 1].t < L) i++; const a = KEYS[i], b = KEYS[i + 1], t = Math.min(1, Math.max(0, (L - a.t) / (b.t - a.t))); const w = WXM[this.wx] ?? WXM.clear, m = (x: number, y: number) => x + (y - x) * t; const tint = C(w.tint);
+    this.sun.color.lerpColors(a.sun, b.sun, t).lerp(tint, (1 - w.si) * .6); this.sun.intensity = m(a.si, b.si) * w.si; const d = U.sunDir.value.lerpVectors(a.dir, b.dir, t).normalize(); this.sun.position.copy(center).addScaledVector(d, 46); this.sun.target.position.copy(center); this.sun.target.updateMatrixWorld();
+    const c = this.sun.shadow.camera; if (c.right !== span) { c.left = c.bottom = -span; c.right = c.top = span; c.near = 1; c.far = 110; c.updateProjectionMatrix(); }
+    this.hemi.color.lerpColors(a.sky, b.sky, t); this.hemi.groundColor.lerpColors(a.gnd, b.gnd, t); this.hemi.intensity = m(a.hi, b.hi) * w.hi; this.bg.lerpColors(a.bg, b.bg, t).multiply(tint); this.bg2.lerpColors(a.bg2, b.bg2, t).multiply(tint); U.rimCol.value.lerpColors(a.rim, b.rim, t); U.sunCol.value.copy(this.sun.color).multiplyScalar(w.si * m(a.si, b.si) / 3); U.night.value = m(a.night, b.night); this.r.toneMappingExposure = m(a.exp, b.exp); this.fog = w.fog; return m(a.env, b.env);
+  }
+  addLights(s: T.Scene) { s.add(this.sun, this.sun.target, this.hemi); s.environment = this.env; }
+  render(s: T.Scene, dt: number) {
+    const r = this.r; r.info.reset(); this.shadowT += dt; if (this.shadowT > .08 || this.frame < 5) { r.shadowMap.needsUpdate = true; this.shadowT = 0; } this.frame++;
+    r.setRenderTarget(this.rt); r.setClearColor(this.bg, 1); r.clear(); r.render(s, this.cam); this.q.material = this.mBlur; const u = this.mBlur.uniforms; let src: T.Texture = this.rt.texture; const px = 1 / this.a.width, py = 1 / this.a.height;
+    for (let i = 0; i < 2; i++) { u.t.value = src; u.d.value.set(px * (1 + i), 0); r.setRenderTarget(this.b); r.render(this.qs, this.qc); u.t.value = this.b.texture; u.d.value.set(0, py * (1 + i)); r.setRenderTarget(this.a); r.render(this.qs, this.qc); src = this.a.texture; }
+    this.q.material = this.mOut; const o = this.mOut.uniforms; o.t.value = this.rt.texture; o.b.value = this.a.texture; o.f.value = this.focus; o.k.value = this.blur; o.vg.value = this.vign; o.fd.value = this.fade; o.tm.value = Math.floor(performance.now() / 83) % 97; o.fl.value = this.stormFlash; r.setRenderTarget(null); r.render(this.qs, this.qc);
+  }
+  /** drop resolution when the phone is struggling */
+  pace(ms: number) { this.ms += (ms - this.ms) * .05; if (this.ms > 21) this.slow += ms; else this.slow = Math.max(0, this.slow - ms * 2); if (this.slow > 3500 && this.maxDpr > 1.1) { this.maxDpr -= .35; this.slow = 0; this.ms = 16; this.resize(); } }
+}
