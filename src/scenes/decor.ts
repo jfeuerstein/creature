@@ -21,10 +21,10 @@ float pattern(vec2 q){ q+=.018*vec2(sin(q.y*5.+q.x*2.),sin(q.x*4.3));
  float r=floor(q.y/.27); vec2 c=abs(vec2(fract(q.x/.62+r*.5+.03*hs(vec2(r,1.)))-.5,fract(q.y/.27)-.5)*vec2(.62,.27)); return 1.-edge(max(c.x-.292,c.y-.115)); }`)
     .replace('#include <color_fragment>', `#include <color_fragment>
 { vec3 c0=diffuseColor.rgb; float L0=dot(c0,vec3(.3333)); vec3 dn=c0/max(1e-4,length(c0)); bool up=vWP.y>1.5; float back=step(vWP.z,-3.28)*step(-4.5,vWP.z), side=step(5.2,abs(vWP.x));
- if(back+side>.5){ float pl=smoothstep(.978,.990,dot(dn,normalize(vec3(.871,.651,.362)))); { vec2 bq=abs(vWP.xy-vec2(-.89,5.30))-vec2(.40,.33)+.035*vec2(sin(vWP.y*17.),sin(vWP.x*15.)); if(max(bq.x,bq.y)<0.&&back>.5) pl=0.; } 
+ if(back+side>.5){ float pl=smoothstep(.978,.990,dot(dn,normalize(vec3(.871,.651,.362)))); { vec2 bq=abs(vWP.xy-vec2(-.89,5.30))-vec2(.40,.33)+.035*vec2(sin(vWP.y*17.),sin(vWP.x*15.)); if(max(bq.x,bq.y)<0.&&back>.5){ pl=uPat>.5?1.:0.; L0=mix(L0,.6,pl*.93); } } 
   if(up&&pl>.01){ float k=L0/.628; vec3 a=uW1; if(uPat>.5){ vec2 q=back>.5?vec2(vWP.x,vWP.y):vec2(vWP.z,vWP.y); a=mix(uW1,uW2,pattern(q)); } diffuseColor.rgb=mix(c0,a*mix(1.,k,.92),pl*uWk); }
   float bd=smoothstep(.960,.978,dot(dn,normalize(vec3(.050,.223,.198)))); if(vWP.y<1.72&&bd>.01){ float k=L0/.157; vec3 a=uP1*min(k,1.5); diffuseColor.rgb=mix(c0,a,bd*uWk); } } }`); };
-  const key = m.customProgramCacheKey; m.customProgramCacheKey = () => key.call(m) + 'room3'; return m;
+  const key = m.customProgramCacheKey; m.customProgramCacheKey = () => key.call(m) + 'room4'; return m;
 }
 export function paintRoom(wall = 'wallPlaster', panel = 'panelTeal') { const w = WALLS[wall] ?? WALLS.wallPlaster; PAINT.uW1.value.copy(lin(w[0])); PAINT.uW2.value.copy(lin(w[1])); PAINT.uPat.value = PATS.indexOf(w[2]); PAINT.uP1.value.copy(lin(PANELS[panel] ?? PANELS.panelTeal)); PAINT.uWk.value = wall === 'wallPlaster' && panel === 'panelTeal' ? 0 : 1; }
 

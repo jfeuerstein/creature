@@ -5,7 +5,7 @@ import { PADS } from '../content/works'; import * as Cal from '../sim/cal'; impo
 const pips = (n: number, best = 3) => `<div class="pips">${[1, 2, 4].map((b) => `<i class="${n & b ? (n === 7 ? 'on g' : 'on') : ''}"></i>`).slice(0, best).join('')}</div>`;
 export const WHERE = (z: string) => (z === 'Q' ? 'Off the jetty' : z === 'B' ? 'Open water' : ZN[+z][0].toUpperCase() + ZN[+z].slice(1));
 const SEAS = (s: string) => (s.length === 4 ? 'All year' : [...s].map((x) => Cal.SEASON_NAME[x as Cal.Season]).join(', '));
-export const STAMP: Record<string, [string, string]> = { shore: ['lift', 'Shore'], strand: ['strand', 'Strandline'], water: ['line', 'Jetty'], favor: ['heart', 'Favor'], clay: ['wheel', 'Clay'] };
+export const STAMP: Record<string, [string, string]> = { shore: ['lift', 'Shore'], strand: ['strand', 'Strandline'], water: ['line', 'Jetty'], favor: ['heart', 'Neighbor'], clay: ['wheel', 'Clay'] };
 const DUO = (s: string) => s.replace(/stroke="#F6ECD8"/g, 'stroke="#2F2924"').replace(/fill="#F6ECD8"\/><path d="M20 17/, 'fill="#8CD0C6"/><path d="M20 17');
 export const stampRow = (got: string[]) => `<div class="stampr">${Sim.STAMPS.map((k) => `<div class="${got.includes(k) ? '' : 'no'}">${DUO(ICON[STAMP[k][0]])}${STAMP[k][1]}</div>`).join('')}</div>`;
 export const mmText = (mm: number) => (mm >= 1000 ? (mm / 1000).toFixed(2) + ' m' : mm >= 100 ? (mm / 10).toFixed(1) + ' cm' : mm + ' mm');

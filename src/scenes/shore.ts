@@ -261,7 +261,7 @@ export class Shore implements Mode {
   project(x: number, y: number, z: number) { const v = new V(x, y, z).project(this.g.stage.cam); return { x: (v.x * .5 + .5) * innerWidth, y: (.5 - v.y * .5) * innerHeight, in: Math.abs(v.x) < 1.1 && Math.abs(v.y) < 1.1 && v.z < 1 }; }
   private tap(x: number, y: number) {
     let best: Thing | null = null, bd = 46; for (const t of this.things) { if (t.id.endsWith(':start') === false && this.trails.some((q) => q.spot.id === t.id && q.at < q.pts.length - 4)) continue; for (const h of [.2, t.y !== undefined && t.y > 1 ? 1.2 : .6]) { const p = this.project(t.x, (this.onJ(t) ? 0 : groundY(t.x, t.z)) + h, t.z); const d = Math.hypot(p.x - x, p.y - y); if (d < bd) { bd = d; best = t; } } }
-    if (best) { if (this.dist(best) < best.r) { this.use(best); return; } this.pend = best; this.path = new T.Vector2(best.x, best.z); this.g.sfx('tap'); return; } const q = this.ray(x, y); if (q) { this.path = new T.Vector2(q.x, q.z); this.pend = null; this.puff(q.x, (q.j ? 0 : groundY(q.x, q.z)) + .1, q.z, 3); }
+    if (best) { if (this.dist(best) < best.r) { this.use(best); return; } this.pend = best; this.path = new T.Vector2(best.x, best.z); this.g.sfx('tap'); return; } const q = this.ray(x, y); if (q && this.jetty && !q.j && q.z > .5 && Math.abs(q.x - JX) < 3.4) { q.j = true; q.x = JX; q.z = Math.min(q.z, 25.4); } if (q) { this.path = new T.Vector2(q.x, q.z); this.pend = null; this.puff(q.x, (q.j ? 0 : groundY(q.x, q.z)) + .1, q.z, 3); }
   }
   private onJ(t: { x: number; z: number }) { return Math.abs(t.x - JX) < 1.6 && t.z > -.5 && t.z < 26.5; }
   private dist(t: Thing) { return this.jetty !== this.onJ(t) ? 99 : Math.hypot(t.x - this.pos.x, t.z - this.pos.z); }
