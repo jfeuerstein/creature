@@ -4,7 +4,7 @@ import { canAppear, zoneOpen } from './plan'; import { Rng, hash } from './rng';
 /** places people ask you to look at: x, z */
 export const PLACES: Record<string, [number, number, string]> = { jetty: [9.2, 24, 'the end of the jetty'], lighthouse: [9.6, -16.5, 'the lighthouse'], cottage: [-9.2, 14.8, 'the middle terraces'], street: [0, 60, 'the old street'], steps: [-2.5, 1.2, 'the foot of the steps'], pools: [-6, 24, 'the rock pools'], mussels: [5, 36, 'the mussel beds'], hill: [-1.2, -17, 'the hilltop'], wall: [6, -1.4, 'the harbor wall'], cafe: [6.4, -5.6, 'the café'], yard: [-9.6, -13.4, "Hobb's yard"], shop: [3.6, -7.6, 'the tailor'], library: [-3.4, -16.6, 'the library'], bell: [-5.6, -1.4, 'the bell post'] };
 const inCat = (id: string, cat: string) => cat === 'any' || id === cat || (FINDS as Record<string, string[]>)[cat]?.includes(id);
-const spare = (s: Save, cat: string) => Object.keys(s.finds).filter((f) => s.finds[f] > 0 && inCat(f, cat)).sort((a, b) => s.finds[b] - s.finds[a])[0];
+const spare = (s: Save, cat: string) => Object.keys(s.finds).filter((f) => s.finds[f] > 0 && !f.startsWith('keep') && inCat(f, cat)).sort((a, b) => s.finds[b] - s.finds[a])[0];
 export function possible(s: Save, f: FavorT): boolean {
   if (!here(s, f.who) || s.tide === 'night') return false; const a = f.arg; const plan = planNow(s);
   switch (f.kind) {

@@ -3,7 +3,7 @@ import { CREATURE, CREATURES } from '../content/creatures';
 import { ALL_FINDS, FINDS, GLAZE_LOOK, GLAZES, ING, MACHINES, PROJECTS, UPGRADES, glazeKey, type Ing, type Machine } from '../content/goods';
 import { bandsOpen, dayOf, season, weather, type Weather } from './cal';
 import { Rng, hash } from './rng';
-import { makePlan, type Plan, type Spot } from './plan';
+import { inSeason, makePlan, planDive, type Plan, type Spot } from './plan'; import { look, mend, putUp, weekly, type Asked, type News, type Study } from './long';
 
 export interface Cre { met: number; clean: number; best: number; first: number; notes: number; last: number }
 export interface Pot { id: number; r: number[]; h: number; glaze: string; finish: string; name: string; day: number; to?: string; sold?: boolean; shape: string; score: number }
@@ -11,13 +11,14 @@ export interface Person { met: number; heart: number; scene: number; sday: numbe
 export interface Page { day: number; pic: string; lines: string[]; stamps: string[]; best?: string; weather: string; bands: number }
 export interface Loot { k: 'glass' | 'ing' | 'find' | 'part' | 'joke' | 'bait'; id: string; n: number }
 export interface Today {
-  plan: Plan; plan2?: Plan; done: string[]; clean: number; news: string[]; bundles: string[]; picked: number[]; fished: string[]; boat: number; casts: number; threw: number; favors: Record<string, 'asked' | 'ready' | 'done'>; talked: string[]; scenes: string[]; stamps: string[]; signed: boolean; night: boolean; door?: boolean; market: string[]; sat?: boolean; creelDone?: boolean; gift?: boolean; met: string[]; glassN: number; dives?: number; been: string[]; best?: string; fedTank?: boolean;
+  plan: Plan; plan2?: Plan; done: string[]; clean: number; news: string[]; bundles: string[]; picked: number[]; fished: string[]; boat: number; casts: number; threw: number; favors: Record<string, 'asked' | 'ready' | 'done'>; talked: string[]; scenes: string[]; stamps: string[]; signed: boolean; night: boolean; door?: boolean; market: string[]; sat?: boolean; creelDone?: boolean; gift?: boolean; met: string[]; glassN: number; dives?: number; been: string[]; best?: string; fedTank?: boolean; room?: boolean; turn?: number;
 }
 export interface Save {
   v: number; seed: number; born: number; day: number; days: number; clock: number; tide: 'day' | 'night'; glass: number; earned: number;
   cre: Record<string, Cre>; finds: Record<string, number>; gave: Record<string, string>; ing: Record<string, number>; bait: Record<string, number>; glazes: Record<string, number>; pots: Pot[]; potN: number; shelf: (string | null)[];
   parts: Record<string, number>; got: string[]; kiln: Pot[]; opened: Pot[]; ups: string[]; pend: string[]; projects: string[]; tanks: ({ id: string; since: number; mm: number } | null)[]; creel: { bait: string; slot: string; day: number } | null; haul: { id: string; mm: number }[] | null;
-  ppl: Record<string, Person>; mail: string[]; read: string[]; doors: number; doorDay: number; kept: Record<string, 'up' | 'sea'>; flags: Record<string, number>; log: Page[]; today: Today; away: number; quiet: number; visitors: { n: number; glass: number; fav: string } | null; bucket: { id: string; mm: number }[]; set: { music: number; sfx: number; slow: boolean; text: number; left: boolean; look: number };
+  ppl: Record<string, Person>; mail: string[]; read: string[]; doors: number; doorDay: number; kept: Record<string, 'up' | 'sea'>; flags: Record<string, number>; log: Page[]; today: Today; away: number; quiet: number; visitors: { n: number; glass: number; fav: string } | null; bucket: { id: string; mm: number }[];
+  works: string[]; pads: Record<string, string>; paint: Record<string, number>; stands: (number | null)[]; page: { week: number; offer: string[] } | null; study: Study | null; plates: Record<string, number>; orders: Asked[]; sent: Record<string, number>; reply: number[]; marks: Record<string, number>; rooms: Record<number, number>; occ: Record<string, number>; jokes: number[]; set: { music: number; sfx: number; slow: boolean; text: number; left: boolean; look: number };
 }
 
 export const NEIGHBORS = ['pell', 'wick', 'ines', 'sepple', 'bram', 'otto', 'june', 'hobb', 'quill', 'smalls'];
@@ -29,7 +30,7 @@ export function newSave(now: Date, seed = hash(now.getTime(), Math.random())): S
   const day = dayOf(now); const s: Save = {
     v: 1, seed, born: day, day, days: 1, clock: 0, tide: 'day', glass: 0, earned: 0, cre: {}, finds: {}, gave: {}, ing: { ash: 1, copper: 1 }, bait: { worm: 99 }, glazes: {}, pots: [], potN: 0, shelf: Array(12).fill(null), parts: {}, got: [], kiln: [], opened: [], ups: [], pend: [], projects: [], tanks: Array(4).fill(null), creel: null, haul: null,
     ppl: {}, mail: [], read: [], doors: 0, doorDay: -99, kept: {}, flags: {}, log: [], today: null as any, away: 0, quiet: 0, visitors: null, bucket: [], set: { music: .7, sfx: .8, slow: false, text: 1, left: false, look: 1 },
-  };
+  } as any as Save; mend(s);
   s.today = blank(s); return s;
 }
 function blank(s: Save): Today { return { plan: makePlan(s, 'day'), done: [], clean: 0, news: [], bundles: [], picked: [], fished: [], boat: 0, casts: 0, threw: 0, favors: {}, talked: [], scenes: [], stamps: [], signed: false, night: false, market: [], met: [], glassN: 0, been: [] }; }
@@ -41,23 +42,23 @@ export const wx = (s: Save): Weather => (s.days === 1 ? 'clear' : weather(s.day,
 export const wxTomorrow = (s: Save): Weather => weather(s.day + 1, s.seed);
 
 // ------------------------------------------------------------ a new day
-export interface Morning { fresh: boolean; away: number; pots: Pot[]; haul: { id: string; mm: number }[]; visitors: Save['visitors']; habit: string[]; built: string[]; letters: string[] }
+export interface Morning { fresh: boolean; away: number; pots: Pot[]; haul: { id: string; mm: number }[]; visitors: Save['visitors']; habit: string[]; built: string[]; letters: string[]; week?: News }
 /** Bring the save to the real date. Returns what waited for the player, or null if it is the same day. */
 export function wake(s: Save, now: Date, letters: { id: string; needs: string[] }[] = []): Morning | null {
-  const d = dayOf(now); if (d <= s.day) return null;
+  const d = dayOf(now); if (d <= s.day) return null; mend(s);
   const gap = d - s.day; const r = new Rng(hash(s.seed, 'wake', d)); const m: Morning = { fresh: true, away: gap - 1, pots: [], haul: [], visitors: null, habit: [], built: [], letters: [] };
   s.quiet = s.today.news.length ? 0 : s.quiet + 1; s.away = gap - 1; s.day = d; s.days += 1; s.clock = 0; s.tide = 'day';
   // kiln
   if (s.kiln.length) { m.pots = s.kiln.map((p) => finish(p, r)); s.opened.push(...m.pots); s.kiln = []; }
   // animals that stayed the night show a habit
   for (const t of s.tanks) if (t && t.since < d) { const c = s.cre[t.id]; if (c && !(c.notes & 2)) { c.notes |= 2; m.habit.push(t.id); } }
-  if (s.creel) { const zone = s.creel.slot; const cs = CREATURES.filter((c) => (zone === 'jetty' ? c.zone === 'Q' : c.zone <= '3' && c.zone >= '1') && c.seasons.includes(season(d)) && !GIANT.has(c.id) && !c.need); const n = 1 + (r.chance(.55) ? 1 : 0) + (r.chance(.2) ? 1 : 0); for (let i = 0; i < n; i++) { const c = r.weighted(cs, (c) => (c.rarity === 'c' ? 1 : c.rarity === 'u' ? .5 : .12) * (s.cre[c.id] ? .6 : 1.5) * (c.bait.includes(s.creel!.bait) ? 3 : 1)); if (c && !m.haul.some((h) => h.id === c.id)) m.haul.push({ id: c.id, mm: sizeOf(c.id, r) }); } s.haul = m.haul; s.creel = null; }
+  if (s.creel) { const zone = s.creel.slot; const cs = CREATURES.filter((c) => (zone === 'jetty' ? c.zone === 'Q' : c.zone <= '3' && c.zone >= '1') && inSeason(c, d) && !GIANT.has(c.id) && !c.need); const n = 1 + (r.chance(.55) ? 1 : 0) + (r.chance(.2) ? 1 : 0); for (let i = 0; i < n; i++) { const c = r.weighted(cs, (c) => (c.rarity === 'c' ? 1 : c.rarity === 'u' ? .5 : .12) * (s.cre[c.id] ? .6 : 1.5) * (c.bait.includes(s.creel!.bait) ? 3 : 1)); if (c && !m.haul.some((h) => h.id === c.id)) m.haul.push({ id: c.id, mm: sizeOf(c.id, r) }); } s.haul = m.haul; s.creel = null; }
   const v = museum(s, r); if (v) { m.visitors = v; s.visitors = v; }
-  m.built = s.pend; for (const b of s.pend) if (b.startsWith('up:')) { const u = b.slice(3); s.ups.push(u); if (u === 'tankroom' || u === 'lantern') s.tanks.push(null, null, null, null); if (u === 'loft') s.shelf.push(...Array(12).fill(null)); } else s.projects.push(b.slice(3));
+  m.built = s.pend; for (const b of s.pend) if (b.startsWith('up:')) { const u = b.slice(3); s.ups.push(u); if (u === 'tankroom' || u === 'lantern') s.tanks.push(null, null, null, null); if (u === 'loft') s.shelf.push(...Array(12).fill(null)); } else if (b.startsWith('wk:')) putUp(s, b.slice(3)); else s.projects.push(b.slice(3));
   s.pend = [];
   const nl = s.days === 2 ? 1 : r.chance(.72) ? (r.chance(.25) ? 2 : 1) : 0; const pool = letters.filter((l) => !s.mail.includes(l.id) && !s.read.includes(l.id) && l.needs.every((n) => meets(s, n)));
   for (let i = 0; i < nl && pool.length; i++) { const l = pool.splice(i === 0 ? 0 : r.int(0, Math.min(5, pool.length - 1)), 1)[0]; s.mail.push(l.id); m.letters.push(l.id); }
-  s.today = blank(s); return m;
+  m.week = weekly(s, gap); s.today = blank(s); return m;
 }
 /** The second low water of the same day: darker, shorter, with the animals that hide from the sun. */
 export function nightTide(s: Save) { if (s.today.night) return false; s.tide = 'night'; s.clock = 0; s.today.night = true; s.today.plan2 = makePlan(s, 'night'); return true; }
@@ -65,15 +66,15 @@ export const planNow = (s: Save) => (s.tide === 'night' && s.today.plan2 ? s.tod
 
 // ------------------------------------------------------------ meeting animals
 export function sizeOf(id: string, r: Rng, boost = 0) { const c = CREATURE[id]; const t = Math.min(1, Math.max(0, .42 + r.gauss() * .19 + boost)); const mm = c.min + (c.max - c.min) * t; return mm < 20 ? Math.round(mm * 10) / 10 : Math.round(mm); }
-export interface Met { first: boolean; note: 0 | 1 | 2 | 4; record: boolean; notes: number; stars: number; glass: number; prev: number }
+export interface Met { part: 'small' | 'large' | 'calm' | null; first: boolean; note: 0 | 1 | 2 | 4; record: boolean; notes: number; stars: number; glass: number; prev: number }
 /** Log a meeting. calm: 0 to 1, how undisturbed it was. stay: how far the player kept watching (1 to 3). */
 export function meet(s: Save, id: string, mm: number, calm: number, stay = 1): Met {
   const c = (s.cre[id] ??= { met: 0, clean: 0, best: 0, first: s.day, notes: 0, last: -1 }); const first = c.met === 0; const prev = c.best; const record = !first && mm > c.best;
-  c.met++; if (calm > .999) { c.clean++; s.today.clean++; } c.best = Math.max(c.best, mm); let note: Met['note'] = 0;
+  c.met++; if (calm > .999) { c.clean++; s.today.clean++; } c.best = Math.max(c.best, mm); const part = look(s, id, mm, calm); let note: Met['note'] = 0;
   if (!(c.notes & 1)) note = 1; else if (c.last < s.day || stay >= 3) { if (!(c.notes & 2) && stay >= 2) note = 2; else if (!(c.notes & 4) && c.notes & 2 && stay >= 3 && trust(c)) note = 4; }
   if (note) { c.notes |= note; c.last = s.day; s.today.news.push(`${id}:${note}`); }
   const rare = { c: 0, u: 2, r: 5 }[CREATURE[id].rarity]; const glass = (first ? 6 : 2) + rare + (record ? 3 : 0) + (note === 4 ? 6 : 0); earn(s, glass); s.today.met.push(id);
-  return { first, note, record, notes: c.notes, stars: Math.min(3, Math.floor(c.clean / 2) + (c.notes === 7 ? 1 : 0)), glass, prev };
+  return { part, first, note, record, notes: c.notes, stars: Math.min(3, Math.floor(c.clean / 2) + (c.notes === 7 ? 1 : 0)), glass, prev };
 }
 /** An animal shows its secret only to somebody it has met often enough, and calmly at least once. */
 export const trust = (c: Cre) => c.met >= 4 && c.clean >= 1;
@@ -93,7 +94,7 @@ export function take(s: Save, l: Loot) {
 export function currentMachine(s: Save): Machine | null { return MACHINES.find((m) => (s.parts[m] ?? 0) < 5 && (m !== 'tideBell' || s.doors >= 24)) ?? null; }
 /** The next part to be washed up, or null if one is already waiting to be fitted. */
 export function nextPart(s: Save): string | null { const m = currentMachine(s); if (!m) return null; const n = s.parts[m] ?? 0; const held = s.got.filter((g) => g.startsWith(m + ':')).length; return n + held < 5 ? `${m}:${n + held + 1}` : null; }
-export function fitPart(s: Save): { m: Machine; n: number; done: boolean } | null { const m = currentMachine(s); if (!m) return null; const id = `${m}:${(s.parts[m] ?? 0) + 1}`; const i = s.got.indexOf(id); if (i < 0) return null; s.got.splice(i, 1); s.parts[m] = (s.parts[m] ?? 0) + 1; const done = s.parts[m] === 5; if (done) s.flags['m:' + m] = s.day; return { m, n: s.parts[m], done }; }
+export function fitPart(s: Save): { m: Machine; n: number; done: boolean } | null { const m = currentMachine(s); if (!m) return null; const id = `${m}:${(s.parts[m] ?? 0) + 1}`; const i = s.got.indexOf(id); if (i < 0) return null; s.got.splice(i, 1); s.parts[m] = (s.parts[m] ?? 0) + 1; const done = s.parts[m] === 5; if (done) { s.flags['m:' + m] = s.day; if (m === 'divingBell' && !s.today.plan.dive?.length) s.today.plan.dive = planDive(s); } return { m, n: s.parts[m], done }; }
 export const built = (s: Save, m: Machine) => (s.parts[m] ?? 0) >= 5;
 
 // ------------------------------------------------------------ pots
@@ -109,7 +110,7 @@ const FIN = ['plain', 'plain', 'plain', 'ash', 'run', 'crackle', 'halo', 'gold']
 function finish(p: Pot, r: Rng): Pot { const x = r.next(); const f = x < .45 ? 'plain' : x < .62 ? 'run' : x < .76 ? 'ash' : x < .88 ? 'crackle' : x < .965 ? 'halo' : 'gold'; return { ...p, finish: f }; }
 export const FINISH_NAME: Record<string, string> = { raw: 'Unfired', plain: 'Even', run: 'Long run', ash: 'Ash kissed', crackle: 'Fine crackle', halo: 'Flame halo', gold: 'Gold seam' };
 /** Put an opened pot on the shelf. Returns true when its glaze is new. */
-export function keepPot(s: Save, p: Pot) { const i = s.opened.findIndex((x) => x.id === p.id); if (i >= 0) s.opened.splice(i, 1); s.pots.push(p); const fresh = !s.glazes[p.glaze]; if (fresh) { s.glazes[p.glaze] = s.day; s.today.news.push('glaze:' + p.glaze); } return fresh; }
+export function keepPot(s: Save, p: Pot) { const i = s.opened.findIndex((x) => x.id === p.id); if (i >= 0) s.opened.splice(i, 1); s.pots.push(p); const fresh = !s.glazes[p.glaze]; if (fresh) { s.glazes[p.glaze] = s.day; s.today.news.push('glaze:' + p.glaze); } const k = p.glaze + ':' + p.shape; if (!s.marks[k]) { s.marks[k] = s.day; if (!fresh) s.today.news.push('mark:' + k); } return fresh; }
 export const potPrice = (p: Pot) => Math.round((9 + p.score * 1.6) * ({ gold: 3, halo: 1.6, crackle: 1.3 }[p.finish] ?? 1));
 export const homePots = (s: Save) => s.pots.filter((p) => !p.to && !p.sold);
 export function givePot(s: Save, p: Pot, who: string) { p.to = who; const q = person(s, who); q.pot = p.id; q.heart += 2 + (p.finish === 'gold' ? 2 : 0); unshelf(s, 'pot:' + p.id); }
