@@ -17,13 +17,14 @@ export const PADS: Pad[] = [
 ];
 /** glass for each thing; the dearer ones come later in the year */
 export const WORK_GLASS: Record<string, number> = {
-  sundial: 180, maypole: 320, fountain: 680, roseArch: 160, jawArch: 300, lanternArch: 420, barrelSeats: 120, driftTable: 260, swingSeat: 380, flagMast: 150, barometer: 240, figurehead: 460, fishChair: 110, lampPerch: 220, potTree: 280,
-  henhouse: 240, beehives: 290, appleTree: 360, seesaw: 180, sandBoat: 270, slide: 420, shellCairn: 140, bigLens: 330, armillary: 560, bookBox: 150, chessTable: 260, pianoPlanter: 480, telescope: 300, windHarp: 380, kiteMast: 440,
-  scarecrow: 130, swingTree: 350, windPump: 620, stoneRing: 340, dovecote: 400, glasshouse: 760,
+  sundial: 310, maypole: 540, fountain: 1160, roseArch: 270, jawArch: 510, lanternArch: 710, barrelSeats: 200, driftTable: 440, swingSeat: 650, flagMast: 260, barometer: 410, figurehead: 780, fishChair: 190, lampPerch: 370, potTree: 480,
+  henhouse: 410, beehives: 490, appleTree: 610, seesaw: 310, sandBoat: 460, slide: 710, shellCairn: 240, bigLens: 560, armillary: 950, bookBox: 260, chessTable: 440, pianoPlanter: 820, telescope: 510, windHarp: 650, kiteMast: 750,
+  scarecrow: 220, swingTree: 600, windPump: 1050, stoneRing: 580, dovecote: 680, glasshouse: 1290,
 };
 /** six stands along the street, each for one of your own pots with something growing in it */
-export const STANDS: [number, number][] = [[-5.3, -5.9], [-3.3, -6.2], [1.35, -6.4], [5.1, -5.9], [-6.6, -13.9], [1.6, -16.0]]; export const STAND_GLASS = [90, 130, 180, 240, 300, 380];
-/** roofs: which color is there now, and three others Hobb can mix */
-export const PAINTS: Record<string, { from: string[]; to: [string, string, string] }> = {
-  tideHouse: { from: [], to: ['', '', ''] }, postOffice: { from: [], to: ['', '', ''] }, workshop: { from: [], to: ['', '', ''] }, study: { from: [], to: ['', '', ''] }, cafe: { from: [], to: ['', '', ''] }, lighthouse: { from: [], to: ['', '', ''] },
-}; export const PAINT_GLASS = [210, 290, 390];
+export const STANDS: [number, number][] = [[-5.3, -5.9], [-3.3, -6.2], [1.35, -6.4], [5.1, -5.9], [-6.6, -13.9], [1.6, -16.0]]; export const STAND_GLASS = [90, 180, 300, 420, 540, 680];
+/** roofs: the clays each is pressed from (see art/village.py), how close a color must be to count, and three others Hobb can mix */
+export const PAINTS: Record<string, { from: string[]; tol?: number; low?: number }> = {
+  tideHouse: { from: ['#66788A', '#5A6B7C', '#74879A', '#6B7284', '#7F8C93'], low: 1.2 }, postOffice: { from: ['#3F5468', '#4A6076', '#36495C', '#54697C'], low: 1.5 }, workshop: { from: ['#9A9184', '#8A8274', '#A89C88', '#7E7568'], low: 1.55, tol: .994 }, study: { from: ['#B7829A', '#8A5A6E'], low: 2.95, tol: .98 }, cafe: { from: ['#4F8F88', '#3E7E78', '#64A39A', '#4A8680', '#2E5F5A'], low: 1.75 }, lighthouse: { from: ['#B4532F', '#C65D3C'] },
+}; export const PAINT_GLASS = [280, 460, 680];
+export const PAINT_HEX: Record<string, [string, string, string]> = { tideHouse: ['#C65D3C', '#7E8F4A', '#E3B34A'], postOffice: ['#3E7E78', '#C65D3C', '#D9A441'], workshop: ['#9A4B3A', '#4F7A5E', '#C79A4B'], study: ['#3F6E8C', '#6E7F45', '#7A5578'], cafe: ['#E3B34A', '#C65D3C', '#7A5578'], lighthouse: ['#2F6F8E', '#3E7E58', '#2F2924'] };

@@ -11,7 +11,7 @@ export interface Person { met: number; heart: number; scene: number; sday: numbe
 export interface Page { day: number; pic: string; lines: string[]; stamps: string[]; best?: string; weather: string; bands: number }
 export interface Loot { k: 'glass' | 'ing' | 'find' | 'part' | 'joke' | 'bait'; id: string; n: number }
 export interface Today {
-  plan: Plan; plan2?: Plan; done: string[]; clean: number; news: string[]; bundles: string[]; picked: number[]; fished: string[]; boat: number; casts: number; threw: number; favors: Record<string, 'asked' | 'ready' | 'done'>; talked: string[]; scenes: string[]; stamps: string[]; signed: boolean; night: boolean; door?: boolean; market: string[]; sat?: boolean; creelDone?: boolean; gift?: boolean; met: string[]; glassN: number; dives?: number; been: string[]; best?: string; fedTank?: boolean; room?: boolean; turn?: number;
+  plan: Plan; plan2?: Plan; done: string[]; clean: number; news: string[]; bundles: string[]; picked: number[]; fished: string[]; boat: number; casts: number; threw: number; favors: Record<string, 'asked' | 'ready' | 'done'>; talked: string[]; scenes: string[]; stamps: string[]; signed: boolean; night: boolean; door?: boolean; market: string[]; sat?: boolean; creelDone?: boolean; gift?: boolean; met: string[]; glassN: number; dives?: number; been: string[]; best?: string; fedTank?: boolean; room?: boolean; turn?: number; spoke?: string[];
 }
 export interface Save {
   v: number; seed: number; born: number; day: number; days: number; clock: number; tide: 'day' | 'night'; glass: number; earned: number;
@@ -58,7 +58,7 @@ export function wake(s: Save, now: Date, letters: { id: string; needs: string[] 
   s.pend = [];
   const nl = s.days === 2 ? 1 : r.chance(.72) ? (r.chance(.25) ? 2 : 1) : 0; const pool = letters.filter((l) => !s.mail.includes(l.id) && !s.read.includes(l.id) && l.needs.every((n) => meets(s, n)));
   for (let i = 0; i < nl && pool.length; i++) { const l = pool.splice(i === 0 ? 0 : r.int(0, Math.min(5, pool.length - 1)), 1)[0]; s.mail.push(l.id); m.letters.push(l.id); }
-  m.week = weekly(s, gap); s.today = blank(s); return m;
+  m.week = weekly(s, gap); for (const i of m.week.reply) s.mail.push('reply:' + i); if (m.week.order !== null) s.mail.push('order:' + m.week.order); s.today = blank(s); return m;
 }
 /** The second low water of the same day: darker, shorter, with the animals that hide from the sun. */
 export function nightTide(s: Save) { if (s.today.night) return false; s.tide = 'night'; s.clock = 0; s.today.night = true; s.today.plan2 = makePlan(s, 'night'); return true; }

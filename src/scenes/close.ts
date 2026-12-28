@@ -17,6 +17,7 @@ import { manner, SAY, type Area, type Manner } from './meet';
 const V = T.Vector3; const clamp = (x: number, a: number, b: number) => Math.max(a, Math.min(b, x)); const ease = (t: number) => t * t * (3 - 2 * t);
 export interface Look { ok: boolean; calm: number; stay: number }
 
+const EYELESS = new Set(['compassJellyfish', 'byTheWindSailor', 'combJelly', 'seaSparkle']);
 export abstract class Set3 implements Mode {
   name = 'close'; scene = new T.Scene(); set = new T.Group(); t = 0; width = 5.8; look = new V(0, .3, -.3); pitch = .87; shake = 0; calmPips = 3; pipsE = h('div', 'pips3 clay'); goalE = h('div', 'goal'); done = false; hand: Actor | null = null; minH = 11.4; zoom = 1; zoomT = 1; eye = new V(0, .3, -.3); eyeT: T.Vector3 | null = null; private parts: { m: T.Mesh; v: T.Vector3; l: number; g: number; s: number }[] = []; private rip = { value: [new T.Vector4(0, 0, -9, 0), new T.Vector4(0, 0, -9, 0), new T.Vector4(0, 0, -9, 0)] }; private ri = 0; dimL = 0; floor = .1;
   constructor(public g: Game, setName: string, water = 0) {
@@ -50,7 +51,7 @@ export abstract class Meeting extends Set3 {
   get c() { return CREATURE[this.spot.c]; }
   startLook(pos?: T.Vector3, area: Area = { x0: -1.5, x1: 1.5, z0: -1.7, z1: 1.5 }, swim = false) {
     if (pos) this.animal.position.copy(pos); this.animal.visible = true; const id = this.spot.c, cr = this.g.save.cre[id], fl = this.g.save.flags; const can = !cr ? 1 : cr.last === this.g.save.day && cr.notes < 7 ? 1 : !(cr.notes & 2) ? 2 : 3;
-    this.loupe = manner(this, this.animal, id, can, !!cr, this.spot.seed + 5, area, swim, this.giantLook); const k = swim || this.giantLook ? 'swim' : kindOf(id), key = 'way_' + k, n = (fl[key] ?? 0) + 1; fl[key] = n; fl.looked = (fl.looked ?? 0) + 1; this.goal(SAY[k][0], n < 4 ? SAY[k][1] : '');
+    this.loupe = manner(this, this.animal, id, can, !!cr, this.spot.seed + 5, area, swim, this.giantLook); const k = swim || this.giantLook ? 'swim' : kindOf(id), key = 'way_' + k, n = (fl[key] ?? 0) + 1; fl[key] = n; fl.looked = (fl.looked ?? 0) + 1; this.goal(SAY[k][0], n < 4 ? (EYELESS.has(id) ? 'Keep your thumb on it. When it goes still, go still.' : SAY[k][1]) : '');
   }
   override picture(p: T.Vector3) { const z = new T.Box3().setFromObject(this.animal).getSize(new V()); super.picture(p.clone().setY(p.y + z.y * .35), clamp(Math.max(z.x, z.z, z.y * 1.2) * 1.75, 1.5, 7)); }
   /** one pip less, never the last: it has noticed you, but it stays */
