@@ -8,11 +8,13 @@ const packs = new Map<string, Promise<void>>();
 const assets = new Map<string, T.Object3D>();
 export const assetNames = () => [...assets.keys()];
 
+/** sculpted a second time: the new one answers to the old name, whichever pack arrives first */
+const AGAIN: Record<string, string> = { brownShrimpB: 'brownShrimp', glassPrawnB: 'glassPrawn' }, redone = new Set<string>();
 export function loadPack(file: string, base = './models/') {
   if (!packs.has(file)) packs.set(file, (async () => {
     const l = new GLTFLoader(); l.setMeshoptDecoder(MeshoptDecoder);
     const g = await l.loadAsync(base + file + '.glb');
-    for (const c of [...g.scene.children]) { prepare(c); assets.set(c.name, c); (c as any).pack = file; }
+    for (const c of [...g.scene.children]) { prepare(c); (c as any).pack = file; const old = AGAIN[c.name]; if (old) { assets.set(old, c); redone.add(old); } else if (!redone.has(c.name)) assets.set(c.name, c); }
   })());
   return packs.get(file)!;
 }

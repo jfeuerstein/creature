@@ -1,5 +1,5 @@
 // Everything the game remembers, and the only code that changes it.
-import { BOOK, CREATURE, CREATURES } from '../content/creatures';
+import { BACK } from '../content/replies'; import { BOOK, CREATURE, CREATURES } from '../content/creatures';
 import { ALL_FINDS, FINDS, GLAZE_LOOK, GLAZES, ING, MACHINES, PROJECTS, UPGRADES, glazeKey, type Ing, type Machine } from '../content/goods';
 import { bandsOpen, dayOf, season, strength, weather, type Weather } from './cal';
 import { Rng, hash } from './rng';
@@ -17,7 +17,7 @@ export interface Save {
   v: number; seed: number; born: number; day: number; days: number; clock: number; tide: 'day' | 'night'; glass: number; earned: number;
   cre: Record<string, Cre>; finds: Record<string, number>; gave: Record<string, string>; ing: Record<string, number>; bait: Record<string, number>; glazes: Record<string, number>; pots: Pot[]; potN: number; shelf: (string | null)[];
   parts: Record<string, number>; got: string[]; kiln: Pot[]; opened: Pot[]; ups: string[]; pend: string[]; projects: string[]; tanks: ({ id: string; since: number; mm: number; odd?: Odd } | null)[]; creel: { bait: string; slot: string; day: number } | null; haul: { id: string; mm: number }[] | null;
-  ppl: Record<string, Person>; mail: string[]; read: string[]; doors: number; doorDay: number; kept: Record<string, 'up' | 'sea'>; flags: Record<string, number>; log: Page[]; today: Today; away: number; quiet: number; visitors: { n: number; glass: number; fav: string } | null; bucket: { id: string; mm: number; odd?: Odd }[]; odd: Record<string, number>; sea: Record<string, number>;
+  ppl: Record<string, Person>; mail: string[]; read: string[]; /** letters answered: which of the three things was put, on which day, and whether word has come back */ wrote: Record<string, { c: number; d: number; b?: 1 }>; doors: number; doorDay: number; kept: Record<string, 'up' | 'sea'>; flags: Record<string, number>; log: Page[]; today: Today; away: number; quiet: number; visitors: { n: number; glass: number; fav: string } | null; bucket: { id: string; mm: number; odd?: Odd }[]; odd: Record<string, number>; sea: Record<string, number>;
   /** what has been worth telling lately, for the newspaper */ recent: { d: number; k: string }[];
   /** animals known by name */ pals: Record<string, import('./pals').Pal>;
   works: string[]; pads: Record<string, string>; paint: Record<string, number>; stands: (number | null)[]; page: { week: number; offer: string[] } | null; study: Study | null; plates: Record<string, number>; orders: Asked[]; sent: Record<string, number>; reply: number[]; marks: Record<string, number>; rooms: Record<number, number>; sights: Record<string, { day: number; last: number; n: number }>; occ: Record<string, number>; wear: string[]; on: Record<'hat' | 'neck' | 'coat', string>; hung: string[]; rail: { day: number; ids: string[] } | null; home: Home; jokes: number[]; set: { music: number; sfx: number; slow: boolean; text: number; left: boolean; look: number };
@@ -31,7 +31,7 @@ export const GIANT = new Set(['harborPorpoise', 'baskingShark', 'congerEel', 'an
 export function newSave(now: Date, seed = hash(now.getTime(), Math.random())): Save {
   const day = dayOf(now); const s: Save = {
     v: 1, seed, born: day, day, days: 1, clock: 0, tide: 'day', glass: 0, earned: 0, cre: {}, finds: {}, gave: {}, ing: { ash: 1, copper: 1 }, bait: { worm: 99 }, glazes: {}, pots: [], potN: 0, shelf: Array(12).fill(null), parts: {}, got: [], kiln: [], opened: [], ups: [], pend: [], projects: [], tanks: Array(4).fill(null), creel: null, haul: null,
-    ppl: {}, mail: [], read: [], doors: 0, doorDay: -99, kept: {}, flags: {}, log: [], today: null as any, away: 0, quiet: 0, visitors: null, bucket: [], set: { music: .7, sfx: .8, slow: false, text: 1, left: false, look: 1 },
+    ppl: {}, mail: [], read: [], wrote: {}, doors: 0, doorDay: -99, kept: {}, flags: {}, log: [], today: null as any, away: 0, quiet: 0, visitors: null, bucket: [], set: { music: .7, sfx: .8, slow: false, text: 1, left: false, look: 1 },
   } as any as Save; mend(s);
   s.today = blank(s); return s;
 }
@@ -60,7 +60,7 @@ export function wake(s: Save, now: Date, letters: { id: string; needs: string[] 
   s.pend = []; if (s.home.sent.length) { s.home.wait.push(...s.home.sent); s.home.sent = []; }
   const nl = s.days === 2 ? 1 : r.chance(.72) ? (r.chance(.25) ? 2 : 1) : 0; const pool = letters.filter((l) => !s.mail.includes(l.id) && !s.read.includes(l.id) && l.needs.every((n) => meets(s, n)));
   for (let i = 0; i < nl && pool.length; i++) { const l = pool.splice(i === 0 ? 0 : r.int(0, Math.min(5, pool.length - 1)), 1)[0]; s.mail.push(l.id); m.letters.push(l.id); }
-  m.week = weekly(s, gap); for (const i of m.week.reply) s.mail.push('reply:' + i); if (m.week.order !== null) s.mail.push('order:' + m.week.order); s.today = blank(s); return m;
+  m.week = weekly(s, gap); for (const [id, w] of Object.entries(s.wrote)) if (!w.b && BACK[id] && d - w.d >= 2 + (hash(s.seed, id) % 2)) { w.b = 1; s.mail.push('back:' + id); break; } for (const i of m.week.reply) s.mail.push('reply:' + i); if (m.week.order !== null) s.mail.push('order:' + m.week.order); s.today = blank(s); return m;
 }
 /** The tide goes out twice on big tides, for everybody after three weeks, and every day once the harbor clock runs. */
 export const nightOpen = (s: Save) => s.days >= 3 && (s.days >= 20 || built(s, 'harborClock') || strength(s.day) > .38);

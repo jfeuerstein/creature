@@ -30,17 +30,17 @@ note: The bucket has a good side. You'll find it.
 note: I live in a town now. Everything stays where you leave it. I don't know how they stand it.
 note: The one before you
 
-== letter.4 | An answer
+== letter.4 | A robin
 @ day 8
-note: You wrote back! I hadn't allowed for that. I've had to ask the relief boat for more stamps.
-note: You say nobody has lost a button. Then I'll keep it. It's red. I have sewn it on, and I look like a robin.
-note: You ask what I can see. There's water, and then a line, and then all the rest of it. Sundays, a ship.
-note: You ask who else is here. There's a gull. We aren't close.
+note: I thought that I'd write again. I hadn't allowed for that. I've had to ask the relief boat for more stamps.
+note: Nobody has come for the button, so I've kept it. It's red. I have sewn it on, and I look like a robin.
+note: I never said what's here. There's water, and then a line, and then all the rest of it. Sundays, a ship.
+note: There's nobody else, to speak of. There's a gull. We aren't close.
 note: M. Tarrant, Far Stack Light
 
 == letter.5 | Our sympathies
 @ day 11
-note: Dear Mr. House. We are sorry to hear that you have no camel. It happens more often than you'd think.
+note: Dear Mr. House. No camel has come. We are very sorry. It happens more often than you'd think.
 note: We could do you a camel. He is secondhand, and quiet, and has been told all about you.
 note: Or you may exchange the saddle for anything else beginning with C.
 note: Farthing & Crumb, Everything by Post
@@ -122,10 +122,10 @@ note: Nance (retired)
 
 == letter.16 | Eleven days of fog
 @ day 58
-note: Fog, eleven days. I've read your letters in order, and then I read them in the other order.
-note: The one about the stones is better first.
+note: Fog, eleven days. I've read everything I have here, in order, and then I read it in the other order.
+note: The almanac is better backward. You get Christmas first.
 note: I rang our bell every two minutes the whole time. I still hear it when I'm chewing.
-note: You have never mentioned yours. I did ask. You told me about the weather.
+note: Nobody ever mentions yours. I asked the relief boat about it, and they told me about the weather.
 note: M. Tarrant, Far Stack Light
 
 == letter.17 | Found behind a radiator
@@ -320,7 +320,7 @@ note: Farthing & Crumb, Everything by Post
 == letter.40 | The same minute
 @ day 145
 note: I had it wrong. Twenty years, and I had it down as six hours' difference, and that was that.
-note: But I've been standing at the bottom of my steps, and I worked it out again on the back of your last letter.
+note: But I've been standing at the bottom of my steps, and I worked it out again on the back of my hand.
 note: When yours stops coming in, mine stops going out. It isn't six hours. It's the same minute.
 note: So I'll be down there tonight, when it stops. You needn't do anything. I'll just know you're standing there.
 note: Maud

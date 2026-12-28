@@ -1,5 +1,5 @@
 // The long run, as the player meets it: the order book, Dr. Quill's question, postcards, ordinary days, dates, and what is coming up.
-import * as T from 'three';
+import { backCard } from './ui/pen'; import * as T from 'three';
 import type { Game } from './game'; import type { Actor } from './render/models'; import { CREATURE, BOOK, CREATURES, low } from './content/creatures'; import { MACHINES } from './content/goods'; import { FROM, OCC_TEXT, ORDERS, ORDINARY, PAINT_TEXT, STUDY, WORK_TEXT } from './content/more'; import type { Line } from './content/script'; import { SCENE } from './content/words'; import { PADS, PAINTS, PAINT_HEX, STANDS } from './content/works';
 import * as Cal from './sim/cal'; import * as L from './sim/long'; import { inSeason, zoneOpen } from './sim/plan'; import { Rng, hash } from './sim/rng'; import * as Sim from './sim/state'; import type { Loot, Pot } from './sim/state'; import { Doorway } from './scenes/doorway'; import { SHAPE } from './scenes/wheel'; import { ICON } from './ui/icons'; import { esc, h, type El } from './ui/ui';
 const cap = (x: string) => x[0].toUpperCase() + x.slice(1); const an = (x: string) => (/^[aeiou]/i.test(x) ? 'an ' : 'a ') + x; const inDays = (n: number) => (n <= 0 ? 'today' : n === 1 ? 'tomorrow' : `in ${n} days`);
@@ -74,7 +74,7 @@ export class Long {
   wanted() { const o = this.orders().find((o) => !L.potFor(this.s, o)); return o ? { name: FROM[ORDERS[o.i].from] ?? 'Somebody', shape: ORDERS[o.i].shape as string, glaze: o.glaze } : null; }
   /** the kinds of post that are not letters */
   async mail(id: string, more: boolean): Promise<boolean> {
-    const g = this.g, [k, n] = id.split(':'), o = ORDERS[+n]; if (k !== 'order' && k !== 'reply') return false; if (!o) return true; g.sfx('letter'); const from = FROM[o.from] ?? ''; const a = this.s.orders.find((x) => x.i === +n);
+    const g = this.g, [k, n] = id.split(':'), o = ORDERS[+n]; if (k === 'back') { await backCard(g, n, more ? 'Next' : 'Keep it'); return true; } if (k !== 'order' && k !== 'reply') return false; if (!o) return true; g.sfx('letter'); const from = FROM[o.from] ?? ''; const a = this.s.orders.find((x) => x.i === +n);
     if (k === 'order' && a) await g.ui.card(`<div class="kind">A postcard from the mainland</div><p class="note" style="font-size:19px">${esc(o.ask)}</p><p class="note">${esc(from)}</p><div class="facts"><div class="tag t">${esc(cap(this.wants(a)))}</div></div><p class="dim" style="font-size:14px">Any time will do. Pell will post it for you.</p>`, [{ t: more ? 'Next' : 'Pin it over the wheel' }]);
     if (k === 'reply') await g.ui.card(`<div class="kind">A postcard from the mainland</div><p class="note" style="font-size:19px">${esc(o.thanks)}</p><p class="note">${esc(from)}</p>`, [{ t: more ? 'Next' : 'Keep it' }]); return true;
   }

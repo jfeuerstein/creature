@@ -148,7 +148,7 @@ note: The Public Analyst, Port Lorne
 
 == letter.57 | More of it
 @ day 74
-note: You say that it depends on the tide. The Board hadn't mentioned a tide.
+note: I'm told that it depends on the tide. The Board hadn't mentioned a tide.
 note: I measured a beach on Tuesday, and signed for it. On Wednesday there was a good deal more of it.
 note: I wrote to ask which one they wanted. They have replied, "The coast."
 note: You must get this all the time. Which one do you count?
@@ -157,8 +157,8 @@ note: H. Padgett, Lengths
 == letter.58 | How you are
 @ needs find:keepLetter
 @ day 76
-note: Dear Father Christmas, care of the Tide House. You wrote back. I haven't shown anyone. They'd ask what I wanted.
-note: I'm glad you're well. You didn't say about your feet. I think you should sit down more, with a job like that.
+note: Dear Father Christmas, care of the Tide House. I got an answer. I haven't shown anyone. They'd ask what I wanted.
+note: It says that you're well. It didn't say about your feet. I think you should sit down more, with a job like that.
 note: I still don't want anything. You don't have to answer this. I just didn't want you to be the last one that wrote.
 note: Edie Marl (nine and a bit)
 
@@ -198,7 +198,7 @@ note: Clement Rowe
 
 == letter.63 | Under guarantee
 @ day 87
-note: Thank you for yours. I asked how you lose a street, and you told me about the wind. You were very kind about it.
+note: I haven't heard from you, and I quite see why. It can't be easy, being asked how you lose a street.
 note: So I asked old Mr. Harbottle. He's eighty-four. He said, "Weather, as a rule," and went out to look at his beans.
 note: But a hundred years is a hundred years, street or no street. If it sounds wrong, then we have to put it right.
 note: Could you tell me what it sounds like?
@@ -283,7 +283,7 @@ note: Mrs. Orme, Little Hythe
 
 == letter.73 | A little flat
 @ day 115
-note: I asked you about a bell, and you've told me about a saucepan. I'm new here, but I do know a saucepan.
+note: I asked about a bell, and your postmistress wrote back about a saucepan. I'm new here, but I do know a saucepan.
 note: Every bell has a sheet, to say what its voice is. I got yours out. It says, "A little flat. As ordered."
 note: Mr. Harbottle says that he spoiled two, getting it wrong enough. He hit the table with a spoon, to show me.
 note: Who would want a bell to be flat?
@@ -291,7 +291,7 @@ note: Cora Vane, clerk (temporary)
 
 == letter.74 | Room for one word
 @ day 118
-note: Sir or madam. I had room on the map for one word. I asked you for one word. You have sent me four sides.
+note: Sir or madam. I had room on the map for one word. I asked the cormorant for one word. She has sold me four sides.
 note: I read them out to the office. Miss Pruett, in Estuaries, has asked if there is any more about the urchin.
 note: I've put "Damp." It fits, and I gather that nobody would dispute it.
 note: There wasn't any rule about the dot. So I have made your dot a little bigger.
@@ -299,7 +299,7 @@ note: O. Fenwick, maps and charts, Port Lorne
 
 == letter.75 | A gentleman with a bag
 @ day 121
-note: Dear Madam. You write that you're nobody's cousin. That is exactly what a Tolley would say.
+note: Dear Madam. I have had no answer from you. That is exactly what a Tolley would say.
 note: On Thursday a gentleman came across the road to me from her, with his bag. He'd heard well of my eggs.
 note: On Friday he went back. On Saturday I saw him halfway over, in his slippers, with a napkin in his collar.
 note: What is she offering him?
