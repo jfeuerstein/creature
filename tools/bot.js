@@ -15,6 +15,7 @@
     if (m.layers) { if (m.busy > 0) { st.k = 0; return null; } st.k = (st.k ?? 0) + 1; if (st.k > 4) { st.k = 0; return null; } return { x: 120 + st.k * 45, y: 430 - st.k * 12 }; }
     if (m.fl && m.baitL) { const f = m.f; if (m.st === 'aim') { const s = m.fish.filter((q) => q.st === 'swim' && q.shy <= 0)[0]; if (!s || z < 1) return null; if (!m.aim) { const p = s.p; const q = at(p.x + Math.cos(s.dir) * 1.3, 0, p.z + Math.sin(s.dir) * 1.3); st.q = q; return q; } return null; } if (m.st === 'wait') { if (f?.st === 'bite') return { x: 195, y: 600 }; return null; } if (m.st === 'fight') { return m.ten < .55 && m.run <= 0 ? { x: 195 - m.side * 40, y: 600 } : null; } return null; }
     if (m.bp && m.ap) { if (m.over) return null; const d = Math.hypot(m.ap.x - m.bp.x, m.ap.z - m.bp.z); st.w = (st.w ?? 0) - dt; if (st.w > 0) return null; st.w = 1.25; return at(m.ap.x, 0, m.ap.z); }
+    if (m.acting && m.aiming) return z < .6 ? null : m.aiming(dt);
     if (m.items && m.motes) { if (m.wait || z < .6) return null; const i = m.items.find((q, k) => k && !q.found) ?? m.items[0]; return at(i.p.x, i.p.y, .9); }
     return { end: 'no idea: ' + Object.keys(m).slice(0, 40).join(' ') };
   };
