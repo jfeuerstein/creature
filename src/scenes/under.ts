@@ -47,7 +47,7 @@ export class Under implements Mode {
   }
   private left() {
     for (const [n, z, dx, rot, r] of D.LEFT) { const x = D.mid(z) + dx, a = this.put(n, x, z, rot, 1); if (!a) continue; this.solids.push({ x, z, r }); const t = DEEP.THINGS?.[n]; if (t) this.things.push({ id: n, x, z, r: r + 1.0, y: 1.7, label: t.do, icon: 'hand', act: () => this.handle(n, a, t.say) }); }
-    this.things.push({ id: 'bell', x: D.mid(this.d.bell) - 2.1, z: this.d.bell - .9, r: 1.9, y: 2.4, label: 'Go up', icon: 'back', act: () => void this.rise() });
+    this.things.push({ id: 'bell', x: D.mid(this.d.bell) - 2.1, z: this.d.bell - .9, r: 1.9, y: 2.4, label: 'Go up', icon: 'back', act: () => void this.atBell() });
   }
   private growing() {
     const r = new Rng(23), L = ['weedTall', 'weedRibbon', 'weedRibbon', 'seaFan', 'spongeTubes', 'coralKnob', 'lampWeed'].map((n) => (has(n) ? n : 'kelpA')).filter(has); if (!L.length) return; const taken = (x: number, z: number) => D.LEFT.some(([, zz, xx, , q]) => Math.hypot(D.mid(zz) + xx - x, zz - z) < q + .8) || D.BELLS.some((b) => Math.hypot(D.mid(b) - x, b - z) < 2.4) || Array.from({ length: 24 }, (_, i) => D.house(i + 1)).some(([hx, hz, q]) => Math.hypot(hx + Math.sin(q) * 1.4 - x, hz + Math.cos(q) * 1.4 - z) < 1.7);
@@ -79,6 +79,11 @@ export class Under implements Mode {
   /** through a doorway, and afterwards back out into the street */
   private leaveTo(f: () => void) { this.g.back = this; this.bubs.puff(this.pos.clone().setY(this.pos.y + .4), 12, 1); f(); }
   private async line(t: string) { this.locked = true; await this.g.ui.say(null, t); this.locked = false; this.nextSay = this.t + 14; }
+  /** the way home, and a warm place to sit first */
+  private async atBell() {
+    const t = DEEP.THINGS?.divingBell, s = this.g.save; if (!t || (s.today.deep ?? []).includes('divingBell')) return void this.rise();
+    this.locked = true; const i = await this.g.ui.ask(null, 'The bell', ['Go up', t.do, 'Not yet']); this.locked = false; if (i === 0) return void this.rise(); if (i === 1) { this.hero.act('duck'); await this.handle('divingBell', this.bell, t.say); }
+  }
   /** one of the things people left: once a dive, and each time it goes a little further */
   private async handle(id: string, a: T.Object3D, say: string[]) {
     const s = this.g.save, n = s.flags['deep:' + id] ?? 0; if (!say.length) return; const had = (s.today.deep ??= []); if (had.includes(id)) { this.g.ui.toast('It has had enough for one day.'); return; } had.push(id); s.flags['deep:' + id] = n + 1; this.locked = true; this.at = new V((a.position.x + this.pos.x) / 2, 1.0, (a.position.z + this.pos.z) / 2); this.zoomT = .72; this.hero.act('bow'); this.bubs.puff(a.position.clone().setY(1.1), 6);
