@@ -65,8 +65,8 @@ export function poolMaterial(depth = 1) {
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP; varying vec2 vU;').replace('#include <begin_vertex>', '#include <begin_vertex>\n vWP=(modelMatrix*vec4(position,1.)).xyz; vU=uv;');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP; varying vec2 vU; uniform sampler2D uClay; uniform float uT,uNight;')
       .replace('#include <color_fragment>', `#include <color_fragment>
- float d=length(vU-.5)*2.; diffuseColor.rgb=mix(mix(vec3(.05,.34,.38),vec3(.30,.70,.66),smoothstep(.2,1.,d)),vec3(.03,.09,.17),uNight*.8); diffuseColor.a=mix(.72,.42,smoothstep(.3,1.,d));`)
+ float d=length(vU-.5)*2.; diffuseColor.rgb=mix(mix(vec3(.05,.34,.38),vec3(.30,.70,.66),smoothstep(.2,1.,d)),vec3(.03,.09,.17),uNight*.8); diffuseColor.a=mix(.74,.5,smoothstep(.3,1.,d)); float ed=d+(texture2D(uClay,vWP.xz*.22).z-.5)*.16; diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.80,.90,.80),smoothstep(.80,.885,ed)*(1.-smoothstep(.885,.92,ed))*.55*(1.-uNight*.7)); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.30,.22,.13),smoothstep(.90,.93,ed)); diffuseColor.a*=1.-smoothstep(.90,1.,ed)*.98; if(ed>.93) diffuseColor.a*=.55;`)
       .replace('#include <normal_fragment_maps>', `{ vec2 a=texture2D(uClay,vWP.xz*.2+vec2(uT*.01,uT*.016)).xy*2.-1.; vec3 bn=normalize(vec3(a.x*.30,1.,a.y*.30)); normal=normalize((viewMatrix*vec4(bn,0.)).xyz); }`);
   };
-  m.customProgramCacheKey = () => 'pool2'; return m;
+  m.customProgramCacheKey = () => 'pool3'; return m;
 }

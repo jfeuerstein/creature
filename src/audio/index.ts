@@ -38,7 +38,7 @@ export class AudioSystem implements GameAudio {
   tick(ahead = AHEAD): void {
     const e = this.engine; if (!e || !this.band) return; try {
       if (!e.offline) { const c = e.ctx as AudioContext; if (c.state !== 'running') { this.stuck = 0; return; } if (c.currentTime === this.lastTime && ++this.stuck > 14) { this.stuck = 0; void c.suspend().then(() => this.wake()).catch(() => {}); } else if (c.currentTime !== this.lastTime) this.stuck = 0; this.lastTime = c.currentTime; e.bank.pump(); e.rooms(); if (!e.bank.has('l/trickle')) { this.band.tick(ahead); return; } }
-      this.band.tick(ahead); if (this.tide) this.water!.tick(ahead); if (this.band.section) this.fx!.keys();
+      this.band.tick(ahead); if (this.tide) this.water!.tick(ahead); if (this.band.section) this.fx!.keys(); e.trim();
     } catch (err) { console.warn('audio tick', err); }
   }
   /** Phones stop us for calls, Siri, the lock button and other apps. Come back when we can; a touch always works. */

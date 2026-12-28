@@ -31,14 +31,19 @@ export class Engine {
   private room(when: number, end: number, p: number): boolean {
     const v = this.voices; for (let i = v.length - 1; i >= 0; i--) if (v[i].end < this.now - 0.05) v.splice(i, 1);
     let n = 0, weak: Voice | null = null; for (const x of v) if (x.start < when + 0.35 && x.end > when) { n++; if (!weak || x.p < weak.p || (x.p === weak.p && x.end < weak.end)) weak = x; }
-    if (n >= MAX_VOICES) { if (!weak || weak.p > p) { this.dropped++; return false; } weak.g.gain.setTargetAtTime(0, when, 0.012); try { weak.src.stop(when + 0.07); } catch { /* already stopped */ } weak.end = when; this.dropped++; n--; }
+    if (n >= MAX_VOICES) { if (!weak || weak.p > p) { this.dropped++; return false; } this.letGo(weak, when); n--; }
     this.peakVoices = Math.max(this.peakVoices, n + 1); void end; return true;
+  }
+  /** A quick fade from wherever the envelope is, so a stolen voice does not click. */
+  private letGo(x: Voice, at: number): void {
+    const q = x.g.gain as AudioParam & { cancelAndHoldAtTime?: (t: number) => void }; q.cancelAndHoldAtTime?.(at); q.setTargetAtTime(0, at, 0.012);
+    try { x.src.stop(at + 0.07); } catch { /* already stopped */ } x.end = at; this.dropped++;
   }
   /** Phrases are planned ahead and can pile up on each other, so each tick the least important voices over the limit are let go. */
   trim(): void {
     const t = this.now, live = this.voices.filter((x) => x.start < t + 0.1 && x.end > t); if (live.length <= MAX_VOICES) return;
     live.sort((x, y) => x.p - y.p || x.end - y.end);
-    for (const x of live.slice(0, live.length - MAX_VOICES)) { const at = Math.max(t, x.start); x.g.gain.cancelScheduledValues(at); x.g.gain.setTargetAtTime(0, at, 0.012); try { x.src.stop(at + 0.07); } catch { /* already stopped */ } x.end = at + 0.07; this.dropped++; }
+    for (const x of live.slice(0, live.length - MAX_VOICES)) { this.letGo(x, Math.max(t, x.start)); }
   }
   /** A rendered sound straight to the effects bus. */
   shot(key: string, o: Shot = {}): Voice | null {
