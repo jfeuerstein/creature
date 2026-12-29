@@ -9,6 +9,8 @@ export const PROPS: Place[] = [
   ['tideBoard', .9, -1.9, .1], ['noticeBoard', -4.4, -6.6, .12], ['signpost', 2.0, -5.6, -.3], ['postbox', .3, -7.2, -.1], ['barrel', -10.9, -6.4], ['barrel', -11.6, -6.9, 1, .9], ['crates', 13.3, -9.6, .3], ['lobsterPot', 13.1, -6.8, .5], ['lobsterPot', 13.4, -6.1, 1.4, .9], ['netRack', 11.6, -1.5, .1], ['washingLine', -12.2, -8.6, .3], ['wheelbarrow', -6.8, -18.6, .4], ['ladder', -11.6, -16.6, .3], ['ropeCoil', 12.9, -.98], ['anchor', 13.4, -4.4, -.5], ['buoys', 8.3, -1.0, .2], ['flowerPot', -5.0, -7.0], ['flowerPot', -.2, -6.9, 1, .9],
   ['bushB', -14.6, -12.4, 1], ['bushA', 14.6, -11.2, 2, .9], ['gorse', -11.6, -12.8], ['gorse', 7.6, -13.2, 1, 1.1], ['gorse', -.6, -21.8, 2], ['bushB', 8.0, -22.8, .5], ['pineA', -15.6, -14.4, .4], ['pineB', 15.8, -13.0, -.4], ['bushA', -15.2, -9.2, 1, 1.2], ['bushB', 15.4, -8.0, 1, 1.2], ['gorse', 17.0, -17.0, 0, 1.2], ['gorse', -17.6, -18.0, 0, 1.2],
 ];
+/** where a big job stands while it is being built */
+export const SITE_AT: Record<'house' | 'street', [number, number, number]> = { house: [-5.4, 1.75, .2], street: [.9, -11.4, -.15] };
 export const TREES: Place[] = [['pineA', -6.4, -22.0, .5], ['pineB', 5.0, -23.9, 1.7], ['pineA', 13.4, -15.4, 2.6, .9], ['pineB', -13.0, -27.4, .9]];
 export const LAMPS: [number, number][] = [[-4.6, -2.3], [1.35, -7.7], [-1.0, -12.8], [9.75, -2.5]];
 export const JLAMPS: [number, number][] = [[10.5, 6], [10.5, 14], [10.5, 23]];

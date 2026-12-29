@@ -758,3 +758,11 @@ note: I shan't be using them. I've gone into it with the bank, and they can be l
 note: You needn't have them all at once. There'll be a good one in October, if it blows, and you've got a fire in.
 note: Did anybody have the egg?
 note: Mr. Lull (one night)
+
+== letter.140 | Three lamps
+@ day 96
+note: To the person with the saucepan. We can see your lamps from here. We count them.
+note: We have three. One is Mr. Ormerod's, on Sundays. One is the harbor's. One, we think, is a star, but it has been very regular.
+note: A motion was put that somebody ought to ask where you get them. There was a long silence. I am asking.
+note: We would pay for the box.
+note: The Committee, Nether Quay (seventeen signatures and a paw)

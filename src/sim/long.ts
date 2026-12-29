@@ -66,13 +66,16 @@ export const YEAR: Occ[] = [
 ];
 export const KEEPS = YEAR.map((o) => o.keep);
 export const occOn = (day: number) => { const x = dateOf(day); return YEAR.find((o) => o.m === x.m + 1 && o.d === x.d) ?? null; };
-export const occToday = (s: Save) => (s.days > 1 ? occOn(s.day) : null); export const occSeen = (s: Save) => { const o = occToday(s); return !!o && s.occ[o.id] === dateOf(s.day).y; };
+/** a year since the first stone was turned over. The village waits for you to come out: it is not today or never */
+export const BOUND: Occ = { id: 'bound', m: 0, d: 0, keep: 'keepBook', at: [-1.6, -4.4], lead: 'wick' };
+const yearUp = (s: Save) => s.day - s.born >= 365 && (!s.occ.bound || s.flags.boundDay === s.day);
+export const occToday = (s: Save) => (s.days > 1 ? occOn(s.day) ?? (yearUp(s) ? BOUND : null) : null); export const occSeen = (s: Save) => { const o = occToday(s); return !!o && s.occ[o.id] === dateOf(s.day).y; };
 export function occNext(s: Save, max = 45): { o: Occ; in: number } | null { for (let i = 1; i <= max; i++) { const o = occOn(s.day + i); if (o) return { o, in: i }; } return null; }
-export function keepDate(s: Save, o: Occ) { const again = !!s.occ[o.id]; s.occ[o.id] = dateOf(s.day).y; s.finds[o.keep] = (s.finds[o.keep] ?? 0) + 1; s.today.news.push('date:' + o.id); return again; }
+export function keepDate(s: Save, o: Occ) { const again = !!s.occ[o.id]; s.occ[o.id] = dateOf(s.day).y; s.finds[o.keep] = (s.finds[o.keep] ?? 0) + 1; if (o === BOUND) s.flags.boundDay = s.day; s.today.news.push('date:' + o.id); return again; }
 
 // ------------------------------------------------------------ each morning
 /** old saves learn about new things */
-export function mend(s: Save) { s.slip ??= null; s.leaves ??= []; s.homes ??= {}; s.panes ??= {}; s.wrote ??= {}; s.pals ??= {}; s.recent ??= []; s.works ??= []; s.pads ??= {}; s.paint ??= {}; s.stands ??= []; s.page ??= null; s.study ??= null; s.plates ??= {}; s.orders ??= []; s.sent ??= {}; s.reply ??= []; s.marks ??= {}; s.rooms ??= {}; s.sights ??= {}; s.occ ??= {}; s.jokes ??= []; s.wear ??= []; s.on ??= { ...FIRST_WEAR }; s.hung ??= []; s.rail ??= null; s.odd ??= {}; s.sea ??= {}; s.home ??= blankHome(); for (let i = 1; i <= s.doors; i++) s.flags['plate:' + i] ??= s.day || 1; if (!Object.keys(s.marks).length) for (const p of s.pots) s.marks[p.glaze + ':' + p.shape] = p.day; return s; }
+export function mend(s: Save) { s.slip ??= null; s.paid ??= {}; s.far ??= {}; s.tew ??= { ask: null, on: 0, got: {} }; s.leaves ??= []; s.homes ??= {}; s.panes ??= {}; s.wrote ??= {}; s.pals ??= {}; s.recent ??= []; s.works ??= []; s.pads ??= {}; s.paint ??= {}; s.stands ??= []; s.page ??= null; s.study ??= null; s.plates ??= {}; s.orders ??= []; s.sent ??= {}; s.reply ??= []; s.marks ??= {}; s.rooms ??= {}; s.sights ??= {}; s.occ ??= {}; s.jokes ??= []; s.wear ??= []; s.on ??= { ...FIRST_WEAR }; s.hung ??= []; s.rail ??= null; s.odd ??= {}; s.sea ??= {}; s.home ??= blankHome(); for (let i = 1; i <= s.doors; i++) s.flags['plate:' + i] ??= s.day || 1; if (!Object.keys(s.marks).length) for (const p of s.pots) s.marks[p.glaze + ':' + p.shape] = p.day; return s; }
 export interface News { page: boolean; study: boolean; order: number | null; reply: number[] }
 export function weekly(s: Save, gap: number): News {
   const n: News = { page: false, study: false, order: null, reply: s.reply.splice(0) }; const past = (w: number) => Array.from({ length: Math.min(gap, 7) }, (_, i) => s.day - i).some((d) => dateOf(d).w === w);

@@ -1,0 +1,68 @@
+// Nether Quay, straight across the bay. It has heard a saucepan lid every day for twelve years, and has formed a committee about it.
+// Twenty-four windows and three lamps. Each lamp you send over lights one, and the boat brings back what they said.
+/** nobody can send a lamp until they have asked */ export const FAR_LETTER = 'letter.140';
+export interface FarHouse { /** what you can tell from here, in the dark */ dark: string; /** whose it is, once you can see */ who: string; /** what came back in the lamp box */ note: string; /** what you see if you look again, another night */ later: string[] }
+export const FAR: FarHouse[] = [
+  { dark: 'The end house, by the slip', who: 'Mr. Ormerod', note: 'I have had my supper by feel since April. It turns out that I do not like turnip.', later: ['He is holding up a plate, to show you. It looks like pie.', 'His napkin is on the sill. He waves it, the way you would from a train.'] },
+  { dark: 'A tall one, with a chimney at each end', who: 'The Misses Quayle', note: "We haven't spoken since the spring. It was dark, and each of us thought that the other one was out.", later: ['Two heads, one at each side of the window. One of them is talking. It is probably her turn.', "They've moved the lamp to the exact middle. You can see the ruler."] },
+  { dark: 'The one with its back to you', who: 'Nobody, it said, and then: Tolly', note: "I don't want one. ... Which way up does it go?", later: ['The window has been cleaned. Only the one pane, and only as high as somebody could reach.', 'The house still has its back to you. There is a chair in the window now, facing out.'] },
+  { dark: 'A little one, holding on to its neighbor', who: 'Baby Sprake', note: 'We held her up to it. She said "Oh." It was her first word, and we should like you to have it.', later: ['A very small hand is flat against the glass.', "She's learned to blow a lamp out. It goes off. It comes on. It goes off."] },
+  { dark: 'The schoolhouse, going by the bell', who: 'Standard Two', note: 'Dear Lamp. We are doing you as a project. Please write back and say what you eat.', later: ['Nineteen drawings of a lamp are stuck up in the window. One of them has legs.', "They've put the lamp in the corner. It must have talked."] },
+  { dark: 'The one with the crooked door', who: 'A. Bartle, doors and windows', note: "So that's what it looks like. I've been telling people for years that it was the light.", later: ["The door's straight. It's the house that leans now.", 'Somebody has painted "Under New Lamp" over the shop.'] },
+  { dark: 'The net loft', who: 'Four Pascoes', note: 'We have found the end of the string. It was on the table. It was on the table the whole time.', later: ['There are four of them in a row, mending one net. They get to the middle, and nobody will give way.', 'The net is finished. They are holding it up for you to look at. You can see them all through it.'] },
+  { dark: 'A house with one very big window', who: 'Miss Lavender Tew', note: 'I paint the sea. I now see that I have been painting it on the wall. I shall go on. It is better there.', later: ["There's an easel up. She looks at you, and then at it, and then at you.", 'She has turned the picture round. It is a small yellow square, on a good deal of blue. It is you.'] },
+  { dark: 'The low one, with a boat on the roof', who: 'Captain Jory, retired', note: 'I steered by your saucepan for years, and nobody told you, because nobody liked to say that I was lost.', later: ['Every night, at nine, he takes his hat off to you. You have taken to being there at nine.', 'The boat has come down off the roof. It has been painted, and pointed this way.'] },
+  { dark: 'Three windows up, over the bakery', who: 'Mrs. Hockin', note: "Everyone has always said how brown my bread was. I've seen it now. I'd like to apologize to everyone.", later: ['The lamp goes on at four in the morning. Then the chimney. Then you can nearly smell it.', "There's a loaf on the sill, cooling. A gull is on the next sill, thinking about it."] },
+  { dark: 'The one that sags in the middle', who: 'The Trebles', note: 'There are eleven of us. We had thought nine.', later: ['You count the heads going up to bed past the window. Eleven. You count again. You were right.', 'All the washing is out, and all of it matches. Somebody can see to sort it.'] },
+  { dark: 'The committee room', who: 'The Committee', note: 'Moved, that this is a lamp. Seconded. Carried. Any other business: Mr. Ormerod cried.', later: ['All of them are at one long table, with their hands up. You will never know what about.', 'They have put a chair out at the end of the table, with nobody in it. It has your lamp on.'] },
+  { dark: 'A narrow one, all stairs', who: 'Mr. Penny, piano lessons', note: 'My pupils have asked me to thank you, and I think that they mean it. They had only been playing the black ones by luck.', later: ["You can't hear it. You can see him, though, beating time, and then putting his hand over his eyes.", 'Somebody small is on the piano stool. When she gets to the end, he gets up and bows to her.'] },
+  { dark: 'The one you took for a rock', who: 'Old Hepzibah', note: "I'm a hundred and one. I'd gone off light. It's come on a bit since I last looked.", later: ['She is reading. She turns the page with a spoon, for the reach.', 'She has blown it out early. A minute later it is on again. It was a good chapter.'] },
+  { dark: 'The ferry house', who: 'Loveday, tickets', note: 'I sold Bram a return in the year of the flood. He has never used the other half. Tell him that it is still good.', later: ['She has the lamp by the ticket window. There is nobody in the queue. She has straightened the queue.', 'A bit of card is propped against the glass. You get the telescope. It says BRAM, and an arrow, and HALF PRICE.'] },
+  { dark: 'Two houses, or else one with a crack', who: 'The Fowlers, and the Fowlers', note: "We share it. It's on the wall between. They have it to read by, and we have it to argue by.", later: ['On the left, somebody is reading out loud. On the right, everybody has stopped to listen.', "They've knocked a hole through, for the lamp. There is an arm coming through it now, with a cake on the end."] },
+  { dark: 'The one with something hung over the glass', who: 'Mr. Silas Grebe', note: 'I kept a blanket up, so as not to see how dark it was. I have it on my knees now. It is a good blanket.', later: ["The curtains are open by a hand's width. That's a hand more than last week.", 'He has a second chair. It has been sat in. You can tell by the cushion.'] },
+  { dark: 'High up, where the goats are', who: 'Jenifer, goats', note: "Thank you for the lamp. The goats thank you for the box. It was the best box they've had.", later: ['There is a goat in the window. There is another goat, behind it. There is nobody else in the window.', 'She is going along the hill with the lamp, counting. It stops, goes back a bit, and starts again.'] },
+  { dark: 'The one with its shutters nailed', who: 'The two Mr. Rowes', note: 'We shut them for a gale. That would be nine years ago. The weather is much improved.', later: ['One of them is hammering. The other one is holding the lamp, and saying where.', "The shutters are off. They've been made into a table, and the table has been put in front of the window."] },
+  { dark: 'The chapel', who: 'Whoever was passing', note: 'We only wanted a small one, for finding the hymn. The roof has gold stars on it. Nobody had ever said.', later: ['The door is open. A slice of light goes all the way down the steps, and somebody is sweeping it.', 'They must be singing. The lamp moves a little, at the end of each line.'] },
+  { dark: 'The inn, or somebody very popular', who: 'The Lost Anchor', note: "We found it. It was behind the bar. We'll have to think of another name.", later: ['It is full, and nobody has gone home, and it is a Tuesday.', 'A new sign is up. You can just make it out. "The Anchor." Under that, smaller: "See Inside."'] },
+  { dark: "The one that's always a bit behind", who: 'Miss Oke, clocks', note: 'I have set every one of them by your saucepan. There are sixty. At slack water, I put my fingers in my ears.', later: ['Sixty small round faces, all shining, and all saying the same thing.', "One of the clocks is wrong. She's found it. She pats it, and leaves it wrong."] },
+  { dark: 'The pump house', who: 'Will and Not Will', note: "I'm Will. This is my brother. People could never tell us apart. Well, it was dark. He's a good foot taller.", later: ['The tall one is lifting the short one up, to see out. Then they change over. It takes longer.', 'They have one hat between them. Tonight it is on the lamp.'] },
+  { dark: 'The little lean-to on the harbor wall, with no number', who: 'The paw', note: 'There are no words on this one. There is a paw, in ink. Then there is a second paw, that you have never seen before.', later: ['An otter is sitting in the window with both paws on the sill. It has been waiting for somebody to look.', 'The otter has seen you. It picks up the lamp, and very carefully, it waves with it.'] },
+];
+/** said by June, or by nobody, while the boat goes over */
+export const FAR_GOING: string[] = [
+  "Bram rows it over himself. He says it's for the money. There isn't any money.", 'You can follow it by the light. It goes small, and then it goes very small, and then it stops.', "June goes with it as far as the edge of what she can stand. That's farther than it was.", 'The box says THIS WAY UP on all six sides. Pell did the box.', 'Halfway over, the lamp goes out. You all hold your breath. It comes on again. Bram has only sat in front of it.', 'You hear the oars for a long time after you can see them.', "Hobb has packed it in shavings. It'll be weeks before they've finished finding shavings.", "Wick writes down the time that it left. He'll write the other time when you shout it to him.",
+];
+/** when the count gets to these, the committee writes */
+export const FAR_AT: Record<number, string> = {
+  1: 'A light has come on across the water that was not there before. It is not a star. You check it twice, and it is still not a star.',
+  4: 'The committee has met by daylight for twelve years. It met tonight at eight. It says that everybody looks older, and very nice. (Eighteen signatures and a paw)',
+  8: "From here it has begun to look like a place. You can see where the street goes. It goes up. (Twenty-two signatures and a paw)",
+  12: 'Half of them. The other half have started leaving their shutters open. They are not asking. They only thought that they would leave them open. (Twenty-six signatures and a paw)',
+  16: 'There is so much of it now that the water has some as well. Bram says that he rowed home along it. (Thirty signatures and a paw)',
+  20: 'June has asked if she can be let off early, to sit and look. It is the first time that she has ever looked at a lamp and not had to do anything about it. (Thirty-four signatures and a paw)',
+  24: 'At slack water Wick picks up the lid, and hits it once. Across the bay, all at the same time, twenty-seven lamps go down, and come up again. (Everybody. And two paws)',
+};
+/** the first time you sit down there */
+export const FAR_FIRST = { t: 'Straight across the bay, there are three lights.', sub: 'You had always thought that they were buoys.' };
+
+// ------------------------------------------------------------ Miss Tew paints
+/** what she calls it, and what she says about it. {w} the weekday in the photograph. She has never been across, and works from the picture */
+export const TEW: { t: string; n: string }[] = [
+  { t: 'Mostly Sea', n: "There was a person in this one. There still is. I've put them in the green." },
+  { t: 'Study in Wet', n: "I'd one boot in the paint when I did the left half. I think it's the better half." },
+  { t: 'Low Water, or Lunch', n: "My sister says it's a crab. The man downstairs says it's a hat. Please don't tell me." },
+  { t: 'Portrait of a {w}', n: "I never met this {w}. I've met others, and I used those." },
+  { t: 'Weather, Going', n: "It was still going when I'd finished. I've had to nail the frame." },
+  { t: 'What I Can See From Here', n: "I've had to guess at the faces. I've given everybody a nice one." },
+  { t: 'The Yellow One', n: "There's no yellow in the photograph. I had some left." },
+  { t: 'Small Figure, Large Morning', n: "I did you last. By then there was only room for you to be small. You look well on it." },
+  { t: 'Something Is About to Happen', n: "I don't know what. You were there. I'd be glad of a line about it, when you've time." },
+  { t: 'After You\'d Gone In', n: "I left you out of this one. Then it looked so empty that I put you back." },
+  { t: 'Blue, with Somebody In It', n: "Yours is the first money that I've had for a picture. I've spent it on more blue." },
+  { t: 'The Same, but Finished', n: "It isn't. But that's what it's called." },
+  { t: 'Rocks, and Similar', n: 'I hope nobody is a rock who oughtn\'t to be. It was getting dark.' },
+  { t: 'A View of the Neighbors', n: "I've known your side of the bay all my life, by its lights. I hadn't known it had legs." },
+];
+/** the first time, and every time after */
+export const TEW_FIRST = "It comes over in brown paper, with a note. She'd do the whole year, she says, if somebody would hold it still.";
+export const TEW_SAID = ['It comes over in brown paper, and a bit damp at one corner.', "Bram carried this one on his knees. There's a knee in it, very faintly.", 'The string has been used before. So has the paper. The picture is new.', "Bram held it up all the way, to dry it. There's a gull's opinion on the back."];

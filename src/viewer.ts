@@ -18,7 +18,7 @@ const sheet = names.length > 1; const acts: T.Object3D[] = [];
 const ground = new T.Mesh(new T.PlaneGeometry(400, 400).rotateX(-Math.PI / 2), new T.MeshStandardMaterial({ color: '#cbb18c', roughness: .95 })); ground.receiveShadow = true; s.add(ground);
 const cam = new T.PerspectiveCamera(24, W / H, .1, 500);
 function size(o: T.Object3D) { const b = new T.Box3(); o.updateMatrixWorld(true); o.traverse((n) => { if ((n as T.Mesh).isMesh && n.visible) { let v = true; n.traverseAncestors((p) => { if (!p.visible) v = false; }); if (v) b.expandByObject(n); } }); return b; }
-const angs = sheet ? [.35] : [0, .7, Math.PI / 2, Math.PI];
+const angs = sheet ? [.35] : q.get("ang") ? q.get("ang")!.split(",").map(Number) : [0, .7, Math.PI / 2, Math.PI];
 const list = sheet ? names.map((n) => [n, .35] as const) : angs.map((a) => [names[0], a] as const);
 const cols = +(q.get('cols') ?? (sheet ? Math.ceil(Math.sqrt(list.length * W / H)) : (W > H * 1.6 ? 4 : 2))); const rows = Math.ceil(list.length / cols);
 r.setScissorTest(true); r.shadowMap.autoUpdate = true; const cw = W / cols, ch = H / rows; cam.aspect = cw / ch; cam.updateProjectionMatrix();

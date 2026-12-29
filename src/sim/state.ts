@@ -1,6 +1,7 @@
 // Everything the game remembers, and the only code that changes it.
+import { FAR_LETTER } from '../content/far'; import { gullNight, type Gull } from './gull';
 import { BACK } from '../content/replies'; import { BOOK, CREATURE, CREATURES } from '../content/creatures';
-import { ALL_FINDS, FINDS, GLAZE_LOOK, GLAZES, ING, MACHINES, PROJECTS, UPGRADES, glazeKey, type Ing, type Machine } from '../content/goods';
+import { ALL_FINDS, FINDS, GLAZE_LOOK, GLAZES, ING, MACHINES, PROJECTS, UPGRADES, partsOf, glazeKey, type Ing, type Machine } from '../content/goods';
 import { bandsOpen, dayOf, season, sky, strength, type Weather } from './cal';
 import { Rng, hash } from './rng';
 import { oddsOf, type Odd } from '../content/odd'; import { inSeason, makePlan, planDive, type Plan, type Spot } from './plan'; import { comfort, type Home } from './home'; import { look, mend, putUp, weekly, type Asked, type News, type Study } from './long';
@@ -16,7 +17,7 @@ export interface Today {
 import type { Does } from './usual'; import { pace } from './usual';
 import type { Lodging, Leaf, Pane, Slip } from './late';
 export interface Save {
-  /** the second half of the year: Quill's slip and her Appendix, tenants on the old street, panes in the window */ slip: Slip | null; leaves: Leaf[]; homes: Record<number, Lodging>; panes: Record<number, Pane>;
+  /** the second half of the year: Quill's slip and her Appendix, tenants on the old street, panes in the window */ slip: Slip | null; leaves: Leaf[]; homes: Record<number, Lodging>; panes: Record<number, Pane>; /** big jobs: how many parts have been paid for */ paid: Record<string, number>; /** windows lit across the bay, and the day each lamp went over */ far: Record<number, number>; /** Miss Tew: the page she has now, since when, and the title of each one she has done */ tew: { ask: number | null; on: number; got: Record<number, number> }; /** the gull on the tide line */ gull?: Gull;
   v: number; seed: number; born: number; day: number; days: number; clock: number; tide: 'day' | 'night'; glass: number; earned: number;
   cre: Record<string, Cre>; finds: Record<string, number>; gave: Record<string, string>; ing: Record<string, number>; bait: Record<string, number>; glazes: Record<string, number>; pots: Pot[]; potN: number; shelf: (string | null)[];
   parts: Record<string, number>; got: string[]; kiln: Pot[]; opened: Pot[]; ups: string[]; pend: string[]; projects: string[]; tanks: ({ id: string; since: number; mm: number; odd?: Odd } | null)[]; creel: { bait: string; slot: string; day: number } | null; haul: { id: string; mm: number }[] | null;
@@ -59,9 +60,9 @@ export function wake(s: Save, now: Date, letters: { id: string; needs: string[] 
   for (const t of s.tanks) if (t && t.since < d) { const c = s.cre[t.id]; if (c && !(c.notes & 2)) { c.notes |= 2; m.habit.push(t.id); } }
   if (s.creel) { const zone = s.creel.slot; const cs = CREATURES.filter((c) => (zone === 'jetty' ? c.zone === 'Q' : c.zone <= '3' && c.zone >= '1') && inSeason(c, d) && !GIANT.has(c.id) && !c.need); const n = 1 + (r.chance(.55) ? 1 : 0) + (r.chance(.2) ? 1 : 0); for (let i = 0; i < n; i++) { const c = r.weighted(cs, (c) => (c.rarity === 'c' ? 1 : c.rarity === 'u' ? .5 : .12) * (s.cre[c.id] ? .6 : 1.5) * (c.bait.includes(s.creel!.bait) ? 3 : 1)); if (c && !m.haul.some((h) => h.id === c.id)) m.haul.push({ id: c.id, mm: sizeOf(c.id, r) }); } s.haul = m.haul; s.creel = null; }
   const v = museum(s, r); if (v) { m.visitors = v; s.visitors = v; }
-  m.built = s.pend; for (const b of s.pend) if (b.startsWith('up:')) { const u = b.slice(3); s.ups.push(u); if (u === 'tankroom' || u === 'lantern') s.tanks.push(null, null, null, null); if (u === 'loft') s.shelf.push(...Array(12).fill(null)); } else if (b.startsWith('wk:')) putUp(s, b.slice(3)); else s.projects.push(b.slice(3));
-  s.pend = []; if (s.home.sent.length) { s.home.wait.push(...s.home.sent); s.home.sent = []; }
-  const nl = s.days === 2 ? 1 : r.chance(.72) ? (r.chance(.25) ? 2 : 1) : 0; const pool = letters.filter((l) => !s.mail.includes(l.id) && !s.read.includes(l.id) && l.needs.every((n) => meets(s, n)));
+  m.built = s.pend; for (const b of s.pend) if (b.startsWith('up:')) { const u = b.slice(3); s.ups.push(u); if (u === 'tankroom' || u === 'lantern') s.tanks.push(null, null, null, null); if (u === 'loft') s.shelf.push(...Array(12).fill(null)); } else if (b.startsWith('wk:')) putUp(s, b.slice(3)); else if (b.startsWith('pr:')) s.projects.push(b.slice(3));
+  gullNight(s); s.pend = []; if (s.home.sent.length) { s.home.wait.push(...s.home.sent); s.home.sent = []; }
+  let nl = s.days === 2 ? 1 : r.chance(.72) ? (r.chance(.25) ? 2 : 1) : 0; const pool = letters.filter((l) => !s.mail.includes(l.id) && !s.read.includes(l.id) && l.needs.every((n) => meets(s, n))); { const i = pool.findIndex((l) => l.id === FAR_LETTER); if (i >= 0) { pool.unshift(...pool.splice(i, 1)); nl ||= 1; } }
   for (let i = 0; i < nl && pool.length; i++) { const l = pool.splice(i === 0 ? 0 : r.int(0, Math.min(5, pool.length - 1)), 1)[0]; s.mail.push(l.id); m.letters.push(l.id); }
   m.week = weekly(s, gap); for (const [id, w] of Object.entries(s.wrote)) if (!w.b && BACK[id] && d - w.d >= 2 + (hash(s.seed, id) % 2)) { w.b = 1; s.mail.push('back:' + id); break; } for (const i of m.week.reply) s.mail.push('reply:' + i); if (m.week.order !== null) s.mail.push('order:' + m.week.order); s.today = blank(s); return m;
 }
@@ -138,9 +139,22 @@ export function appeal(s: Save) { let a = 0; for (const t of s.tanks) if (t) a +
 function museum(s: Save, r: Rng) { const a = appeal(s); const guests = s.tanks.filter(Boolean) as { id: string }[]; if (!guests.length) return null; const n = Math.max(1, Math.round(a * .45 * r.range(.8, 1.25))); const g = Math.round(Math.pow(a, .82) * .95 * r.range(.85, 1.2)) + (s.visitors?.glass ?? 0); return { n, glass: g, fav: r.pick(guests).id }; }
 export function settle(s: Save, id: string, mm: number, odd?: Odd) { if (GIANT.has(id) || s.tanks.some((t) => t?.id === id)) return false; const i = s.tanks.indexOf(null); if (i < 0) return false; s.tanks[i] = { id, since: s.day, mm, ...(odd ? { odd } : {}) }; return true; }
 export function release(s: Save, i: number) { s.tanks[i] = null; }
-export function canBuy(s: Save, x: { id: string; glass: number; days: number }) { return s.glass >= x.glass && s.days >= x.days; }
-export function buyUpgrade(s: Save, id: string) { const u = UPGRADES.find((x) => x.id === id)!; if (!canBuy(s, u) || s.ups.includes(id) || s.pend.includes('up:' + id)) return false; s.glass -= u.glass; s.pend.push('up:' + id); return true; }
-export function buyProject(s: Save, id: string) { const u = PROJECTS.find((x) => x.id === id)!; if (!canBuy(s, u) || s.projects.includes(id) || s.pend.includes('pr:' + id)) return false; s.glass -= u.glass; s.pend.push('pr:' + id); return true; }
+interface Job { id: string; glass: number; days: number }
+export const jobKey = (id: string) => (UPGRADES.some((x) => x.id === id) ? 'up:' : 'pr:') + id;
+/** the glass still owed on a job, and what the next part of it takes */
+export const owed = (s: Save, x: Job) => x.glass - Math.round((x.glass * (s.paid[x.id] ?? 0)) / partsOf(x.glass));
+export const nextGlass = (s: Save, x: Job) => { const n = partsOf(x.glass), k = s.paid[x.id] ?? 0; return Math.round((x.glass * (k + 1)) / n) - Math.round((x.glass * k) / n); };
+export const canBuy = (s: Save, x: Job, all = false) => s.days >= x.days && s.glass >= (all ? owed(s, x) : nextGlass(s, x));
+/** put glass into a job: the next part of it, or all that is left. Hobb has it up by the morning */
+export function payJob(s: Save, id: string, all = false) {
+  const x = [...UPGRADES, ...PROJECTS].find((u) => u.id === id)!, k = jobKey(id); if (!canBuy(s, x, all) || s.ups.includes(id) || s.projects.includes(id) || s.pend.includes(k)) return false; const n = partsOf(x.glass);
+  s.glass -= all ? owed(s, x) : nextGlass(s, x); s.paid[id] = all ? n : (s.paid[id] ?? 0) + 1; if (s.paid[id] >= n) { delete s.paid[id]; s.pend = s.pend.filter((p) => p !== 'pt:' + id); s.pend.push(k); if (n > 1) s.flags.sheet = s.day; } else if (!s.pend.includes('pt:' + id)) s.pend.push('pt:' + id); return true;
+}
+/** what is standing on Hobb's site: the job, and how much of it is up (1 to 3, 4 under its sheet) */
+export function site(s: Save): { id: string; at: number } | null {
+  const all = [...UPGRADES, ...PROJECTS], done = s.pend.find((p) => /^(up|pr):/.test(p) && partsOf(all.find((x) => x.id === p.slice(3))!.glass) > 1); if (done) return { id: done.slice(3), at: 4 };
+  const l = Object.entries(s.paid).map(([id, n]) => { const x = all.find((u) => u.id === id)!; return { id, at: Math.min(3, Math.round(((n - (s.pend.includes('pt:' + id) ? 1 : 0)) / partsOf(x.glass)) * 4)), of: n / partsOf(x.glass) }; }).sort((a, b) => b.of - a.of)[0]; return l ? { id: l.id, at: Math.max(0, l.at) } : null;
+}
 
 // ------------------------------------------------------------ people
 export function person(s: Save, who: string): Person { return (s.ppl[who] ??= { met: s.day, heart: 0, scene: 0, sday: -99, talk: -99, said: [] }); }

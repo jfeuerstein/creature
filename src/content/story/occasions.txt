@@ -665,3 +665,51 @@ note: It's very small. It goes up so bright that everybody takes a step back.
 ~ pell | occ-longNight | Every letter will smell of smoke until March. I shan't apologize.
 ~ wick | occ-longNight | Sixteen hours and nine minutes of dark. It has nothing longer than that, keeper.
 ~ june | occ-longNight | I've got all night. I've never had so much of it. I don't know where to start.
+
+== occ.bound | What it says on the back
+! prop keepBook wick 1.5
+note: Everybody has come out. Wick has an enormous book. He's leaning on it with both elbows, to get it to shut.
+wick: That is the log full, keeper. A year today, you turned over a stone.
+pell: And it was a crab. I've stamped it.
+wick: I have read the whole of it again, a month to each supper. February took two.
+bram [o]: Is the one in it where I fall off the jetty?
+wick [flat]: There are nine of those, Bram.
+june: You stayed out with me, once, until I had lit every one. Did you put that?
+wick: "Stayed late. No reason." I have underlined it.
+quill: One has been through it for errors. One was rather looking forward to it.
+> Were there any?
+  quill: You wrote that a limpet was "cross." I went and looked into it. It was.
+> Did you like it?
+  ! act quill droop
+  quill: I laughed out loud, on a Thursday. There's nobody I can write to about that.
+<
+ines: March has jam on it. That's all I'll say. It's my jam.
+! act fen near
+fen: Are we in it?
+wick: You are on nearly every page, Fen. You are the noise.
+! act fen hop
+note: He turns the book on its side. There's nothing on the back of it. He gives you a brush, with white on the end.
+wick: It wants a name. I called my first one "Volume One," and it has been looking at me ever since.
+> "Ordinary."
+  ! flag book1
+  wick [smile]: Yes. That will take some living up to.
+> "Mostly Wet."
+  ! flag book2
+  hobb: That's accurate. I'd buy that.
+> "It Was a Crab."
+  ! flag book3
+  ! act tuck hop
+  tuck [o]: That's a proper book! I'd read that! I can't read. I'd hold it!
+<
+note: You do it slowly, with your tongue out. Nobody breathes. It slopes a bit, toward the end.
+otto: That's straight enough.
+! act wick near
+note: Then he puts another one on your knees. It's just as heavy. There isn't a word in it.
+wick: I always think that is the best page. You had better spoil it. The tide is going out.
+
+~ wick | occ-bound | I have put the first one on the shelf. The shelf went down an inch. I am very pleased.
+~ pell | occ-bound | A year's worth of your handwriting. I could pick it out in a sack. In the dark. By the weight.
+~ ines | occ-bound | A year! And look at the state of those boots. Sit. You're having the good plate.
+~ june | occ-bound | I counted back. I've lit you home more often than I've lit some of the lamps. I never got tired of it.
+~ hobb | occ-bound | I measured you against the door the day you came. Don't look for it. You've not grown. I just like to know.
+~ quill | occ-bound | One year, one observer, one beach. It's the best run of figures in the country, and there's soup on it.

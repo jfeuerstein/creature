@@ -1,6 +1,6 @@
 // What tonight's page of the log says: the day in at most five lines, best thing first. No screen here, so the simulated year can write every page of it.
 import { hash } from '../sim/rng'; import * as Cal from '../sim/cal'; import * as P from '../sim/pals'; import { lastSay } from '../sim/sights'; import type { Save } from '../sim/state';
-import { CREATURE, low } from './creatures'; import { SIGHT_TEXT } from './sights'; import { OCC_TEXT } from './more'; import { DEEP, INK, oddWords, SCENE, WORDS } from './words'; import { SEA_TEXT } from './sea'; import type { FavorT } from './script';
+import { CREATURE, low } from './creatures'; import { FAR } from './far'; import { SIGHT_TEXT } from './sights'; import { OCC_TEXT } from './more'; import { DEEP, INK, oddWords, SCENE, WORDS } from './words'; import { SEA_TEXT } from './sea'; import type { FavorT } from './script';
 
 export function pageLines(s: Save, text: typeof WORDS, wx: Cal.Weather, favs: FavorT[]): string[] {
   const t = s.today, L: string[] = []; { const W = ['ending', 'door', 'occ', 'occ2', 'intro', 'extra', 'doorafter'], rank = (id: string) => { const i = W.indexOf(id.split('.')[0]); return i < 0 ? 4.5 : i; };
@@ -24,6 +24,10 @@ export function pageLines(s: Save, text: typeof WORDS, wx: Cal.Weather, favs: Fa
   if (se && SEA_TEXT[se]) L.push(`${SEA_TEXT[se].name}. ${SEA_TEXT[se].say[s.day % SEA_TEXT[se].say.length]}.`);
   const pc = t.news.find((n) => n.startsWith('piece:'));
   if (pc) L.push(`${text.piece(pc.slice(6))[0]}, for the front room.`); else if (t.news.includes('room')) L.push('Moved the front room about. It is better, or it is different.');
+  if (t.news.includes('tew')) L.push('Sent a page across, to be painted.');
+  if (t.news.includes('sock')) L.push('There was an orange in the toe.');
+  const fr = t.news.find((n) => n.startsWith('far:'));
+  if (fr) { const w = FAR[+fr.slice(4)]; if (w) L.push(`Sent a lamp across. ${w.who}, it turns out. ${Object.keys(s.far).length} of ${FAR.length}.`.replace('Nobody, it said, and then: Tolly', 'Tolly').replace('The paw,', 'A paw,')); }
   const nb = t.news.find((n) => n.startsWith('number:'));
   if (nb) L.push(`Number ${nb.slice(7)} came ashore. Hung it on the wall.`);
   const od = t.news.filter((n) => n.startsWith('odd:')).map((n) => n.slice(4).split(':'));

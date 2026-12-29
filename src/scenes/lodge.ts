@@ -34,7 +34,7 @@ export class Lodge extends Set3 {
   }
   /** something for whoever calls: found by following it */
   gift(o: T.Object3D | null) { if (!o) return; const b = new T.Box3().setFromObject(o), z = b.getSize(new V()); o.scale.multiplyScalar(.46 / Math.max(z.x, z.y, z.z, .01)); o.position.copy(this.goal2).add(new V(.12, .02, -.36)); this.prize = o; this.scene.add(o); }
-  override enter() { super.enter(); this.g.ui.showHud(false); if (this.st === 'new') this.goal('Somebody is in here', 'It does not care for the light. Hold your hand over the lantern.'); else if (this.st === 'again') this.goal(this.prize ? 'It has seen you' : 'At home', this.prize ? 'Keep the light on it.' : 'Move the light. It likes to be looked at.'); this.acting = this.st === 'new' || this.st === 'again' && !!this.prize; }
+  override enter() { super.enter(); this.g.ui.showHud(false); if (this.st === 'new') this.goal('Somebody is in here', 'It does not care for the light. Hold your hand over the lantern.'); else if (this.st === 'again') this.goal(this.prize ? 'It has seen you' : 'At home', this.prize ? 'Keep the light on it.' : 'Move the light. It likes to be looked at.'); else if (this.st === 'empty') this.goal(`Number ${this.n}, and nobody home`, 'Something left here might bring somebody.'); else this.goal(`Number ${this.n}`, 'Hold still, and listen.'); this.acting = this.st === 'new' || this.st === 'again' && !!this.prize; }
   /** hand over the thing to be put down */
   carry(p: Pot | null, find: string | null) { this.base.set(0, 0, 1.0); const G = this.bring(p, find); G.position.y = 1.2; this.st = 'empty'; this.acting = true; this.k = 0; this.goal('Find it a place', 'Slide it across the floor, and let go.'); }
   tick(dt: number) {

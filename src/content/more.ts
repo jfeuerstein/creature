@@ -359,6 +359,9 @@ export const STUDY: { ask: string[]; again: string[]; ready: string[]; right: st
 
 /** dates everybody keeps. name, the chalk line on the board, what is said in the morning, and the small thing you carry home */
 export const OCC_TEXT: Record<string, { name: string; board: string; morning: string; keep: [name: string, note: string] }> = {
+  bound: { name: 'A Year Today', board: 'The log is full. The keeper is to come and say what it is called. Bring a steady hand.',
+    morning: 'A year ago today you turned over a stone. You can hear a good many people outside, being quiet.',
+    keep: ['The first book', "Every page of it is yours. It doesn't shut."] },
   firstTide: { name: 'First Tide', board: 'First tide of the year. One foot each. It need not be a clean one.',
     morning: 'Down in the street, several people are looking for one sock.',
     keep: ['Ringed pebble', 'It has one white line, all the way around. Wick has signed it underneath.'] },

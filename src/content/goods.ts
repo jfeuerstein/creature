@@ -24,16 +24,18 @@ export const MACHINE_AT: Record<Machine, [number, number, number]> = { rowBoat: 
 export interface Upgrade { id: string; name: string; note: string; glass: number; days: number }
 export const UPGRADES: Upgrade[] = [
   { id: 'loft', name: 'Loft shelves', note: 'A dormer, and room for twelve more things: along the beam, and over the bed.', glass: 220, days: 3 },
-  { id: 'tankroom', name: 'Tank room', note: 'Four more tanks behind a big window on the street.', glass: 650, days: 10 },
-  { id: 'kiln2', name: 'Second kiln', note: 'Two pots a night instead of one.', glass: 1300, days: 22 },
-  { id: 'terrace', name: 'Roof garden', note: 'Beds for your planters. Visitors linger.', glass: 1500, days: 40 },
-  { id: 'lantern', name: 'Lantern room', note: 'Four dark tanks, and a lamp over the shore that brings more out after dark.', glass: 2600, days: 70 },
-  { id: 'slipway', name: 'Slipway', note: 'A second trip each tide, and far enough out for the big things.', glass: 3600, days: 105 },
+  { id: 'tankroom', name: 'Tank room', note: 'Four more tanks behind a big window on the street.', glass: 650, days: 5 },
+  { id: 'kiln2', name: 'Second kiln', note: 'Two pots a night instead of one.', glass: 1300, days: 14 },
+  { id: 'terrace', name: 'Roof garden', note: 'Beds for your planters. Visitors linger.', glass: 1500, days: 24 },
+  { id: 'lantern', name: 'Lantern room', note: 'Four dark tanks, and a lamp over the shore that brings more out after dark.', glass: 2600, days: 45 },
+  { id: 'slipway', name: 'Slipway', note: 'A second trip each tide, and far enough out for the big things.', glass: 3600, days: 75 },
 ];
 export interface Project { id: string; name: string; glass: number; days: number }
 /** Small works for the street. Each is visible the next morning. */
 export const PROJECTS: Project[] = [
-  { id: 'lamps', name: 'Lamps along the wall', glass: 60, days: 1 }, { id: 'kettle', name: 'A kettle by the bench', glass: 90, days: 2 }, { id: 'boxes', name: 'Flower boxes', glass: 140, days: 5 }, { id: 'bunting', name: 'Bunting across the street', glass: 200, days: 9 },
-  { id: 'garden', name: 'Kitchen gardens', glass: 320, days: 16 }, { id: 'trees', name: 'Wind-bent pines', glass: 450, days: 26 }, { id: 'jettylamps', name: 'Lamps for the jetty', glass: 600, days: 36 }, { id: 'buoys', name: 'Painted floats along the jetty', glass: 900, days: 55 }, { id: 'birdbath', name: 'A bath for the gulls', glass: 1200, days: 75 }, { id: 'lights', name: 'Lights on every roof', glass: 2000, days: 110 },
+  { id: 'lamps', name: 'Lamps along the wall', glass: 60, days: 1 }, { id: 'kettle', name: 'A kettle by the bench', glass: 90, days: 2 }, { id: 'boxes', name: 'Flower boxes', glass: 140, days: 4 }, { id: 'bunting', name: 'Bunting across the street', glass: 200, days: 6 },
+  { id: 'garden', name: 'Kitchen gardens', glass: 320, days: 12 }, { id: 'trees', name: 'Wind-bent pines', glass: 450, days: 20 }, { id: 'jettylamps', name: 'Lamps for the jetty', glass: 600, days: 30 }, { id: 'buoys', name: 'Painted floats along the jetty', glass: 900, days: 45 }, { id: 'birdbath', name: 'A bath for the gulls', glass: 1200, days: 62 }, { id: 'lights', name: 'Lights on every roof', glass: 2000, days: 90 },
 ];
+/** a big job is paid for a part at a time, and as much of it goes up as has been paid for */
+export const partsOf = (glass: number) => (glass < 300 ? 1 : glass < 1400 ? 3 : 4);
 export const BAITS = { worm: { name: 'Lugworm cast', cost: 0 }, mussel: { name: 'Mussel', cost: 2 }, bread: { name: 'Café bread', cost: 2 }, feather: { name: 'Feather lure', cost: 3 } } as const; export type Bait = keyof typeof BAITS;

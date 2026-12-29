@@ -6,12 +6,11 @@ import { hash, Rng } from '../sim/rng';
 import type { Loot } from '../sim/state';
 import type { Bundle, Heap } from '../sim/plan';
 import type { Game } from '../game';
-import { Set3 } from './close';
+import { Set3 } from './close'; import { GullShare, LOOT_LOOK as LOOK } from './gull';
 const V = T.Vector3; type V3 = T.Vector3; const clamp = (x: number, a: number, b: number) => Math.max(a, Math.min(b, x));
 
 /** what is written on the button, on the shore */
 export const HEAP: Record<Heap, string> = { weed: 'Pull it apart', crate: 'Get the lid off', barrel: 'Rock the barrel', net: 'Unwind the net' };
-const LOOK: Record<string, string> = { ash: 'driftA', copper: 'spoon', shell: 'shellB', rust: 'hook', coal: 'seaCoal', glass: 'seaglassC', slate: 'slate', salt: 'shellF' };
 
 /** the part they share: things come out, hang in the air for a moment, and are yours */
 abstract class Washed extends Set3 {
@@ -26,8 +25,10 @@ abstract class Washed extends Set3 {
     this.busy = Math.max(0, this.busy - dt);
     for (const q of this.loot) { q.t += dt; if (q.t < 0) continue; const small = q.l.k === 'glass'; if (q.o) { const k = Math.min(1, q.t / .42); q.o.position.lerpVectors(q.from, q.p, k); q.o.position.y = Math.max(.3, q.from.y * (1 - k) + .3) + Math.sin(k * Math.PI) * 1.05 + (k >= 1 ? .35 + Math.sin(this.t * 3) * .06 : 0); q.o.rotation.y = Math.floor(this.t * 12) / 12 * 1.4; q.o.scale.setScalar(Math.max(.01, Math.min(1, k * 1.6) * (small ? 1.6 : 1.15))); }
       if (!q.got && q.t > (small ? .6 : 1.05)) { q.got = true; const s = this.scr(q.p.clone().setY(.8)); if (q.o) this.scene.remove(q.o); this.g.takeLoot(q.l, s.x, s.y); } }
-    this.move1(dt); if (this.empty && this.busy <= 0 && this.loot.every((q) => q.got) && !this.done) { this.done = true; if (!this.went) { this.went = true; this.g.save.flags['did_' + (this.b.kind ?? 'weed')] = 1; setTimeout(() => this.g.bundleDone(this.b), 420); } }
+    this.gull?.tick(dt); this.move1(dt); if (this.empty && this.busy <= 0 && this.loot.every((q) => q.got) && !this.done) { if (this.b.two && !this.gull) { const two = this.b.two; this.eyeT = new V(0, .75, 1.75); this.zoomT = Math.min(1, 6.4 / this.minH); this.gull = new GullShare(this.g, this.scene, two, (t, sub) => this.goal(t, sub), (p) => this.scr(p), () => { this.shared = true; }); return; } if (this.gull && !this.shared) return; this.done = true; if (!this.went) { this.went = true; this.g.save.flags['did_' + (this.b.kind ?? 'weed')] = 1; setTimeout(() => this.g.bundleDone(this.b), 420); } }
   }
+  private gull: GullShare | null = null; private shared = false;
+  /** a tap that belongs to the gull, not to the heap */ protected gulled(x: number, y: number) { if (!this.gull) return false; this.gull.tap(x, y); return true; }
   protected knew() { return !!this.g.save.flags['did_' + (this.b.kind ?? 'weed')]; }
   /** odds and ends lying round it, so that no two look alike */
   protected litter(n: number, x: number, z: number, open = false) { const J = ['driftA', 'driftB', 'float', 'shellA', 'shellC', 'shellE', 'dulse', 'lettuce', 'thongweed', 'hook', 'coralline', 'mussels', 'driftC', 'shellF', 'kelpB'].filter(has), r = this.r; for (let i = 0; i < n; i++) { const o = new Actor(r.pick(J), true), s = new T.Box3().setFromObject(o).getSize(new V()), k = r.range(.55, 1.05) / Math.max(s.x, s.y, s.z), an = open ? r.range(-3.7, .55) : r.range(0, 6.28); o.scale.setScalar(k); o.position.set(Math.cos(an) * x, this.top(Math.cos(an) * x, Math.sin(an) * z) - .03, Math.sin(an) * z); o.rotation.set(r.range(-.2, .2), r.range(0, 6.28), r.range(-.25, .25)); this.scene.add(o); } }
@@ -50,7 +51,7 @@ export class Weed extends Washed {
     const l = this.layers.find((q) => !q.gone); if (!l || this.busy > 0) return; l.hits--; const m = Math.hypot(dx, dy) || 1; if (l.hits > 0) { l.n.position.x += dx / m * .15; l.n.rotation.z += .15; this.g.sfx('brush', { gain: .6, pitch: .7 }); this.shake = .08; this.g.ui.pop(innerWidth / 2, innerHeight * .4, 'It is coming. Once more', '#FFE9C8'); return; }
     const ry = -(this.a?.rotation.y ?? 0), vx = dx / m * 6, vz = dy / m * 6; l.gone = 1; this.off.push({ n: l.n, v: new V(vx * Math.cos(ry) + vz * Math.sin(ry), 3.4, -vx * Math.sin(ry) + vz * Math.cos(ry)), w: new V(4, 0, 3), t: 0 }); this.left--; this.busy = .16; this.g.sfx('pick', { pitch: .8 + l.i * .06 }); this.g.sfx('brush', { gain: .5 }); this.burst(new V(0, .5, 0), 5, '#B99A5E', { up: 1.6, g: 5, s: .08 }); this.give(l.i, new V(0, .3, 0)); if (this.left <= 0) this.empty = true;
   }
-  down(x: number, y: number) { this.s0 = { x, y }; } move(x: number, y: number) { const s = this.s0; if (!s) return; if (Math.hypot(x - s.x, y - s.y) > 46) { this.pull(x - s.x, y - s.y); this.s0 = null; } } up(x: number, y: number) { if (this.s0 && Math.hypot(x - this.s0.x, y - this.s0.y) < 14 && !this.knew()) this.goal('Pull it apart', 'Swipe across it, like brushing crumbs off a table.'); this.s0 = null; }
+  down(x: number, y: number) { if (this.gulled(x, y)) return; this.s0 = { x, y }; } move(x: number, y: number) { const s = this.s0; if (!s) return; if (Math.hypot(x - s.x, y - s.y) > 46) { this.pull(x - s.x, y - s.y); this.s0 = null; } } up(x: number, y: number) { if (this.s0 && Math.hypot(x - this.s0.x, y - this.s0.y) < 14 && !this.knew()) this.goal('Pull it apart', 'Swipe across it, like brushing crumbs off a table.'); this.s0 = null; }
 }
 
 /** three boards, two nails to a board. A nail comes out for a slow hand and bites for a quick one */
@@ -74,7 +75,7 @@ export class Crate extends Washed {
     const i = this.board, up = this.at; this.board++; this.pull = this.want = this.tick0 = 0; this.held = false; this.busy = .55; this.shake = .16; this.g.sfx('nail'); this.off.push({ n: q.n, v: new V(q.s * 1.2, 4.6, .8), w: new V(5, 0, 9), t: 0 }, { n: q.p, v: new V(-q.s * 1.6, 3.9, i === 2 ? -3.4 : 2.2), w: new V(i === 2 ? -3 : 3, 0, q.s * 3), t: 0 }); this.burst(up, 5, '#E8CB8A', { up: 1.8, g: 5, s: .07 });
     const z = [.4, 0, -.38][i]; let w = .12; for (const j of [i * 2, i * 2 + 1]) if (this.give(j, new V(j % 2 ? .4 : -.4, .55, z), new V((j % 2 ? .75 : -.75) + this.r.range(-.1, .1), 0, z * .8 + .35), w)) w += .28; if (this.board > 2) this.empty = true;
   }
-  down(_x: number, y: number) { if (this.busy > 0 || this.board > 2) return; this.held = true; this.y0 = this.ly = y; this.p0 = this.pull; }
+  down(x: number, y: number) { if (this.gulled(x, y)) return; if (this.busy > 0 || this.board > 2) return; this.held = true; this.y0 = this.ly = y; this.p0 = this.pull; }
   move(_x: number, y: number) {
     if (!this.held) return; const d = this.ly - y; this.ly = y; this.fast = this.fast * .82 + Math.max(0, d); this.want = clamp(this.p0 + (this.y0 - y) / 150, 0, 1);
     if (this.fast > (this.g.save.set.slow ? 110 : 62) && this.pull < .8) { this.held = false; this.want = this.pull = Math.min(this.pull, .22); this.slip = .5; this.tick0 = 0; this.fast = 0; this.shake = .14; this.g.sfx('knock', { pitch: 1.3 }); const s = this.scr(this.at); this.g.ui.pop(s.x, s.y - 30, this.r.pick(['It bit. Slower', 'Too quick for it', 'It wants asking twice']), '#FFE9C8'); }
@@ -103,7 +104,7 @@ export class Barrel extends Washed {
     const s = Math.sign(this.a), i = this.shook++; this.b1 = s; this.busy = .4; this.g.sfx('knock', { pitch: 1.05 }); this.g.sfx('pop', { pitch: .7 }); this.shake = .14; const m = this.body.localToWorld(new V(0, .6, .95)); this.burst(m, 6, '#C9A06A', { up: 1.4, g: 5, s: .07 });
     if (this.plug && i === 0) { this.off.push({ n: this.plug, v: new V(s * 1.4, 2.6, 3.4), w: new V(6, 0, s * 4), t: 0 }); this.plug = null; } let w = 0, any = false; for (const j of [i * 2, i * 2 + 1]) if (this.give(j, m, new V(s * (.35 + (j % 2) * .75) + this.r.range(-.1, .1), 0, 1.75 + (j % 2) * .25), w)) { w += .25; any = true; } if (!any) { const q = this.scr(m); this.g.ui.pop(q.x, q.y, this.r.pick(['Sand', 'Only sea', 'A small sigh']), '#FFE9C8'); } if (this.shook > 2) this.empty = true; else if (i === 0) this.goal('Rock it', 'There is more. You can hear it.');
   }
-  down(x: number) { this.held = true; this.x0 = x; this.a1 = this.a; this.aim = this.a; } private a1 = 0;
+  down(x: number, y: number) { if (this.gulled(x, y)) return; this.held = true; this.x0 = x; this.a1 = this.a; this.aim = this.a; } private a1 = 0;
   move(x: number) { if (this.held) this.aim = clamp(this.a1 + (x - this.x0) / 92, -1.5, 1.5); }
   up() { this.held = false; if (this.near && this.shook === 0 && !this.knew()) this.goal('Rock it', 'Nearly. Push as it comes back.'); }
 }
@@ -128,7 +129,7 @@ export class NetBall extends Washed {
     const a = this.r.range(-.9, .9), to = (d: number) => new V(Math.sin(a + d) * 1.5, 0, Math.cos(a + d) * 1.2 + .2); if (this.turns < 5) this.give(i, new V(0, 1.1, .3), to(0)); else { this.empty = true; this.shake = .12; this.g.sfx('fit'); this.burst(new V(0, .5, 0), 8, '#7CC4C2', { up: 1.5, g: 4, s: .07 }); this.give(4, new V(-.2, .6, 0), new V(-.8, 0, .7), .1); this.give(5, new V(.2, .6, 0), new V(.8, 0, .6), .4); this.busy = Math.max(this.busy, .6); }
   }
   private angle(x: number, y: number) { const m = this.mid; return Math.atan2((y - m.y) * 1.15, x - m.x); }
-  down(x: number, y: number) { if (this.empty) return; this.held = true; this.an = this.angle(x, y); }
+  down(x: number, y: number) { if (this.gulled(x, y)) return; if (this.empty) return; this.held = true; this.an = this.angle(x, y); }
   move(x: number, y: number) {
     if (!this.held || this.empty) return; const m = this.mid; if (Math.hypot(x - m.x, y - m.y) < 22) { this.an = this.angle(x, y); return; } const a = this.angle(x, y); let d = a - this.an; if (d > Math.PI) d -= Math.PI * 2; if (d < -Math.PI) d += Math.PI * 2; this.an = a; if (Math.abs(d) > 1.6) return; this.way ||= Math.abs(this.sum + d) > .5 ? Math.sign(this.sum + d) : 0; if (this.way && Math.sign(d) !== this.way) { this.wrong -= d * this.way; if (this.wrong > 2.4) { this.way = -this.way; this.wrong = 0; this.sum = 0; this.lit = 0; } return; } this.wrong = Math.max(0, this.wrong - Math.abs(d)); this.sum += d; this.spin = Math.min(1, this.spin + Math.abs(d));
     const n = Math.floor(Math.abs(this.sum) / .74); if (n > this.lit) { this.lit = n; this.g.sfx('sweep', { gain: .34, pitch: .9 + n * .05 }); } if (Math.abs(this.sum) >= 5.9 && this.busy <= 0) this.loose();

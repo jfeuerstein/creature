@@ -13,8 +13,8 @@ export function possible(s: Save, f: FavorT): boolean {
   }
 }
 export function pickFavors(s: Save, all: FavorT[], busy: (who: string) => boolean = () => false): string[] {
-  const r = new Rng(hash(s.seed, s.day, 'fav')); const n = s.days < 2 ? 1 : s.days < 12 || s.days > 60 ? 2 : 3, rest = s.days < 60 ? 30 : 55; const out: FavorT[] = []; const pool = all.filter((f) => possible(s, f) && (s.flags['f:' + f.id] ?? -99) < s.day - rest);
-  const kinds = new Set<string>(); for (let i = 0; i < n; i++) { const f = r.weighted(pool, (f) => (out.some((o) => o.who === f.who) || f.kind === 'find' && favorReady(s, f).ok && s.days < 6 ? 0 : busy(f.who) ? .08 : 1) * (kinds.has(f.kind) ? 0 : 1) * (s.flags['fk:' + f.kind] === s.day - 1 ? .35 : 1) * (s.flags['f:' + f.id] ? .35 : 1.4) * (f.kind === 'pot' && !homePots(s).length ? .5 : 1) * (s.days < 4 && ['lift', 'glass', 'deliver', 'weed'].includes(f.kind) ? 2.5 : 1)); if (!f) break; out.push(f); kinds.add(f.kind); } for (const f of out) s.flags['fk:' + f.kind] = s.day; return out.map((f) => f.id);
+  const r = new Rng(hash(s.seed, s.day, 'fav')); const n = s.days < 2 ? 1 : s.days < 12 || s.days > 60 ? 2 : 3, rest = s.days < 60 ? 30 : 55; const out: FavorT[] = []; const pool = all.filter((f) => possible(s, f) && (s.flags['f:' + f.id] ?? -99) < s.day - rest && (s.flags['fp:' + f.id] ?? -99) < s.day - 12);
+  const kinds = new Set<string>(); for (let i = 0; i < n; i++) { const f = r.weighted(pool, (f) => (out.some((o) => o.who === f.who) || f.kind === 'find' && favorReady(s, f).ok && s.days < 6 ? 0 : busy(f.who) ? .08 : 1) * (kinds.has(f.kind) ? 0 : 1) * (s.flags['fk:' + f.kind] === s.day - 1 ? .35 : 1) * (s.flags['f:' + f.id] ? .35 : 1.4) * (f.kind === 'pot' && !homePots(s).length ? .5 : 1) * (s.days < 4 && ['lift', 'glass', 'deliver', 'weed'].includes(f.kind) ? 2.5 : 1)); if (!f) break; out.push(f); kinds.add(f.kind); } for (const f of out) { s.flags['fk:' + f.kind] = s.day; s.flags['fp:' + f.id] = s.day; } return out.map((f) => f.id);
 }
 /** Is the thing asked for in hand? Returns what would be handed over. */
 /** the second time they ask, they put it another way */
