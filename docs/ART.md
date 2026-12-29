@@ -26,3 +26,20 @@ node tools/shot.mjs "viewer.html?pack=people&cols=5" .shots/people.png 1500 1000
 - Fonts and lettering: none in models.
 - Do not edit `art/clay.py`, `src/` or other people's files. If the kit cannot do something you need, write a helper in your own file.
 - Triangle budgets are upper limits. The kit splits the budget between pieces by area; many tiny pieces waste it.
+
+## The packs
+
+| Pack | What is in it | Script |
+| --- | --- | --- |
+| player, people, newcomers, faces | You and the neighbors, with their mouths, brows and hands; `faces` is hair, whiskers and glasses | `art/<pack>.py` |
+| c1, c2, c3, odds | 72 animals and eight left out of the Book; `odds` is what they wear or carry on odd days | `creatures1` to `creatures3`, `odds` |
+| ground, shore, tideline, hands | Stones, weed, sand, the pools, the harbor; what washes in; the hands and tools in close-ups | `art/<pack>.py` |
+| village, machines, works, works2, site | Houses, the seven machines, everything in Hobb’s order book, his building sites | `art/<pack>.py` |
+| house, home1, home2 | The Tide House, and what goes in the front room | `art/<pack>.py` |
+| sets, sets2, covers, deep | Backdrops for close-ups, one to a zone, and the sea floor | `art/<pack>.py` |
+| rooms, rooms2, oldtown | Rooms on the old street, and the street itself | `art/<pack>.py` |
+| finds, wear, wardrobe | What the sea brings, hats, scarves and coats | `art/<pack>.py` |
+| sights, seasons, year, year2, cakes | Things that happen once, dressing for the seasons and the twelve dates, birthday cakes and the tent | `art/<pack>.py` |
+| window, far | The lighthouse window, and the houses across the bay | `art/<pack>.py` |
+
+A part's geometry is modeled where it stands in the finished thing, and its pivot is given beside it. Passing geometry around the origin and a pivot as well moves the part twice, and it disappears inside its neighbor.

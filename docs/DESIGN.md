@@ -31,7 +31,7 @@ A visit has eight short jobs and takes 10 to 15 minutes. Each job is different t
 | --- | --- | --- | --- |
 | Open the kiln | 30 sec | Break the seal and lift out the pot you fired last night | Glazes react in the fire, so you never quite know what you made |
 | Haul the creel | 30 sec | Pull up the small trap you baited yesterday | You chose the spot and the bait, so the result is yours |
-| Sort the strandline | 1–2 min | Three or four things have washed in: a weed heap to pull apart, a nailed crate, a barrel to rock, a net to unwind | Last night’s wind decided what washed in, and what kind of thing it is in |
+| Sort the strandline | 1–2 min | Three or four things have washed in: a weed heap to pull apart, a nailed crate, a barrel to rock, a net to unwind. Two things come out at once and a gull wants one of them | Last night’s wind decided what washed in, and what you leave the gull comes back to you later |
 | Work the pools (low water) | 4–5 min | Read the signs, choose about four, and coax each creature out | About two dozen kinds are out, and the mix shifts daily |
 | Fish the quay or row out (high water) | 4–5 min | Watch shapes under the lamp and feel for the bite | These animals only come in with the water |
 | Do one favor | 1–2 min | Bring, mend, carry, listen or settle something | Favors move a neighbor’s story to its next scene |
@@ -380,6 +380,25 @@ Collecting carries about six weeks. These carry the rest, and all of them are in
 | Turn of the tide | Every day | A minute and a half of glass on the sand, as much as you dare before the water takes you |
 | Rooms you know | Now and then, once doorways are open | The old street changes after you have been in it |
 | Neighbors’ stories | A scene every five to twenty days each | They end in things you can see: Pell moves out of her teapot and into the pot you made |
+| Birthdays | Twelve a year, one of them yours | A tent on the lane and a cake that is a portrait. See below |
+| Dr. Quill’s Appendix | A slip a week, from about day 45 | She asks for a known animal doing something you have not seen, and prints it with your picture |
+| Tenants on the old street | From the first room you furnish | Leave a pot or a find in an empty room, and an animal you know moves in. 24 houses |
+| The window in the lighthouse | A pane a night, from day 100 | 24 panes, each an animal in a color you choose. After dark they pass over the village in colored light |
+| Lamps across the bay | One a night, late in the year | 24 dark houses. Each lamp you send lights a window, and somebody in it |
+| Miss Tew, who paints | Any page of the diary, once her lamp is lit | Your own photograph comes back in oils, with her title on it, for the front room |
+| What is left | From 240 things in the log | The log stops saying what you have and says what is missing, the nearest first |
+
+**Nothing large begins on the heels of something else.** The Appendix, the tenants and the window each open with a scene, and two of them never open within three days of each other.
+
+### Birthdays
+
+Pell’s is January 6, about ten days into a game started at New Year. A tent goes up on the lane, everybody has a paper crown, and Ines has made a cake that says something about the person: a parcel tied with icing for Pell, a lighthouse to scale for Wick, a jelly that will not keep still for June.
+
+You light the candles with a match that follows your thumb. Every one that catches plays the next note of a tune. The wind has a go at them, and a hand held close keeps them in. Each birthday has its own trouble: Hobb wants them lit from the left, Ines keeps finding more candles, the Smalls blow them out on purpose. When all are lit the whole hill sings, each in their own voice and Otto a little late, and the photograph goes in the log.
+
+Pell also asks for your day, without the year. It stays on the phone and can be left blank. On that day the cake is yours: they light it, they sing, and you hold your thumb down to breathe in and let go to blow.
+
+A missed birthday waits two days under a bowl. After that it comes round next year.
 
 | Date | Day | What you do |
 | --- | --- | --- |
@@ -400,7 +419,7 @@ Miss one and it comes again next year. The board in the street says what is next
 
 ## How animals are met
 
-Every close-up ends with the animal in front of you, and it behaves like what it is. Six manners share the seventy-two animals: some **run** and have to be headed off, some **open** if your shadow stays away, some **pull** back when you pull, some are **shy** and come out when your thumb has stopped being interesting, some **hide** under one of three mounds of sand, and some **swim** past and have to be followed. A second meeting is harder and shorter.
+Every close-up ends with the animal in front of you, and it behaves like what it is. Six manners share the seventy-two animals, and the ones under the sand have four ways of their own (a spout to answer, salt for a razor clam, a line to follow, a hopper to corner): some **run** and have to be headed off, some **open** if your shadow stays away, some **pull** back when you pull, some are **shy** and come out when your thumb has stopped being interesting, some **hide** under one of three mounds of sand, and some **swim** past and have to be followed. A second meeting is harder and shorter.
 
 ## Sound, technology and budgets
 
@@ -413,7 +432,7 @@ Every close-up ends with the animal in front of you, and it behaves like what it
 | Frame rate | 60 a second on an iPhone, never under 30 |
 | Triangles on screen | Under 250,000 |
 | Separate draws a frame | Under 150 |
-| First download | Under 15 MB, then playable offline |
+| First download | 27 MB, almost all of it models, then playable offline (the first target was 15 MB) |
 | From icon to walking | Under 5 seconds |
 
 **Saving.** The game saves on the phone after every action. A backup code in the log can be copied somewhere safe, because browsers can clear storage.

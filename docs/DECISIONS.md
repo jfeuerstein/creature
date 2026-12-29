@@ -36,6 +36,14 @@ Why things are the way they are, newest first. The design doc says what the game
 - **Sitting on the bench does nothing, properly.** The keeper sits down, and once a day somebody comes and sits there too.
 - **Weather is allowed into the close-ups.** It used to stop at the edge of the pool.
 
+- **A birthday is a thing you do, not a line somebody says** (`src/scenes/cake.ts`, `src/sim/party.ts`). Judges reached Pell's birthday in the second week and found a crown and a sentence. It is the first date most players meet, so it got a tent, a cake and a song. The camera is close while you light, and pulls back when they sing, so that everybody turns out to be there.
+- **The keeper's birthday asks for a day and a month, and never the year.** It is kept in the save, on the phone, and leaving it blank costs nothing.
+- **You can always walk home.** `openWays` in `src/scenes/shore.ts` narrows whatever stands in a passage until there is a way through, and `tools/walks.js` walks to everything on the map from six places. The birthday tent has poles but no walls: you push in under the cloth.
+- **Doors on the old street answer when you knock**, even when nobody has got that far. A door that does nothing reads as a bug.
+- **Late glass has somewhere to go.** A daily player had thousands left by the last month. Lamps across the bay go up by twenty each time, one a night, and Miss Tew's paintings have no last one.
+- **One large thing begins at a time.** Three of the late systems could open on the same morning, and each spoiled the others.
+- **Seven full pages is seven whenever they come.** The page gifts count days, not days in a row.
+- **The gull gets a share.** With two things in every heap and one for her, a heap holds a choice, and what she carries off comes back.
 - **The tideline is four kinds of thing, each opened its own way** (`src/scenes/tideline.ts`). Judges liked what was in the weed heaps and were tired of pulling at them by the third day. A crate wants patience, a barrel wants rhythm, a net wants circles. What a day gives in total did not change; `heaps()` in `plan.ts` only decides what it is packed in.
 - **The old street has houses, not doors.** It is where 24 stories and the end of the year happen, and it used to be doorways standing about on sand. Now there are cobbles, floors and a kettle still on the range (`art/oldtown.py`). Every door and pool must stay reachable on foot, so walls stop short where a pool is near.
 - **What the text says is there is there.** The tide board shows this week's waters and a line for how tall you are, because Wick says he drew them. When a line and a picture disagree, one of them is a bug.
