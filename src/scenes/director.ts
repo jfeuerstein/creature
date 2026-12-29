@@ -38,6 +38,12 @@ export class Clearing {
     for (const o of extra) if (!this.gone.has(o)) { const b = new T.Box3().setFromObject(o); if (inWay(b) || near && (Math.abs(o.position.x - near.x) < near.w && o.position.z > near.z - .7 && o.position.z < near.z + 9 || Math.abs(o.position.x - near.x) < near.w * .7 && o.position.z > near.z - 4.6 && o.position.z <= near.z - .7)) hide.push(o); }
     if (hide.length) this.out(hide);
   }
+  /** would somebody standing here (moved by dx, dz) cover the face of whoever is talking? A shoulder in front of a sleeve is only a crowd */
+  covers(cam: T.Vector3, see: T.Object3D[], o: T.Object3D, dx = 0, dz = 0): number {
+    const b = new T.Box3().setFromObject(o), c = b.getCenter(new V()), s = b.getSize(new V()); c.x += dx; c.z += dz; s.x *= .58; s.z *= .5; s.y *= .94; c.y -= s.y * .03; b.setFromCenterAndSize(c, s); const ray = new T.Ray(), hit = new V();
+    return see.reduce((most, q) => { const h = Math.min(1.75, (q.userData.tall as number) ?? 1.7), p = q.position; return Math.max(most, [[0, .86], [0, .62], [-.17, .74], [.17, .74]].filter(([x, y]) => { const d = new V(p.x + x * h, p.y + y * h, p.z + .1).sub(cam), L = d.length(); ray.origin.copy(cam); ray.direction.copy(d.divideScalar(L)); const i = ray.intersectBox(b, hit); return !!i && i.distanceTo(cam) < L - .3; }).length); }, 0);
+  }
+  hide(l: T.Object3D[]) { const n = l.filter((o) => !this.gone.has(o)); if (n.length) this.out(n); }
   /** is there a house between here and them? */
   walled(cam: T.Vector3, who: T.Object3D[]) { const ray = new T.Ray(), hit = new V(); return who.some((o) => [.5, 1.5].some((y) => { const d = new V(o.position.x, o.position.y + y, o.position.z).sub(cam), L = d.length(); ray.origin.copy(cam); ray.direction.copy(d.divideScalar(L)); return this.bodies.some((b) => { if (!b.big) return false; const h = ray.intersectBox(b.box, hit); return !!h && h.distanceTo(cam) < L - .42; }); })); }
   away(o: T.Object3D) { return this.gone.has(o); }
