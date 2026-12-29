@@ -100,9 +100,9 @@ hobb: The first one's on me. I had the putty out. After that it'll take all the 
 wick: I can put them in. One does putty by feel.
 wick: I would begin with something large, keeper. For the people at the back.
 
-// All twenty-four panes are in. On the hill, at night. Overhead: every animal in the window, one after another, and last of all June
-== extra.windowDone | From the hill
-note: It's as dark as it ever gets. Everybody has come up the hill, and brought something to sit on.
+// All twenty-four panes are in. By the harbor wall, at night. Overhead: every animal in the window, one after another, and last of all June
+== extra.windowDone | All twenty-four
+note: It's as dark as it ever gets. Everybody has come out to the wall, and brought something to sit on.
 bram: Who's in with the lamp, if you're out here?
 wick: June. She asked the lamp if it minded.
 ! look light
