@@ -18,6 +18,7 @@ Start: `tools/open.sh PORT fresh` (new game, takes up to a minute), then `tap 19
 | `state` | day, clock (0 to .5 low water, .66 on is high water), things nearby and how to reach them |
 | `goto id` | walk to one of the things listed in `state` and use it (a real player taps on it or walks up to it) |
 | `auto [skill 0-1] [ms]` | a finger bot finishes the close-up you are in. Do a close-up by hand first, at least once for every kind, or you cannot judge it |
+| `python3 tools/every.py PORT d30` | a saved day on an open phone: the bot finishes every close-up of it and prints one line each |
 | `day [n]` | go to sleep, come back n days later at 9:30 |
 | `hour h` | come back later the same day |
 | `load .shots/saves/dN.json` | jump to somebody's save after N days (3, 7, 14, 30, 60, 100, 160, 220, 300, 350) and open the next morning |
