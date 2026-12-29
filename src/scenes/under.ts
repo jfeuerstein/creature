@@ -74,7 +74,7 @@ export class Under implements Mode {
   /** hauled up by the hose, lantern and all */
   private async rise() {
     if (this.ended) return; this.ended = true; const g = this.g; this.locked = true; this.path = null; this.vel.set(0, 0, 0); this.stick = null; g.ui.stick(null); g.ui.prompt(null); this.hero.act('wave'); g.sfx('bell'); await g.wait(.7); const p0 = this.pos.y; for (let i = 0; i <= 46; i++) { this.hoist = ease(i / 46) * 6.5; if (i % 4 === 0) this.bubs.puff(this.pos.clone().setY(p0 + this.hoist), 2); await g.wait(.022); }
-    const s = g.save; s.today.news.push('walk'); g.stamp('water'); const u = pick(DEEP.UPS, s.flags.dives ?? 0); await g.go(g.shore, () => { g.shore.jetty = false; g.shore.pos.set(12.2, 0, -1.9); g.shore.face = Math.PI; }); this.dispose(); if (u) g.ui.toast(u); g.touchSave(); g.back = null;
+    const s = g.save; s.today.news.push('walk'); g.stamp('water'); const u = pick(DEEP.UPS, s.flags.dives ?? 0); await g.go(g.shore, () => { g.shore.teleport(10.9, -2.9); g.shore.face = Math.PI / 2; }); this.dispose(); if (u) g.ui.toast(u); g.touchSave(); g.back = null;
   }
   /** through a doorway, and afterwards back out into the street */
   private out: Actor[] = []; private been = 0; private calls() { const s = this.g.save; return (s.today.roomsIn?.length ?? 0) * 100 + Object.keys(s.homes).length; }
