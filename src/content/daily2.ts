@@ -393,3 +393,27 @@ export const SOCK = {
   wick: '"For duties," it says on the envelope. That has been crossed out. Under it he\'s put, "For no reason."',
   toe: "Right down in the toe there's an orange. There's always an orange. You eat it in bed, over yesterday's page.",
 };
+
+/** the doors of the old street, on a day with nothing behind them for you: {n} is the number on the door */
+export const KNOCK = {
+  shut: [
+    'Number {n}. You knock. Something inside stops doing what it was doing.',
+    "Number {n}. The sand's right up behind it. You can feel it leaning.",
+    'You try the handle. It comes round with you, and goes back when you let go.',
+    'The letterbox still opens. A shrimp looks out, and lets it shut.',
+    "Number {n}. There's a knocker, so you use it. You wait longer than you'd have thought.",
+    'You put your ear to the wood. It sounds like the sea, only indoors.',
+    'Somebody has marked a height on the frame, and a date. Then another, an inch up.',
+    'Number {n}. Locked, then swollen, then full of sand. It would like you to come back in a month.',
+    'You wipe your boots on the step. You notice you have done it when you have done it.',
+  ],
+  open: [
+    "Number {n}. You look in. It's how you left it, and wetter.",
+    'You knock, from habit. Whoever has it now says nothing, from habit.',
+    "The door sticks, and then it doesn't. You pull it to again, for the draft.",
+    "There's sand on the mat already. You kick some of it out. It'll be back by six.",
+    'Number {n}. You left a boot print on this step. Somebody small is living in it.',
+    'It has shut itself again. You say "sorry," and go back down the step.',
+    'Number {n}. Nobody home. A limpet has moved an inch since you were here, and is making out that it hasn\'t.',
+  ],
+};

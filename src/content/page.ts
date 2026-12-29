@@ -1,6 +1,6 @@
 // What tonight's page of the log says: the day in at most five lines, best thing first. No screen here, so the simulated year can write every page of it.
 import { hash } from '../sim/rng'; import * as Cal from '../sim/cal'; import * as P from '../sim/pals'; import { lastSay } from '../sim/sights'; import type { Save } from '../sim/state';
-import { CREATURE, low } from './creatures'; import { FAR } from './far'; import { SIGHT_TEXT } from './sights'; import { OCC_TEXT } from './more'; import { DEEP, INK, oddWords, SCENE, WORDS } from './words'; import { SEA_TEXT } from './sea'; import type { FavorT } from './script';
+import { CREATURE, low } from './creatures'; import { FAR } from './far'; import { CAKES } from './cake'; import { SIGHT_TEXT } from './sights'; import { OCC_TEXT } from './more'; import { DEEP, INK, oddWords, SCENE, WORDS } from './words'; import { SEA_TEXT } from './sea'; import type { FavorT } from './script';
 
 export function pageLines(s: Save, text: typeof WORDS, wx: Cal.Weather, favs: FavorT[]): string[] {
   const t = s.today, L: string[] = []; { const W = ['ending', 'door', 'occ', 'occ2', 'intro', 'extra', 'doorafter'], rank = (id: string) => { const i = W.indexOf(id.split('.')[0]); return i < 0 ? 4.5 : i; };
@@ -8,7 +8,9 @@ export function pageLines(s: Save, text: typeof WORDS, wx: Cal.Weather, favs: Fa
   const kept = t.news.find((n) => n.startsWith('date:'));
   if (kept && !(t.told ?? []).some((q) => q.startsWith('occ') && INK[q])) L.unshift(`Kept ${OCC_TEXT[kept.slice(5)]?.name ?? 'the day'}, with everybody.`);
   const bdn = t.news.find((n) => n.startsWith('birthday:'))?.slice(9);
-  if (bdn) L.push(`${text.name(bdn)} had a birthday, and a pot, and a paper hat.`);
+  const ck = t.news.find((n) => n.startsWith('cake:'))?.slice(5);
+  if (ck) L.push(ck === 'keeper' ? "It was my birthday. There was a tent. I had a wish, and I've put it somewhere." : `${text.name(ck)} had a birthday${bdn === ck ? ', and a pot' : ''}. The cake was ${low(CAKES[ck].name).replace(/^the boat/, 'the boat')}. I lit it.`);
+  else if (bdn) L.push(`${text.name(bdn)} had a birthday, and a pot, and a paper hat.`);
   const pn = t.news.find((n) => n.startsWith('pal:'));
   if (pn) { const [, id, k] = pn.split(':'), p = s.pals[id];
   if (p) L.push(+k ? P.fillPal(P.FRIEND[id].notes[+k - 1], p.n) : `Gave a name to ${an(low(CREATURE[id].name))}. It is ${p.n}.`); } const cr = [...new Set(t.news.filter((n) => /^[a-zA-Z]+:[124]$/.test(n) && CREATURE[n.split(':')[0]]))]; // 'room:4' and 'number:2' look the same, and are not animals

@@ -15,7 +15,7 @@ export type { Sfx, Mood, Place }; export { SFX, VOICE_CPS };
 export interface MusicState { place: Place; time: number; band: string[]; mood?: Mood }
 export interface GameAudio {
   init(): Promise<void>; setVolumes(v: { music: number; sfx: number }): void; music(s: MusicState): void; sea(level: number, dir: number, storm: number, near: number): void;
-  sfx(name: Sfx, o?: { pitch?: number; gain?: number; pan?: number }): void; hold(name: 'reel' | 'drag' | 'spin' | 'lift', amount: number): void; voice(who: string, text: string): void; suspend(): void; resume(): void;
+  sfx(name: Sfx, o?: { pitch?: number; gain?: number; pan?: number }): void; hold(name: 'reel' | 'drag' | 'spin' | 'lift', amount: number): void; voice(who: string, text: string): void; sing(who: string[], tune: [number, number][], beat: number, key?: number): void; suspend(): void; resume(): void;
 }
 const TICK = 90, AHEAD = 0.42; // ms between looks, seconds scheduled ahead
 
@@ -54,6 +54,7 @@ export class AudioSystem implements GameAudio {
   sfx(name: Sfx, o?: { pitch?: number; gain?: number; pan?: number }): void { if (this.ready()) try { this.fx!.play(name, o); } catch (err) { console.warn('audio sfx', name, err); } }
   hold(name: 'reel' | 'drag' | 'spin' | 'lift', amount: number): void { if (this.ready() || amount === 0) try { this.fx?.hold(name, amount); } catch (err) { console.warn('audio hold', err); } }
   voice(who: string, text: string): void { if (this.ready()) try { this.speech!.say(who, text); } catch (err) { console.warn('audio voice', err); } }
+  sing(who: string[], tune: [number, number][], beat: number, key = 220): void { if (this.ready()) try { this.speech!.sing(who, tune, beat, key); } catch (err) { console.warn('audio sing', err); } }
   private ready(): boolean { const e = this.engine; return !!e && !e.noTouch && (e.offline || e.ctx.state === 'running'); }
   suspend(): void { this.wanted = false; const c = this.engine?.ctx as AudioContext | undefined; if (c && !this.engine!.offline) { this.fx?.quiet(); this.speech?.hush(); void c.suspend().catch(() => {}); } }
   resume(): void { this.wanted = true; this.wake(); }

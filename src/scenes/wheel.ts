@@ -1,18 +1,18 @@
 // The wheel and the kiln: a pot shaped by one thumb, a glaze made of two things, and a door you open tomorrow.
 import * as T from 'three';
 import { ING, glazeKey, type Ing } from '../content/goods'; import { Actor, has } from '../render/models'; import { MAT } from '../render/clay'; import { glazeMaterial, potGeometry, potMesh } from '../render/pots';
-import { marksOf, orderFor } from '../sim/long'; import { firePot, POT_N, potScore, shapeOf, type Pot, FINISH_NAME, potPrice } from '../sim/state'; import { Set3 } from './close'; import { h, esc } from '../ui/ui'; import { ICON } from '../ui/icons'; import type { Game } from '../game';
+import { marksOf, orderFor } from '../sim/long'; import { firePot, light, POT_N, potScore, shapeOf, type Pot, FINISH_NAME, potPrice } from '../sim/state'; import { Set3 } from './close'; import { h, esc } from '../ui/ui'; import { ICON } from '../ui/icons'; import type { Game } from '../game';
 const V = T.Vector3; const clamp = (x: number, a: number, b: number) => Math.max(a, Math.min(b, x));
 export const SHAPE: Record<string, string> = { dish: 'a dish', bowl: 'a bowl', bottle: 'a bottle', vase: 'a vase', jar: 'a jar', cup: 'a cup' };
 /** The corner of the house where the clay lives: the real room, a lamp, and a shelf with the player's own pots on it. */
 function studio(s: T.Scene, g: Game, o: { k?: number; x?: number; z?: number; shelf?: [number, number, number, number] } = {}) {
-  s.background = new T.Color('#2b211c'); if (!has('homeRoom')) { const f = backdrop(s, '#5b4636'); return f.position; } const k = o.k ?? 1.3, room = new Actor('homeRoom', true); room.scale.setScalar(k); room.position.set(o.x ?? 1.2, 0, o.z ?? -1.4); s.add(room);
+  s.background = new T.Color('#2b211c'); if (!has('homeRoom')) { const f = backdrop(s, '#5b4636'); return f.position; } const k = o.k ?? 1.3, room = new Actor('homeRoom', true); room.scale.setScalar(k); room.position.set(o.x ?? 1.2, 0, o.z ?? -1.4); s.add(room); room.show('window', light(g.save) > .62 ? 'night' : 'day');
   const sh = o.shelf ?? [-.9, 2.75, -3.2, 1.25]; if (has('shelfWide')) { const a = new Actor('shelfWide', true); a.position.set(sh[0], sh[1], sh[2]); a.scale.set(sh[3], sh[3], sh[3]); s.add(a); const pots = g.save.pots.filter((p) => !p.to && p.finish !== 'raw' && !p.sold).slice(-12); pots.forEach((p, i) => { const m = g.pots.mesh(p, .5 * sh[3]); m.position.set(sh[0] + (-1.62 + (i % 4) * 1.08) * sh[3], sh[1] + ([2.6, 1.5, .4][Math.floor(i / 4)] + .02) * sh[3], sh[2] + .07); s.add(m); }); }
   const l = new T.PointLight('#FFC78A', 9, 12, 1.5); l.position.set(1.7, 4.2, 1.8); s.add(l); return null;
 }
 function backdrop(s: T.Scene, col: string) { s.background = new T.Color(col); const f = new T.Mesh(new T.PlaneGeometry(30, 30).rotateX(-Math.PI / 2), new T.MeshStandardMaterial({ color: '#8a5a3a', roughness: .8 })); f.receiveShadow = true; s.add(f); return f; }
 
-export class Wheel extends Set3 {
+export class Wheel extends Set3 { indoors = true;
   r: number[] = []; ht = .78; private pot: T.Mesh; private wheel: Actor | null; private base = 1.0; private spin = 0; private spd = 3; private f: { x: number; y: number; ly: number; top: boolean } | null = null; private vol = 0; wob = 0; private bar = h('div'); private lab = h('div', 'goal d'); private stage2 = false; private pick: Ing[] = []; private dirty = 0; private drops = 0; private said = ''; private want = '';
   constructor(g: Game) {
     super(g, ''); this.set.clear(); this.width = 4.1; this.pitch = .34; this.look.set(0, 1.55, 0); this.minH = 8.4; studio(this.scene, g, { x: -.7, z: -1.9, shelf: [2.35, 2.5, -4.6, 1.1] });
@@ -48,7 +48,7 @@ export const JAR: Record<string, string> = { ash: 'jarWrack', copper: 'jarCopper
 const MATTE = (c: string) => new T.MeshStandardMaterial({ color: c, roughness: .92 });
 
 /** Opening the kiln: heat, a door, and whatever happened in the night. */
-export class Kiln extends Set3 {
+export class Kiln extends Set3 { indoors = true;
   private kiln: Actor | null; private st: 'shut' | 'open' | 'show' | 'in' | 'close' | 'lit' = 'shut'; private pull = 0; private pot: T.Mesh | null = null; private k = 0; private glow = new T.PointLight('#FF8A3A', 0, 9, 1.4); private y0 = 0; private holding = false; private i = 0; private spin = 0; private after = 0;
   constructor(g: Game, private pots: Pot[], private end: (p: Pot[]) => void, private load = false) { super(g, ''); this.set.clear(); this.width = 4.6; this.pitch = .3; this.look.set(0, 1.55, 0); this.minH = 9.2; studio(this.scene, g, { x: 3.4, z: -.6, shelf: [2.9, 2.9, -3.4, 1.2] }); this.kiln = has('kiln') ? new Actor('kiln') : null; if (this.kiln) { this.kiln.position.z = -1.2; this.kiln.scale.setScalar(1.15); this.scene.add(this.kiln); } this.glow.position.set(0, 1.1, .5); this.scene.add(this.glow); (g.ui.play.querySelector('.leave') as HTMLElement).style.display = 'none'; this.goal('Still warm', 'Drag the door open.'); if (load) { this.st = 'in'; this.pull = 1; this.goal(''); this.pot = potMesh(pots[0], .92); this.pot.material = glazeMaterial('raw', 'raw', .4); this.pot.position.set(0, 1.35, 1.5); this.scene.add(this.pot); } }
   /** the pot goes in, and you shut the door on it */
