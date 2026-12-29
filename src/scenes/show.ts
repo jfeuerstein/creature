@@ -13,7 +13,7 @@ import { act, type Act } from './acts';
 const V = T.Vector3; const FLOOR: Record<string, string[]> = { 1: ['sandbrushWeed', 'sandflat'], 2: ['bedRib', 'sandflatRib'], 3: ['basinA'], 4: ['bedMussel', 'basinB'], 5: ['bedWeed', 'basinC'], 6: ['kelpfloor'], 7: ['streetfloor'], Q: ['kelpfloor'], B: ['kelpfloor'] };
 const DOT = new T.IcosahedronGeometry(1, 3); const STAR = (() => { const s = new T.Shape(); for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2, r = i % 2 ? .16 : 1; if (i) s.lineTo(Math.cos(a) * r, Math.sin(a) * r); else s.moveTo(r, 0); } return new T.ShapeGeometry(s); })();
 interface Halo { o: T.Mesh; set: (k: number) => void; col: (c: T.Color) => void }
-export class Show extends Set3 { indoors = true;
+export class Show extends Set3 { roofed = true;
   a: Actor; k = 1; w = 1; h = 1; deep = false; float = 0; dim = 0; flag = false; n = 0; r: Rng; mound: Actor | null = null; private act: Act; private s = 0; private mat = clayMaterial() as T.MeshStandardMaterial; private bits: { m: T.Object3D; v: T.Vector3; l: number; g: number; k: number }[] = []; private air = 0; end: () => void = () => {}; private shot = false; photo: string | null = null; private spot = new T.PointLight('#FFE2B0', 0, 9, 1.2);
   constructor(g: Game, public id: string, public secret: boolean, words: string) {
     const c = CREATURE[id], fl = (FLOOR[c.zone] ?? FLOOR[3]).find(has) ?? 'basinA'; super(g, fl); this.falls?.removeFromParent(); this.falls = null; this.name = 'show'; this.r = new Rng(hash('show', id, secret ? 1 : 0)); this.pitch = .62; this.width = 3.9; this.minH = 8.0; this.look.set(0, .75, .1); this.eye.copy(this.look);

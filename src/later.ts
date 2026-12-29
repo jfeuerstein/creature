@@ -104,7 +104,7 @@ export class Later {
   private dark() { return U.night.value > .45; }
   /** every frame, out of doors */
   update(dt: number) {
-    const s = this.s, g = this.g, n = Object.keys(s.panes).length; if (!n) return; const k = s.day * 100 + n; if (this.seen !== k) { this.seen = k; this.over.reset(Z.overhead(s)); } const fog = ['storm', 'fog'].includes(g.wx) ? .55 : 1; this.over.update(dt, (g.mode as { indoors?: boolean }).indoors ? 0 : U.night.value * fog);
+    const s = this.s, g = this.g, n = Object.keys(s.panes).length; if (!n) return; const k = s.day * 100 + n; if (this.seen !== k) { this.seen = k; this.over.reset(Z.overhead(s)); } const fog = ['storm', 'fog'].includes(g.wx) ? .55 : 1; this.over.update(dt, g.mode.roofed ? 0 : U.night.value * fog);
     if (g.mode !== g.shore || g.busy || g.shore.locked || !this.over.k) { this.still = 0; return; } this.still += dt; if (this.still < 2.2) return; if (s.flags.overNew && s.flags.overSaw !== s.flags.overNew) { s.flags.overSaw = s.flags.overNew; void this.watch(1); } else if (s.flags.overSaid !== s.day && this.over.k > .8) { s.flags.overSaid = s.day; g.ui.toast(this.night(), 4200); }
   }
   private night() { const i = this.over.now, A = i === null ? 'It' : cap(the(this.s.panes[i].c)); const l = [...(LATE.WINDOW?.night ?? []), ...NIGHT2]; return this.pick(l, 'night', '{A} goes over the roofs.').replace(/\{A\}/g, A).replace(/\{a\}/g, A[0].toLowerCase() + A.slice(1)); }

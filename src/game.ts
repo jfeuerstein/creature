@@ -11,7 +11,7 @@ const V = T.Vector3;
 /** x, z and facing of scenes that belong to a place */
 const clamp = (x: number, a: number, b: number) => Math.max(a, Math.min(b, x));
 const STAGE: Record<string, [number, number, number?]> = { 'wick.1': [-.5, -2.0, -.1], 'wick.8': [-.5, -2.0, -.1], 'marguerite.6': [4.6, -3.4, .1], 'otto.12': [-3.6, -.8, .4], 'june.12': [-3.6, -.8, .4] };
-export interface Mode { name: string; scene: T.Scene; enter(): void; exit?(): void; update(dt: number): void; down(x: number, y: number, id: number): void; move(x: number, y: number, id: number): void; up(x: number, y: number, id: number): void }
+export interface Mode { name: string; /** under a roof, where the colored light from the window cannot come */ roofed?: boolean; scene: T.Scene; enter(): void; exit?(): void; update(dt: number): void; down(x: number, y: number, id: number): void; move(x: number, y: number, id: number): void; up(x: number, y: number, id: number): void }
 type LetterT = Scene;
 
 /** Hobb's building site: when it is looked at, in the works sheet, and in the morning, by how much of it is up */

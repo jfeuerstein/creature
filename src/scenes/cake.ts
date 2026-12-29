@@ -10,7 +10,7 @@ const BEAT = .33, KT = .80, KC = .76, TOP = KT; const CHOIR = ['wick', 'ines', '
 const AT: [number, number, number][] = [[0, -1.62, 0], [-1.52, -1.35, .5], [1.52, -1.35, -.5], [-2.02, .05, .95], [2.02, .05, -.95], [-.92, -2.75, .15], [.92, -2.75, -.15]];
 interface Candle { o: T.Object3D; tip: T.Vector3; on: number; to: number; f: Actor; h: T.Sprite; near: number; shy: number }
 type Turn = 'talk' | 'light' | 'song' | 'blow' | 'end';
-export class Cake extends Set3 { indoors = true;
+export class Cake extends Set3 { roofed = true;
   acting = true; private c: Candle[] = []; private cake: Actor; private pups: { who: string; p: Puppet; x: number; warn: number; next: number }[] = []; private st: Turn = 'talk'; private r: Rng; private x: CakeText; private lamp = new T.PointLight('#FFB45E', 0, 14, 1.4); private match = new T.Group(); private fire: T.Sprite; private finger: { x: number; y: number } | null = null; private depth = 0; private gust = 0; private next = 4.2; private dir = 1; private shown = 99; private said = 0; private breath = 0; private song = -1; private beatAt = 0; private best = 0; private yours: boolean; private bot = 0; private lights = 0;
   constructor(g: Game, private who: string, private late = 0) {
     super(g, ''); this.set.clear(); const s = g.save, yours = this.yours = who === 'keeper'; this.r = new Rng(hash(s.seed, s.day, 'cake')); this.x = yours ? { name: YOURS.name, note: YOURS.note, first: YOURS.first as [string, string], lit: YOURS.lit as [string, string], after: YOURS.after as [string, string] } : CAKES[who];

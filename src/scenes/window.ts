@@ -3,7 +3,7 @@ import * as T from 'three'; import { Actor, has } from '../render/models'; impor
 const V = T.Vector3;
 /** a star is a star only from above; whatever lies flat is drawn that way */
 const glassPic = (g: Game, id: string) => { const z = new T.Box3().setFromObject(new Actor(id)).getSize(new T.Vector3()); return z.y < Math.max(z.x, z.z) * .4 ? g.por.get(id + ':flat', { obj: () => new Actor(id), pitch: 1.42, yaw: .2 }) : g.por.get(id); };
-export class WindowView extends Set3 { indoors = true;
+export class WindowView extends Set3 { roofed = true;
   private a: Actor | null = null; private panes: { m: T.Mesh; c: T.Vector3; w: number; h: number; mat: T.MeshBasicMaterial; on: boolean; z: number }[] = []; private back: T.Mesh; private pick = -1; private who = ''; private col = 0; private press = 0; private held = false; private acting = false; private row: HTMLElement | null = null; private snd = 0; private put = false; private glow = 0; private spark: T.Mesh; private lx = 0;
   constructor(g: Game, private hearts: Record<string, string>, private end: (i: number) => void) {
     super(g, ''); this.set.clear(); this.width = 4.9; this.minH = 9.6; this.pitch = .02; this.look.set(0, 3.5, 0); this.scene.background = new T.Color('#171412'); const s = g.save;

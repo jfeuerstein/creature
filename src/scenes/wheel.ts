@@ -12,7 +12,7 @@ function studio(s: T.Scene, g: Game, o: { k?: number; x?: number; z?: number; sh
 }
 function backdrop(s: T.Scene, col: string) { s.background = new T.Color(col); const f = new T.Mesh(new T.PlaneGeometry(30, 30).rotateX(-Math.PI / 2), new T.MeshStandardMaterial({ color: '#8a5a3a', roughness: .8 })); f.receiveShadow = true; s.add(f); return f; }
 
-export class Wheel extends Set3 { indoors = true;
+export class Wheel extends Set3 { roofed = true;
   r: number[] = []; ht = .78; private pot: T.Mesh; private wheel: Actor | null; private base = 1.0; private spin = 0; private spd = 3; private f: { x: number; y: number; ly: number; top: boolean } | null = null; private vol = 0; wob = 0; private bar = h('div'); private lab = h('div', 'goal d'); private stage2 = false; private pick: Ing[] = []; private dirty = 0; private drops = 0; private said = ''; private want = '';
   constructor(g: Game) {
     super(g, ''); this.set.clear(); this.width = 4.1; this.pitch = .34; this.look.set(0, 1.55, 0); this.minH = 8.4; studio(this.scene, g, { x: -.7, z: -1.9, shelf: [2.35, 2.5, -4.6, 1.1] });
@@ -48,7 +48,7 @@ export const JAR: Record<string, string> = { ash: 'jarWrack', copper: 'jarCopper
 const MATTE = (c: string) => new T.MeshStandardMaterial({ color: c, roughness: .92 });
 
 /** Opening the kiln: heat, a door, and whatever happened in the night. */
-export class Kiln extends Set3 { indoors = true;
+export class Kiln extends Set3 { roofed = true;
   private kiln: Actor | null; private st: 'shut' | 'open' | 'show' | 'in' | 'close' | 'lit' = 'shut'; private pull = 0; private pot: T.Mesh | null = null; private k = 0; private glow = new T.PointLight('#FF8A3A', 0, 9, 1.4); private y0 = 0; private holding = false; private i = 0; private spin = 0; private after = 0;
   constructor(g: Game, private pots: Pot[], private end: (p: Pot[]) => void, private load = false) { super(g, ''); this.set.clear(); this.width = 4.6; this.pitch = .3; this.look.set(0, 1.55, 0); this.minH = 9.2; studio(this.scene, g, { x: 3.4, z: -.6, shelf: [2.9, 2.9, -3.4, 1.2] }); this.kiln = has('kiln') ? new Actor('kiln') : null; if (this.kiln) { this.kiln.position.z = -1.2; this.kiln.scale.setScalar(1.15); this.scene.add(this.kiln); } this.glow.position.set(0, 1.1, .5); this.scene.add(this.glow); (g.ui.play.querySelector('.leave') as HTMLElement).style.display = 'none'; this.goal('Still warm', 'Drag the door open.'); if (load) { this.st = 'in'; this.pull = 1; this.goal(''); this.pot = potMesh(pots[0], .92); this.pot.material = glazeMaterial('raw', 'raw', .4); this.pot.position.set(0, 1.35, 1.5); this.scene.add(this.pot); } }
   /** the pot goes in, and you shut the door on it */
