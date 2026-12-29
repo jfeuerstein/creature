@@ -54,7 +54,7 @@ export function dressOdd(a: Actor, id: string, kind: Odd, seed: number) {
   pose(a); return m;
 }
 /** the small thing by which you know one from all the others */
-const TAG: Record<Mark, [string, number] | null> = { barnacle: ['oddBarnacles', .4], limpet: ['commonLimpet', .3], weed: ['oddWeed', .42], glass: ['seaglassC', .3], button: ['sailorButton', .27], coral: ['cupCoral', .28], shell: ['cowrie', .28], thread: null, dab: null, feather: null };
+const TAG: Record<Mark, [string, number] | null> = { barnacle: ['oddBarnacles', .4], limpet: ['commonLimpet', .3], weed: ['oddWeed', .42], glass: ['seaglassA', .3], button: ['sailorButton', .27], coral: ['cupCoral', .28], shell: ['cowrie', .28], thread: null, dab: null, feather: null };
 const lump = (g: T.BufferGeometry, col: string, gloss = .1) => { const c = new T.Color(col), n = g.attributes.position.count, a = new Float32Array(n * 4); for (let i = 0; i < n; i++) a.set([c.r, c.g, c.b, gloss], i * 4); g.setAttribute('color', new T.BufferAttribute(a, 4)); return new T.Mesh(g, MAT.clay); };
 export function markPal(a: Actor, mark: Mark) {
   const m = measure(a), w = Math.max(m.w, m.d * .7), top = m.spot[1].clone().lerp(m.spot[0], .5); top.y = Math.max(m.spot[0].y, m.spot[1].y) - .015; const t = TAG[mark]; if (t) { const o = stick(a, t[0], Math.min(w * t[1], .62), top, .5, mark === 'button' ? -.3 : 0); if (o) return a; }

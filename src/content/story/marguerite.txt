@@ -3,7 +3,7 @@
 
 == marguerite.1 | Drying
 ! act marguerite wings
-note: A red boat has tied up at the jetty. Beside it a cormorant holds out both wings, like washing.
+note: A green boat with a striped roof has tied up at the jetty. Beside it a cormorant holds out both wings, like washing.
 marguerite [flat]: I'm not greeting you. I'm drying.
 marguerite: Forty harbors, and I've never met a duck I didn't envy.
 marguerite [smile]: You're the new Tide House. That's an honest face. It'll cost you.
@@ -127,7 +127,7 @@ ines [smile]: Wednesdays.
 marguerite [flat]: I'm not stopping. The scarf's stopping. It's an old scarf.
 ! act marguerite leave
 ! prop hookRow ines .75
-note: When the red boat goes out on the tide it's still hanging there. It is her best one.
+note: When the green boat goes out on the tide it's still hanging there. It is her best one.
 ! flag eleventhHook
 
 // ---------- barks: all used while trading

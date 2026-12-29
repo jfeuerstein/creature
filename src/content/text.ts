@@ -61,7 +61,7 @@ export const CREATURE_TEXT: Record<string, CText> = {
   },
   commonCockle: {
     sign: 'Two small holes, side by side',
-    meet: 'Shut tight, and somehow still looking at you.',
+    meet: 'One foot out, and the rest of it pretending to be a stone.',
     home: 'It sits barely under the sand, an inch or two down, shoulder to shoulder with a great many others.',
     habit: 'It sips the tide in through one hole and lets it out at the other, keeping whatever was in it.',
     secret: 'Cockles can jump. The foot bends, shoves, and throws the whole shell clear of a starfish.',
@@ -886,7 +886,7 @@ export const WICK_LOG: Record<string, string[]> = {
     'Moon on the water from here to the edge. No footprints on it.',
   ],
   market: [
-    'Wednesday. Red boat sighted at 5:52. Early, but do not tell her so.',
+    'Wednesday. Green boat sighted at 5:52. Early, but do not tell her so.',
     'Market day. Hide what you are fond of. She will put a price on it.',
     'Marguerite has tied up with two knots. One is for show.',
     'Market boat in. Her wings are out to dry. Do not hurry her.',
@@ -990,7 +990,7 @@ export const REACT: { clean: string[]; startled: string[]; /** an animal that ca
     'Sand everywhere. You blink first.',
     'It has remembered an appointment.',
     'Somebody squeaked. It may have been you.',
-    'It jumps. You jump. The pool jumps.',
+    'It jumps. You jump. Even the sand jumps.',
     'All legs, briefly.',
     'Too quick. It wants a minute.',
     'A flick, a puff, a rude noise.',

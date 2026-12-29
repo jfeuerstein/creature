@@ -14,7 +14,7 @@ export async function openBottle(g: Game, i: number, again = false) {
 }
 /** the next one in the order they were thrown */
 export async function nextBottle(g: Game) { const s = g.save, i = bottlesRead(s); if (i >= BOTTLES.length) return; s.flags.bottles = i + 1; s.flags.bottleDay = s.day; s.today.news.push('bottle:' + i); await openBottle(g, i); g.touchSave(); }
-export function bottleShelf(g: Game, body: HTMLElement, back: () => void) { const n = bottlesRead(g.save); if (!n) return; body.append(h('div', 'big d', 'Out of bottles'), h('div', 'sub', `${n} page${n > 1 ? 's' : ''} so far, from people you have not met.`)); for (let i = n - 1; i >= 0; i--) { const b = BOTTLES[i]; body.append(h('button', 'item scrap', `<div><small>${esc(b.t.length > 74 ? b.t.slice(0, b.t.lastIndexOf(' ', 72)) + ' ...' : b.t)}</small>${b.by ? `<b>${esc(b.by)}</b>` : ''}</div>`, () => { back(); void openBottle(g, i, true); })); } }
+export function bottleShelf(g: Game, body: HTMLElement, back: () => void, then: () => void = () => {}) { const n = bottlesRead(g.save); if (!n) return; body.append(h('div', 'big d', 'Out of bottles'), h('div', 'sub', `${n} page${n > 1 ? 's' : ''} so far, from people you have not met.`)); for (let i = n - 1; i >= 0; i--) { const b = BOTTLES[i]; body.append(h('button', 'item scrap', `<div><small>${esc(b.t.length > 74 ? b.t.slice(0, b.t.lastIndexOf(' ', 72)) + ' ...' : b.t)}</small>${b.by ? `<b>${esc(b.by)}</b>` : ''}</div>`, () => { back(); void openBottle(g, i, true).then(then); })); } }
 
 // -------------------------------------------------------------------- the Slackwater Post
 /** a new number is out every seventh day after the press first ran */

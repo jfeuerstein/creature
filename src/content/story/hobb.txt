@@ -54,7 +54,7 @@ hobb: She has new ones off me every month. Says the old ones have gone wrong.
 hobb: They've not gone wrong. They're right for where it was.
 hobb [shut]: I didn't say where what was.
 hobb [flat]: That pair's the slope at the post. That pair's the slope by the chain. That's next month.
-note: Up in the rafters hang two more. All their legs are the same length. There's dust on them.
+note: In the workshop, up in the rafters, hang two more. All their legs are the same length. There's dust on them.
 hobb: Those haven't been ordered yet.
 
 == hobb.4 | Is there a pump

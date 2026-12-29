@@ -15,7 +15,7 @@ export const BEDS: Record<number, string> = { 2: 'bedRib', 4: 'bedMussel', 5: 'b
 export const HOW: Record<Way, [string, string]> = {
   tilt: ['Hold the stone, and pull upward.', 'It rocks. It will come up'], up: ['Lids come up. Slates slide. Buckets tip.', 'Straight up, like a lid'], slide: ['Lids come up. Slates slide. Buckets tip.', 'It slides. Try sideways'],
   tip: ['Lids come up. Slates slide. Buckets tip.', 'Push it over, sideways'], flip: ['One of these shells has legs. Flick over the one that walks.', 'Flick it, like a coin'], peel: ['Roll the weed back, from the near edge.', 'It rolls, like a carpet'],
-  part: ['Draw it aside. Wait for the swell to help you.', 'It opens sideways, like curtains'], snap: ['It holds on by three threads. Pull a little, and let each one give.', 'Threads. Pull, and wait'],
+  part: ['Draw it aside. Wait for the swell to help you.', 'It opens sideways, like curtains'], snap: ['The mussel holds on by three threads. Pull a little, and let each one give.', 'Threads. Pull, and wait'],
 };
 export const EMPTY: Record<number, string[]> = { 2: ['Only sand, and a ring in it', 'Nobody in. The light was on', 'A very clean shell'], 4: ['Only threads', 'A pearl? No. A pebble', 'More mussels, underneath the mussels'], 5: ['Damp, and that is all', 'A smell of tea', 'Only the pale side'], 6: ['A swirl, where somebody was', 'Only kelp, all the way in', 'The swell got here first'], 7: ['Somebody washed up', 'No soup', 'Dust, if dust could be wet'] };
 /** straight up and down with the thumb, or across */
