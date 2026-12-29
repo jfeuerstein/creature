@@ -972,7 +972,7 @@ export const LOADING: string[] = [
 ];
 
 // Tiny narration for touch play: met cleanly, flinched, left, pool overworked, size record, met before.
-export const REACT: { clean: string[]; startled: string[]; gone: string[]; quiet: string[]; record: string[]; again: string[] } = {
+export const REACT: { clean: string[]; startled: string[]; /** an animal that cannot leave */ shut: string[]; stays: string[]; gone: string[]; quiet: string[]; record: string[]; again: string[] } = {
   clean: [
     'It stays. So do you.',
     'Gently done.',
@@ -998,6 +998,24 @@ export const REACT: { clean: string[]; startled: string[]; gone: string[]; quiet
     'It hides behind something much too small.',
     'Wait. It is having another look.',
     'One bubble, sharply worded.',
+  ],
+  shut: [
+    'Shut. It felt your shadow go by.',
+    'A very small slam.',
+    'It has gone in, and taken its feet with it.',
+    'The lid comes down. You both wait.',
+    'That was your elbow.',
+    'Closed for lunch, as of now.',
+    'It cannot run, so it does this instead.',
+    'Too quick. It wants a minute.',
+  ],
+  stays: [
+    'It will not open again for you today.',
+    'Shut, and staying shut.',
+    'You could wait. It has waited longer.',
+    'It has nothing more to say.',
+    'Closed. It was here before the wall was.',
+    'Not today, then.',
   ],
   gone: [
     'Gone. You would have done the same.',

@@ -64,13 +64,14 @@ export const has = (a: string) => assets.has(a);
 /** give back the memory of everything made on the spot in here (pots, sand, strings). Model shapes are shared and stay; anything still in use is simply sent to the screen again. */
 export function sweep(o: T.Object3D) { o.traverse((n) => { const m = n as T.Mesh; if (m.geometry && !m.geometry.userData.real) m.geometry.dispose(); if ((n as T.InstancedMesh).isInstancedMesh) (n as T.InstancedMesh).dispose(); }); }
 
-/** Merge many still copies of one model into instanced draws. */
+/** Merge many still copies of one model into instanced draws, a strip of beach at a time so that only what is near gets drawn. */
+const STRIP = 13;
 export function scatter(asset: string, mats: T.Matrix4[], still = true) {
-  const g = new T.Group(); const src = assets.get(asset); if (!src || !mats.length) return g; src.updateMatrixWorld(true); const inv = new T.Matrix4().copy(src.matrixWorld).invert();
+  const g = new T.Group(); { const cut = new Map<number, T.Matrix4[]>(); for (const m of mats) { const k = Math.floor(m.elements[14] / STRIP); let l = cut.get(k); if (!l) cut.set(k, (l = [])); l.push(m); } if (cut.size > 1) { for (const l of cut.values()) g.add(...scatter(asset, l, still).children); return g; } } const src = assets.get(asset); if (!src || !mats.length) return g; src.updateMatrixWorld(true); const inv = new T.Matrix4().copy(src.matrixWorld).invert();
   src.traverse((n) => {
     const m = n as T.Mesh; if (!m.isMesh) return; const local = new T.Matrix4().multiplyMatrices(inv, m.matrixWorld);
     const im = new T.InstancedMesh(m.geometry, still && m.userData.kind === 'clay' ? solid(asset, true) : (m.material as T.Material), mats.length);
-    mats.forEach((x, i) => im.setMatrixAt(i, new T.Matrix4().multiplyMatrices(x, local))); im.castShadow = m.castShadow; im.receiveShadow = m.receiveShadow; im.frustumCulled = false; g.add(im);
+    mats.forEach((x, i) => im.setMatrixAt(i, new T.Matrix4().multiplyMatrices(x, local))); im.castShadow = m.castShadow; im.receiveShadow = m.receiveShadow; im.computeBoundingSphere(); g.add(im);
   });
   return g;
 }

@@ -79,12 +79,12 @@ ${o.frost ? `  if(uFrost>.01){ vec3 wn=normalize(inverseTransformDirection(norma
   outgoingLight += warm*uSunCol*wrap*.115*(1.-bead);
   float fr = pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),3.); outgoingLight += uRim*fr*.16*(1.-bead)*(diffuseColor.rgb*.7+.3);
   float dp = clamp((uWaterY-vWP.y)*1.1,0.,1.);
-  if (dp > .01) { vec3 up = normalize((viewMatrix*vec4(0.,1.,0.,0.)).xyz); float face = clamp(dot(normal,up)*1.2,0.,1.); float ca = min(caustic(vWP.xz*.17+vWP.y*.05),1.3); outgoingLight = mix(outgoingLight, outgoingLight*${o.clear ? 'vec3(.80,1.02,1.16)' : 'vec3(.40,1.03,1.68)'}, dp*${o.clear ? '.35' : '.78'}); outgoingLight += diffuseColor.rgb*(uSunCol*.75+vec3(.05,.12,.14))*ca*face*dp*${o.clear ? '1.3' : '1.5'};
- ${o.clear ? 'outgoingLight = mix(vec3(dot(outgoingLight,vec3(.3,.55,.15))), outgoingLight, 1.+.22*dp)*(1.+.12*dp); outgoingLight += uRim*fr*dp*.35;' : 'outgoingLight = mix(vec3(dot(outgoingLight,vec3(.3,.55,.15))), outgoingLight, 1.+.16*dp)*(1.+.24*dp);'} }
+  if (dp > .01) { vec3 up = normalize((viewMatrix*vec4(0.,1.,0.,0.)).xyz); float face = clamp(dot(normal,up)*1.2,0.,1.); float ca = min(caustic(vWP.xz*.17+vWP.y*.05),1.3); outgoingLight = mix(outgoingLight, outgoingLight*${o.clear ? 'vec3(.80,1.02,1.16)' : 'vec3(.17,.78,1.62)'}, dp*${o.clear ? '.35' : '.82'}); outgoingLight += diffuseColor.rgb*(uSunCol*.75+vec3(.05,.12,.14))*ca*face*dp*${o.clear ? '1.3' : '1.9'};
+ ${o.clear ? 'outgoingLight = mix(vec3(dot(outgoingLight,vec3(.3,.55,.15))), outgoingLight, 1.+.22*dp)*(1.+.12*dp); outgoingLight += uRim*fr*dp*.35;' : 'outgoingLight = mix(vec3(dot(outgoingLight,vec3(.3,.55,.15))), outgoingLight, 1.+.30*dp)*(1.+.10*dp);'} }
 }
 #include <opaque_fragment>`); if (!o.clear) litOver(s as any, 'ov*(diffuseColor.rgb*1.5+.10)');
   };
-  m.customProgramCacheKey = () => 'clay13' + (o.clear ? 'c' : '') + (o.leaf ?? 0) + (o.frost ? 'f' : '');
+  m.customProgramCacheKey = () => 'clay15' + (o.clear ? 'c' : '') + (o.leaf ?? 0) + (o.frost ? 'f' : '');
   return m;
 }
 
