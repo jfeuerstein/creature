@@ -31,7 +31,7 @@ A visit has eight short jobs and takes 10 to 15 minutes. Each job is different t
 | --- | --- | --- | --- |
 | Open the kiln | 30 sec | Break the seal and lift out the pot you fired last night | Glazes react in the fire, so you never quite know what you made |
 | Haul the creel | 30 sec | Pull up the small trap you baited yesterday | You chose the spot and the bait, so the result is yours |
-| Sort the strandline | 1–2 min | Pull three or four tangled bundles apart | Last night’s wind decided what washed in |
+| Sort the strandline | 1–2 min | Three or four things have washed in: a weed heap to pull apart, a nailed crate, a barrel to rock, a net to unwind | Last night’s wind decided what washed in, and what kind of thing it is in |
 | Work the pools (low water) | 4–5 min | Read the signs, choose about four, and coax each creature out | About two dozen kinds are out, and the mix shifts daily |
 | Fish the quay or row out (high water) | 4–5 min | Watch shapes under the lamp and feel for the bite | These animals only come in with the water |
 | Do one favor | 1–2 min | Bring, mend, carry, listen or settle something | Favors move a neighbor’s story to its next scene |

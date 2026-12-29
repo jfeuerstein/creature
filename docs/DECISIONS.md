@@ -36,6 +36,12 @@ Why things are the way they are, newest first. The design doc says what the game
 - **Sitting on the bench does nothing, properly.** The keeper sits down, and once a day somebody comes and sits there too.
 - **Weather is allowed into the close-ups.** It used to stop at the edge of the pool.
 
+- **The tideline is four kinds of thing, each opened its own way** (`src/scenes/tideline.ts`). Judges liked what was in the weed heaps and were tired of pulling at them by the third day. A crate wants patience, a barrel wants rhythm, a net wants circles. What a day gives in total did not change; `heaps()` in `plan.ts` only decides what it is packed in.
+- **The old street has houses, not doors.** It is where 24 stories and the end of the year happen, and it used to be doorways standing about on sand. Now there are cobbles, floors and a kettle still on the range (`art/oldtown.py`). Every door and pool must stay reachable on foot, so walls stop short where a pool is near.
+- **What the text says is there is there.** The tide board shows this week's waters and a line for how tall you are, because Wick says he drew them. When a line and a picture disagree, one of them is a bug.
+- **You choose a face on page one, and can change it at any mirror** (`src/content/face.ts`, `src/ui/wear.ts`). Colors no person has are on the same row as the ones people do.
+- **Arranging the street shows the change on the street**, with the camera there, because choosing a color from a list was choosing blind.
+- **After a talk closes, taps are ignored for under half a second** (`hush1` in `src/ui/ui.ts`). The button that talks to a neighbor sits where the last line was tapped away, and one tap too many started the talk again.
 - **People wear what happened to them** (`src/scenes/wear.ts`). A story that ends in a sentence is forgotten; Pell carrying the player's own pot around for the rest of the year is not.
 - **Two of the twelve dates are played, the others are attended.** Lighting candles and shouting at tubs were already in the writing. The rest are short, and a forced game in each would have made a chore of the calendar.
 - **The order book offers three pieces a week, not a catalog.** With everything on sale from the start, players bought the cheapest and stopped looking.

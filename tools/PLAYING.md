@@ -11,10 +11,10 @@ Start: `tools/open.sh PORT fresh` (new game, takes up to a minute), then `tap 19
 | `drag x1 y1 x2 y2 ms [holdMs]` | press, move, let go |
 | `path ms "x,y x,y x,y"` | one finger along several points |
 | `down x y` / `move x y [ms]` / `up` | the same by hand, across several commands |
-| `wait ms` | let time pass |
 | `read` | tap through whatever somebody is saying and print it; stops at a choice or card |
 | `press words` | press the button that contains these words |
 | `text` | all words on screen |
+| `wait ms` | let the game run. Its clock moves only while a command runs, so a pause in your script does nothing |
 | `state` | day, clock (0 to .5 low water, .66 on is high water), things nearby and how to reach them |
 | `goto id` | walk to one of the things listed in `state` and use it (a real player taps on it or walks up to it) |
 | `auto [skill 0-1] [ms]` | a finger bot finishes the close-up you are in. Do a close-up by hand first, at least once for every kind, or you cannot judge it |
